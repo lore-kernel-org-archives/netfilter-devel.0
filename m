@@ -1,97 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795909931;
-	b=VWoyv/JH/gbnRcXIs4f4+vIcch2tnd6nQ7733wU++s3x64oi7cOIUCtrdoWt0m8PF2sB
-	 KBxMO0w2+/opqhLbPKMB6zg3N5cBHdvGhVUVcayDfnFjPK9ycJG9P4Fl0fs0dKAQAAVWb
-	 pC208i6xDGPXEk7T2WSiJHjrW7a1iMKK7iSDwyT/BCCPKAzZAqIrmPEDx4hk6CXhmxHwJ
-	 YerM8/nnfVO6anbF0cAJBZD8hcw2yb7OPKQ+bmVJoxqFa+y+WciBGFwGZEzT4PDkkEk81
-	 S10TOT4hyorYwgiQDLcbanCdtTDmmAEfFoZLnlYhuoNQMs7JXs2usXWKZOk0eyB0I5Q==
+	t=1795910853;
+	b=wT85UrdG4txpawhlzI2FOZuy4K8p6taxRXOibxXmGB9N2i5prQxY2nBM0RCNEmHNzs85
+	 0UKWu/r5Rc3JFBItWw2bek9bzBEfBQ9/qcv1hF1NR81xRTedm1x+RYJd4e5cYRJqJgPf0
+	 boHgS1xVxbwNieJYTIhuctcVTSKH/iFllmPb3NAXoghCPCwJfgUYdpt7pJnfOnCPC3CBS
+	 cPNWMHx+xyhKuEd2HCIwncDBjaLISc9vfgNYRhczwAJyHVIYoUGN7331Pg2Y2yumVekGF
+	 c7KBzFKdJ1wqbVgKVRmNGp/R0aqozM0fSkZg+MsBtfvG2LHiu9hvM72R81uhb3CFZTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795909931;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ut3O/y8JJ/PiPL8+R70q0DtmbYa9nihQIa82NYIeZGg=;
-	b=O3+9m2/IyIu+6mHXj7rGrPo3Yc3D8XCf6e2nmAr421tkCUa4PscJFaR0IvbDG2G58sHp
-	 eGnhuIub3PxReLO0XfTQLbSZEbn+3zhxtKPaGmvyGxMkYjfLdkjdLyHKUPgIdUiDen1Yg
-	 aPNGHsZC8LUACU+I3ZG/xSPD72e4wyYuBk4D/b0WEWRMjOmDpKOwsIi+HhlJP8HSmVm+R
-	 KJqgXfWudAJf+hsJLoIJ3Nm9VTx9SZHFJHK3wDUuYuWJGTla/cJHUNfrsD/n4T+oQV5mI
-	 yECksXDU39dyCZU3PGmDv41oYFFvo73AnXsIbl6+gVWeOF/x6EdLsP1Hswn2JJ3MIyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910853;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=LM2AcrnUy14scTk7llhQZMHvzDMRSdn4op+LrUBfz2Q=;
+	b=5nt4wdX91mc3JH9hLiVBQeekUsr+n1lGk7liPrxxLMTp1Cs8pdxaMMrTin6xZOt+mXpN
+	 SuX0qRRuVCeG4hOhgyPeb6Fp1mG/TgE1/kndIwdebczohPcT/03eqoenUix6sPa2Rd7bh
+	 dhWzZxNp0wExUeEU2t2/QSmTXRyxZKK3gA/vt3ygPw13inoxcPAkfujmgVPRE9aMHFYzf
+	 sDnwRCICxLHqqwf5fhirf4trPqaTad0Hg1TNM+e7Ww5JjIP0xE2tBHfpGrL/0KYwGyOGr
+	 tjNPi+l6FhHKCNkGBQQy7sCeKlA9ijz/J9qvu4UZ2J/3gy2RHtuofZTMJ4pm2+JispQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=reaWCEdm;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=qG+Qn1FG;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17D35606A31C
-	for <netfilter-devel@vger.kernel.org>; Sat, 28 Nov 2026 23:52:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17D35606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B653606A329;
+	Sun, 29 Nov 2026 00:07:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B653606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=reaWCEdm
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso625924666b.2
-        for <netfilter-devel@vger.kernel.org>; Sat, 28 Nov 2026 15:52:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795909929; x=1796514729; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ut3O/y8JJ/PiPL8+R70q0DtmbYa9nihQIa82NYIeZGg=;
-        b=reaWCEdmJeYNU3RncxuzPxYukpkk6JNy76ZPHQhWhCVMtawd+jRQZ+RuFTLc+fSnU7
-         /PXAicnf/ANoWfpgpWKQz3gj6jqgDDb0KcjJYcjT4I3YgxSwovw9p5j5qFZ9hLKm0dlY
-         VuR/Xh1YXsohHzu+pIXbNZ14SKbtm1sC/KDCVGTe0TA3GlPnHYh1icEqrfinHb548Elo
-         nY+b552eHIG2dBwuwzJfye1CT8Gx02O4S+OlsDxiGo4F9ZL0h63heR6mTjIck2mj2dCD
-         LhbJPjpePWLxvtsHaY5bBUqrmVqej1Yy+ivHZvJl6ud5P+6Sll25U4au5YGLWIDE+UvT
-         rcHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795909929; x=1796514729;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ut3O/y8JJ/PiPL8+R70q0DtmbYa9nihQIa82NYIeZGg=;
-        b=M/6rr0MOEmqp4V5STp3Mkt9oCEpI9IqGFB6uqWjmf6Ln04DRXbkCKKB4Igq8t296k+
-         tc5Cp1QyWYgMfTCanTyeYLKKDBUpXYMcfaJABCjoqDzpdPUBNVQVJSsrAM6x8RL0NXMw
-         +bN2dbZ+9PaMcRLDCWM3qSeUURye2I+iFlnug7cxdlgFY9TAbQ3tFiPNOXSpBYwg3xrO
-         VvEyXbzx/7lSQM9J8PUZ3Z1Vn5sJgvLVJonFezxgvvhDfgFy3ahTDBpvQaVU/0vCJxZj
-         vkpEi90GwClSUQYkqtiKewvSPFQR4GutlsUxbhSO4CRVcCgo92p21jDc3NZBVkXaPWiC
-         tt9w==
-X-Gm-Message-State: APuU4Z/vhwFZd686BDVH5DAScZdYViKyi4LNa0Gt2MKvXOqpNTJhrjRU
-	TyI8/xlI1btB8LKE5za7y+RgNqq+kJ48ggwh7dxhsr5LlEVdqflSJMV4kEhASLN0iIGqJdAeFaP
-	tUTBvpTAD
-X-Gm-Gg: AZFdTZdTr8N21CUvX0kjCMO8uwh768a5Gk0G6pOIT3eDjyMsYN4SXhGYDdhsKWaSt6m
-	7Fkgt0+w5vgiHdn+jrvQTz68RjROzS+jlPOVRaW6rDhlP7bha5wKfsBUH7+O2rjYY+44LsMoaQZ
-	39EqST9M5qXfGufJq0SsvILBjHTzJw5hRK4OmFNmWz1vSGx4D4WMwpGq7QCWtNN4CNW2x8gGtBd
-	LXxxsUurtDNzLeLZev23gE2uAx6yT8dRLldxuy/plYEY8pLsy9a0Gw64ujkRQuLMS4UvzIXeq1A
-	KXNlDGG116iOcZVZmqRKVhM5OXpri9gvDj2I2qsl+3BnyDC8zGVKtS82qGq/mMU2JYke8IACaC1
-	5rvWXS7Kegob303GSNrchSbuewbcuYdjy9eo299oMYdWxLMx5LUl3WQWKIXQgwdpupT3qOBYt3q
-	blpREEoXb7iWKcSqlBFHjRTUkH+ovv/2fsVdNRlBPt/JLhH4fi9Cqh0+UXZhJmc7JS5VXTV4IuC
-	N6zsbI46w6sldW2+2Qp5sWlb1pNNEikHYAAC/Ww3vu2A1ogCLeqNHlBtAiGTjDh6GeVkn/4+JJr
-	XNVh2hfA3y0u/fOJnJSVQmQXl7GzBMgv0djRajMxKn8fU6EbNzQ+jnrWH/uYuJCExeo7cDNzW8m
-	T5qYe5Uhmdq4KeA3VSLST7VQJWbOu8xL3C2oEg897eUgvfsQLCvpA/QbQjhnQrgZuBopjC5z0ch
-	htC3Gaz7iUKRWn7e8ulRabgM1i9eogoUPOaRHigEqLeRaL59XL4jmWpRBnONalQTVd3//ll2OfP
-	V4fdF53KPq84IkP8MNI96mdXb1qn+hrPhT1lcmmg1ZBZQWUwVzqvsk/5Rhdx5g1H/g2aFFcO7Dv
-	Qlc/iyP3NV6MLA==
-X-Received: by 2002:a17:906:4546:b0:c41:5a0e:3356 with SMTP id a640c23a62f3a-c513aad0fc8mr1662290166b.41.1795909929468;
-        Sat, 28 Nov 2026 15:52:09 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.145.248])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aea31e4sm1017875366b.39.2026.11.28.15.52.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 15:52:08 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: pablo@netfilter.org
-Cc: netfilter-devel@vger.kernel.org
-Subject: Re: [PATCH nf,v9 2/3] netfilter: flowtable: cache destination hw address for XMIT_NEIGH type
-Date: Sun, 29 Nov 2026 00:52:11 +0100
-Message-ID: <20261128235211.2331175-1-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261122001140.3768172-2-pablo@netfilter.org>
-References: <20261122001140.3768172-1-pablo@netfilter.org> <20261122001140.3768172-2-pablo@netfilter.org>
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=qG+Qn1FG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1795910851;
+	bh=LM2AcrnUy14scTk7llhQZMHvzDMRSdn4op+LrUBfz2Q=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=qG+Qn1FGDUCDweNcNz30xKtdeNJv/pniILN1CUYLvufyKT2652wqOFsQg4Bad0I/X
+	 CWJIff8UBbQyqUltNWvlu8/0gkgOEKQP7y9TJMIqzeofvRC3mBDQ/B6+Gq1oTfs3Oy
+	 ew70jHVCdlxdk3VXB+FSQr9eMlbpnjE0BDdBfb8MY8S+31fq8eguyrlGcOaSBUVZXx
+	 TBKa5lsNVdTjeA1riIlk0gopoGFEv5dq2ax7dSNdvlizfTb3ijb5JUdwsHX8WUVZfJ
+	 07rAopdPVuau3/WfCMT2fI2/6cDCuFV88Wkx9r+zX7bF2xocE3VgiicU2eg0mTSlVZ
+	 GHy3WRulrAS1A==
+Received: from localhost.localdomain (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with ESMTPSA id 9C57260192;
+	Sun, 29 Nov 2026 01:07:30 +0100 (CET)
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: netfilter-devel@vger.kernel.org
+Cc: davem@davemloft.net,
+	netdev@vger.kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	edumazet@kernel.org,
+	horms@kernel.org,
+	fw@strlen.de,
+	ja@ssi.bg
+Subject: [PATCH net 01/14] netfilter: conntrack: prevent helper extension relocation
+Date: Sun, 29 Nov 2026 01:07:11 +0100
+Message-ID: <20261129000724.797425-2-pablo@netfilter.org>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129000724.797425-1-pablo@netfilter.org>
+References: <20261129000724.797425-1-pablo@netfilter.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -101,30 +71,106 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 22, 2026 at 01:11:39AM +0100, Pablo Neira Ayuso wrote:
-> +	n = dst_neigh_lookup(dst, &fl6.daddr);
-> +	if (!n) {
->  		dst_release(dst);
-> +		return -ENOENT;
-> +	}
-> +
-> +	if (READ_ONCE(n->nud_state) & NUD_VALID) {
-> +		neigh_release(n);
-> +		dst_release(dst);
-> +		return -ENOENT;
-> +	}
+From: Jaeyeong Lee <iostreampy@proton.me>
 
-This test is inverted. ip6_tnl_fill_forward_path() now returns -ENOENT
-for a resolved neighbour, so an IP6IP6 flow is never offloaded. The
-ipip hunk in this patch has the "!":
+nf_ct_ext_add() may relocate an unconfirmed conntrack's extension blob
+when the current allocation is too small. struct nf_conn_help embeds the
+hlist head for the master's expectations. The first expectation's
+lnode.pprev therefore points into that extension blob.
 
-	if (!(READ_ONCE(n->nud_state) & NUD_VALID)) {
+An nftables CT expectation object can link an expectation before a later
+NAT expression adds extensions to the same unconfirmed conntrack. If an
+addition relocates the blob, the copied hlist head still points to the
+expectation, but the expectation's pprev continues to point into the
+freed old blob. Removing the expectation later executes hlist_del_rcu()
+and writes through this stale pointer.
 
-With this series and my nf-next flowtable patches on top,
-nft_flowtable.sh fails its IP6IP6 checks in 3 of 3 runs. They pass on
-nf-next alone, and with the test inverted all checks pass in 3 runs.
+Reserve enough storage for every extension whenever the helper extension
+is added. Account for the alignment padding that may be required between
+extensions so the reservation is independent of their addition order.
+No expectation can be linked before its master has a helper extension,
+so subsequent additions fit in the existing allocation and cannot
+invalidate expectation list pointers. Conntracks without helpers are
+unaffected.
 
-Julius
+Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jaeyeong Lee <iostreampy@proton.me>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+---
+ net/netfilter/nf_conntrack_extend.c | 31 +++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
+
+diff --git a/net/netfilter/nf_conntrack_extend.c b/net/netfilter/nf_conntrack_extend.c
+index 0da105e1ded9..e5e04e0ec40a 100644
+--- a/net/netfilter/nf_conntrack_extend.c
++++ b/net/netfilter/nf_conntrack_extend.c
+@@ -54,35 +54,38 @@ static const u8 nf_ct_ext_type_len[NF_CT_EXT_NUM] = {
+ #endif
+ };
+ 
++#define NF_CT_EXT_TYPE_SIZE(type) \
++	ALIGN(sizeof(type), __alignof__(struct nf_ct_ext))
++
+ static __always_inline unsigned int total_extension_size(void)
+ {
+ 	/* remember to add new extensions below */
+ 	BUILD_BUG_ON(NF_CT_EXT_NUM > 10);
+ 
+ 	return sizeof(struct nf_ct_ext) +
+-	       sizeof(struct nf_conn_help)
++	       NF_CT_EXT_TYPE_SIZE(struct nf_conn_help)
+ #if IS_ENABLED(CONFIG_NF_NAT)
+-		+ sizeof(struct nf_conn_nat)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_nat)
+ #endif
+-		+ sizeof(struct nf_conn_seqadj)
+-		+ sizeof(struct nf_conn_acct)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_seqadj)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_acct)
+ #ifdef CONFIG_NF_CONNTRACK_EVENTS
+-		+ sizeof(struct nf_conntrack_ecache)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conntrack_ecache)
+ #endif
+ #ifdef CONFIG_NF_CONNTRACK_TIMESTAMP
+-		+ sizeof(struct nf_conn_tstamp)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_tstamp)
+ #endif
+ #ifdef CONFIG_NF_CONNTRACK_TIMEOUT
+-		+ sizeof(struct nf_conn_timeout)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_timeout)
+ #endif
+ #ifdef CONFIG_NF_CONNTRACK_LABELS
+-		+ sizeof(struct nf_conn_labels)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_labels)
+ #endif
+ #if IS_ENABLED(CONFIG_NETFILTER_SYNPROXY)
+-		+ sizeof(struct nf_conn_synproxy)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_synproxy)
+ #endif
+ #if IS_ENABLED(CONFIG_NET_ACT_CT)
+-		+ sizeof(struct nf_conn_act_ct_ext)
++		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_act_ct_ext)
+ #endif
+ 	;
+ }
+@@ -112,6 +115,14 @@ void *nf_ct_ext_add(struct nf_conn *ct, enum nf_ct_ext_id id, gfp_t gfp)
+ 	newlen = newoff + nf_ct_ext_type_len[id];
+ 
+ 	alloc = max(newlen, NF_CT_EXT_PREALLOC);
++	/*
++	 * nf_conn_help contains the expectation list head.  Once an
++	 * expectation is linked, its lnode.pprev points into this allocation,
++	 * so later extension additions must not be allowed to relocate it.
++	 */
++	if (id == NF_CT_EXT_HELPER)
++		alloc = max(alloc, total_extension_size());
++
+ 	new = krealloc(ct->ext, alloc, gfp);
+ 	if (!new)
+ 		return NULL;
+-- 
+2.47.3
+
