@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795954023;
-	b=mafNKbuf6TRj36pagMF9LOwHxHmr/3M2DnOaBdmAvQXEWi2/3dD6LH/qzZXpzCcF40Nf
-	 r+3QbzHoqlzZu3vuVrOsgD5q48aS9IPyxGMgapC6qmZgXm1HodLUEpcuBvSfrgbipOP5p
-	 dAugpoopwVF9g0PllSBPeQ67dl9BKipo+bTdI7T07+Gugw2MpGKUEtWNv3cZpmJtWyRbN
-	 tznonL2xUK/+HsB9vDqy8g0go24Yrw0EuI3eSFyuO8++6Jv7a2495SpUe3AMsOQ2S32EC
-	 7vl3C9GNz259waeuFicWMrI2egKUB8CfSfKEQdbSKcewAmxRg2NLISkYCxiwbL3QO2g==
+	t=1795954026;
+	b=sMNbQgkOWNqFA4CkFkhQeRE9I5vLVaNtnucnemi8mC9I6cTcpOLXb5G8XqrdTuV5nthp
+	 emfsmRQWC+xg75Jc+5UZOmXSIuh7gd6lL+xc1cy1250JtpobECzg9O+5HnaNmE2ULv+QU
+	 +PcfpzTGzxgcncmKHEGiQedVAYhFVqtSAYpqYRba5DNrRsGXVzKLbeOIqn8582ercxbSa
+	 RwtYiSWWsHPZHUFU2JePSL3POO2uwrovD/VPhyZ/qK3YrUVN2e5yWLVwd1CMEtwTePXuo
+	 azF+1AIdQxphc26WgY3E6LwmYmCt5Vjj3yP8QkkQ2ts2JArswBKenOn7V/kPqnpH7Sg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795954023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795954026;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=V+x1Kvw7eP5aDUFMkhaLUJQ5wgmZVc5D+gsF5ltuZiI=;
-	b=RICm82NGJqQ/fIBDv3Qox3eM8Cu52DplkCgm9LGwGt6H6c3t3m5VQ/N0tB7UEleOMlRg
-	 LbDqQHO7r/T1qeNGNpVne/LqFSW3LszgUxejxFwlEmwUzbzp4Gzbst97DcSGvrtRFtUfF
-	 e8DjsGjSGpee4z7ND9lDuD2brMEhwcjQoi587PyAwXfI81tgUOXDCiq2GBtam/ds4IxGu
-	 n1MDTZ5Zknr7Ql+KKwOF+v+kpFPZ9Cpfr5i76wBn38rUhROyWmY9wtWzba5KdGyGVJvuA
-	 6IVKVAKlsRBAoTX+UFwN2KbpFrtlAR5XdtHTzR6dD2Etd6biLBU1/0OdnmOJTsQv+fw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xrUg51yy148q4Fhvymn3XMLh04DiO8SZEBfaw6L3r9A=;
+	b=tlZxBzUFhWCWYysc7nUXFIW79Lw2uTU35Zl7KGSqjJgsjyZVwsLklcUIScr3YnBBYw5r
+	 iDHgDdMkG6zGr4oIqKG4V0nE4Wtq26fsMbfu8ThxbcAoDbNVVMV8PlcM5L2O1Wl2pk80X
+	 JJRnPoV58V/JFhzTrxA5Ve2oJQ5juU+EK4xPHKFwp2BVXJ2Zbs4Me9Dx0gbXtivCMZvfH
+	 S9ltZxSyf6UjXekClRcmvZPr+lbbOHXdwkMnfWgye0AzoscqC4zjx9AIz5CZH2NolLeym
+	 bSKmxY5LsrPEEHu9buiU5THXMG+pLJaGmAvnp4dMUlGyu66iYj5ddQMlF6kV7+aQ0dQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Fr417qCB;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WgoDBwYx;
+	arc=none smtp.remote-ip=209.85.218.47
+Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0086B606A327
-	for <netfilter-devel@vger.kernel.org>; Sun, 29 Nov 2026 12:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0086B606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23515606A6A6
+	for <netfilter-devel@vger.kernel.org>; Sun, 29 Nov 2026 12:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23515606A6A6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=Fr417qCB
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c513a854320so601901266b.0
-        for <netfilter-devel@vger.kernel.org>; Sun, 29 Nov 2026 04:07:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=WgoDBwYx
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso666867666b.2
+        for <netfilter-devel@vger.kernel.org>; Sun, 29 Nov 2026 04:07:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1795954020; x=1796558820; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=V+x1Kvw7eP5aDUFMkhaLUJQ5wgmZVc5D+gsF5ltuZiI=;
-        b=Fr417qCBCGQNu5f+5PffW8Q+2I0qsXPidzKafL3PJsRx4gy1rLDVkdX9dY7yhV/xi0
-         PqauOp0kuZxVtLa6/WD6PR5LSQ81qOwQjRHh3STtUyQo3oFq0pSlJZypKJEqwTnB54FF
-         EaPjEsxGaM+bAz4Rg9q8IVdDRZ+dJqkr6NFabvgOQAAGVDfyCkSrNY3P8vfa2XZsvCAM
-         qAESKCmdaDAQ/5wMrbRA2QjjM0MtHQuAT9AVG+okJ2aMD5uK0xddDxHl099f2nYAd61j
-         pT0EEl6mCdmCJpRMcycFLVX+dUKemCc+sg3Bjstogwzsq188n7CON87AAmv5XWsQOmT/
-         64BQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795954020; x=1796558820;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1795954021; x=1796558821; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=V+x1Kvw7eP5aDUFMkhaLUJQ5wgmZVc5D+gsF5ltuZiI=;
-        b=2SqCb5sO6+53v6h7y2ngL9+Hni1wYAW7fnlxbPSVxxuV8L4clA+p03sZM48szYvMCP
-         OcHRZhc+AHhUDsResw3+N2ODyMcXErkSxfQsa9AdWtV5VYXr0Sz8Ok7LfXwjzvJv3FXO
-         BUHQvvpVzVO6zeUFA6nAitdodxA+LSk1wsD1+69JCSQVNpdNRNyDiaQ+dVU+6WITm67T
-         2dDUciOmD4LvLqXT38H8mMKwSVNyflld5At1zf5lI+eMFoxRrlhWOdsiL9iKF0p/NEhg
-         y3URSAZ1fM9yHFlpUy3LzTHIbXRLlvdDfD3OLiR1BiGwCQNtFBqTo0akfT3JYSMZUhCX
-         DVDg==
-X-Gm-Message-State: APuU4Z9XziYEDTBexDPjAylIZbUXtNkSfr3gyDhvWebg/qdei78yAV9L
-	Q81OPSC64wOE6AVNbjoa0dHre85okdEqgXp8vmHs4U0ZR1QLUtT6IbR+pAXAZw+dMzOBNVjG6sY
-	3MGzP96zP
-X-Gm-Gg: AZFdTZeS2AfNLuTJI88lvcmTFcdfHhuG32jGSLpJ8/sGKla5yQu/rZBG9o9G9laQZQs
-	/kL+tGBuaGdW4HTAHHaODp4AukQLw3eG3XEURGObzlmSxojSpSp3nAIk0SvFiQOh6ccCzrEN+XI
-	oSquETSwl38e5gxWHQPCbnyL2jcP8Lj00fT+7yh0s3w8JVrngFyYL5MeX3JKZ22KzAEVT4AAWfB
-	EWjHwUDlydxOK+a62BiBXNyGsEAScyE0EwkBbPtN7US4AXjZn4q5ZAbYXG1VqNK5qQ2c2Q5TWle
-	CYFllBsospPzvBRCV7/hiquy/i93d/EYziq6Pu0pOwVZyvajbpTVIV4Y+WWjjzaEaogisHbj4L8
-	voCc4pV1NMyj+w9mUUAa/7AJh4ZSUlSr4f5P15n3on7vlXwjLUVfB9Zz6YrpR9NHghc3OFI4723
-	BCbXiaQF7YCXvZ3WEFL75gYYs40masqPcdrcWdUfAK1Ll8Vhz7I+W0NXGPwfxYbUz6foE9HKem4
-	78YeE7KPkvhovv0LIwf1sJuhgqotsV1EtwloR9dH30NS+qTUFa/w+pj9Gd3L6dOwgHrImJCq3u1
-	jHTCkoJmv85WLo/WS5pQMw+aoMLrqxhAQDV6SRg9AkC8xDEK3AWQy/ojqDVGij0qjqkRuLSNTQz
-	AjKZXDed49C5vlfKNHisbSQGiYtl9qX4qq1ua0tZYsOnzyAE3aFwlk0zqcGcIvYTuv6Xdz3nPaf
-	5tuCVVBZPQrK/WpUd2qowg/E8TyM4rToQiQ9vqFTn9mKKzq96KmaHdTcjc0NlFre/xMAKSEEDh0
-	88juK6Q0m4nQuFtkLai4TEDcAcHBEEfRnv+zfVYOIeKD0qYvJU5jVpv9Own4kToBd6Q/zhgHIlQ
-	VJcr3TmLNCTJAPoo6wiWiGD8ihmy3n/bz87s68m/ia2BjBdRZwiaGtUBMHfoqiJE
-X-Received: by 2002:a17:906:6992:b0:c51:24ea:2bd with SMTP id a640c23a62f3a-c513ab00b56mr1805951666b.39.1795954019980;
-        Sun, 29 Nov 2026 04:06:59 -0800 (PST)
+        bh=xrUg51yy148q4Fhvymn3XMLh04DiO8SZEBfaw6L3r9A=;
+        b=WgoDBwYxd7dSFIdyCW93gt7NfFRSiTnmMxtHUTgLSoMnIwFT3N/y9vA4zQjAxNIb7H
+         nlRGvcYxPBEe04r6+eaaRXMIV1b9/H8262Tr+kEqKrek84SZXkf0rkJlWTPGIQ0Ryh2R
+         /oVx+2GgVlTbjJogZFzSOVZktR35sgeH4QhmCq5pZfedKN+oBYovOff9Ghb6wYH7uqJE
+         Pvb6ZPZQHeN3QMVAdHi36JfUKwoMypW0R394BSaVRHGAlA8gJd5EqMVms8nPBqWg5rS1
+         D72P4uEqryY3qPro28Z9M9Yu32cCZipU9skYU7K2mgtFVn97QsHWVeXFZ8WZTegd0P8x
+         A3ug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795954021; x=1796558821;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xrUg51yy148q4Fhvymn3XMLh04DiO8SZEBfaw6L3r9A=;
+        b=hoV4JzlMeXi00QJVXZqypZ89fkEvyPewkdATckSPpzA6MNSd2MNqcf8g5T3c58akbW
+         OntG3JvY6cEvk9DG3GKglRlGkapxVTTeTiC5PfffHzfFPQXnEpUxd+6BczBrjjfH3jp6
+         CblggkZG6pwo9njFIj3EZNuC3nWXO/PR3ut99p+qRpO7fiuQnnY5eM23Q/SHalBmfRkq
+         HyCxK/dvx8tcYZ44vL/03WO2xxqjbufbzarEv40CQM9IBsKTQEIuICXKofTt/niiPysz
+         OjZ+LzRH6p6UkjvN5PpL8GXV3tkpBlf4i/Hw4w88sRkqSBA4Yaj9zpOhoU9pmtPZWY6x
+         btxQ==
+X-Gm-Message-State: APuU4Z8jKE3dD/Attzj5gnUfsYbJerDs0YsZg9YnNGluiWx+YJlN3Vdu
+	qqXymmZCISI808P2ZMaByVBI9p89vyVmAe3lvHJyaxmTZdLGjBrKOcu/QzqGCgi5VmplvLYmjtw
+	T7psqQiCU
+X-Gm-Gg: AZFdTZdfuPVkYJO2VRrNz6GypiKA0iRA3FmZoVEfnlvF8Zy/4vlKkqXbACtIII+/8dR
+	C1R7vDiL1N9PSrh8WY1gSf7RE3t8uMDuJYblg+BZRG5ttXS+73FCqRoRCvTf2a5aXQloaqhaGiA
+	rc0sBJv4O1puuOPpch9P66wAgfu9bWTbcwCPf7/KnQMPNm16NEOsSFyX/hCGfi+xMrgHmRq0YCR
+	QxlIQrqOsGFA7tiRvUkEOl7WYY9JkckE04HU7CuntZYRoVTpDR8HFD6fvL/WTtQ5QsTdN0DDW4y
+	NgVP1kVOuKsxZBg40K2jt6PpqyBo1bS/zzGfw97fgkMGeAdgZbFiYCeHHCpuvuIByggAStHGXHH
+	HWNvxORzK29FEdOOCl/Gz0W+8/2Q0NsbL7nbhmIs85A9zb4Fdpx3RP7F6o2yrdTXuKve4sJ3kr3
+	pbKTQwJkB21+nxBJETTIV7PVVQ6OaVg29lR/BwCgNN974FE1aSjSNv2RBDyIi/+KTo+sNybZ13z
+	ch5UW7bsIn8sJKc+rHpwY5tzxRNoD4QZMAFhS3QG4KRYccpqaoxncA68MtedyPUGpfPsV+8I1ZA
+	0nXkG+wrcn9E32vR/0c6Q0XvzN9vGLxVDh9aG5YOU3Z52enomKd4XOJVR7vUFzpq7F11AsIzHJv
+	3ZDEZe0fmDkjqc0sDLJs2pDcJOZqipydUu/s0uWB/BUYpZJjFvgDGWGJrjWFeaGKL12ppwFS3Uw
+	iUapZ5ix/Sz6hE2EawSiRkeCLTxGsJR4oJzFVYdOljeLShwS1DpUqqP2lzOcJcNrgGKiMx7XQwc
+	odMW9Oo2YDqfmauKhT0wd0YeRhuIUPr9Q1BqEkhBsWNc+TxHrKqAixrQum3J6vcD7FYAsnKX/64
+	N6Ui1OFbogV7iMSWbS7s43RLKzrE5lFicX+jFsc10fs=
+X-Received: by 2002:a17:907:7295:b0:c51:c6e1:3cf4 with SMTP id a640c23a62f3a-c51c6e14021mr895533066b.6.1795954021494;
+        Sun, 29 Nov 2026 04:07:01 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net (p54aff7aa.dip0.t-ipconnect.de. [84.175.247.170])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad026a4sm1071426566b.2.2026.11.29.04.06.58
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ad026a4sm1071426566b.2.2026.11.29.04.07.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 04:06:58 -0800 (PST)
+        Sun, 29 Nov 2026 04:07:01 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: netfilter-devel@vger.kernel.org
 Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
@@ -99,10 +101,12 @@ Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	netdev@vger.kernel.org,
 	coreteam@netfilter.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH nf-next 0/2] net: offload the flows an ingress shaper on ifb hands back
-Date: Sun, 29 Nov 2026 13:07:01 +0100
-Message-ID: <20261129120703.708338-1-julius@bairaktaris.de>
+Subject: [PATCH nf-next 1/2] net: pass the packets ifb hands back to the ingress flowtables
+Date: Sun, 29 Nov 2026 13:07:02 +0100
+Message-ID: <20261129120703.708338-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261129120703.708338-1-julius@bairaktaris.de>
+References: <20261129120703.708338-1-julius@bairaktaris.de>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -114,60 +118,160 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Pablo,
+With an ingress shaper on ifb, as sqm-scripts sets up to shape the
+download of a router, the flowtable no longer offloads that direction:
+every received packet of an offloaded flow takes the classic forwarding
+path, while the other direction stays offloaded. Users see this as
+offloading that stops working once SQM is on.
 
-I know my flowtable series that keeps tc on the path of offloaded flows
-has to wait behind the ones you have under review. I am sending this one
-change from it ahead, because of a lot of feedback from OpenWrt users: many
-report that offloading no longer works once SQM shapes their download. It
-is independent of the series under review and applies to nf-next on its
-own. If you prefer to keep it in the queue, I am happy to hold it.
+A tc ingress filter on the device redirects the packet to ifb before the
+netfilter ingress hook runs. ifb hands the packet back to
+netif_receive_skb() with tc_skip_classify set, and
+__netif_receive_skb_core() then jumps past both sch_handle_ingress() and
+nf_ingress(). The flowtable's hook on that device is a netfilter ingress
+hook, so it never sees the packet.
 
-sqm-scripts shapes the download with a tc ingress redirect to ifb. ifb
-hands the packets back with tc_skip_classify set, which skips the
-netfilter ingress hook too, so the flowtable never sees them and that
-direction of every offloaded flow takes the classic path.
+On that hand-back, run only the entries of the device's ingress hook
+that belong to a flowtable (NF_HOOK_OP_NFT_FT), and skip the base chains
+as before. A packet without a flow entry is accepted and continues on the
+classic path as today. A flowtable transmits on the flow's output device
+and never redirects to ifb, so nothing it does brings the packet back to
+this point.
 
-Patch 1 runs only the flowtables of the device's ingress hook on what ifb
-hands back; the base chains still do not see it, so nft "fwd to ifb"
-from a netdev chain does not loop. Patch 2 adds the nft_flowtable.sh
-cases: an ifb shaper on veth1 (offload in both directions, ifb0 sees the
-whole transfer, a netdev base chain sees none of it, IPv4 and IPv6) and
-nft "fwd to ifb0" from a netdev base chain.
+Running the whole ingress hook again on the hand-back is not done: a
+netdev base chain that does "fwd to ifb0" marks the packet as coming from
+ingress, ifb hands it back, and the chain would forward it to ifb0 again,
+a loop. It would also show the base chains packets that tc redirected,
+which they do not see today. With only the flowtables run, the base
+chains still sit above tc and see nothing tc took, so how tc and netfilter
+ingress compose does not change; the flowtable gets the same packet it
+would have got had no shaper been there.
 
-Tested in an x86_64 KVM guest on nf-next. nft_flowtable.sh passes all 68
-checks in three runs, and in one run on a KASAN and lockdep kernel
-without a report. Without patch 1, 4 checks fail in each of three runs:
-the forward chain carries 2112016 to 2126392 bytes of the 2097152 byte
-redirected direction. With the whole ingress hook run on the hand-back
-in place of patch 1, the fwd case loops: ifb0 sent 8127783044 bytes for
-the 2097152 byte file and the transfer failed (one run). No struct
-changes.
+ifb's comment on the hand-back now says that it skips the base chains.
 
-On OpenWrt, this patch is in PR #26305 [1] together with the tc change
-mentioned above, which a shaper on a PPPoE or VLAN device also needs.
-There, on a Xiaomi AX3600 with PPPoE over VLAN and sqm-scripts' CAKE at
-280 Mbit/s, the download ran at 268.9 Mbit/s with 16 of 16 flows
-offloaded and 28.3 % router CPU, against 269.2 Mbit/s and 38.5 % with
-offloading off (one run each).
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ drivers/net/ifb.c                |  4 +++-
+ include/linux/netfilter_netdev.h | 39 ++++++++++++++++++++++++++++++++
+ net/core/dev.c                   | 25 +++++++++++++++++++-
+ 3 files changed, 66 insertions(+), 2 deletions(-)
 
-I used Claude (Anthropic) to help write these patches.
-
-[1] https://github.com/openwrt/openwrt/pull/26305
-
-Julius Bairaktaris (2):
-  net: pass the packets ifb hands back to the ingress flowtables
-  selftests: netfilter: nft_flowtable.sh: shape the ingress through ifb
-
- drivers/net/ifb.c                             |   4 +-
- include/linux/netfilter_netdev.h              |  39 +++++
- net/core/dev.c                                |  25 ++-
- tools/testing/selftests/net/netfilter/config  |   5 +
- .../selftests/net/netfilter/nft_flowtable.sh  | 159 ++++++++++++++++++
- 5 files changed, 230 insertions(+), 2 deletions(-)
-
-
-base-commit: 994089a3fa3882f27f4bed9fc5815ee7df502e88
+diff --git a/drivers/net/ifb.c b/drivers/net/ifb.c
+index 43aa1bfd41cf..7f13336dc32c 100644
+--- a/drivers/net/ifb.c
++++ b/drivers/net/ifb.c
+@@ -102,7 +102,9 @@ static void ifb_ri_tasklet(struct tasklet_struct *t)
+ 	}
+ 
+ 	while ((skb = __skb_dequeue(&txp->tq)) != NULL) {
+-		/* Skip tc and netfilter to prevent redirection loop. */
++		/* Skip tc and the netfilter base chains to prevent
++		 * redirection loop.
++		 */
+ 		skb->redirected = 0;
+ #ifdef CONFIG_NET_CLS_ACT
+ 		skb->tc_skip_classify = 1;
+diff --git a/include/linux/netfilter_netdev.h b/include/linux/netfilter_netdev.h
+index 2a854a0bbd4b..5df4f59e3686 100644
+--- a/include/linux/netfilter_netdev.h
++++ b/include/linux/netfilter_netdev.h
+@@ -38,6 +38,40 @@ static inline int nf_hook_ingress(struct sk_buff *skb)
+ 	return ret;
+ }
+ 
++/* caller must hold rcu_read_lock */
++static inline int nf_hook_ingress_flowtable(struct sk_buff *skb)
++{
++	struct nf_hook_entries *e = rcu_dereference(skb->dev->nf_hooks_ingress);
++	struct nf_hook_state state;
++	struct nf_hook_ops **ops;
++	unsigned int i;
++
++	if (unlikely(!e))
++		return 0;
++
++	nf_hook_state_init(&state, NF_NETDEV_INGRESS,
++			   NFPROTO_NETDEV, skb->dev, NULL, NULL,
++			   dev_net(skb->dev), NULL);
++	ops = nf_hook_entries_get_hook_ops(e);
++	for (i = 0; i < e->num_hook_entries; i++) {
++		if (ops[i]->hook_ops_type != NF_HOOK_OP_NFT_FT)
++			continue;
++
++		switch (nf_hook_entry_hookfn(&e->hooks[i], skb, &state) &
++			NF_VERDICT_MASK) {
++		case NF_ACCEPT:
++			break;
++		case NF_DROP:
++			kfree_skb_reason(skb, SKB_DROP_REASON_NETFILTER_DROP);
++			return -1;
++		default:
++			return -1;
++		}
++	}
++
++	return 0;
++}
++
+ #else /* CONFIG_NETFILTER_INGRESS */
+ static inline int nf_hook_ingress_active(struct sk_buff *skb)
+ {
+@@ -48,6 +82,11 @@ static inline int nf_hook_ingress(struct sk_buff *skb)
+ {
+ 	return 0;
+ }
++
++static inline int nf_hook_ingress_flowtable(struct sk_buff *skb)
++{
++	return 0;
++}
+ #endif /* CONFIG_NETFILTER_INGRESS */
+ 
+ #ifdef CONFIG_NETFILTER_EGRESS
+diff --git a/net/core/dev.c b/net/core/dev.c
+index 3a520c798d4a..cac4a284acc0 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -6238,6 +6238,22 @@ static inline int nf_ingress(struct sk_buff *skb, struct packet_type **pt_prev,
+ 	return 0;
+ }
+ 
++static inline int nf_ingress_flowtable(struct sk_buff *skb)
++{
++#ifdef CONFIG_NET_INGRESS
++	if (static_branch_unlikely(&ingress_needed_key) &&
++	    nf_hook_ingress_active(skb)) {
++		int ret;
++
++		rcu_read_lock();
++		ret = nf_hook_ingress_flowtable(skb);
++		rcu_read_unlock();
++		return ret;
++	}
++#endif
++	return 0;
++}
++
+ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 				    struct packet_type **ppt_prev)
+ {
+@@ -6294,8 +6310,15 @@ static int __netif_receive_skb_core(struct sk_buff **pskb, bool pfmemalloc,
+ 			goto out;
+ 	}
+ 
+-	if (skb_skip_tc_classify(skb))
++	if (skb_skip_tc_classify(skb)) {
++		/* ifb hands back what tc redirected there: the netfilter
++		 * base chains are above tc and do not see it, a flowtable
++		 * on the device takes it.
++		 */
++		if (nf_ingress_flowtable(skb) < 0)
++			goto out;
+ 		goto skip_classify;
++	}
+ 
+ 	if (pfmemalloc)
+ 		goto skip_taps;
 -- 
 2.53.0
 
