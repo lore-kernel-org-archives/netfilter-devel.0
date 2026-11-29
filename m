@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910852;
-	b=bniFY32ouJiGyJbGq3UFn7Dtrk1U9414tPoKb+9gPSP1MyKMVZs/kXASFmburQvQrCcE
-	 1tMapbVai3S9k88EDcLBoBOwlHeeGIaamHj8LHzuLnSK4YpVst9B0C5YBcHbGE+SoehHy
-	 t/6RepqAcpedsaa7Uz+Qnoy9+EHmw8FfuPxS5fzY6yYH+jT6elnn63sHsTk4Ll8uUrcbr
-	 GGI+lMRvEig26d4cPcjIJ8GCLI+tuTd+qmd0gs/nb9X/CDH4HyORGb+BNkT/8/EQlH4gT
-	 IJqiJsV2qRSaL14o1BeuSHa+sNKWwziKECRTTAlnPq+2GDqBC562OzwIfbNUXSfJxew==
+	t=1795910858;
+	b=5Gw1+uu3Xf/BUruoeC170yyond2ImqdP9TDluxyKg8sDBWcXt+DYP3meIzKkSbb+oGUK
+	 32UjxV9il6lrUgGJJL82LeKu38zeo/PvtvEkmL7Wj4qxIe2qDfKEIYCmGc3RivFG2yo4G
+	 P4dkclHrG7SB4zj40YJkqoOmop0khNTJIHWngukSBTsa/vLk/45iRuLN3j1boz5UEygyv
+	 esuGXLsterhICyf2joGVwmtV9nW10yjd+v5bNsYZCcdnoOiwBgLBepszN4Ldq1/By0QER
+	 MUmcuvQukoXtwqcHRMwSmOn/CCbn9/TJZEHoGY+td5lFWp3SpVAonOG4GHcwKOS9k0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910852;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910858;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=ZLX3Lan3KwvTMFucjO9J3ktEQgsPKBQS006OqrAGelg=;
-	b=TvmnS+RVpp/8xIfP4lBiEEB9GLzGJqx+/GFIHsGL74EKqsnan6rOnLs8ADRHyHP/cIi3
-	 jfjTzVBb/8DUZKNrBuLH6SL7KWnicTkYUmA9N0O30Tucva0CMGNPZGNDNV8GbFZUip05x
-	 IgPnNUB9J0BF2OeNGWbovPf4h1Hk46wzFigz4EdMJCA1SHDzoabtw7LoLlGku/GbkmWt9
-	 tTSzWKgoimUghtRDtE9YAWRAAaNCHaQasCpJbOl18jo2Da8oi5JEf18ow150UcGnZlger
-	 tuvkbxYhX8Y7Yk9cUZtAmlAxM1BMt2XGNj81KOjGusJUG8FlIGKYtg9dphnKavObR4A==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=14K9VMb4V/Zl4ulk1BpijWMlb0rAgtVZnVcywE8Yl2A=;
+	b=wjRep4db8X2wIJC262hDHBXxJua+5rdUHxXB9gN6gYaHMGnqZDGq1XPNhvVyej8Rvxi8
+	 bP/26bvVuXvdRKDQG+oty1TLo9Hv9qRsAknLinqfflOTE+VGwwyWGK6G9IbnqBCuOgIt6
+	 6pA+ei9GiYg2rBhGMuGv+l0A5uCmkCoCfFn0GYV0H/9Q4HPQB+9aa7tMwqC3gurDeOpG/
+	 mZUS8JcbVi8b+Ik1h7rILLjIQmXxWwDTw7ADzXi6pzUOjavRx4Z19QOiZkzIO8ao2pUjs
+	 jGTPkCEm6blYpQedhVMMIjEG5ZqSBLnZoA7U/eR47HIpYQBzMyh8B3zfVKOdXmlskIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=CyigsG8T;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="Ki4v/LMQ";
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA0F1606A31C;
-	Sun, 29 Nov 2026 00:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA0F1606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668DE606A327;
+	Sun, 29 Nov 2026 00:07:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 668DE606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=CyigsG8T
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Ki4v/LMQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1795910849;
-	bh=ZLX3Lan3KwvTMFucjO9J3ktEQgsPKBQS006OqrAGelg=;
-	h=From:To:Cc:Subject:Date:From;
-	b=CyigsG8TuYQXEZgFoqT8rMfg28bmFMVCFTgB8zJtcjiFHqXXA4E1W4nyXI/dEaiMG
-	 57xNB+ex0offgvoIXUziauNK/AfoL8sms9/dKqepGPUHCY+NwO15FCYlkrQKrmvg7z
-	 g+ZxCSzPQ25ZPcH8e9bDK4yRxDkhDupmKr4Sr1IhT0xHWfMGAuZE2xdY++iaIz0pSs
-	 eKNS/cPUjnFeDLjiEkF5ERL4bpbO/On9uppNho2/vGyKGe8sOWD/T6eVNxRtq1ulOz
-	 jtsz/PNQHIL9vEW2H0YVvAd8DGDiMLzh9R5NIjwAte5XH/IyvScCChuRPqzRfq2x1O
-	 x5Iu2acqjGOgw==
+	s=2025; t=1795910856;
+	bh=14K9VMb4V/Zl4ulk1BpijWMlb0rAgtVZnVcywE8Yl2A=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Ki4v/LMQVkSDc1oPkVGgOYiCKvYPAQBJKIOBNpwNsVZ6ymesb79aNkubO8hnmAzRL
+	 JVv0TJUoIxBDo4ZpF5d/U14Cdd9h6361D8yT07rcUM9sMwbFyaf59neYUZadkBMek4
+	 N3xCBKOWAjx0VKMj4FBQjlRNsXI08Sui4upRO8McjgHe4w2XGX9kGwZFpu0Mq6mvJp
+	 MJz9nSOKvx4y4ZEgcIXUSbqT0WUAmqHnW/r7R7ESKQVG/ROhLnXYhMdrnz+y7s0Glp
+	 he9PFjLAsPtfEGpx8Y2NGUXXi5UCXrDUNk0YoPfviqjAAhaQSg14e7w5XCCz+mT/V+
+	 OQoXOoosOWfkg==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id A95F460082;
-	Sun, 29 Nov 2026 01:07:28 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id 15093601B8;
+	Sun, 29 Nov 2026 01:07:36 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,10 +56,12 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net 00/14] Netfilter fixes for net
-Date: Sun, 29 Nov 2026 01:07:10 +0100
-Message-ID: <20261129000724.797425-1-pablo@netfilter.org>
+Subject: [PATCH net 05/14] netfilter: conntrack: attach generated TCP resets as ESTABLISHED
+Date: Sun, 29 Nov 2026 01:07:15 +0100
+Message-ID: <20261129000724.797425-6-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129000724.797425-1-pablo@netfilter.org>
+References: <20261129000724.797425-1-pablo@netfilter.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -71,143 +73,195 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The following patchset contains Netfilter fixes for net, mostly LLM
-findings are usual these days, unless stated otherwise:
+From: xujiahao <xujiahao@cmss.chinamobile.com>
+
+nf_conntrack_attach() marks every packet it attaches as related to the
+conntrack entry of the packet which caused it: IP_CT_RELATED_REPLY when
+that packet was in the original direction, IP_CT_RELATED otherwise.
+
+That is right for the ICMP errors built by icmp.c and icmpv6.c, but not
+for the TCP resets built by nf_send_reset(): a reset is a packet of the
+connection itself and carries the state of the connection, just like the
+equivalent reset the TCP stack emits.
+
+A locally generated reset therefore currently leaves through the
+LOCAL_OUT nat hook as IP_CT_RELATED_REPLY.  As no nat mapping is
+initialized for it, nf_nat_inet_fn() evaluates the nat OUTPUT chain, so a
+DNAT target reachable from that chain rewrites the reset and warns:
+
+  WARNING: net/netfilter/xt_nat.c:154 at xt_dnat_target_v2+0x97/0xc0
+
+Pass the protocol of the generated packet to nf_ct_attach() and mark TCP
+resets as ESTABLISHED/ESTABLISHED_REPLY.  They then take the default
+branch of nf_nat_inet_fn(), which only applies the mapping already
+installed on the connection.  ICMP errors keep IP_CT_RELATED/_REPLY.
+
+Passing u8 l4proto rather than a boolean keeps the call sites readable,
+as nf_ct_attach(new, skb, IPPROTO_TCP) says which packet is built.
+
+Suggested-by: Florian Westphal <fw@strlen.de>
+Reported-by: syzbot+2e819f6641708bb6ab9d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=2e819f6641708bb6ab9d
+Signed-off-by: xujiahao <xujiahao@cmss.chinamobile.com>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+---
+ include/linux/netfilter.h           |  8 +++++---
+ net/ipv4/icmp.c                     |  2 +-
+ net/ipv4/netfilter/nf_reject_ipv4.c |  2 +-
+ net/ipv6/icmp.c                     |  2 +-
+ net/ipv6/netfilter/nf_reject_ipv6.c |  2 +-
+ net/netfilter/core.c                |  4 ++--
+ net/netfilter/nf_conntrack_core.c   | 27 +++++++++++++++++++++------
+ 7 files changed, 32 insertions(+), 15 deletions(-)
+
+diff --git a/include/linux/netfilter.h b/include/linux/netfilter.h
+index e99afc1414cd..c9771578f18d 100644
+--- a/include/linux/netfilter.h
++++ b/include/linux/netfilter.h
+@@ -454,13 +454,14 @@ nf_nat_decode_session(struct sk_buff *skb, struct flowi *fl, u_int8_t family)
+ #if IS_ENABLED(CONFIG_NF_CONNTRACK)
+ #include <linux/netfilter/nf_conntrack_zones_common.h>
  
-1) Allocate all ct extensions if ct helper extension is used, this is
-   needed because ct extension reallocation is possible while expectations
-   are already sitting in the expectation list. From Jaeyeong Lee.
+-void nf_ct_attach(struct sk_buff *, const struct sk_buff *);
++void nf_ct_attach(struct sk_buff *, const struct sk_buff *, u8 l4proto);
+ void nf_ct_set_closing(struct nf_conntrack *nfct);
+ struct nf_conntrack_tuple;
+ bool nf_ct_get_tuple_skb(struct nf_conntrack_tuple *dst_tuple,
+ 			 const struct sk_buff *skb);
+ #else
+-static inline void nf_ct_attach(struct sk_buff *new, struct sk_buff *skb) {}
++static inline void nf_ct_attach(struct sk_buff *new, struct sk_buff *skb,
++				u8 l4proto) {}
+ static inline void nf_ct_set_closing(struct nf_conntrack *nfct) {}
+ struct nf_conntrack_tuple;
+ static inline bool nf_ct_get_tuple_skb(struct nf_conntrack_tuple *dst_tuple,
+@@ -478,7 +479,8 @@ struct nf_ct_hook {
+ 	void (*destroy)(struct nf_conntrack *);
+ 	bool (*get_tuple_skb)(struct nf_conntrack_tuple *,
+ 			      const struct sk_buff *);
+-	void (*attach)(struct sk_buff *nskb, const struct sk_buff *skb);
++	void (*attach)(struct sk_buff *nskb, const struct sk_buff *skb,
++		       u8 l4proto);
+ 	void (*set_closing)(struct nf_conntrack *nfct);
+ 	int (*confirm)(struct sk_buff *skb);
+ 	u32 (*get_id)(const struct nf_conntrack *nfct);
+diff --git a/net/ipv4/icmp.c b/net/ipv4/icmp.c
+index 90c0e22c29be..e01e3294132f 100644
+--- a/net/ipv4/icmp.c
++++ b/net/ipv4/icmp.c
+@@ -375,7 +375,7 @@ static int icmp_glue_bits(void *from, char *to, int offset, int len, int odd,
+ 	if (icmp_param->data.icmph.type <= NR_ICMP_TYPES &&
+ 	    icmp_pointers[array_index_nospec(icmp_param->data.icmph.type,
+ 					     NR_ICMP_TYPES + 1)].error)
+-		nf_ct_attach(skb, icmp_param->skb);
++		nf_ct_attach(skb, icmp_param->skb, IPPROTO_ICMP);
+ 	return 0;
+ }
  
-2) Restrict xt_IDLETIMER to init_netns. This xtables extensions exposes
-   a global sysfs interface. Follow ups are possible to restore this
-   feature if someone proves to be using this extension from netns.
-   From Zhiling Zou.
+diff --git a/net/ipv4/netfilter/nf_reject_ipv4.c b/net/ipv4/netfilter/nf_reject_ipv4.c
+index 4082fa184af8..47baf3b8e41d 100644
+--- a/net/ipv4/netfilter/nf_reject_ipv4.c
++++ b/net/ipv4/netfilter/nf_reject_ipv4.c
+@@ -309,7 +309,7 @@ void nf_send_reset(struct net *net, struct sock *sk, struct sk_buff *oldskb,
+ 	if (nskb->len > dst4_mtu(skb_dst(nskb)))
+ 		goto free_nskb;
  
-3) Prevent an unbound recursion in the synproxy transmit path. This is
-   similar to a recent fix to address a similar recursion in the reject
-   transmit path. Patch from Fernando F. Mancera.
+-	nf_ct_attach(nskb, oldskb);
++	nf_ct_attach(nskb, oldskb, IPPROTO_TCP);
+ 	nf_ct_set_closing(skb_nfct(oldskb));
  
-4) On conntrack module removal, wait for RCU quiescent state to address
-   possible use-after-free. From Chengfeng Ye.
+ #if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
+diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
+index d8203ebad882..8494a5b98a49 100644
+--- a/net/ipv6/icmp.c
++++ b/net/ipv6/icmp.c
+@@ -327,7 +327,7 @@ static int icmpv6_getfrag(void *from, char *to, int offset, int len, int odd, st
+ 				      to, len);
+ 	skb->csum = csum_block_add(skb->csum, csum, odd);
+ 	if (!(msg->type & ICMPV6_INFOMSG_MASK))
+-		nf_ct_attach(skb, org_skb);
++		nf_ct_attach(skb, org_skb, IPPROTO_ICMP);
+ 	return 0;
+ }
  
-5) Set IP_CT_ESTABLISHED state to TCP reject skbuffs to address a
-   warning splat in the NAT infrastructure. From xujiahao.
+diff --git a/net/ipv6/netfilter/nf_reject_ipv6.c b/net/ipv6/netfilter/nf_reject_ipv6.c
+index 7c9464184517..98350cde587f 100644
+--- a/net/ipv6/netfilter/nf_reject_ipv6.c
++++ b/net/ipv6/netfilter/nf_reject_ipv6.c
+@@ -378,7 +378,7 @@ void nf_send_reset6(struct net *net, struct sock *sk, struct sk_buff *oldskb,
+ 	nf_reject_ip6hdr_put(nskb, oldskb, IPPROTO_TCP, ip6_dst_hoplimit(dst));
+ 	nf_reject_ip6_tcphdr_put(nskb, oldskb, otcph, otcplen);
  
-6) Restrict maximum number of chain of master conntracks to 8 when
-   allocating a new expectation. This is to address a recursion in
-   the conntrack destroy path leading to stack overflow.
-   From Florian Westphal.
+-	nf_ct_attach(nskb, oldskb);
++	nf_ct_attach(nskb, oldskb, IPPROTO_TCP);
+ 	nf_ct_set_closing(skb_nfct(oldskb));
  
-7) Skip recycled unconfirmed conntracks seen from /proc/net/nf_conntrack
-   due to TYPESAFE_RCU, otherwise access to ct extension of this new
-   unconfirmed conntrack results in a crash. from Yiran Qiu.
+ #if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
+diff --git a/net/netfilter/core.c b/net/netfilter/core.c
+index 44c856c1e621..a6ac172379af 100644
+--- a/net/netfilter/core.c
++++ b/net/netfilter/core.c
+@@ -702,7 +702,7 @@ EXPORT_SYMBOL_GPL(nf_nat_hook);
+  * tracking in use: without this, connection may not be in hash table, and hence
+  * manufactured ICMP or RST packets will not be associated with it.
+  */
+-void nf_ct_attach(struct sk_buff *new, const struct sk_buff *skb)
++void nf_ct_attach(struct sk_buff *new, const struct sk_buff *skb, u8 l4proto)
+ {
+ 	const struct nf_ct_hook *ct_hook;
  
-8) Detach ct template in conntrack bridge when packet is invalid,
-   otherwise ct template is exposed to follow up hooks in the pipeline.
-   From Luxiao Xu.
+@@ -710,7 +710,7 @@ void nf_ct_attach(struct sk_buff *new, const struct sk_buff *skb)
+ 		rcu_read_lock();
+ 		ct_hook = rcu_dereference(nf_ct_hook);
+ 		if (ct_hook)
+-			ct_hook->attach(new, skb);
++			ct_hook->attach(new, skb, l4proto);
+ 		rcu_read_unlock();
+ 	}
+ }
+diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
+index 0cb5320883bd..7f113e221330 100644
+--- a/net/netfilter/nf_conntrack_core.c
++++ b/net/netfilter/nf_conntrack_core.c
+@@ -2178,17 +2178,32 @@ EXPORT_SYMBOL_GPL(nf_ct_port_nlattr_tuple_size);
+ #endif
  
-9) In synproxy, fix incorrect handshake ACK sent to the backend carries
-   a TSecr uncovered since commit 3ba075278c11 ("tcp: be less liberal in
-   TSEcr received while in SYN_RECV state"). This bug has been
-   reported in production. Patch from Florian Westphal.
+ /* Used by ipt_REJECT and ip6t_REJECT. */
+-static void nf_conntrack_attach(struct sk_buff *nskb, const struct sk_buff *skb)
++static void nf_conntrack_attach(struct sk_buff *nskb, const struct sk_buff *skb,
++				u8 l4proto)
+ {
+ 	struct nf_conn *ct;
+ 	enum ip_conntrack_info ctinfo;
  
-10) Disable hook for dormant table only if transition to dormant state
-    took place in this transaction. From Ma Xinmen.
+-	/* This ICMP is in reverse direction to the packet which caused it */
+ 	ct = nf_ct_get(skb, &ctinfo);
+-	if (CTINFO2DIR(ctinfo) == IP_CT_DIR_ORIGINAL)
+-		ctinfo = IP_CT_RELATED_REPLY;
+-	else
+-		ctinfo = IP_CT_RELATED;
++	if (l4proto == IPPROTO_TCP) {
++		/*
++		 * A reset we generate for an existing TCP connection belongs
++		 * to that connection, it is not an error related to it, so it
++		 * carries the state of the connection.  Attaching it as
++		 * related would let it take a fresh NAT mapping on its way
++		 * out, i.e. rewrite the reset.
++		 */
++		if (CTINFO2DIR(ctinfo) == IP_CT_DIR_ORIGINAL)
++			ctinfo = IP_CT_ESTABLISHED_REPLY;
++		else
++			ctinfo = IP_CT_ESTABLISHED;
++	} else {
++		/* Errors are in reverse direction to the packet that caused them. */
++		if (CTINFO2DIR(ctinfo) == IP_CT_DIR_ORIGINAL)
++			ctinfo = IP_CT_RELATED_REPLY;
++		else
++			ctinfo = IP_CT_RELATED;
++	}
+ 
+ 	/* Attach to new skbuff, and increment count */
+ 	nf_ct_set(nskb, ct, ctinfo);
+-- 
+2.47.3
 
-11) Add unregister flag for hooks as a dependency to fix a regression
-    in the follow up patch in this series.
-
-12) Unbind flowtable flow_block when hook are released, otherwise,
-    flowtable entries in hardware are not released when the flowtable
-    is destroyed. This regression has been observed in production.
-
-13) Flush pending nf_tables destroy work before handling the flowtable
-    event to address a race between flowtable events and the destroy
-    worker.
-
-14) Update conntrack defrag to stop at the legacy AH protocol header,
-    just like 568af6de058c ("netfilter: nf_tables: set pktinfo->thoff
-    at AH header if found"). Fragment header before AH is still
-    possible. This addresses a hypothetical policy bypass. The AH
-    protocol is deprecated since 2017, noone should be using it.
-
-Please, pull these changes from:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/netfilter/nf.git nf-26-11-29
-
-Thanks.
-
-----------------------------------------------------------------
-
-The following changes since commit e1055cbfd6eb578417f3ce983cf44462e8465267:
-
-  Merge tag 'linux-can-fixes-for-7.4-20261124' of git://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can (2026-11-26 15:47:14 +0100)
-
-are available in the Git repository at:
-
-  git://git.kernel.org/pub/scm/linux/kernel/git/netfilter/nf.git nf-26-11-29
-
-for you to fetch changes up to 88fe9e22aa1f37150e2057d8d9dd4c979196be11:
-
-  netfilter: ipv6: stop the conntrack fragment search at AH (2026-11-29 00:40:27 +0100)
-
-----------------------------------------------------------------
-netfilter pull request 26-11-29
-
-----------------------------------------------------------------
-Chengfeng Ye (1):
-      netfilter: conntrack: wait for RCU readers before freeing the hash
-
-Fernando Fernandez Mancera (1):
-      netfilter: synproxy: prevent unbounded recursion in transmit path
-
-Florian Westphal (2):
-      netfilter: nf_conntrack: limit expectation master chain depth
-      netfilter: synproxy: fix double tsoff application in server ACK TSecr
-
-Jaeyeong Lee (1):
-      netfilter: conntrack: prevent helper extension relocation
-
-Luxiao Xu (1):
-      netfilter: bridge: detach conntrack template on invalid IP frames
-
-Ma Xinmeng (1):
-      netfilter: nf_tables: only disable tables on a dormant transition
-
-Pablo Neira Ayuso (3):
-      netfilter: nf_tables: add NFT_HOOK_UNREGISTERED and use it
-      netfilter: nf_tables: unbind flowtable on hook release
-      netfilter: nf_tables: flush destroy work from flowtable netdev event handler
-
-Ryosuke Iwahashi (1):
-      netfilter: ipv6: stop the conntrack fragment search at AH
-
-Yiran Qiu (1):
-      netfilter: conntrack: skip unconfirmed entries in /proc/net/nf_conntrack
-
-Zhiling Zou (1):
-      netfilter: xt_IDLETIMER: restrict to init_net
-
-xujiahao (1):
-      netfilter: conntrack: attach generated TCP resets as ESTABLISHED
-
- include/linux/netfilter.h                   |   8 +-
- include/net/netfilter/nf_conntrack_helper.h |  15 ++++
- include/net/netfilter/nf_tables.h           |   3 +-
- net/bridge/netfilter/nf_conntrack_bridge.c  |  16 ++--
- net/ipv4/icmp.c                             |   2 +-
- net/ipv4/netfilter/nf_reject_ipv4.c         |   2 +-
- net/ipv6/icmp.c                             |   2 +-
- net/ipv6/netfilter/nf_conntrack_reasm.c     |   9 +--
- net/ipv6/netfilter/nf_reject_ipv6.c         |   2 +-
- net/netfilter/core.c                        |   4 +-
- net/netfilter/nf_conntrack_core.c           |  28 +++++--
- net/netfilter/nf_conntrack_expect.c         |  15 +++-
- net/netfilter/nf_conntrack_extend.c         |  31 +++++---
- net/netfilter/nf_conntrack_netlink.c        |  36 ++++++---
- net/netfilter/nf_conntrack_standalone.c     |   3 +
- net/netfilter/nf_synproxy_core.c            |  39 +++++++++-
- net/netfilter/nf_tables_api.c               | 114 +++++++++++++++++-----------
- net/netfilter/nft_chain_filter.c            |   6 +-
- net/netfilter/xt_IDLETIMER.c                |   7 ++
- 19 files changed, 242 insertions(+), 100 deletions(-)
