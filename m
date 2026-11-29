@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910861;
-	b=ianw2Wv6ez5DL7qegyCz3dO2eBP9nN4deVTU7WHY173OUzrxgbD5ZW7flIcJYp84RLtM
-	 Qku6BHCqr8yy/+A+MMxS1gBmcz7awB0wSK2RkwXBUACmYkBy8r4SmIROZp700cwp0LmFp
-	 lKILgOOiBZEyJfajGNYg45Vhg08K5wdDzAP5va3Hj0l7sdAc50sjv6hgwXCb84Otkb+T5
-	 1gFFTU8a5ZaKWtttLtTn6zfX1B3J3AUg8A3WhTxeLW1H33w5dFDE4NOV0bSz60DO7A1uM
-	 KoZ76yZxDKk78nNIcol98EggIW5rXVR+tE0pA/R/5bfpygmDC/sLOT6sqtY/1lP2/lA==
+	t=1795910862;
+	b=cgUACrLYhr5Mp57wpEE8bGp/3EyQ6drjvaYZJL0OWkWTV7eS+OCrhOndZj5u70/52Rs3
+	 FyEq2ZXTQQ59Mi8JGPv1pRY9LvayvKLDFaOwhs95JihvqbK3fNOZ6Iy+v0Dhp/fXEtaAU
+	 2ICsfueEgKTjQlxT7c9AHosgRJLcCK1iqvm55MqiWQAQ800GAd5IRmnrLwrGqnBZ/05rx
+	 wB7vh+Mg/LC7C5iZICzzAynujt6N774Ovsu+H1+gpjel2pfMwZFjeV9C75CbMpzBOE8d+
+	 g4OqGY3thOfdKBQE19kDFZ5Q4mICcOHwob/aWa19a5JYZGqA/QrOD41dG1yffDAxPsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910861;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910862;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=q3uSSPS0FVAryA0IJ6s/WGtafcma5bsrGykUPdeUHm0=;
-	b=c9YJNmBb+nwoHCd3N1IN8Bf03r0AaBF4oRg3qwekzdnF3vxWd4HgUwzUiCSBJBcphLkp
-	 U9lB4nI1fTqLBTyvO9t+loUF23O5zpzSjr4lNkMO3OEvCoAomLuK6nEuXCxRJ2CWTUjYT
-	 ogtHL0m/rSN6A5eteKLJ5A0/eH8C6JhpokiC5+ZnXihBh3NdHqg2ZfY4gyMj+YNNNGRMX
-	 ycUTsNi/QoJTcQrLM3hKc3YGkwkfcw8b7fmY+ATAFLp9X1Imed5CkstWssKWQ8xjf3m22
-	 eRzeORKDWH1hZpCZaB0G5nFB+gkg2x0ZjTdW9aIP/mJAYd6yeAAfx5SEwTfeCVnxrrA==
+	bh=tZfQIu9jznMqicexxLbxozvEsFtKTGoIZqpfz9Cw35w=;
+	b=G2qIIs9fraEwruPSJSIESHprSU8R0eLNlSiEAelIluHMhcTtkYuegKHushWikYXn+fZ3
+	 +Pk4izTADffY6LqLm1hwjcM4NR6hMTczkWVGqi6aRHLAI8I2iapLHFQPflW6SF5LvSMI0
+	 MXD2YT10Rsh0EO8RepPyMn6OYMHEvzXnW8OUzNXalTsBq2Nq2t7MHpvwPrhNd8RpOq/YO
+	 EWOhp+r61OYtlqN6vUZM22nZdHyC79XzfWqLeqQf2RfjqOAFsw9gli8eT1p8RWHfyat+U
+	 Hqkh9FA/VuYZ5jOX+pltc3X24htJpVUPZz4DoEVnNvICfOvcy6sJ04pRUmFWPOJJ+WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=svQWQKMt;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=ddVFEQu9;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F18A606A698;
-	Sun, 29 Nov 2026 00:07:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F18A606A698
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262A1606A683;
+	Sun, 29 Nov 2026 00:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 262A1606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=svQWQKMt
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=ddVFEQu9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1795910858;
-	bh=q3uSSPS0FVAryA0IJ6s/WGtafcma5bsrGykUPdeUHm0=;
+	s=2025; t=1795910860;
+	bh=tZfQIu9jznMqicexxLbxozvEsFtKTGoIZqpfz9Cw35w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=svQWQKMtDnDPBn57hIBelCclo6yplSGr1coyEirWPTIOD6IVa1okoVJhqj0Fvb7we
-	 DM4o3ow9wgoWyJCcrUTRRW1dcNOeOiwyBAWF/ET8bp8wzPNSb80fkVoUog574ookGS
-	 QgFa+Bq7cpyK2Dr/FKXrx85b2MAddUqYaolWIPw0dHvXmOAgIBEYOiEa6gdGsOp2QL
-	 ZYlspizfDdfG3Cgm+onF5rsOXQewPIVYQOk/7czRyeQvsKElhG7Y+RZplW0jeuu5n5
-	 uYT1adqUsDBQLDDp3SSsoDKLttQsO3wAs/qdEREHPiXF4P5ThNmzYs9O3ChitjATyb
-	 DLDf/NyF9aCAQ==
+	b=ddVFEQu9lDU0mNrRPMAObCo9FEu0nsc9XxsxGQal+y/9WQ/pOX7zcKqyT1/ckuptk
+	 TW6pkqIYqTPPAo5sgc4R/Wfb1REJ5h3VXZgkQJKg6ROqOknRPhd5BiJ3lLh1XZNevH
+	 0oS7XwZpsiHtgLqM9K+zOI/fl5DQGgtdDy23D3Q6ACjUtBMLv6IEZ59yVQMPMr8XiI
+	 DthV01rBD6e802R/Q8LyanWYrM0EYTgX9xSlF4U2mbclL/yCBmqmkPTr0DzT1NhVVp
+	 aNljs5C99OYcCky1bVURm+Hk5zi1pMwT6/FyuF7+iTZScx09iy4ocs17Zq/dnclYyk
+	 qlTMxIYNSGLhw==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 30CB6601BB;
-	Sun, 29 Nov 2026 01:07:38 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id AA3DD60082;
+	Sun, 29 Nov 2026 01:07:39 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net 06/14] netfilter: nf_conntrack: limit expectation master chain depth
-Date: Sun, 29 Nov 2026 01:07:16 +0100
-Message-ID: <20261129000724.797425-7-pablo@netfilter.org>
+Subject: [PATCH net 07/14] netfilter: conntrack: skip unconfirmed entries in /proc/net/nf_conntrack
+Date: Sun, 29 Nov 2026 01:07:17 +0100
+Message-ID: <20261129000724.797425-8-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129000724.797425-1-pablo@netfilter.org>
 References: <20261129000724.797425-1-pablo@netfilter.org>
@@ -73,173 +73,62 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Florian Westphal <fw@strlen.de>
+From: Yiran Qiu <eritque-arcus@ikuyo.dev>
 
-A conntrack can point to a master conntrack, which itself may point to
-another master, and so on.  There is currently no bound on how deep this
-chain can grow.
+ct_seq_show() takes a reference on a conntrack it found by a lockless
+walk of the hash table, but never checks that the conntrack is
+confirmed.  nf_conntrack is SLAB_TYPESAFE_BY_RCU, so between
+ct_get_next() and refcount_inc_not_zero() the entry can be freed and
+its slot reused by init_conntrack() for a new, unconfirmed conntrack.
+The increment then succeeds and the dump prints a conntrack that is not
+in any table.  nf_ct_key_equal(), gc_worker_skip_ct() and early_drop()
+reject unconfirmed entries for this reason.
 
-Force a max depth in nf_ct_expect_alloc(): walk the master chain and
-reject allocation if it would exceed 8 levels of nesting.
+Since commit 2ad9d7747c10 ("netfilter: conntrack: free extension area
+immediately") this is also a use-after-free.  An unconfirmed conntrack
+can still grow its extension area, for example when an nft ct helper
+object attaches a helper, and nf_ct_ext_add() then frees the old
+ct->ext through krealloc().  seq_print_acct() and ct_show_delta_time()
+read ct->ext without a lock, so the dump can read the freed buffer and
+print what it finds there as counters or a time delta.
 
-Also add ctnetlink_find_get_master and use it so that ctnetlink create
-paths return -EMLINK instead of falling through to nf_ct_expect_alloc()
-and returning a misleading -ENOMEM.
+Skip entries that are not confirmed.
 
-This prevents unbounded ct->master->master->... chains.
+Found with afb-afl, an LLM-driven kernel audit/repro pipeline; the fix
+and this changelog were also drafted with LLM assistance.  Reproduced
+on a KASAN build of mainline (v7.4-rc3+) that carried timing counters
+in ct_seq_show() (two ktime_get() per entry) but no added delay: an
+unprivileged user in its own user and network namespace churns UDP
+flows through an nft ct helper object while reading
+/proc/net/nf_conntrack, and KASAN reported a slab-use-after-free in
+ct_seq_show() after 9 and 41 minutes in two runs.  The same build with
+this patch ran the reproducer for 60 minutes with no report.  With only
+this patch applied to a KASAN build, the conntrack_resize.sh selftest,
+which compares /proc/net/nf_conntrack with ctnetlink dumps, passed in
+three runs.
 
-This also restricts the number of call forward/redirects that h323 and sip
-helpers will follow.
-
-Reported-by: Daehyeon Ko <4ncienth@gmail.com>
-Signed-off-by: Florian Westphal <fw@strlen.de>
+Fixes: ea781f197d6a ("netfilter: nf_conntrack: use SLAB_DESTROY_BY_RCU and get rid of call_rcu()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yiran Qiu <eritque-arcus@ikuyo.dev>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- include/net/netfilter/nf_conntrack_helper.h | 15 +++++++++
- net/netfilter/nf_conntrack_expect.c         | 15 +++++++--
- net/netfilter/nf_conntrack_netlink.c        | 36 +++++++++++++++------
- 3 files changed, 53 insertions(+), 13 deletions(-)
+ net/netfilter/nf_conntrack_standalone.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/include/net/netfilter/nf_conntrack_helper.h b/include/net/netfilter/nf_conntrack_helper.h
-index 335b8c43694f..53a8eda848dc 100644
---- a/include/net/netfilter/nf_conntrack_helper.h
-+++ b/include/net/netfilter/nf_conntrack_helper.h
-@@ -29,6 +29,8 @@ enum nf_ct_helper_flags {
+diff --git a/net/netfilter/nf_conntrack_standalone.c b/net/netfilter/nf_conntrack_standalone.c
+index d88a10230862..299691d7ac1e 100644
+--- a/net/netfilter/nf_conntrack_standalone.c
++++ b/net/netfilter/nf_conntrack_standalone.c
+@@ -314,6 +314,9 @@ static int ct_seq_show(struct seq_file *s, void *v)
+ 	/* load ->status after refcount increase */
+ 	smp_acquire__after_ctrl_dep();
  
- #define NF_CT_HELPER_NAME_LEN	16
- 
-+#define NF_CT_MAX_EXPECT_CHAIN_LEN	8
++	if (!nf_ct_is_confirmed(ct))
++		goto release;
 +
- /* Must be kept in sync with the classes defined by helpers */
- #define NF_CT_MAX_EXPECT_CLASSES	4
+ 	if (nf_ct_should_gc(ct)) {
+ 		struct ct_iter_state *st = s->private;
  
-@@ -159,6 +161,19 @@ static inline void nf_ct_help_put(const struct nf_conn *ct)
- 		kfree_rcu(helper, rcu);
- }
- 
-+static inline bool nf_ct_master_acceptable(const struct nf_conn *m)
-+{
-+	unsigned int depth = 0;
-+
-+	while (m->master) {
-+		if (++depth >= NF_CT_MAX_EXPECT_CHAIN_LEN)
-+			return false;
-+		m = m->master;
-+	}
-+
-+	return true;
-+}
-+
- int nf_conntrack_helper_init(void);
- void nf_conntrack_helper_fini(void);
- 
-diff --git a/net/netfilter/nf_conntrack_expect.c b/net/netfilter/nf_conntrack_expect.c
-index 06242c86e1dc..62e434cd57c9 100644
---- a/net/netfilter/nf_conntrack_expect.c
-+++ b/net/netfilter/nf_conntrack_expect.c
-@@ -299,13 +299,22 @@ void nf_ct_unexpect_related(struct nf_conntrack_expect *exp)
- }
- EXPORT_SYMBOL_GPL(nf_ct_unexpect_related);
- 
--/* We don't increase the master conntrack refcount for non-fulfilled
-- * conntracks. During the conntrack destruction, the expectations are
-- * always killed before the conntrack itself */
-+/**
-+ * nf_ct_expect_alloc - allocate a new conntrack expectation
-+ * @me: The conntrack to be used as master.
-+ *
-+ * The master conntrack refcount is not incremented; expectations
-+ * are always killed before the master conntrack is destroyed.
-+ *
-+ * Return: a new expectation on success or NULL on failure.
-+ */
- struct nf_conntrack_expect *nf_ct_expect_alloc(struct nf_conn *me)
- {
- 	struct nf_conntrack_expect *new;
- 
-+	if (!nf_ct_master_acceptable(me))
-+		return NULL;
-+
- 	new = kmem_cache_zalloc(nf_ct_expect_cachep, GFP_ATOMIC);
- 	if (!new)
- 		return NULL;
-diff --git a/net/netfilter/nf_conntrack_netlink.c b/net/netfilter/nf_conntrack_netlink.c
-index 1f8d94a05240..30428d520e43 100644
---- a/net/netfilter/nf_conntrack_netlink.c
-+++ b/net/netfilter/nf_conntrack_netlink.c
-@@ -2231,6 +2231,26 @@ ctnetlink_change_conntrack(struct nf_conn *ct,
- 	return 0;
- }
- 
-+static struct nf_conn *
-+ctnetlink_find_get_master(struct net *net, const struct nf_conntrack_zone *zone,
-+			  const struct nf_conntrack_tuple *tuple)
-+{
-+	struct nf_conntrack_tuple_hash *master_h;
-+	struct nf_conn *master_ct;
-+
-+	master_h = nf_conntrack_find_get(net, zone, tuple);
-+	if (!master_h)
-+		return ERR_PTR(-ENOENT);
-+
-+	master_ct = nf_ct_tuplehash_to_ctrack(master_h);
-+	if (!nf_ct_master_acceptable(master_ct)) {
-+		nf_ct_put(master_ct);
-+		return ERR_PTR(-EMLINK);
-+	}
-+
-+	return master_ct;
-+}
-+
- static struct nf_conn *
- ctnetlink_create_conntrack(struct net *net,
- 			   const struct nf_conntrack_zone *zone,
-@@ -2356,7 +2376,6 @@ ctnetlink_create_conntrack(struct net *net,
- 	/* setup master conntrack: this is a confirmed expectation */
- 	if (cda[CTA_TUPLE_MASTER]) {
- 		struct nf_conntrack_tuple master;
--		struct nf_conntrack_tuple_hash *master_h;
- 		struct nf_conn *master_ct;
- 
- 		err = ctnetlink_parse_tuple(cda, &master, CTA_TUPLE_MASTER,
-@@ -2364,12 +2383,11 @@ ctnetlink_create_conntrack(struct net *net,
- 		if (err < 0)
- 			goto err2;
- 
--		master_h = nf_conntrack_find_get(net, zone, &master);
--		if (master_h == NULL) {
--			err = -ENOENT;
-+		master_ct = ctnetlink_find_get_master(net, zone, &master);
-+		if (IS_ERR(master_ct)) {
-+			err = PTR_ERR(master_ct);
- 			goto err2;
- 		}
--		master_ct = nf_ct_tuplehash_to_ctrack(master_h);
- 		__set_bit(IPS_EXPECTED_BIT, &ct->status);
- 		ct->master = master_ct;
- 	}
-@@ -3613,7 +3631,6 @@ ctnetlink_create_expect(struct net *net,
- 			u_int8_t u3, u32 portid, int report)
- {
- 	struct nf_conntrack_tuple tuple, mask, master_tuple;
--	struct nf_conntrack_tuple_hash *h = NULL;
- 	struct nf_conntrack_expect *exp;
- 	struct nf_conn *ct;
- 	int err;
-@@ -3633,10 +3650,9 @@ ctnetlink_create_expect(struct net *net,
- 		return err;
- 
- 	/* Look for master conntrack of this expectation */
--	h = nf_conntrack_find_get(net, zone, &master_tuple);
--	if (!h)
--		return -ENOENT;
--	ct = nf_ct_tuplehash_to_ctrack(h);
-+	ct = ctnetlink_find_get_master(net, zone, &master_tuple);
-+	if (IS_ERR(ct))
-+		return PTR_ERR(ct);
- 
- 	rcu_read_lock();
- 	exp = ctnetlink_alloc_expect(cda, ct, NULL, &tuple, &mask);
 -- 
 2.47.3
 
