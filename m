@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910868;
-	b=Ml6kM26nSj+JmxyAnHCEFBxlobrG86ay6Bn6xTvgKHDxI0WrT31CRy1gmybBwbAM5cuB
-	 asQKwwc7/I7mv4TCmfj2sTskp9nHNc+7B4Uy6J/Wl171aGAV6qWToOSJbnTvaN4P/PJbG
-	 ULtmg3YtmLxBP5wiMUfMvSGx+Ci7ENQDizTJDLzsYeQBSUpVSZC82z9SiMlkLdF7oEgZH
-	 oZSd3GxKdPWP5XOGvnC1PXGyvYAlXEiPn9tHBVdvy9MB5UuVj4ztnaP0DpNMVYTbJVlEV
-	 /nfs4cokHLTpPP4pfFeeWhRZDG+DluYjq75PoFrmVSqXyQ0WWYCcmKK7VGwjAjHTXag==
+	t=1795910869;
+	b=Ie8aTyRNmy9XyiMIcuimycJQTUpa6DUA+s1vWtloTl/izthSqIWLCv2xtxOgbcRNlxuA
+	 oKJNyAHaAwYE55EIBPJXNzbMErtBxxtCsvyTRjEN8ERP+8/4kDzcwQ2sgj54hPUz0hZjJ
+	 Ru/T/mguIrnf4xkbphDH4DKmLXX7OAOEjI/oTpkAN1GAAVZbe/3ywb40agAQFzhaiRu9g
+	 NJaji5KDN8+a92mdaKxpextHGpggrLScuKZXdd1EDwm2702NlM6Aei1fGgzs65x2mfwv7
+	 /XPR1SIzoYaAiQdBukvJPGIPm+srxzxqkbmq3koGNmaKHyoq3JcoTFWs3nspW7HdDyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910869;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=y1uSuP3U2jBDK8Zs0H7U9AjM4GOL5QOTrRtyApwLSwg=;
-	b=SF+laSdGdjFDEyx9PlI7Ow6PRJvmRaZDoLrBIFlJsyutJU0bj3sZjBinvE9X7cXIPOSL
-	 2HNLBuNPR94NxH/90glvPT5WOd6ClYfYU+Ya87xqmNV/TiseyfewNDJxd5pdJ+/ON5lgm
-	 YMSvkLiOJuJ9wa1I1o9XmIMzAMbBgk8W0KV/59eUGDabgudJQ8l9z4KVs7bM2ugRfZydt
-	 cT1FUmgfzzautIdSQ0uw3nQ2pfI8hXlM+qAR0vNpi9fZHEsV2lfGsUs501DhaI6iZfo/7
-	 psOKiAx06g4u540UblgsOzHPe+BC98Lp/EmN9HnDybj7zMbHkvaOwnXu/PWwMP8/E5A==
+	bh=dQJra+TJ7KV/YOOLT8NAYRcm1LbDir8m6sWSFikKCCY=;
+	b=40be4J/eJfd/7gErJvzay0TEhCZ99NKz84+xgLu6yywtx50go9DLfAJt3LYllnjOYz5e
+	 qaalqw+ueQht91ocBMn088N4xdAwBMzrlKTQ/3O3jA55fMeHNEw4yf6uL7bdN74d2bGCy
+	 hTmQRjdAlo2Sg1eXKLDxwruqOjCeaCFcB9+SdZFjM4tH68XpPqewJjG9y2/4Im7iM2muY
+	 6km4iI7MVhq4yQmlM/6vaDHoGq8/HxUcHn50w3ypKOR97ESsBZpZJNYkVvjWUehgPp/Pd
+	 W/8JWexRXH/oyNXjCIkW4zIcSMyUHJ22ZM0iOivSmcCkMuPKOmRAWmtLMzh/S51GP0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=WXQl7YWw;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=ncKtFiBC;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48EC606A681;
-	Sun, 29 Nov 2026 00:07:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B48EC606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9DA9606A32D;
+	Sun, 29 Nov 2026 00:07:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9DA9606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=WXQl7YWw
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=ncKtFiBC
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1795910865;
-	bh=y1uSuP3U2jBDK8Zs0H7U9AjM4GOL5QOTrRtyApwLSwg=;
+	s=2025; t=1795910867;
+	bh=dQJra+TJ7KV/YOOLT8NAYRcm1LbDir8m6sWSFikKCCY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=WXQl7YWwg57ZmhIp4K8avBa8hU99bwwKI/EzIhcWMhTdCzSQ2IQWkrlzhSbOLQ2xk
-	 szSGPcnQmEfST4chR9+rXNKVMt5Q/BVqRHt9yw9NRINvX7PJAcQN+SioqWpbeUtg5b
-	 9/hOukRv+ruLf003oAAKPq6CL42bDALh82OtdwKL1j1ASN+s5co2pbQwXm2tsVyytq
-	 GR18IHEPpv6he+oSGPiMhPRzpkjUU0Hu2/3QHCMY7/dbNChuNkv77FJw+7ld9ysvpZ
-	 xaC6tj/lhekICfocEHyjUxvkT4j0g0EJLYkPhZNZ95p759bwwuZ/33mlfH7nmZ7jsd
-	 mydgyQxA2NjHg==
+	b=ncKtFiBCFIBdhSPlvtChCZrLySmHN18us+Q2ysY6rD8LvQuGStMlz03U3q7wpPVjI
+	 Z0N//qkHqJsVFnhlsl6O5wv0nlKzIkIMByV2dExpBf+/WtaCvwMuqXsJU1kVY4zOI3
+	 3AqthDIkoykaOE2ceuKV9Cr+4iqe8DT9GV5/ByaD5ZdxEPFHC+YN3pNL+xv+hHStYb
+	 nvvluDko/FETLiGQIeIvm7q1sbyVBSpkJ3e+ua9IBkV/gj038PhGdeIQTYSOTJpzC4
+	 BWiij7/+bz0jVI/OmEpBg9pPn3nSh/9cdWkZvGNX2okXYt6MPma3SwsLN6n3cvJf58
+	 wMqjPNwZ/hWsQ==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 32D9A601B7;
-	Sun, 29 Nov 2026 01:07:45 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id AFBA3601C6;
+	Sun, 29 Nov 2026 01:07:46 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net 11/14] netfilter: nf_tables: add NFT_HOOK_UNREGISTERED and use it
-Date: Sun, 29 Nov 2026 01:07:21 +0100
-Message-ID: <20261129000724.797425-12-pablo@netfilter.org>
+Subject: [PATCH net 12/14] netfilter: nf_tables: unbind flowtable on hook release
+Date: Sun, 29 Nov 2026 01:07:22 +0100
+Message-ID: <20261129000724.797425-13-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129000724.797425-1-pablo@netfilter.org>
 References: <20261129000724.797425-1-pablo@netfilter.org>
@@ -73,222 +73,162 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Commit f9a43007d3f7 ("netfilter: nf_tables: double hook unregistration
-in netns path") fixes a race in the netns exit path with netdev device
-event handler. The netns pre_exit handler unregisters the hooks, then
-exit release them. In between this two calls, the netdev event might
-show up and try to unregister the hooks again. This patch revisit this
-fix by adding a new NFT_HOOK_UNREGISTERED flag which allows us to skip
-the hook from the netdevice and flowtable event handlers.
+Commit 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable
+binding") breaks hardware offload by unbinding the flow_block too early,
+this results in leaving entries in the hardware. Any pending offload
+work will be ignored because there is no flow_block anymore in place.
 
-This patch is a prerequisit for another follow up fix for the flowtable
-hardware offload which allows to unregister the flow_block once the
-entries in hardware have been removed.
+This patch restores the strategy followed by commit 5acab91458ce
+("netfilter: nf_tables: unbind callbacks from flowtable destroy path")
+by unregistering the hook first, then unbind the flow_block from the
+error and destroy paths, right before the hook is released.
 
+Fixes: 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable binding")
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- include/net/netfilter/nf_tables.h |  3 +-
- net/netfilter/nf_tables_api.c     | 53 +++++++++++++++----------------
- net/netfilter/nft_chain_filter.c  |  6 ++--
- 3 files changed, 31 insertions(+), 31 deletions(-)
+ net/netfilter/nf_tables_api.c | 65 +++++++++++++++++++++++++----------
+ 1 file changed, 47 insertions(+), 18 deletions(-)
 
-diff --git a/include/net/netfilter/nf_tables.h b/include/net/netfilter/nf_tables.h
-index 9d597482363d..5edff5d7dacd 100644
---- a/include/net/netfilter/nf_tables.h
-+++ b/include/net/netfilter/nf_tables.h
-@@ -1209,7 +1209,8 @@ struct nft_stats {
- 	struct u64_stats_sync	syncp;
- };
- 
--#define NFT_HOOK_REMOVE	(1 << 0)
-+#define NFT_HOOK_REMOVE		(1 << 0)
-+#define NFT_HOOK_UNREGISTERED	(1 << 1)
- 
- struct nft_hook {
- 	struct list_head	list;
 diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index b184c739cb67..c19cf6d8cd0b 100644
+index c19cf6d8cd0b..0189375e4063 100644
 --- a/net/netfilter/nf_tables_api.c
 +++ b/net/netfilter/nf_tables_api.c
-@@ -329,6 +329,7 @@ static int nft_netdev_register_hooks(struct net *net,
- 
- 			j++;
- 		}
-+		hook->flags &= ~NFT_HOOK_UNREGISTERED;
- 	}
- 	return 0;
- 
-@@ -340,6 +341,7 @@ static int nft_netdev_register_hooks(struct net *net,
- 
- 			nf_unregister_net_hook(net, ops);
- 		}
-+		hook->flags |= NFT_HOOK_UNREGISTERED;
- 	}
- 	return err;
- }
-@@ -406,19 +408,17 @@ static void nft_netdev_unregister_trans_hook(struct net *net,
- 
- static void nft_netdev_unregister_hooks(struct net *net,
- 					const struct nft_table *table,
--					struct list_head *hook_list,
--					bool release_netdev)
-+					struct list_head *hook_list)
- {
--	struct nft_hook *hook, *next;
-+	struct nft_hook *hook;
- 	struct nf_hook_ops *ops;
- 
--	list_for_each_entry_safe(hook, next, hook_list, list) {
-+	list_for_each_entry(hook, hook_list, list) {
- 		if (!(table->flags & NFT_TABLE_F_DORMANT)) {
- 			list_for_each_entry(ops, &hook->ops_list, list)
- 				nf_unregister_net_hook(net, ops);
- 		}
--		if (release_netdev)
--			nft_netdev_hook_unlink_free_rcu(hook);
-+		hook->flags |= NFT_HOOK_UNREGISTERED;
- 	}
+@@ -380,6 +380,22 @@ static void nft_netdev_hook_unlink_free_rcu(struct nft_hook *hook)
+ 	nft_netdev_hook_free_rcu(hook);
  }
  
-@@ -447,8 +447,7 @@ static int nf_tables_register_hook(struct net *net,
- 
- static void __nf_tables_unregister_hook(struct net *net,
- 					const struct nft_table *table,
--					struct nft_chain *chain,
--					bool release_netdev)
-+					struct nft_chain *chain)
++static void nft_flowtable_hook_unlink_free_rcu(struct nft_flowtable *flowtable,
++					       struct nft_hook *hook)
++{
++	struct nf_hook_ops *ops;
++
++	/* This unbind command needs to come this late, otherwise offload
++	 * worker finds no flow_block and entries are not cleaned up from
++	 * hardware.
++	 */
++	list_for_each_entry(ops, &hook->ops_list, list) {
++		flowtable->data.type->setup(&flowtable->data, ops->dev,
++					    FLOW_BLOCK_UNBIND);
++	}
++	nft_netdev_hook_unlink_free_rcu(hook);
++}
++
+ static void nft_trans_hook_destroy(struct nft_trans_hook *trans_hook)
  {
- 	struct nft_base_chain *basechain;
- 	const struct nf_hook_ops *ops;
-@@ -460,8 +459,7 @@ static void __nf_tables_unregister_hook(struct net *net,
+ 	list_del(&trans_hook->list);
+@@ -9026,12 +9042,9 @@ nft_flowtable_type_get(struct net *net, u8 family)
  
- 	/* must also be called for dormant tables */
- 	if (nft_base_chain_netdev(table->family, basechain->ops.hooknum)) {
--		nft_netdev_unregister_hooks(net, table, &basechain->hook_list,
--					    release_netdev);
-+		nft_netdev_unregister_hooks(net, table, &basechain->hook_list);
- 		return;
- 	}
- 
-@@ -478,7 +476,7 @@ static void nf_tables_unregister_hook(struct net *net,
- 				      const struct nft_table *table,
- 				      struct nft_chain *chain)
+ /* Only called from error and netdev event paths. */
+ static void nft_unregister_flowtable_ops(struct net *net,
+-					 struct nft_flowtable *flowtable,
+ 					 struct nf_hook_ops *ops)
  {
--	return __nf_tables_unregister_hook(net, table, chain, false);
-+	return __nf_tables_unregister_hook(net, table, chain);
+ 	nf_unregister_net_hook(net, ops);
+-	flowtable->data.type->setup(&flowtable->data, ops->dev,
+-				    FLOW_BLOCK_UNBIND);
  }
- 
- static bool nft_trans_collapse_set_elem_allowed(const struct nft_trans_elem *a, const struct nft_trans_elem *b)
-@@ -9038,8 +9036,7 @@ static void nft_unregister_flowtable_ops(struct net *net,
  
  static void __nft_unregister_flowtable_net_hooks(struct net *net,
- 						 struct nft_flowtable *flowtable,
--						 struct list_head *hook_list,
--					         bool release_netdev)
-+						 struct list_head *hook_list)
- {
- 	struct nft_hook *hook, *next;
- 	struct nf_hook_ops *ops;
-@@ -9047,8 +9044,8 @@ static void __nft_unregister_flowtable_net_hooks(struct net *net,
+@@ -9043,7 +9056,7 @@ static void __nft_unregister_flowtable_net_hooks(struct net *net,
+ 
  	list_for_each_entry_safe(hook, next, hook_list, list) {
  		list_for_each_entry(ops, &hook->ops_list, list)
- 			nft_unregister_flowtable_ops(net, flowtable, ops);
--		if (release_netdev)
--			nft_netdev_hook_unlink_free_rcu(hook);
-+
-+		hook->flags |= NFT_HOOK_UNREGISTERED;
+-			nft_unregister_flowtable_ops(net, flowtable, ops);
++			nft_unregister_flowtable_ops(net, ops);
+ 
+ 		hook->flags |= NFT_HOOK_UNREGISTERED;
+ 	}
+@@ -9114,7 +9127,9 @@ static int nft_register_flowtable_net_hooks(struct net *net,
+ 			if (i-- <= 0)
+ 				break;
+ 
+-			nft_unregister_flowtable_ops(net, flowtable, ops);
++			nft_unregister_flowtable_ops(net, ops);
++			flowtable->data.type->setup(&flowtable->data, ops->dev,
++						    FLOW_BLOCK_UNBIND);
+ 		}
+ 		nft_netdev_hook_unlink_free_rcu(hook);
+ 	}
+@@ -9141,9 +9156,9 @@ static void nft_flowtable_unregister_trans_hook(struct net *net,
+ 	list_for_each_entry_safe(trans_hook, next, hook_list, list) {
+ 		hook = trans_hook->hook;
+ 		list_for_each_entry(ops, &hook->ops_list, list)
+-			nft_unregister_flowtable_ops(net, flowtable, ops);
++			nft_unregister_flowtable_ops(net, ops);
+ 
+-		nft_netdev_hook_unlink_free_rcu(hook);
++		nft_flowtable_hook_unlink_free_rcu(flowtable, trans_hook->hook);
+ 		nft_trans_hook_destroy(trans_hook);
  	}
  }
- 
-@@ -9056,7 +9053,7 @@ static void nft_unregister_flowtable_net_hooks(struct net *net,
- 					       struct nft_flowtable *flowtable,
- 					       struct list_head *hook_list)
- {
--	__nft_unregister_flowtable_net_hooks(net, flowtable, hook_list, false);
-+	__nft_unregister_flowtable_net_hooks(net, flowtable, hook_list);
+@@ -9229,9 +9244,11 @@ static int nft_flowtable_update(struct nft_ctx *ctx, const struct nlmsghdr *nlh,
+ err_flowtable_update_hook:
+ 	list_for_each_entry_safe(hook, next, &flowtable_hook.list, list) {
+ 		if (unregister) {
+-			list_for_each_entry(ops, &hook->ops_list, list)
+-				nft_unregister_flowtable_ops(ctx->net,
+-							     flowtable, ops);
++			list_for_each_entry(ops, &hook->ops_list, list) {
++				nft_unregister_flowtable_ops(ctx->net, ops);
++				flowtable->data.type->setup(&flowtable->data, ops->dev,
++							    FLOW_BLOCK_UNBIND);
++			}
+ 		}
+ 		nft_netdev_hook_unlink_free_rcu(hook);
+ 	}
+@@ -9752,10 +9769,19 @@ static void nf_tables_flowtable_notify(struct nft_ctx *ctx,
+ 	nfnetlink_set_err(ctx->net, ctx->portid, NFNLGRP_NFTABLES, -ENOBUFS);
  }
  
- static int nft_register_flowtable_ops(struct net *net,
-@@ -9833,8 +9830,10 @@ static int nft_flowtable_event(unsigned long event, struct net_device *dev,
++static void nft_flowtable_hooks_destroy(struct nft_flowtable *flowtable,
++					struct list_head *hook_list)
++{
++	struct nft_hook *hook, *next;
++
++	list_for_each_entry_safe(hook, next, hook_list, list)
++		nft_flowtable_hook_unlink_free_rcu(flowtable, hook);
++}
++
+ static void nf_tables_flowtable_destroy(struct nft_flowtable *flowtable)
+ {
+ 	flowtable->data.type->free(&flowtable->data);
+-	nft_hooks_destroy(&flowtable->hook_list);
++	nft_flowtable_hooks_destroy(flowtable, &flowtable->hook_list);
+ 	kfree(flowtable->name);
+ 	module_put(flowtable->data.type->owner);
+ 	kfree(flowtable);
+@@ -9830,10 +9856,11 @@ static int nft_flowtable_event(unsigned long event, struct net_device *dev,
  				continue;
  
  			/* flow_offload_netdev_event() cleans up entries for us. */
--			nft_unregister_flowtable_ops(dev_net(dev),
--						     flowtable, ops);
-+			if (!(hook->flags & NFT_HOOK_UNREGISTERED)) {
-+				nft_unregister_flowtable_ops(dev_net(dev),
-+							     flowtable, ops);
-+			}
+-			if (!(hook->flags & NFT_HOOK_UNREGISTERED)) {
+-				nft_unregister_flowtable_ops(dev_net(dev),
+-							     flowtable, ops);
+-			}
++			if (!(hook->flags & NFT_HOOK_UNREGISTERED))
++				nft_unregister_flowtable_ops(dev_net(dev), ops);
++
++			flowtable->data.type->setup(&flowtable->data, ops->dev,
++						    FLOW_BLOCK_UNBIND);
  			list_del_rcu(&ops->list);
  			kfree_rcu(ops, rcu);
  			break;
-@@ -11291,10 +11290,13 @@ static void nf_tables_abort_release(struct nft_trans *trans)
- 		nf_tables_table_destroy(trans->table);
+@@ -11311,10 +11338,12 @@ static void nf_tables_abort_release(struct nft_trans *trans)
+ 		nft_obj_destroy(&ctx, nft_trans_obj(trans));
  		break;
- 	case NFT_MSG_NEWCHAIN:
--		if (nft_trans_chain_update(trans))
-+		if (nft_trans_chain_update(trans)) {
- 			nft_hooks_destroy(&nft_trans_chain_hooks(trans));
+ 	case NFT_MSG_NEWFLOWTABLE:
+-		if (nft_trans_flowtable_update(trans))
+-			nft_hooks_destroy(&nft_trans_flowtable_hooks(trans));
 -		else
-+			free_percpu(nft_trans_chain_stats(trans));
-+			kfree(nft_trans_chain_name(trans));
++		if (nft_trans_flowtable_update(trans)) {
++			nft_flowtable_hooks_destroy(nft_trans_flowtable(trans),
++						    &nft_trans_flowtable_hooks(trans));
 +		} else {
- 			nf_tables_chain_destroy(nft_trans_chain(trans));
+ 			nf_tables_flowtable_destroy(nft_trans_flowtable(trans));
 +		}
  		break;
- 	case NFT_MSG_NEWRULE:
- 		nf_tables_rule_destroy(&ctx, nft_trans_rule(trans));
-@@ -11383,11 +11385,7 @@ static int __nf_tables_abort(struct net *net, enum nfnl_abort_action action)
- 		case NFT_MSG_NEWCHAIN:
- 			if (nft_trans_chain_update(trans)) {
- 				nft_netdev_unregister_hooks(net, table,
--							    &nft_trans_chain_hooks(trans),
--							    true);
--				free_percpu(nft_trans_chain_stats(trans));
--				kfree(nft_trans_chain_name(trans));
--				nft_trans_destroy(trans);
-+							    &nft_trans_chain_hooks(trans));
- 			} else {
- 				if (nft_trans_chain_bound(trans)) {
- 					nft_trans_destroy(trans);
-@@ -12048,11 +12046,10 @@ static void __nft_release_hook(struct net *net, struct nft_table *table)
- 	struct nft_chain *chain;
- 
- 	list_for_each_entry(chain, &table->chains, list)
--		__nf_tables_unregister_hook(net, table, chain, true);
-+		__nf_tables_unregister_hook(net, table, chain);
- 	list_for_each_entry(flowtable, &table->flowtables, list)
- 		__nft_unregister_flowtable_net_hooks(net, flowtable,
--						     &flowtable->hook_list,
--						     true);
-+						     &flowtable->hook_list);
- }
- 
- static void __nft_release_hooks(struct net *net)
-diff --git a/net/netfilter/nft_chain_filter.c b/net/netfilter/nft_chain_filter.c
-index e04e689f2228..ffbf5dad3139 100644
---- a/net/netfilter/nft_chain_filter.c
-+++ b/net/netfilter/nft_chain_filter.c
-@@ -337,7 +337,8 @@ static int nft_netdev_event(unsigned long event, struct net_device *dev,
- 			if (!ops || (changename && match))
- 				continue;
- 
--			if (!(table->flags & NFT_TABLE_F_DORMANT))
-+			if (!(table->flags & NFT_TABLE_F_DORMANT) &&
-+			    !(hook->flags & NFT_HOOK_UNREGISTERED))
- 				nf_unregister_net_hook(dev_net(dev), ops);
- 
- 			list_del_rcu(&ops->list);
-@@ -356,7 +357,8 @@ static int nft_netdev_event(unsigned long event, struct net_device *dev,
- 
- 			ops->dev = dev;
- 
--			if (!(table->flags & NFT_TABLE_F_DORMANT) &&
-+			if ((!(table->flags & NFT_TABLE_F_DORMANT) &&
-+			     !(hook->flags & NFT_HOOK_UNREGISTERED)) &&
- 			    nf_register_net_hook(dev_net(dev), ops)) {
- 				kfree(ops);
- 				return 1;
+ 	}
+ 	kfree(trans);
 -- 
 2.47.3
 
