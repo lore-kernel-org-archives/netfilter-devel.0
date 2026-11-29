@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910858;
-	b=5Gw1+uu3Xf/BUruoeC170yyond2ImqdP9TDluxyKg8sDBWcXt+DYP3meIzKkSbb+oGUK
-	 32UjxV9il6lrUgGJJL82LeKu38zeo/PvtvEkmL7Wj4qxIe2qDfKEIYCmGc3RivFG2yo4G
-	 P4dkclHrG7SB4zj40YJkqoOmop0khNTJIHWngukSBTsa/vLk/45iRuLN3j1boz5UEygyv
-	 esuGXLsterhICyf2joGVwmtV9nW10yjd+v5bNsYZCcdnoOiwBgLBepszN4Ldq1/By0QER
-	 MUmcuvQukoXtwqcHRMwSmOn/CCbn9/TJZEHoGY+td5lFWp3SpVAonOG4GHcwKOS9k0Q==
+	t=1795910861;
+	b=ianw2Wv6ez5DL7qegyCz3dO2eBP9nN4deVTU7WHY173OUzrxgbD5ZW7flIcJYp84RLtM
+	 Qku6BHCqr8yy/+A+MMxS1gBmcz7awB0wSK2RkwXBUACmYkBy8r4SmIROZp700cwp0LmFp
+	 lKILgOOiBZEyJfajGNYg45Vhg08K5wdDzAP5va3Hj0l7sdAc50sjv6hgwXCb84Otkb+T5
+	 1gFFTU8a5ZaKWtttLtTn6zfX1B3J3AUg8A3WhTxeLW1H33w5dFDE4NOV0bSz60DO7A1uM
+	 KoZ76yZxDKk78nNIcol98EggIW5rXVR+tE0pA/R/5bfpygmDC/sLOT6sqtY/1lP2/lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910858;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910861;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=14K9VMb4V/Zl4ulk1BpijWMlb0rAgtVZnVcywE8Yl2A=;
-	b=wjRep4db8X2wIJC262hDHBXxJua+5rdUHxXB9gN6gYaHMGnqZDGq1XPNhvVyej8Rvxi8
-	 bP/26bvVuXvdRKDQG+oty1TLo9Hv9qRsAknLinqfflOTE+VGwwyWGK6G9IbnqBCuOgIt6
-	 6pA+ei9GiYg2rBhGMuGv+l0A5uCmkCoCfFn0GYV0H/9Q4HPQB+9aa7tMwqC3gurDeOpG/
-	 mZUS8JcbVi8b+Ik1h7rILLjIQmXxWwDTw7ADzXi6pzUOjavRx4Z19QOiZkzIO8ao2pUjs
-	 jGTPkCEm6blYpQedhVMMIjEG5ZqSBLnZoA7U/eR47HIpYQBzMyh8B3zfVKOdXmlskIw==
+	bh=q3uSSPS0FVAryA0IJ6s/WGtafcma5bsrGykUPdeUHm0=;
+	b=c9YJNmBb+nwoHCd3N1IN8Bf03r0AaBF4oRg3qwekzdnF3vxWd4HgUwzUiCSBJBcphLkp
+	 U9lB4nI1fTqLBTyvO9t+loUF23O5zpzSjr4lNkMO3OEvCoAomLuK6nEuXCxRJ2CWTUjYT
+	 ogtHL0m/rSN6A5eteKLJ5A0/eH8C6JhpokiC5+ZnXihBh3NdHqg2ZfY4gyMj+YNNNGRMX
+	 ycUTsNi/QoJTcQrLM3hKc3YGkwkfcw8b7fmY+ATAFLp9X1Imed5CkstWssKWQ8xjf3m22
+	 eRzeORKDWH1hZpCZaB0G5nFB+gkg2x0ZjTdW9aIP/mJAYd6yeAAfx5SEwTfeCVnxrrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="Ki4v/LMQ";
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=svQWQKMt;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668DE606A327;
-	Sun, 29 Nov 2026 00:07:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 668DE606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F18A606A698;
+	Sun, 29 Nov 2026 00:07:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F18A606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Ki4v/LMQ
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=svQWQKMt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1795910856;
-	bh=14K9VMb4V/Zl4ulk1BpijWMlb0rAgtVZnVcywE8Yl2A=;
+	s=2025; t=1795910858;
+	bh=q3uSSPS0FVAryA0IJ6s/WGtafcma5bsrGykUPdeUHm0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Ki4v/LMQVkSDc1oPkVGgOYiCKvYPAQBJKIOBNpwNsVZ6ymesb79aNkubO8hnmAzRL
-	 JVv0TJUoIxBDo4ZpF5d/U14Cdd9h6361D8yT07rcUM9sMwbFyaf59neYUZadkBMek4
-	 N3xCBKOWAjx0VKMj4FBQjlRNsXI08Sui4upRO8McjgHe4w2XGX9kGwZFpu0Mq6mvJp
-	 MJz9nSOKvx4y4ZEgcIXUSbqT0WUAmqHnW/r7R7ESKQVG/ROhLnXYhMdrnz+y7s0Glp
-	 he9PFjLAsPtfEGpx8Y2NGUXXi5UCXrDUNk0YoPfviqjAAhaQSg14e7w5XCCz+mT/V+
-	 OQoXOoosOWfkg==
+	b=svQWQKMtDnDPBn57hIBelCclo6yplSGr1coyEirWPTIOD6IVa1okoVJhqj0Fvb7we
+	 DM4o3ow9wgoWyJCcrUTRRW1dcNOeOiwyBAWF/ET8bp8wzPNSb80fkVoUog574ookGS
+	 QgFa+Bq7cpyK2Dr/FKXrx85b2MAddUqYaolWIPw0dHvXmOAgIBEYOiEa6gdGsOp2QL
+	 ZYlspizfDdfG3Cgm+onF5rsOXQewPIVYQOk/7czRyeQvsKElhG7Y+RZplW0jeuu5n5
+	 uYT1adqUsDBQLDDp3SSsoDKLttQsO3wAs/qdEREHPiXF4P5ThNmzYs9O3ChitjATyb
+	 DLDf/NyF9aCAQ==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 15093601B8;
-	Sun, 29 Nov 2026 01:07:36 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id 30CB6601BB;
+	Sun, 29 Nov 2026 01:07:38 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net 05/14] netfilter: conntrack: attach generated TCP resets as ESTABLISHED
-Date: Sun, 29 Nov 2026 01:07:15 +0100
-Message-ID: <20261129000724.797425-6-pablo@netfilter.org>
+Subject: [PATCH net 06/14] netfilter: nf_conntrack: limit expectation master chain depth
+Date: Sun, 29 Nov 2026 01:07:16 +0100
+Message-ID: <20261129000724.797425-7-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129000724.797425-1-pablo@netfilter.org>
 References: <20261129000724.797425-1-pablo@netfilter.org>
@@ -73,195 +73,173 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: xujiahao <xujiahao@cmss.chinamobile.com>
+From: Florian Westphal <fw@strlen.de>
 
-nf_conntrack_attach() marks every packet it attaches as related to the
-conntrack entry of the packet which caused it: IP_CT_RELATED_REPLY when
-that packet was in the original direction, IP_CT_RELATED otherwise.
+A conntrack can point to a master conntrack, which itself may point to
+another master, and so on.  There is currently no bound on how deep this
+chain can grow.
 
-That is right for the ICMP errors built by icmp.c and icmpv6.c, but not
-for the TCP resets built by nf_send_reset(): a reset is a packet of the
-connection itself and carries the state of the connection, just like the
-equivalent reset the TCP stack emits.
+Force a max depth in nf_ct_expect_alloc(): walk the master chain and
+reject allocation if it would exceed 8 levels of nesting.
 
-A locally generated reset therefore currently leaves through the
-LOCAL_OUT nat hook as IP_CT_RELATED_REPLY.  As no nat mapping is
-initialized for it, nf_nat_inet_fn() evaluates the nat OUTPUT chain, so a
-DNAT target reachable from that chain rewrites the reset and warns:
+Also add ctnetlink_find_get_master and use it so that ctnetlink create
+paths return -EMLINK instead of falling through to nf_ct_expect_alloc()
+and returning a misleading -ENOMEM.
 
-  WARNING: net/netfilter/xt_nat.c:154 at xt_dnat_target_v2+0x97/0xc0
+This prevents unbounded ct->master->master->... chains.
 
-Pass the protocol of the generated packet to nf_ct_attach() and mark TCP
-resets as ESTABLISHED/ESTABLISHED_REPLY.  They then take the default
-branch of nf_nat_inet_fn(), which only applies the mapping already
-installed on the connection.  ICMP errors keep IP_CT_RELATED/_REPLY.
+This also restricts the number of call forward/redirects that h323 and sip
+helpers will follow.
 
-Passing u8 l4proto rather than a boolean keeps the call sites readable,
-as nf_ct_attach(new, skb, IPPROTO_TCP) says which packet is built.
-
-Suggested-by: Florian Westphal <fw@strlen.de>
-Reported-by: syzbot+2e819f6641708bb6ab9d@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=2e819f6641708bb6ab9d
-Signed-off-by: xujiahao <xujiahao@cmss.chinamobile.com>
+Reported-by: Daehyeon Ko <4ncienth@gmail.com>
+Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- include/linux/netfilter.h           |  8 +++++---
- net/ipv4/icmp.c                     |  2 +-
- net/ipv4/netfilter/nf_reject_ipv4.c |  2 +-
- net/ipv6/icmp.c                     |  2 +-
- net/ipv6/netfilter/nf_reject_ipv6.c |  2 +-
- net/netfilter/core.c                |  4 ++--
- net/netfilter/nf_conntrack_core.c   | 27 +++++++++++++++++++++------
- 7 files changed, 32 insertions(+), 15 deletions(-)
+ include/net/netfilter/nf_conntrack_helper.h | 15 +++++++++
+ net/netfilter/nf_conntrack_expect.c         | 15 +++++++--
+ net/netfilter/nf_conntrack_netlink.c        | 36 +++++++++++++++------
+ 3 files changed, 53 insertions(+), 13 deletions(-)
 
-diff --git a/include/linux/netfilter.h b/include/linux/netfilter.h
-index e99afc1414cd..c9771578f18d 100644
---- a/include/linux/netfilter.h
-+++ b/include/linux/netfilter.h
-@@ -454,13 +454,14 @@ nf_nat_decode_session(struct sk_buff *skb, struct flowi *fl, u_int8_t family)
- #if IS_ENABLED(CONFIG_NF_CONNTRACK)
- #include <linux/netfilter/nf_conntrack_zones_common.h>
+diff --git a/include/net/netfilter/nf_conntrack_helper.h b/include/net/netfilter/nf_conntrack_helper.h
+index 335b8c43694f..53a8eda848dc 100644
+--- a/include/net/netfilter/nf_conntrack_helper.h
++++ b/include/net/netfilter/nf_conntrack_helper.h
+@@ -29,6 +29,8 @@ enum nf_ct_helper_flags {
  
--void nf_ct_attach(struct sk_buff *, const struct sk_buff *);
-+void nf_ct_attach(struct sk_buff *, const struct sk_buff *, u8 l4proto);
- void nf_ct_set_closing(struct nf_conntrack *nfct);
- struct nf_conntrack_tuple;
- bool nf_ct_get_tuple_skb(struct nf_conntrack_tuple *dst_tuple,
- 			 const struct sk_buff *skb);
- #else
--static inline void nf_ct_attach(struct sk_buff *new, struct sk_buff *skb) {}
-+static inline void nf_ct_attach(struct sk_buff *new, struct sk_buff *skb,
-+				u8 l4proto) {}
- static inline void nf_ct_set_closing(struct nf_conntrack *nfct) {}
- struct nf_conntrack_tuple;
- static inline bool nf_ct_get_tuple_skb(struct nf_conntrack_tuple *dst_tuple,
-@@ -478,7 +479,8 @@ struct nf_ct_hook {
- 	void (*destroy)(struct nf_conntrack *);
- 	bool (*get_tuple_skb)(struct nf_conntrack_tuple *,
- 			      const struct sk_buff *);
--	void (*attach)(struct sk_buff *nskb, const struct sk_buff *skb);
-+	void (*attach)(struct sk_buff *nskb, const struct sk_buff *skb,
-+		       u8 l4proto);
- 	void (*set_closing)(struct nf_conntrack *nfct);
- 	int (*confirm)(struct sk_buff *skb);
- 	u32 (*get_id)(const struct nf_conntrack *nfct);
-diff --git a/net/ipv4/icmp.c b/net/ipv4/icmp.c
-index 90c0e22c29be..e01e3294132f 100644
---- a/net/ipv4/icmp.c
-+++ b/net/ipv4/icmp.c
-@@ -375,7 +375,7 @@ static int icmp_glue_bits(void *from, char *to, int offset, int len, int odd,
- 	if (icmp_param->data.icmph.type <= NR_ICMP_TYPES &&
- 	    icmp_pointers[array_index_nospec(icmp_param->data.icmph.type,
- 					     NR_ICMP_TYPES + 1)].error)
--		nf_ct_attach(skb, icmp_param->skb);
-+		nf_ct_attach(skb, icmp_param->skb, IPPROTO_ICMP);
- 	return 0;
+ #define NF_CT_HELPER_NAME_LEN	16
+ 
++#define NF_CT_MAX_EXPECT_CHAIN_LEN	8
++
+ /* Must be kept in sync with the classes defined by helpers */
+ #define NF_CT_MAX_EXPECT_CLASSES	4
+ 
+@@ -159,6 +161,19 @@ static inline void nf_ct_help_put(const struct nf_conn *ct)
+ 		kfree_rcu(helper, rcu);
  }
  
-diff --git a/net/ipv4/netfilter/nf_reject_ipv4.c b/net/ipv4/netfilter/nf_reject_ipv4.c
-index 4082fa184af8..47baf3b8e41d 100644
---- a/net/ipv4/netfilter/nf_reject_ipv4.c
-+++ b/net/ipv4/netfilter/nf_reject_ipv4.c
-@@ -309,7 +309,7 @@ void nf_send_reset(struct net *net, struct sock *sk, struct sk_buff *oldskb,
- 	if (nskb->len > dst4_mtu(skb_dst(nskb)))
- 		goto free_nskb;
- 
--	nf_ct_attach(nskb, oldskb);
-+	nf_ct_attach(nskb, oldskb, IPPROTO_TCP);
- 	nf_ct_set_closing(skb_nfct(oldskb));
- 
- #if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
-diff --git a/net/ipv6/icmp.c b/net/ipv6/icmp.c
-index d8203ebad882..8494a5b98a49 100644
---- a/net/ipv6/icmp.c
-+++ b/net/ipv6/icmp.c
-@@ -327,7 +327,7 @@ static int icmpv6_getfrag(void *from, char *to, int offset, int len, int odd, st
- 				      to, len);
- 	skb->csum = csum_block_add(skb->csum, csum, odd);
- 	if (!(msg->type & ICMPV6_INFOMSG_MASK))
--		nf_ct_attach(skb, org_skb);
-+		nf_ct_attach(skb, org_skb, IPPROTO_ICMP);
- 	return 0;
- }
- 
-diff --git a/net/ipv6/netfilter/nf_reject_ipv6.c b/net/ipv6/netfilter/nf_reject_ipv6.c
-index 7c9464184517..98350cde587f 100644
---- a/net/ipv6/netfilter/nf_reject_ipv6.c
-+++ b/net/ipv6/netfilter/nf_reject_ipv6.c
-@@ -378,7 +378,7 @@ void nf_send_reset6(struct net *net, struct sock *sk, struct sk_buff *oldskb,
- 	nf_reject_ip6hdr_put(nskb, oldskb, IPPROTO_TCP, ip6_dst_hoplimit(dst));
- 	nf_reject_ip6_tcphdr_put(nskb, oldskb, otcph, otcplen);
- 
--	nf_ct_attach(nskb, oldskb);
-+	nf_ct_attach(nskb, oldskb, IPPROTO_TCP);
- 	nf_ct_set_closing(skb_nfct(oldskb));
- 
- #if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
-diff --git a/net/netfilter/core.c b/net/netfilter/core.c
-index 44c856c1e621..a6ac172379af 100644
---- a/net/netfilter/core.c
-+++ b/net/netfilter/core.c
-@@ -702,7 +702,7 @@ EXPORT_SYMBOL_GPL(nf_nat_hook);
-  * tracking in use: without this, connection may not be in hash table, and hence
-  * manufactured ICMP or RST packets will not be associated with it.
-  */
--void nf_ct_attach(struct sk_buff *new, const struct sk_buff *skb)
-+void nf_ct_attach(struct sk_buff *new, const struct sk_buff *skb, u8 l4proto)
- {
- 	const struct nf_ct_hook *ct_hook;
- 
-@@ -710,7 +710,7 @@ void nf_ct_attach(struct sk_buff *new, const struct sk_buff *skb)
- 		rcu_read_lock();
- 		ct_hook = rcu_dereference(nf_ct_hook);
- 		if (ct_hook)
--			ct_hook->attach(new, skb);
-+			ct_hook->attach(new, skb, l4proto);
- 		rcu_read_unlock();
- 	}
- }
-diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
-index 0cb5320883bd..7f113e221330 100644
---- a/net/netfilter/nf_conntrack_core.c
-+++ b/net/netfilter/nf_conntrack_core.c
-@@ -2178,17 +2178,32 @@ EXPORT_SYMBOL_GPL(nf_ct_port_nlattr_tuple_size);
- #endif
- 
- /* Used by ipt_REJECT and ip6t_REJECT. */
--static void nf_conntrack_attach(struct sk_buff *nskb, const struct sk_buff *skb)
-+static void nf_conntrack_attach(struct sk_buff *nskb, const struct sk_buff *skb,
-+				u8 l4proto)
- {
- 	struct nf_conn *ct;
- 	enum ip_conntrack_info ctinfo;
- 
--	/* This ICMP is in reverse direction to the packet which caused it */
- 	ct = nf_ct_get(skb, &ctinfo);
--	if (CTINFO2DIR(ctinfo) == IP_CT_DIR_ORIGINAL)
--		ctinfo = IP_CT_RELATED_REPLY;
--	else
--		ctinfo = IP_CT_RELATED;
-+	if (l4proto == IPPROTO_TCP) {
-+		/*
-+		 * A reset we generate for an existing TCP connection belongs
-+		 * to that connection, it is not an error related to it, so it
-+		 * carries the state of the connection.  Attaching it as
-+		 * related would let it take a fresh NAT mapping on its way
-+		 * out, i.e. rewrite the reset.
-+		 */
-+		if (CTINFO2DIR(ctinfo) == IP_CT_DIR_ORIGINAL)
-+			ctinfo = IP_CT_ESTABLISHED_REPLY;
-+		else
-+			ctinfo = IP_CT_ESTABLISHED;
-+	} else {
-+		/* Errors are in reverse direction to the packet that caused them. */
-+		if (CTINFO2DIR(ctinfo) == IP_CT_DIR_ORIGINAL)
-+			ctinfo = IP_CT_RELATED_REPLY;
-+		else
-+			ctinfo = IP_CT_RELATED;
++static inline bool nf_ct_master_acceptable(const struct nf_conn *m)
++{
++	unsigned int depth = 0;
++
++	while (m->master) {
++		if (++depth >= NF_CT_MAX_EXPECT_CHAIN_LEN)
++			return false;
++		m = m->master;
 +	}
++
++	return true;
++}
++
+ int nf_conntrack_helper_init(void);
+ void nf_conntrack_helper_fini(void);
  
- 	/* Attach to new skbuff, and increment count */
- 	nf_ct_set(nskb, ct, ctinfo);
+diff --git a/net/netfilter/nf_conntrack_expect.c b/net/netfilter/nf_conntrack_expect.c
+index 06242c86e1dc..62e434cd57c9 100644
+--- a/net/netfilter/nf_conntrack_expect.c
++++ b/net/netfilter/nf_conntrack_expect.c
+@@ -299,13 +299,22 @@ void nf_ct_unexpect_related(struct nf_conntrack_expect *exp)
+ }
+ EXPORT_SYMBOL_GPL(nf_ct_unexpect_related);
+ 
+-/* We don't increase the master conntrack refcount for non-fulfilled
+- * conntracks. During the conntrack destruction, the expectations are
+- * always killed before the conntrack itself */
++/**
++ * nf_ct_expect_alloc - allocate a new conntrack expectation
++ * @me: The conntrack to be used as master.
++ *
++ * The master conntrack refcount is not incremented; expectations
++ * are always killed before the master conntrack is destroyed.
++ *
++ * Return: a new expectation on success or NULL on failure.
++ */
+ struct nf_conntrack_expect *nf_ct_expect_alloc(struct nf_conn *me)
+ {
+ 	struct nf_conntrack_expect *new;
+ 
++	if (!nf_ct_master_acceptable(me))
++		return NULL;
++
+ 	new = kmem_cache_zalloc(nf_ct_expect_cachep, GFP_ATOMIC);
+ 	if (!new)
+ 		return NULL;
+diff --git a/net/netfilter/nf_conntrack_netlink.c b/net/netfilter/nf_conntrack_netlink.c
+index 1f8d94a05240..30428d520e43 100644
+--- a/net/netfilter/nf_conntrack_netlink.c
++++ b/net/netfilter/nf_conntrack_netlink.c
+@@ -2231,6 +2231,26 @@ ctnetlink_change_conntrack(struct nf_conn *ct,
+ 	return 0;
+ }
+ 
++static struct nf_conn *
++ctnetlink_find_get_master(struct net *net, const struct nf_conntrack_zone *zone,
++			  const struct nf_conntrack_tuple *tuple)
++{
++	struct nf_conntrack_tuple_hash *master_h;
++	struct nf_conn *master_ct;
++
++	master_h = nf_conntrack_find_get(net, zone, tuple);
++	if (!master_h)
++		return ERR_PTR(-ENOENT);
++
++	master_ct = nf_ct_tuplehash_to_ctrack(master_h);
++	if (!nf_ct_master_acceptable(master_ct)) {
++		nf_ct_put(master_ct);
++		return ERR_PTR(-EMLINK);
++	}
++
++	return master_ct;
++}
++
+ static struct nf_conn *
+ ctnetlink_create_conntrack(struct net *net,
+ 			   const struct nf_conntrack_zone *zone,
+@@ -2356,7 +2376,6 @@ ctnetlink_create_conntrack(struct net *net,
+ 	/* setup master conntrack: this is a confirmed expectation */
+ 	if (cda[CTA_TUPLE_MASTER]) {
+ 		struct nf_conntrack_tuple master;
+-		struct nf_conntrack_tuple_hash *master_h;
+ 		struct nf_conn *master_ct;
+ 
+ 		err = ctnetlink_parse_tuple(cda, &master, CTA_TUPLE_MASTER,
+@@ -2364,12 +2383,11 @@ ctnetlink_create_conntrack(struct net *net,
+ 		if (err < 0)
+ 			goto err2;
+ 
+-		master_h = nf_conntrack_find_get(net, zone, &master);
+-		if (master_h == NULL) {
+-			err = -ENOENT;
++		master_ct = ctnetlink_find_get_master(net, zone, &master);
++		if (IS_ERR(master_ct)) {
++			err = PTR_ERR(master_ct);
+ 			goto err2;
+ 		}
+-		master_ct = nf_ct_tuplehash_to_ctrack(master_h);
+ 		__set_bit(IPS_EXPECTED_BIT, &ct->status);
+ 		ct->master = master_ct;
+ 	}
+@@ -3613,7 +3631,6 @@ ctnetlink_create_expect(struct net *net,
+ 			u_int8_t u3, u32 portid, int report)
+ {
+ 	struct nf_conntrack_tuple tuple, mask, master_tuple;
+-	struct nf_conntrack_tuple_hash *h = NULL;
+ 	struct nf_conntrack_expect *exp;
+ 	struct nf_conn *ct;
+ 	int err;
+@@ -3633,10 +3650,9 @@ ctnetlink_create_expect(struct net *net,
+ 		return err;
+ 
+ 	/* Look for master conntrack of this expectation */
+-	h = nf_conntrack_find_get(net, zone, &master_tuple);
+-	if (!h)
+-		return -ENOENT;
+-	ct = nf_ct_tuplehash_to_ctrack(h);
++	ct = ctnetlink_find_get_master(net, zone, &master_tuple);
++	if (IS_ERR(ct))
++		return PTR_ERR(ct);
+ 
+ 	rcu_read_lock();
+ 	exp = ctnetlink_alloc_expect(cda, ct, NULL, &tuple, &mask);
 -- 
 2.47.3
 
