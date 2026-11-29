@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795910862;
-	b=cgUACrLYhr5Mp57wpEE8bGp/3EyQ6drjvaYZJL0OWkWTV7eS+OCrhOndZj5u70/52Rs3
-	 FyEq2ZXTQQ59Mi8JGPv1pRY9LvayvKLDFaOwhs95JihvqbK3fNOZ6Iy+v0Dhp/fXEtaAU
-	 2ICsfueEgKTjQlxT7c9AHosgRJLcCK1iqvm55MqiWQAQ800GAd5IRmnrLwrGqnBZ/05rx
-	 wB7vh+Mg/LC7C5iZICzzAynujt6N774Ovsu+H1+gpjel2pfMwZFjeV9C75CbMpzBOE8d+
-	 g4OqGY3thOfdKBQE19kDFZ5Q4mICcOHwob/aWa19a5JYZGqA/QrOD41dG1yffDAxPsg==
+	t=1795910864;
+	b=Zcpy1Z4ke0n4DOsjG1PPAdn5zqB/yOovz1QfplWYjt0V5bdz78vjCSHnKmfdeEnwQ5z3
+	 se2FRn4CdLcfMVJ+W7dij4l6jZR4TEf2HOUBi/MmQjzbmtydZsefaHQ0L5faTMibL8srz
+	 c+mWUkX696fSb70pIQ6/Y5mXGCNDPLpfJ+w3pBLVOe24tqARDVuwYjER6ZO/Y49RcoG2s
+	 j+/YuWeXUEvBEzMC0MZiZLlUQq04548AtUWnhM81VPRh+Gl7vVdzxA5vstPHcvvqI0k0O
+	 OO3H7b17kB1oesu/J0paCxAkxO8IazdJmII+thkw91NMv2K9X3dPn3Bb/US2375P/1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795910862;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795910864;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=tZfQIu9jznMqicexxLbxozvEsFtKTGoIZqpfz9Cw35w=;
-	b=G2qIIs9fraEwruPSJSIESHprSU8R0eLNlSiEAelIluHMhcTtkYuegKHushWikYXn+fZ3
-	 +Pk4izTADffY6LqLm1hwjcM4NR6hMTczkWVGqi6aRHLAI8I2iapLHFQPflW6SF5LvSMI0
-	 MXD2YT10Rsh0EO8RepPyMn6OYMHEvzXnW8OUzNXalTsBq2Nq2t7MHpvwPrhNd8RpOq/YO
-	 EWOhp+r61OYtlqN6vUZM22nZdHyC79XzfWqLeqQf2RfjqOAFsw9gli8eT1p8RWHfyat+U
-	 Hqkh9FA/VuYZ5jOX+pltc3X24htJpVUPZz4DoEVnNvICfOvcy6sJ04pRUmFWPOJJ+WQ==
+	bh=UtvPeH/xIdVETr9qLhaRf8AwaD/9YZaq/btSlAwl2mg=;
+	b=yzVt1E2tp7Md4YDZ9K1vuzvnWD1Cprvw0ms4ZWKsOlqKtRTKJlaSjygB8Bnp3Ikkqe5Y
+	 yFnU/kVX5o9NvDRUbGmPB4+gJAaSRMVYV59XR5ejpV5h/YUSncb+8IRi2OnJ4l6BjTaXt
+	 FOot+DDaAthvgEwxFP++q+aw7Noz1pFbIO1RLJ7vBizvmyCuKtFqnwqgSDqXNC2Zp6t7k
+	 8Ddazmulx39SnkifIdHBAhGMSyzev4IRHbiyqMYZNsv3C+FE8XgtMtsWhtRUyTkMU15z/
+	 KFZ3res6N6biNJXxCN4+rhrDI9MeDnaCEvTUYCZItjOjejc+n/mLslvNRBMvE/ozbJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=ddVFEQu9;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=jySaRQ5U;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 262A1606A683;
-	Sun, 29 Nov 2026 00:07:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 262A1606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 940DD606A688;
+	Sun, 29 Nov 2026 00:07:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 940DD606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=ddVFEQu9
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=jySaRQ5U
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1795910860;
-	bh=tZfQIu9jznMqicexxLbxozvEsFtKTGoIZqpfz9Cw35w=;
+	s=2025; t=1795910861;
+	bh=UtvPeH/xIdVETr9qLhaRf8AwaD/9YZaq/btSlAwl2mg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=ddVFEQu9lDU0mNrRPMAObCo9FEu0nsc9XxsxGQal+y/9WQ/pOX7zcKqyT1/ckuptk
-	 TW6pkqIYqTPPAo5sgc4R/Wfb1REJ5h3VXZgkQJKg6ROqOknRPhd5BiJ3lLh1XZNevH
-	 0oS7XwZpsiHtgLqM9K+zOI/fl5DQGgtdDy23D3Q6ACjUtBMLv6IEZ59yVQMPMr8XiI
-	 DthV01rBD6e802R/Q8LyanWYrM0EYTgX9xSlF4U2mbclL/yCBmqmkPTr0DzT1NhVVp
-	 aNljs5C99OYcCky1bVURm+Hk5zi1pMwT6/FyuF7+iTZScx09iy4ocs17Zq/dnclYyk
-	 qlTMxIYNSGLhw==
+	b=jySaRQ5UR6AxeSjWugvZ2mMk5WedqIwulIE0W899xcNIB6db5g2yY4+vqltGlIkr8
+	 L9YfV6BchUTcMq/zvChYnJD9AJxyZo7bDcNMUEzqbnBrhcEG5OehMKg4WMSygSrbY/
+	 iyZ6pZ+ZXX0X7UTIvm5+KuFH6RDxOpEQ3jZvHZm7Wic+LcRImtQ2+xXmAyqs3U29bR
+	 R726CDNYCEBfgtVGw2CXXhH5cfsI6TsgevoIB0V1OGpyjDWWFroBRPGFC9KAnmlZZa
+	 gklIqSz6FOab3T+53ELXoRk9FXlrWOYcPjnaxnoNyqXab/QZQvwmgBl3PXimH2Waw0
+	 JUXVsg2IMFG7A==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id AA3DD60082;
-	Sun, 29 Nov 2026 01:07:39 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id 1799560192;
+	Sun, 29 Nov 2026 01:07:41 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net 07/14] netfilter: conntrack: skip unconfirmed entries in /proc/net/nf_conntrack
-Date: Sun, 29 Nov 2026 01:07:17 +0100
-Message-ID: <20261129000724.797425-8-pablo@netfilter.org>
+Subject: [PATCH net 08/14] netfilter: bridge: detach conntrack template on invalid IP frames
+Date: Sun, 29 Nov 2026 01:07:18 +0100
+Message-ID: <20261129000724.797425-9-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261129000724.797425-1-pablo@netfilter.org>
 References: <20261129000724.797425-1-pablo@netfilter.org>
@@ -73,62 +73,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yiran Qiu <eritque-arcus@ikuyo.dev>
+From: Luxiao Xu <rakukuip@gmail.com>
 
-ct_seq_show() takes a reference on a conntrack it found by a lockless
-walk of the hash table, but never checks that the conntrack is
-confirmed.  nf_conntrack is SLAB_TYPESAFE_BY_RCU, so between
-ct_get_next() and refcount_inc_not_zero() the entry can be freed and
-its slot reused by init_conntrack() for a new, unconfirmed conntrack.
-The increment then succeeds and the dump prints a conntrack that is not
-in any table.  nf_ct_key_equal(), gc_worker_skip_ct() and early_drop()
-reject unconfirmed entries for this reason.
+A bridge rule such as nftables `ct zone set` can attach a conntrack
+template with IP_CT_NEW to an skb before nf_ct_bridge_pre() runs. When
+a frame has an ETH_P_IP or ETH_P_IPV6 protocol, nf_ct_bridge_pre()
+performs header pull, length trimming, and nf_ct_br_ip_check() /
+nf_ct_br_ipv6_check() validation before invoking defragmentation and
+nf_conntrack_in().
 
-Since commit 2ad9d7747c10 ("netfilter: conntrack: free extension area
-immediately") this is also a use-after-free.  An unconfirmed conntrack
-can still grow its extension area, for example when an nft ct helper
-object attaches a helper, and nf_ct_ext_add() then frees the old
-ct->ext through krealloc().  seq_print_acct() and ct_show_delta_time()
-read ct->ext without a lock, so the dump can read the freed buffer and
-print what it finds there as counters or a time delta.
+If any of those six checks fails, nf_ct_bridge_pre() returns NF_ACCEPT
+immediately without passing the skb to nf_conntrack_in(), which would
+normally clear skb->_nfct and drop the template reference on parse
+failure. Because nft_ct_get_eval() evaluates NFT_CT_STATE from ct and
+ctinfo before rejecting template objects, the retained template causes
+malformed, truncated, or wrong-version IP frames to match `ct state new`
+instead of `ct state invalid`.
 
-Skip entries that are not confirmed.
+Jump to a shared error path that calls nf_reset_ct(skb) before returning
+NF_ACCEPT on all IPv4 and IPv6 header/length rejection paths so the
+template reference is released and the frame is treated as invalid,
+even on kernels without downstream template filtering in ct readers.
 
-Found with afb-afl, an LLM-driven kernel audit/repro pipeline; the fix
-and this changelog were also drafted with LLM assistance.  Reproduced
-on a KASAN build of mainline (v7.4-rc3+) that carried timing counters
-in ct_seq_show() (two ktime_get() per entry) but no added delay: an
-unprivileged user in its own user and network namespace churns UDP
-flows through an nft ct helper object while reading
-/proc/net/nf_conntrack, and KASAN reported a slab-use-after-free in
-ct_seq_show() after 9 and 41 minutes in two runs.  The same build with
-this patch ran the reproducer for 60 minutes with no report.  With only
-this patch applied to a KASAN build, the conntrack_resize.sh selftest,
-which compares /proc/net/nf_conntrack with ctnetlink dumps, passed in
-three runs.
-
-Fixes: ea781f197d6a ("netfilter: nf_conntrack: use SLAB_DESTROY_BY_RCU and get rid of call_rcu()")
+Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
 Cc: stable@vger.kernel.org
-Signed-off-by: Yiran Qiu <eritque-arcus@ikuyo.dev>
+Reported-by: VEGA <vega@nebusec.ai>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
+Signed-off-by: Luxiao Xu <rakukuip@gmail.com>
+Signed-off-by: Ren Wei <weir@nebusec.ai>
+Acked-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/netfilter/nf_conntrack_standalone.c | 3 +++
- 1 file changed, 3 insertions(+)
+ net/bridge/netfilter/nf_conntrack_bridge.c | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/net/netfilter/nf_conntrack_standalone.c b/net/netfilter/nf_conntrack_standalone.c
-index d88a10230862..299691d7ac1e 100644
---- a/net/netfilter/nf_conntrack_standalone.c
-+++ b/net/netfilter/nf_conntrack_standalone.c
-@@ -314,6 +314,9 @@ static int ct_seq_show(struct seq_file *s, void *v)
- 	/* load ->status after refcount increase */
- 	smp_acquire__after_ctrl_dep();
+diff --git a/net/bridge/netfilter/nf_conntrack_bridge.c b/net/bridge/netfilter/nf_conntrack_bridge.c
+index 8c83dc05114b..11d6183fb11d 100644
+--- a/net/bridge/netfilter/nf_conntrack_bridge.c
++++ b/net/bridge/netfilter/nf_conntrack_bridge.c
+@@ -257,28 +257,28 @@ static unsigned int nf_ct_bridge_pre(void *priv, struct sk_buff *skb,
+ 	switch (skb->protocol) {
+ 	case htons(ETH_P_IP):
+ 		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
+-			return NF_ACCEPT;
++			goto invalid;
  
-+	if (!nf_ct_is_confirmed(ct))
-+		goto release;
+ 		len = skb_ip_totlen(skb);
+ 		if (pskb_trim_rcsum(skb, len))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		if (nf_ct_br_ip_check(skb))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		bridge_state.pf = NFPROTO_IPV4;
+ 		ret = nf_ct_br_defrag4(skb, &bridge_state);
+ 		break;
+ 	case htons(ETH_P_IPV6):
+ 		if (!pskb_may_pull(skb, sizeof(struct ipv6hdr)))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		len = sizeof(struct ipv6hdr) + skb_ipv6_payload_len(skb);
+ 		if (pskb_trim_rcsum(skb, len))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		if (nf_ct_br_ipv6_check(skb))
+-			return NF_ACCEPT;
++			goto invalid;
+ 
+ 		bridge_state.pf = NFPROTO_IPV6;
+ 		ret = nf_ct_br_defrag6(skb, &bridge_state);
+@@ -293,6 +293,10 @@ static unsigned int nf_ct_bridge_pre(void *priv, struct sk_buff *skb,
+ 		return ret;
+ 
+ 	return nf_conntrack_in(skb, &bridge_state);
 +
- 	if (nf_ct_should_gc(ct)) {
- 		struct ct_iter_state *st = s->private;
++invalid:
++	nf_reset_ct(skb);
++	return NF_ACCEPT;
+ }
  
+ static unsigned int nf_ct_bridge_in(void *priv, struct sk_buff *skb,
 -- 
 2.47.3
 
