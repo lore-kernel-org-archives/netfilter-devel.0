@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796073947;
-	b=vhss8kHw9GaLGIWNViO8fx6kWCYbkO41ogyWDqvAcpY9eqwAoeca78joNX6WyMbp4k+4
-	 Zqs5kN2yNahxD7YqoPxOFdOZir8y00csTNnZIQ58VHvzk0W/9PiGI1vC4JHSplw+4vbZp
-	 SQc3iWT8WelS+lSR/JUx1OBx59SsQvItMYWLDKCniAzVMwDIUYyRDVMNCU96JGAVldFTU
-	 q77zRDye8p4HAyxrwyC111i9P3KjwNwhW68OJ8VrFChrZRhaNaiESYGCSXDbJhGhlzuZP
-	 KmX0umlOjdEWMHrwH39WiRXRxnJ4AcuxrObzWSHw09GvK0X0aH0Cd1ZJospjW93BR3w==
+	t=1796073948;
+	b=H67iAzgdPXTa1jN1pH60ORXi+tQwA36Nbmo8v2DNwpflFrlbJmJT2996BE5oWWgsSmwM
+	 nT9eXlNb9ANBuMiKhJvGdM5Y87YHbwaCcvS8MovbgXhSV64mn9CuObF96xCYHk6Bh5V8x
+	 ljTwZX0pxFu8BYl2sslkNolhX+up+oxMBc/oZ4biK9AX5X2xcDaZVmIDXsXTGfmrK7t3y
+	 q56PfpJdiGXqYSt2ppZnjg0lA6V5YN5nSHF6RMVQCVX2lJ0KJIC9bSqqNe/ts+iUr06YM
+	 f6KPl7I8Jp6Vz4vMI3kMaIww09pzVjxfs2nNG8bDCKSsCnjA7sUeODQdDwHZLqAsxjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073947;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073948;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=3Lnc49AWQMCmdTsSXfhTvcnoOYTRqlTkDMKMjTZIfZ8=;
-	b=ff67EsFZv7CsliWdpsYuVwq02OBN2+269a0Yux0bgeuoB1btp9SsMdae3pcUbKag/Avo
-	 pknctrRZRFk3y7I5ROQEmd3KJcQHn6jQTX7C+NYhlvJmYgLQ5XUcV0nT1SsgWLPawyfkU
-	 jCx0a+oD0foEtoKuTJORxFY7IJKFbV5O6FNLwi8EPmPMsXT40y2r6nFtWfCF04L6XMD2C
-	 OBJb9uhxm/ogOKJaC5WMH2BlyBTthDmwhWp6pC0CnJxkPOVF2873HkLt2GjnQZhkEUs+p
-	 KBcRZydB1srJhEzzIptZUP5pkkWGSyBY7VQtzQxXP029AU9J5sNGUvbuWydyQQj4XKA==
+	bh=Zw7+0a2kMLy/qv4gde0mGWY6hVId3DQX5svGNtOQ0Sg=;
+	b=bQvCFWDwjz+OCF0WOI8VlTMMCsZy6liWLEG9pKs9Kpkx0XBz0dCQx+ptf4tjl0G2uX0/
+	 O0t+KBSDou4ZEbuDyihQLEa2SUPQHHkHt9398jgaDRASEY62Qjl+clqZpiNgmEg3Y1YYs
+	 YWxguuVyjHf7PwhYV+D7eCV23oI/T1R0OXjSM+w15cOzhLxvFx0oY7qbxQGzuSSGyxmE4
+	 Cf2Ll8BOJ/VjRV4TQhe53VmS+U7oY3ZYnlPOKAKP9C/quzCGFl0JSFebQF9x19h5Y7kXt
+	 ryCSdXWYIltDg1gWJMIlBE9GvjrR5/zgfRfF3PgUOsmTVj4hk4zD3C8wg+mb3Qhrtvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=pUCLJ+HP;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Z+Fz1ggi;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B15606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E116D606A330
 	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 21:25:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B15606A31A
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E116D606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=pUCLJ+HP
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Z+Fz1ggi
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796073945;
-	bh=3Lnc49AWQMCmdTsSXfhTvcnoOYTRqlTkDMKMjTZIfZ8=;
+	s=2025; t=1796073946;
+	bh=Zw7+0a2kMLy/qv4gde0mGWY6hVId3DQX5svGNtOQ0Sg=;
 	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=pUCLJ+HPjGYGKFD33VQ2LNPYGSalzt9QeY01a9b2UoJYtbwxSPOlDpc8AF0yKg6fq
-	 fLlW5aQ/lWcZsPVt4Uz3Lp3s0g+Yu98sAsj0j0chtqR/1cFZRVDUEv0xkw3njHhRL7
-	 LBdUxkxuMXoYVWG2gv49S4RnUVT9h4tHtU0RzDXwRXCPP0XlTCL2/AYMrWWxVzBRgx
-	 hA3zn6NDarD2yiE17d90L18RzLFvzfHB+K3CpUCHZxh5Lvi2g/vMprigy5iMnUfWMW
-	 vad2awEDGWvJcgjLm/v32+593iduqsoLcYm9wYUIT6Mo3+ykNwcjNH2nsD5c6p81hB
-	 FfwYU5PuXF4XQ==
+	b=Z+Fz1ggioSu043EXi+XwzExLf6vqyfoAtpdemOIHA3P+5LJ6sk3QjfzH/95dRhubY
+	 5moVTccEB6D8BpFoVGbZ2qj+rVUismTLtMg41TaO0r16+DLSMkF3UIokjNJ2Yul5+H
+	 ZdGZHGaMpWKhnXMaYn0yL+8av2SeUFHG+zGtPuP2Klbk1uImdh77pYC9jeMQ1rj0lz
+	 vHtVAR1xZZD8ronTBvXi3BgYnatzgog6iJa6kUdkhiXo0gQ+8+YS9+04sNgaMjOowd
+	 +sBPQlKMYF0b92C7c74RA9476TcXxHhUiS/YgC/RJcZYlqdDL3qv13br4Dw9IIq7So
+	 kv38FFec79p8A==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 3166C6008D
-	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 22:25:45 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id 26FEE6008E
+	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 22:25:46 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
-Subject: [PATCH net 02/10] netfilter: xt_IDLETIMER: restrict to init_net
-Date: Mon, 30 Nov 2026 22:25:31 +0100
-Message-ID: <20261130212539.992130-3-pablo@netfilter.org>
+Subject: [PATCH net 03/10] netfilter: synproxy: prevent unbounded recursion in transmit path
+Date: Mon, 30 Nov 2026 22:25:32 +0100
+Message-ID: <20261130212539.992130-4-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130212539.992130-1-pablo@netfilter.org>
 References: <20261130212539.992130-1-pablo@netfilter.org>
@@ -65,58 +65,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Zhiling Zou <zhilinz@nebusec.ai>
+From: Fernando Fernandez Mancera <fmancera@suse.de>
 
-IDLETIMER keeps its timer registry, reference counts, and sysfs files in
-module-global state, while Xtables invokes checkentry and destroy for
-rules in individual network namespaces. A matching label from another
-namespace can therefore reuse and control an existing timer.
+Packets generated at synproxy_send_tcp() and synproxy_send_tcp_ipv6()
+are handled by ip_local_out() and ip6_local_out) which traverse
+LOCAL_OUT and POST_ROUTING. As SYNPROXY hooks are registered on
+POST_ROUTING, a payload mangling rule at OUTPUT with priority raw can
+rewrite the generated ACK to SYN|ACK before conntrack sees it.
 
-The sysfs interface is global and cannot represent per-namespace labels
-with the current target design. Reject IDLETIMER rules outside init_net
-so that global state stays in the namespace it was built for.
+This leaves the conntrack state in SYN_RECV state and synproxy sends two
+more ACKs repeating the cycle until the IRQ stack guard page is hit:
 
-Fixes: 0902b469bd25 ("netfilter: xtables: idletimer target implementation")
-Cc: stable@vger.kernel.org
-Reported-by: Vega <vega@nebusec.ai>
-Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
+  BUG: IRQ stack guard page was hit
+  Oops: stack guard page: 0000 [#1] SMP NOPTI
+   synproxy_send_tcp
+   ipv4_synproxy_hook
+   nf_hook_slow
+   ip_output
+   ipv4_synproxy_hook
+   ...
+
+Fix this by applying the per-CPU xmit recursion limit. Note that this
+cannot be triggered with iptables as it is not possible to modify the
+TCP flags from raw priority.
+
+Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
+Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/netfilter/xt_IDLETIMER.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ net/netfilter/nf_synproxy_core.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
-index 71b78b5da698..2449c091cdf6 100644
---- a/net/netfilter/xt_IDLETIMER.c
-+++ b/net/netfilter/xt_IDLETIMER.c
-@@ -28,6 +28,7 @@
- #include <linux/kobject.h>
- #include <linux/workqueue.h>
- #include <linux/sysfs.h>
-+#include <net/net_namespace.h>
+diff --git a/net/netfilter/nf_synproxy_core.c b/net/netfilter/nf_synproxy_core.c
+index 401ce5a13f3f..9dd681596c70 100644
+--- a/net/netfilter/nf_synproxy_core.c
++++ b/net/netfilter/nf_synproxy_core.c
+@@ -21,6 +21,7 @@
+ #include <net/netfilter/nf_conntrack_synproxy.h>
+ #include <net/netfilter/nf_conntrack_zones.h>
+ #include <net/netfilter/nf_synproxy.h>
++#include <net/netfilter/nf_recursion.h>
  
- struct idletimer_tg {
- 	struct list_head entry;
-@@ -308,6 +309,9 @@ static int idletimer_tg_checkentry(const struct xt_tgchk_param *par)
- 	struct idletimer_tg_info *info = par->targinfo;
- 	int ret;
+ static DEFINE_MUTEX(synproxy_mutex);
  
-+	if (!net_eq(par->net, &init_net))
-+		return -EOPNOTSUPP;
+@@ -439,7 +440,16 @@ synproxy_send_tcp(struct net *net,
+ 		nf_conntrack_get(nfct);
+ 	}
+ 
++	local_bh_disable();
++	if (nf_dev_xmit_recursion()) {
++		local_bh_enable();
++		goto free_nskb;
++	}
 +
- 	ret = idletimer_tg_helper(info);
- 	if(ret < 0)
- 		return -EINVAL;
-@@ -341,6 +345,9 @@ static int idletimer_tg_checkentry_v1(const struct xt_tgchk_param *par)
- 	struct idletimer_tg_info_v1 *info = par->targinfo;
- 	int ret;
++	nf_dev_xmit_recursion_inc();
+ 	ip_local_out(net, nskb->sk, nskb);
++	nf_dev_xmit_recursion_dec();
++	local_bh_enable();
+ 	return;
  
-+	if (!net_eq(par->net, &init_net))
-+		return -EOPNOTSUPP;
+ free_nskb:
+@@ -858,7 +868,16 @@ synproxy_send_tcp_ipv6(struct net *net,
+ 		nf_conntrack_get(nfct);
+ 	}
+ 
++	local_bh_disable();
++	if (nf_dev_xmit_recursion()) {
++		local_bh_enable();
++		goto free_nskb;
++	}
 +
- 	if (info->send_nl_msg)
- 		return -EOPNOTSUPP;
++	nf_dev_xmit_recursion_inc();
+ 	ip6_local_out(net, nskb->sk, nskb);
++	nf_dev_xmit_recursion_dec();
++	local_bh_enable();
+ 	return;
  
+ free_nskb:
 -- 
 2.47.3
 
