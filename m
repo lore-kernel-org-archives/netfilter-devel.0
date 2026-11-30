@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058197;
-	b=Zxsn9FYaSWWu4ElcSLVilFR6SqsBU9nWeFS+4PyoRoBjV8MOomshxKtqYKWsaT/+EmVX
-	 XpyzjKhaZRzCtTdTzaUN18WdN6MW3YXOatldTCQBuPdgwXz4cmyotYOKgG2bUCg4XQBJS
-	 TsImXcLXmQ54HSruR9xIf9vioLRAZOJAKAkhcuRCtVoGUJai395COhkjp2KBzilCP3Iy2
-	 3n81XH0cD19MMwhEot36JnyccwIzgkgYV+YCQDCEYhNnlsymzCQmrzIsMdETuezSvU+FY
-	 C86gy1qoZz7t8Votbitk3Ni6BRdFX1c9e/iDnsekmzm/KWPuLEmmjFs5npv3UCTJe2A==
+	t=1796058200;
+	b=Dn9OltKQfR67G3WBLCRLVPew/GgzVXHZ4IoqZjQ7uQRhnnC8Ruf5ak/XPy4MvhbLJWpA
+	 PWGEMRSSBjWXDfaHs3xMI/lZIEOk1adRR+KEoHkxtWMuNvki1JoTSvQtNBdp4NZrO9/YF
+	 +MyYyzm5WKVQ7vjOHnkiphaCqDIgkI0Em+C2tsEGOuFX0r3bR5p0gu+xtE8G/k4dbTXnU
+	 K7/QtyrCP+ESvagw7ZlmUEtHJc1+EM8Vzr0zZuK/DpD6vn9ZcujdqE7DjkNpyTzx/g0Li
+	 R9FbMA6d3DWgMnw1x1UFRg5wvFGt4MMqk6AOVVzy30BZK7BQhVCwPMXHrUGt5e57RZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796058200;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ztl3uvRjtMmdz/ycvw0EVtoNYPFWS6I9tywAuMVb7T0=;
-	b=y31C7sfRUookehkda5Htz8l+3hVVUyID8XF3vfiuP21csYdq9RX8Me9CLnyXfpaLgcg4
-	 hM5C0QCaM4rd8Z1LjkSoUCafhk7lxMztJQpg7rhutM7vPbIlO6ARWMcH+qk7jMWUDEm1r
-	 GKKvy5yOhrV/cqzVapqe0Xba/lkvWGqtqMyG3+MHaDkjnYdh1iBgnv30XU0uCaDfklFV3
-	 M/pMiDMVcpkr/b4pgpzb5OMgl0D2rfzggz3mssbyC4Kb0kAWc8bV0/Les3XYBTBhDHJBd
-	 rau9MSPpUkWuhLlZSAW8U7ekgP7aIQcyRdbxnkgPturMIcXP03H3hKABFqRP8tYpuJw==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=34Dror5jXuv5XWZ0ku7VmpOo9o1L7h03M+mAzMKkDXE=;
+	b=GxVqdpZVw9ejt1s7uoO3zaoHYoGBqh6qtVHDpq0ZoFXlKQCGSC+wWETtw53ex2k3VvMe
+	 YxPgFB2INVTIndvlFLlTrcAnIHh6PbIWxRtAfiLzrV7i+ShvfRsNrawwl6Qwfoj6xbAaJ
+	 CHq4nqSJlwkRwiehuSwL3yX74326NP4RsyR62tJ+D0S8F4ciqGCRFX/SxAIN8FigSF61Y
+	 J9Jm/LTRCw20H7OTXNLkzFaMO1OWUVKwF72IajYxRinCfFutOnU/xAzZAh64wLIJZo5h3
+	 OUesu1wJVZkZRIiq73tUc/SL822DX2cm/FlTw9FbfeymIAi6dEsmdBrf8tZA6PSpo2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,20 +24,23 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 638E1606A327
-	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 17:03:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 638E1606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D900606A320
+	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 17:03:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D900606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 070786045B; Mon, 30 Nov 2026 18:03:14 +0100 (CET)
+	id 49F586045B; Mon, 30 Nov 2026 18:03:18 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
-Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next v12 0/5] ipset: replace internal hash table with rhashtable
-Date: Mon, 30 Nov 2026 18:00:12 +0100
-Message-ID: <20261130170017.28897-1-fw@strlen.de>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	Florian Westphal <fw@strlen.de>
+Subject: [PATCH nf-next v12 1/5] rhashtable: Add rhashtable_flush_and_free helper
+Date: Mon, 30 Nov 2026 18:00:13 +0100
+Message-ID: <20261130170017.28897-2-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261130170017.28897-1-fw@strlen.de>
+References: <20261130170017.28897-1-fw@strlen.de>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -49,65 +52,480 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-v12:
- patch 3: revert v11 yielding in mtype_list; it makes things
- unecessarily complex and requires pathological case where
- rhashtable is huge, virtually empty and all elements are
- timed out.
+From: Herbert Xu <herbert@gondor.apana.org.au>
 
- No other changes.
+This patch adds the helper rhashtable_flush_and_free and its
+rhltable counter-part.  The intended user is netfilter:
 
-v11:
-- Only first patch is unchanged (I ignored AI comments)
-- patch 2 only has commit message changed
-- squash patch 4 into patch 3, AI complained about Fixes-tag and
-  stable backport (it was dependant on rhashtable too)
-- changes in patches 3, 4, 5, see those patches for details.
+https://sashiko.dev/#/patchset/20260828152256.8759-1-fw%40strlen.de
 
-1) Add rhashtable_flush_and_free, From Herbert Xu.
-The initial user of this function is added in patch 3.
+The hash table briefly becomes NULL during the flush call in order
+to quiesce insertions on the old table so that ht->nelems can be
+reset to zero safely.
 
-2) Add rhashtable boilerplate stubs to ipset. Implement its initialization
-and destruction logic.
+The rest of the code is updated to handle ht->tbl being NULL.
 
-3) Replace ipset internal hash tables with rhashtables.
-This drops functionality, in particular, MULTI sets will not work
-correctly.  This is restored in patch 5.
+In order to ensure that rehashes are fully disabled during the
+flush, the self-rearming in rht_deferred_worker is moved inside
+the mutex.
 
-4) Reimplement hash:net,iface (IP_SET_HASH_WITH_MULTI) using a
-group-of-elements structure with explicit exact-over-wildcard match
-priority. Update gc, list, flush, and destroy paths for the extra group
-level.
+Incidentally, this allows the removal of the special hack where
+it had to bypass the IRQ work. However, as the existing
+rhashtable_free_and_destroy helper does not set the hash table
+to NULL, change it to use disable_work_sync instead.
 
-5) Restore SET_WITH_FORCEADD eviction support to netfilter ipset. Add
-mtype_remove_random() helper to facilitate element eviction during
-additions.
+If concurrent insertions and removals hit the old table during
+the call, they act directly on the old table.
 
-Florian Westphal (4):
-  netfilter: ipset: add rhashtable boilerplate stubs
-  netfilter: ipset: replace internal hash table with rhashtable
-  netfilter: ipset: re-add IP_SET_HASH_WITH_MULTI support
-  netfilter: ipset: re-add forceadd support
+If they see a NULL ht->tbl, they fail immediately.
 
-Herbert Xu (1):
-  rhashtable: Add rhashtable_flush_and_free helper
+Concurrent insertions and removals that see the new table act
+on it.
 
- include/linux/rhashtable.h                   |   40 +-
- lib/rhashtable.c                             |  186 +-
- net/netfilter/ipset/ip_set_hash_gen.h        | 2210 ++++++++++--------
- net/netfilter/ipset/ip_set_hash_ip.c         |    6 +-
- net/netfilter/ipset/ip_set_hash_ipmac.c      |    6 +-
- net/netfilter/ipset/ip_set_hash_ipmark.c     |    6 +-
- net/netfilter/ipset/ip_set_hash_ipport.c     |    6 +-
- net/netfilter/ipset/ip_set_hash_ipportip.c   |    6 +-
- net/netfilter/ipset/ip_set_hash_ipportnet.c  |    6 +-
- net/netfilter/ipset/ip_set_hash_mac.c        |    3 +-
- net/netfilter/ipset/ip_set_hash_net.c        |    6 +-
- net/netfilter/ipset/ip_set_hash_netiface.c   |   73 +-
- net/netfilter/ipset/ip_set_hash_netnet.c     |    6 +-
- net/netfilter/ipset/ip_set_hash_netport.c    |    6 +-
- net/netfilter/ipset/ip_set_hash_netportnet.c |    6 +-
- 15 files changed, 1502 insertions(+), 1070 deletions(-)
+After setting ht->tbl to NULL, the new helper waits for concurrent
+insertions and removals on the old ht->tbl to complete, and then
+cancels existing rehashes.
 
+Once rehashes are completely gone, ht->nelems is reset to zero,
+and the new table is installed.
+
+Walkers are detached from the old table, and the dying flag is
+set on the old table so that other walkers cannot reattach themselves
+to the dying table.  Replace the rcu_head_after_call_rcu check
+in rhashtable_walk_stop with the dying flag.
+
+Finally, the entries in the old table are freed.
+
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
+Signed-off-by: Florian Westphal <fw@strlen.de>
+---
+ No changes.
+ include/linux/rhashtable.h |  40 +++++++-
+ lib/rhashtable.c           | 186 ++++++++++++++++++++++++++-----------
+ 2 files changed, 171 insertions(+), 55 deletions(-)
+
+diff --git a/include/linux/rhashtable.h b/include/linux/rhashtable.h
+index 70dac9214617..b98876dc6ff7 100644
+--- a/include/linux/rhashtable.h
++++ b/include/linux/rhashtable.h
+@@ -67,6 +67,7 @@ struct rhash_lock_head {};
+  * @nest: Number of bits of first-level nested table.
+  * @rehash: Current bucket being rehashed
+  * @hash_rnd: Random seed to fold into hash
++ * @dying: True if table is about to be freed
+  * @walkers: List of active walkers
+  * @rcu: RCU structure for freeing the table
+  * @future_tbl: Table under construction during rehashing
+@@ -77,6 +78,7 @@ struct bucket_table {
+ 	unsigned int		size;
+ 	unsigned int		nest;
+ 	u32			hash_rnd;
++	bool			dying;
+ 	struct list_head	walkers;
+ 	struct rcu_head		rcu;
+ 
+@@ -255,6 +257,10 @@ void rhashtable_free_and_destroy(struct rhashtable *ht,
+ 				 void *arg);
+ void rhashtable_destroy(struct rhashtable *ht);
+ 
++void rhashtable_flush_and_free(struct rhashtable *ht,
++			       void (*free_fn)(void *ptr, void *arg),
++			       void *arg);
++
+ struct rhash_lock_head __rcu **rht_bucket_nested(
+ 	const struct bucket_table *tbl, unsigned int hash);
+ struct rhash_lock_head __rcu **__rht_bucket_nested(
+@@ -630,6 +636,9 @@ static __always_inline struct rhash_head *__rhashtable_lookup(
+ 
+ 	BUILD_BUG_ON(!__builtin_constant_p(freq));
+ 	tbl = rht_dereference_rcu(ht->tbl, ht);
++	if (!tbl)
++		goto out;
++
+ restart:
+ 	hash = rht_key_hashfn(ht, tbl, key, params);
+ 	bkt = rht_bucket(tbl, hash);
+@@ -653,6 +662,7 @@ static __always_inline struct rhash_head *__rhashtable_lookup(
+ 	if (unlikely(tbl))
+ 		goto restart;
+ 
++out:
+ 	return NULL;
+ }
+ 
+@@ -768,16 +778,19 @@ static __always_inline void *__rhashtable_insert_fast(
+ 	};
+ 	struct rhash_lock_head __rcu **bkt;
+ 	struct rhash_head __rcu **pprev;
++	void *data = ERR_PTR(-ESTALE);
+ 	struct bucket_table *tbl;
+ 	struct rhash_head *head;
+ 	unsigned long flags;
+ 	unsigned int hash;
+ 	int elasticity;
+-	void *data;
+ 
+ 	rcu_read_lock();
+ 
+ 	tbl = rht_dereference_rcu(ht->tbl, ht);
++	if (!tbl)
++		goto out;
++
+ 	hash = rht_head_hashfn(ht, tbl, obj, params);
+ 	elasticity = RHT_ELASTICITY;
+ 	bkt = rht_bucket_insert(ht, tbl, hash);
+@@ -1136,11 +1149,13 @@ static __always_inline int __rhashtable_remove_fast(
+ 	const struct rhashtable_params params, bool rhlist)
+ {
+ 	struct bucket_table *tbl;
+-	int err;
++	int err = -ENOENT;
+ 
+ 	rcu_read_lock();
+ 
+ 	tbl = rht_dereference_rcu(ht->tbl, ht);
++	if (!tbl)
++		goto out;
+ 
+ 	/* Because we have already taken (and released) the bucket
+ 	 * lock in old_tbl, if we find that future_tbl is not yet
+@@ -1152,6 +1167,7 @@ static __always_inline int __rhashtable_remove_fast(
+ 	       (tbl = rht_dereference_rcu(tbl->future_tbl, ht)))
+ 		;
+ 
++out:
+ 	rcu_read_unlock();
+ 
+ 	return err;
+@@ -1271,11 +1287,13 @@ static __always_inline int rhashtable_replace_fast(
+ 	const struct rhashtable_params params)
+ {
+ 	struct bucket_table *tbl;
+-	int err;
++	int err = -ENOENT;
+ 
+ 	rcu_read_lock();
+ 
+ 	tbl = rht_dereference_rcu(ht->tbl, ht);
++	if (!tbl)
++		goto out;
+ 
+ 	/* Because we have already taken (and released) the bucket
+ 	 * lock in old_tbl, if we find that future_tbl is not yet
+@@ -1287,6 +1305,7 @@ static __always_inline int rhashtable_replace_fast(
+ 	       (tbl = rht_dereference_rcu(tbl->future_tbl, ht)))
+ 		;
+ 
++out:
+ 	rcu_read_unlock();
+ 
+ 	return err;
+@@ -1340,4 +1359,19 @@ static inline void rhltable_destroy(struct rhltable *hlt)
+ 	rhltable_free_and_destroy(hlt, NULL, NULL);
+ }
+ 
++/**
++ * rhltable_flush_and_free - unlink and free all elements in the hash list table
++ * @hlt:	the hash list table to destroy
++ * @free_fn:	callback to release resources of element
++ * @arg:	pointer passed to free_fn
++ *
++ * See documentation for rhashtable_flush_and_free.
++ */
++static inline void rhltable_flush_and_free(struct rhltable *hlt,
++					   void (*free_fn)(void *ptr,
++							   void *arg),
++					   void *arg)
++{
++	rhashtable_flush_and_free(&hlt->ht, free_fn, arg);
++}
+ #endif /* _LINUX_RHASHTABLE_H */
+diff --git a/lib/rhashtable.c b/lib/rhashtable.c
+index 500c45cd1304..7b33dd046f67 100644
+--- a/lib/rhashtable.c
++++ b/lib/rhashtable.c
+@@ -350,6 +350,8 @@ static int rhashtable_rehash_table(struct rhashtable *ht)
+ 	rcu_assign_pointer(ht->tbl, new_tbl);
+ 
+ 	spin_lock(&ht->lock);
++	old_tbl->dying = true;
++
+ 	list_for_each_entry(walker, &old_tbl->walkers, list)
+ 		walker->tbl = NULL;
+ 
+@@ -357,8 +359,8 @@ static int rhashtable_rehash_table(struct rhashtable *ht)
+ 	 * table, and thus no references to the old table will
+ 	 * remain.
+ 	 * We do this inside the locked region so that
+-	 * rhashtable_walk_stop() can use rcu_head_after_call_rcu()
+-	 * to check if it should not re-link the table.
++	 * rhashtable_walk_stop() can check tbl->dying before it
++	 * re-links the table.
+ 	 */
+ 	call_rcu(&old_tbl->rcu, bucket_table_free_rcu);
+ 	spin_unlock(&ht->lock);
+@@ -434,6 +436,9 @@ static void rht_deferred_worker(struct work_struct *work)
+ 	mutex_lock(&ht->mutex);
+ 
+ 	tbl = rht_dereference(ht->tbl, ht);
++	if (!tbl)
++		goto out;
++
+ 	tbl = rhashtable_last_table(ht, tbl);
+ 
+ 	if (rht_grow_above_75(ht, tbl))
+@@ -450,18 +455,11 @@ static void rht_deferred_worker(struct work_struct *work)
+ 		err = err ?: nerr;
+ 	}
+ 
+-	mutex_unlock(&ht->mutex);
+-
+-	/*
+-	 * Re-arm via @run_work, not @run_irq_work.
+-	 * rhashtable_free_and_destroy() drains async work as irq_work_sync()
+-	 * followed by cancel_work_sync(). If this site queued irq_work while
+-	 * cancel_work_sync() was waiting for us, irq_work_sync() would already
+-	 * have returned and the stale irq_work could fire post-teardown.
+-	 * cancel_work_sync() natively handles self-requeue on @run_work.
+-	 */
+ 	if (err)
+-		schedule_work(&ht->run_work);
++		irq_work_queue(&ht->run_irq_work);
++
++out:
++	mutex_unlock(&ht->mutex);
+ }
+ 
+ /*
+@@ -488,6 +486,8 @@ static int rhashtable_insert_rehash(struct rhashtable *ht,
+ 	int err;
+ 
+ 	old_tbl = rht_dereference_rcu(ht->tbl, ht);
++	if (!old_tbl)
++		return -EAGAIN;
+ 
+ 	size = tbl->size;
+ 
+@@ -635,6 +635,8 @@ static void *rhashtable_try_insert(struct rhashtable *ht, const void *key,
+ 	void *data;
+ 
+ 	new_tbl = rcu_dereference(ht->tbl);
++	if (!new_tbl)
++		return ERR_PTR(-ESTALE);
+ 
+ 	do {
+ 		tbl = new_tbl;
+@@ -779,6 +781,8 @@ void *rhashtable_next_key(struct rhashtable *ht, const void *prev_key)
+ 		return ERR_PTR(-EOPNOTSUPP);
+ 
+ 	tbl = rht_dereference_rcu(ht->tbl, ht);
++	if (!tbl)
++		return NULL;
+ 	do {
+ 		he = __rhashtable_next_in_table(ht, tbl, prev_key);
+ 		if (!IS_ERR_OR_NULL(he))
+@@ -820,12 +824,13 @@ void rhashtable_walk_enter(struct rhashtable *ht, struct rhashtable_iter *iter)
+ 	iter->p = NULL;
+ 	iter->slot = 0;
+ 	iter->skip = 0;
+-	iter->end_of_table = 0;
+ 
+ 	spin_lock(&ht->lock);
+ 	iter->walker.tbl =
+ 		rcu_dereference_protected(ht->tbl, lockdep_is_held(&ht->lock));
+-	list_add(&iter->walker.list, &iter->walker.tbl->walkers);
++	if (iter->walker.tbl)
++		list_add(&iter->walker.list, &iter->walker.tbl->walkers);
++	iter->end_of_table = !iter->walker.tbl;
+ 	spin_unlock(&ht->lock);
+ }
+ EXPORT_SYMBOL_GPL(rhashtable_walk_enter);
+@@ -883,6 +888,10 @@ int rhashtable_walk_start_check(struct rhashtable_iter *iter)
+ 		iter->slot = 0;
+ 		iter->skip = 0;
+ 		iter->p = NULL;
++		if (!iter->walker.tbl) {
++			iter->end_of_table = true;
++			return 0;
++		}
+ 		return -EAGAIN;
+ 	}
+ 
+@@ -1091,7 +1100,7 @@ void rhashtable_walk_stop(struct rhashtable_iter *iter)
+ 	ht = iter->ht;
+ 
+ 	spin_lock(&ht->lock);
+-	if (rcu_head_after_call_rcu(&tbl->rcu, bucket_table_free_rcu))
++	if (tbl->dying)
+ 		/* This bucket table is being freed, don't re-link it. */
+ 		iter->walker.tbl = NULL;
+ 	else
+@@ -1223,45 +1232,12 @@ static void rhashtable_free_one(struct rhashtable *ht, struct rhash_head *obj,
+ 	} while (list);
+ }
+ 
+-/**
+- * rhashtable_free_and_destroy - free elements and destroy hash table
+- * @ht:		the hash table to destroy
+- * @free_fn:	callback to release resources of element
+- * @arg:	pointer passed to free_fn
+- *
+- * Stops an eventual async resize. If defined, invokes free_fn for each
+- * element to releasal resources. Please note that RCU protected
+- * readers may still be accessing the elements. Releasing of resources
+- * must occur in a compatible manner. Then frees the bucket array.
+- *
+- * This function will eventually sleep to wait for an async resize
+- * to complete. The caller is responsible that no further write operations
+- * occurs in parallel.
+- *
+- * After cancel_work_sync() has returned, the deferred rehash worker is
+- * quiesced and, per the contract above, no other concurrent access to the
+- * rhashtable is possible. The tables are therefore owned exclusively by
+- * this function and can be walked without ht->mutex held.
+- */
+-void rhashtable_free_and_destroy(struct rhashtable *ht,
+-				 void (*free_fn)(void *ptr, void *arg),
+-				 void *arg)
++static void rhashtable_free(struct rhashtable *ht, struct bucket_table *tbl,
++			    void (*free_fn)(void *ptr, void *arg), void *arg)
+ {
+-	struct bucket_table *tbl, *next_tbl;
++	struct bucket_table *next_tbl;
+ 	unsigned int i;
+ 
+-	irq_work_sync(&ht->run_irq_work);
+-	cancel_work_sync(&ht->run_work);
+-
+-	/*
+-	 * Do NOT take ht->mutex here. The rehash worker establishes
+-	 * ht->mutex -> fs_reclaim via GFP_KERNEL bucket allocation under
+-	 * the mutex; callers on the reclaim path (e.g. simple_xattr_ht_free()
+-	 * from evict() under the dcache shrinker for shmem/kernfs/pidfs
+-	 * inodes) would otherwise close a circular dependency
+-	 * fs_reclaim -> ht->mutex.
+-	 */
+-	tbl = rcu_dereference_raw(ht->tbl);
+ restart:
+ 	if (free_fn) {
+ 		for (i = 0; i < tbl->size; i++) {
+@@ -1286,6 +1262,36 @@ void rhashtable_free_and_destroy(struct rhashtable *ht,
+ 		goto restart;
+ 	}
+ }
++
++/**
++ * rhashtable_free_and_destroy - free elements and destroy hash table
++ * @ht:		the hash table to destroy
++ * @free_fn:	callback to release resources of element
++ * @arg:	pointer passed to free_fn
++ *
++ * Stops an eventual async resize. If defined, invokes free_fn for each
++ * element to releasal resources. Please note that RCU protected
++ * readers may still be accessing the elements. Releasing of resources
++ * must occur in a compatible manner. Then frees the bucket array.
++ *
++ * This function will eventually sleep to wait for an async resize
++ * to complete. The caller is responsible that no further write operations
++ * occurs in parallel.
++ *
++ * After disable_work_sync() has returned, the deferred rehash worker is
++ * quiesced and, per the contract above, no other concurrent access to the
++ * rhashtable is possible. The tables are therefore owned exclusively by
++ * this function and can be walked without ht->mutex held.
++ */
++void rhashtable_free_and_destroy(struct rhashtable *ht,
++				 void (*free_fn)(void *ptr, void *arg),
++				 void *arg)
++{
++	disable_work_sync(&ht->run_work);
++	irq_work_sync(&ht->run_irq_work);
++
++	rhashtable_free(ht, rcu_dereference_raw(ht->tbl), free_fn, arg);
++}
+ EXPORT_SYMBOL_GPL(rhashtable_free_and_destroy);
+ 
+ void rhashtable_destroy(struct rhashtable *ht)
+@@ -1362,3 +1368,79 @@ struct rhash_lock_head __rcu **rht_bucket_nested_insert(
+ 
+ }
+ EXPORT_SYMBOL_GPL(rht_bucket_nested_insert);
++
++/**
++ * rhashtable_flush_and_free - detach and discard all current elements
++ * @ht:		the hash table to flush
++ * @free_fn:	callback to release resources of an element, may be %NULL
++ * @arg:	pointer passed to free_fn
++ *
++ * Swaps the bucket table backing @ht for a new, empty table.
++ *
++ * The detached table is then walked and every element found is
++ * unlinked, and, if @free_fn is given, handed to it for release.
++ *
++ * Unlike rhashtable_destroy(), @ht is left fully initialized and may
++ * continue to be used for lookups, insertions, and removals.
++ *
++ * This function may sleep, it cannot be called from atomic context or
++ * RCU read-side critical sections.
++ *
++ * The caller must not make concurrent rhashtable_flush_and_free calls.
++ * That is, a subsequent call can only be made once the first call has
++ * returned.
++ */
++void rhashtable_flush_and_free(struct rhashtable *ht,
++			       void (*free_fn)(void *ptr, void *arg),
++			       void *arg)
++{
++	struct bucket_table *tbl, *old_tbl, *new_tbl;
++	struct rhashtable_walker *walker;
++
++	new_tbl = bucket_table_alloc(ht, rounded_hashtable_size(&ht->p),
++				     GFP_KERNEL);
++	if (!new_tbl)
++		new_tbl = bucket_table_alloc(ht, ht->p.min_size,
++					     GFP_KERNEL | __GFP_NOFAIL);
++
++	mutex_lock(&ht->mutex);
++	old_tbl = rht_dereference(ht->tbl, ht);
++	RCU_INIT_POINTER(ht->tbl, NULL);
++	mutex_unlock(&ht->mutex);
++
++	/* Wait for insertions/removals on the old ht->tbl to complete. */
++	synchronize_rcu();
++
++	/* Cancel resizes/rehashes. */
++	irq_work_sync(&ht->run_irq_work);
++	cancel_work_sync(&ht->run_work);
++
++	atomic_set(&ht->nelems, 0);
++
++	/* No need for mutex as rehashes have all stopped. */
++	rcu_assign_pointer(ht->tbl, new_tbl);
++
++	/* Detach walkers from the old hash table. */
++	tbl = old_tbl;
++	spin_lock(&ht->lock);
++	do {
++		tbl->dying = true;
++		list_for_each_entry(walker, &tbl->walkers, list) {
++			struct rhashtable_iter *iter = container_of(
++				walker, struct rhashtable_iter, walker);
++
++			walker->tbl = NULL;
++			iter->end_of_table = true;
++			iter->p = NULL;
++		}
++
++		tbl = rcu_dereference_raw(tbl->future_tbl);
++	} while (tbl);
++	spin_unlock(&ht->lock);
++
++	/* Wait for walkers on old table to complete. */
++	synchronize_rcu();
++
++	rhashtable_free(ht, old_tbl, free_fn, arg);
++}
++EXPORT_SYMBOL_GPL(rhashtable_flush_and_free);
 -- 
 2.56.1
+
