@@ -1,67 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075523;
-	b=t68kjUDT1PKPp68874cZVwA/qwY5hzLFm/O1ntZ81YCTsDEKv9zSVVN7OA+SkrVWF6uT
-	 hTJHAC7Xj19QykZ55ltloMhjt1Ag4sL5cgvV4eFu/JRfiYdDhqSnoqe0Wig2WLJilpikU
-	 dY0vkW79dCOk28+AB1PjsC4b/NtJRKnn+onK0CWv+J8X573AZbPdoFvBubYPt7sWrn6jb
-	 3Rvb97u/V55LpKKO1fcMAD+zTL91JQ3S/rAzv0m6RQjFuTJXnK9HXje5NZxBuT1RDVGS5
-	 x9EQoltuPnaz/R/lMEca+iGDa6AMClL7jUw1afixc/sfRFlXLpOAQX5307hEnmZ2U/w==
+	t=1796075659;
+	b=L7bg89/E7CJWWJ80+5On2YW2krBrwwhqHRCJfP1SGeyiFil9sRnHnG5JXtZfqmkvlFdv
+	 x6x0a083QP2IXJwKFe7VynnZlrOU1EWUP6b5i35GiFbIWfJozoHWYDkSkEOUOhyw1VPX9
+	 bvkP9wkoARbAhnzjfGc+h+uMyR01Z37cgPd/pu/xV+SsEMi656I0ypgRkSueIi5438IEo
+	 SDl96uqGQz36dPAl7wjereECxEKWOOUgyG/2RDz9n4Xr1o6pXL2iAOu6oOwItGuiZOd62
+	 /wJJs/4PHemEwcffs1GZ0yjmrb360hIrUKHW+lkiu+n3GLxY+C9ZbxP5ER/bVwZLXFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075523;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=AYL28BNW7iH9hny4NymuR97cTHok0NqqM5Z8O5cSQbo=;
-	b=HmVqqlCt1pBZseyWBJyqgE0bIY0voj5GM7Xqav9tk4djMUf5CGjcQ9du40kXH8XbJxZI
-	 56R48/akCIruKV7dYbyAP9scfJ50s26y1qIr1XfT2GbSD7FpPRNjYddJbMEOpNarSK3CN
-	 n1iMmOAl+FVgmd4bijZ5pTcBhORIx5VGRGtEyQIRmhRVwHNuAGm6h4YrXI3ZK8UXIQ3pi
-	 hwrim2aNvIcbWcv0X+9o5xXqHZ3gZZIeRL/hSNNpc2seTx4nCpp4s+EthSCBeWHYtR9OL
-	 pb6iT7rkFCpMm+T0kLB/MHfCADhLjIOZqDBixFhHGWBobCVa3ZKQlpGsog3GYYxTO8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075659;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=QmvH94Ea/E/o4dxbC7ttNSU/5G/qLUOSZOPZJv3MclTzV0/3u/4HCS1eiEXRDCK2e7zk
+	 J9d7r9eEmRopExct9KhNCuXR5VnW7ywb9Q6H9OUFgmwEP9wI8mFsanu+CkqgvwSPl8JwU
+	 EDxpTOGagn+2BIGEORiqnf2F8j6POKye2wrWdLQHpm+MHPvzTs0HsZpXP4b0y+WRioKBz
+	 CvV94H1rxpJAjDmZo5fUQMJ5FjRXB+/r5JH8+tcoJ4vGY22hmaz/Ymxj1pfWj5zm5wj5i
+	 YqSe7uJ05J2kB4ZZdADWw8Sf1BQmNYhHrI8zkrWkgc1GZnMWjR+o/RcBa/Zwf4Vywmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=DDjc3rwb;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mg31Hh0B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99623606A6AB;
-	Mon, 30 Nov 2026 21:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99623606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330D3606A320;
+	Mon, 30 Nov 2026 21:54:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=DDjc3rwb
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796075520;
-	bh=AYL28BNW7iH9hny4NymuR97cTHok0NqqM5Z8O5cSQbo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=DDjc3rwbb8VU8INwiyDadBSqmowGYJF/ofPlAEIEg4Jl3XecKZa8pB2Cs+98aGh4v
-	 Q/K5lUNdTArNyF1ptL6kVWosHaoQqMiYMA5dTk5ai6XZeUjUEtugWt8XJ7hGdEkMRP
-	 a4P+UU+UJ2zmy+dQw4Vw1KGlhfCV4Ph9/gBALpV4QvCzL5ZLpizfIHHj676dvJJdMB
-	 XZmjJKudkpHBiRqYC9Osd/DzIx3aBG3JGN0EtvWiToUctlFsZXmEa8qE13sfzKofyX
-	 vyQm5SseG5ngeqjqfZi50yXY2KceGxUFXv/F8UIXZnC4OWJ7NHWL8keJmboeMajiAA
-	 ycoaO+O8tMs4Q==
-Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 598F660085;
-	Mon, 30 Nov 2026 22:52:00 +0100 (CET)
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: netfilter-devel@vger.kernel.org
-Cc: davem@davemloft.net,
-	netdev@vger.kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	edumazet@kernel.org,
-	horms@kernel.org,
-	fw@strlen.de,
-	ja@ssi.bg
-Subject: [PATCH net 10/10] netfilter: nf_tables: only disable tables on a dormant transition
-Date: Mon, 30 Nov 2026 22:51:41 +0100
-Message-ID: <20261130215141.1009148-11-pablo@netfilter.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261130215141.1009148-1-pablo@netfilter.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mg31Hh0B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42C611F00897;
+	Mon, 30 Nov 2026 21:54:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796075658;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Mg31Hh0BtLC058D6hZVQweuEEUIFYr+KjHuAkonduOoRUBgegzjHWlu6QURSrvcfM
+	 msSMk1ktLmeC5KHmp8/33LkZBwPPxZlx9iKkdvjHhOHbgOnUVVWAn9rmkZiZgb/ict
+	 yWUyYLo80rSg0bczqk3jHYrNGqkA/UoIW8pLC6EgO5nAgIMcPM6zK/0Cn+tJF3uJuF
+	 Ds84zgSOPTsXpq4/Fi+Y8Rq4uAmST0b/1ibY9UtFlvufOqVaMVQeu/HXrcbzbyyAKc
+	 UtMQHuluTp5w2wvW2AQC8dT9BZqiezlhh95N5XXSNNeSsecDAsIXc+ygUyGsGtkcy/
+	 c30K+I4Gb2cmg==
+From: netdev-bot+sinfo@kernel.org
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
+ netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
+Subject: Re: [PATCH net 01/10] netfilter: conntrack: prevent helper extension
+ relocation
+Date: Mon, 30 Nov 2026 21:54:17 +0000
+Message-ID: <179607565775.3305.8953966162138273416@kernel.org>
+In-Reply-To: <20261130215141.1009148-2-pablo@netfilter.org>
 References: <20261130215141.1009148-1-pablo@netfilter.org>
+ <20261130215141.1009148-2-pablo@netfilter.org>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -71,49 +64,26 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Ma Xinmeng <1564938642@qq.com>
+Hi!
 
-nf_tables_commit() calls nf_tables_table_disable() for every NEWTABLE
-transaction that has NFT_TABLE_F_DORMANT set and __NFT_TABLE_F_UPDATE.
-Since table adoption introduced __NFT_TABLE_F_WAS_ORPHAN, UPDATE no
-longer implies a dormant state change: re-owning an already dormant
-PERSIST orphan sets UPDATE because of the adoption, even though the
-table never left the dormant state. The commit then clears DORMANT,
-walks the basechains, and unregisters a hook that was never registered,
-which triggers WARN_ONCE("hook not found") in __nf_unregister_net_hook().
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-Note that NAT hook refcount corruption is also possible along with
-WARN_ON(users == 0) since NAT hook unregistration follows a different
-path.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
-Use __NFT_TABLE_F_WAS_AWAKEN, which records an awake-to-dormant
-transition, instead of the current DORMANT flag. This skips the disable
-for an already dormant adopted table while preserving the genuine
-awake-to-dormant path.
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
-Fixes: 31bf508be656 ("netfilter: nf_tables: Implement table adoption support")
-Signed-off-by: Ma Xinmeng <1564938642@qq.com>
-Reviewed-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
----
- net/netfilter/nf_tables_api.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
 
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index 8b94b5e7dbdb..b184c739cb67 100644
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -11078,7 +11078,7 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
- 					nft_trans_destroy(trans);
- 					break;
- 				}
--				if (table->flags & NFT_TABLE_F_DORMANT)
-+				if (table->flags & __NFT_TABLE_F_WAS_AWAKEN)
- 					nf_tables_table_disable(net, table);
- 
- 				table->flags &= ~__NFT_TABLE_F_UPDATE;
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-2.47.3
-
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
