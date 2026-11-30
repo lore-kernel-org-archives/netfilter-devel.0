@@ -1,95 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796043826;
-	b=l8VwjzbIi5T8bbKsFVM7B7VwgojF3yNkLKoIBICszY3AidF/jIkHqNZwuC31zYhPxNHI
-	 TQA9LroJRnQBngKqkFj0/8MPZpeHqzoXQRhGDL3va34VVNZadnNuJjUgH82CssdSitWiV
-	 pgn6kRxv+FriCKDeKFDrrCMzABFErdyrOB0wzccnYZKqacx6p0bzB/C7W/saJsxJH1Lq7
-	 ccf+7fQKuMYoNb8YSfABkB7L7vR2QoBwlFmNnDa0GvlthNBaWiKrs3Ib7eAjziOdholiq
-	 4TNvSyLfa8XvQ/LdmZYL379WQPThC/NWsOhbY+MPCPJiDUyURI6e/5QwZknQLwZwxyQ==
+	t=1796047130;
+	b=0vzstw0eN8XejKjwAb1NgoPWk8gEl25NB/L4f2jlxL+Wba2vYSK7mtTZRtzZD4rENeIO
+	 RW5BsC+v5KOqJU9dqvRWIEbOfhBhfKFycEIgM7wBui5sXAd5RFiCkWKbBdlNMdJXLWw9i
+	 LCfbWIi8BHdzMLBo4vEBSG2I+9p0+Ri6XAedOF5nGeJva6FKKK+IvU4caLpr3Xh3ussOy
+	 dyYVGCXwbyp3eiWvntcP0E167daeglL9XHEDZ7RU93ChdavMKGqAyPsmCEjiQ1yINuT94
+	 4+sSYarTHyCsAYYSokEZHeoHMGUR2UD85e95Md7FbZQucWEGvkL1waD1NBqnsCnrJ0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796043826;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=D8VVbSUxWOiDScODeiAwhTHsmMCd/of7YG7Of60e4m8=;
-	b=oM+kKvnfmZ1b3RC4uZ35juYPJ2jlNYPlBmTMAresjlm/+T29HYM09pKE1z0ULoxVhAaL
-	 juthtpHIE5Wuk+OKdyBklGlnxzF8B1VfLmC38zPPUxHqQdmW7j4Lgb+8QfQvzMlrulB5m
-	 lJcwaZubu1gqvxCl62qmTvVctWFL/eELCWSzj+Cs24dnajuBv4SILDqzV2MUrpaV4prhM
-	 4tVl12ccLvyrzj5nFwbq3prgl3ToP0i1suJS6wX4sFmBa/L4MrWT33UMcDgdaMgdBhsju
-	 Hf8lX7e3P3xvfYR2IXVCvXy6YG7EDncbL2vQCulUPP/H2mvHuRhXDg6AqZigIxJlbLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796047130;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=z8nDKs6GDVr934cQ7k9+tIXCGtTASRFIR65KbtlvWR0=;
+	b=Gd08PZNDm2smfpEWpdw1yd+qw0Anzfoee7U2VsZ6lyE92OqfJ0ojjz4d+FRWXOgxCtyI
+	 6ZCjlX6mMHh+VDIXdtP2FzWOdDsI/YG3+4p6L5xUeotEuY7ieCX+gg+PvEUugJlAClpbO
+	 XnvStxU+AtcFj2qZe49WXFySwzEDmJV1RUDjGeTTkJOubiWKrWy32DUTgW5pZmoxjmmc4
+	 /BdzSfjD4msVmOcUiF1Yd86fThvSg5BCbO3CvuVM5v9zCANysQns7VRTw0E+28RAAHK/B
+	 G0kZP9bh2Y3CuI53CKEzKp5Iq8ma8gHlayx6iTgzdRsJUBr1lt/j5/g/YfT4Q6bhWuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sYvagfQ0;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=jaLv8eya;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7902606A6A0
-	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 13:03:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7902606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 33AA9606A320;
+	Mon, 30 Nov 2026 13:58:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33AA9606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sYvagfQ0
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-38644aedba1so17617266eec.0
-        for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 05:03:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796043825; x=1796648625; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=D8VVbSUxWOiDScODeiAwhTHsmMCd/of7YG7Of60e4m8=;
-        b=sYvagfQ0VVKtjokikFlzIXWolMUDlSrH/VcG2gc0HmGqG6kE0ZaMCnvZddmhZEbfXY
-         6XwA9a+iBSAKhngn0yr9aYPsg/XZvofaOSEpjv1TXT+U9FR1kjhmQ7H+XTu8g+mzT62e
-         3+/7inJ1Oa18jS0CoNRMtX9C0VW8K9IR5Ze/RCgWfq/tEoLQ5IjwECrl+xwFHecIaOBs
-         kGvXZ3KY7tArq4tKKtWKpcD+ApotjZVoQP8tdnSwqitKFJ8q2suWbtpw8vh5k854+OUf
-         6ZN3QrcqvmIQ2WeALq+9AbPdGcpe5X1aZkhMYCgIJiHVbC1tbBsGgEop3TMJPZZO5Ol4
-         2DMw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796043825; x=1796648625;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=D8VVbSUxWOiDScODeiAwhTHsmMCd/of7YG7Of60e4m8=;
-        b=QeS6JowZwe8rlV43SftKupP+t4yio9BZ1l9S0m6QuCRCmzwfHaTyWWRsSqlhrTPGdK
-         f/oJiskUp/kurpiZJGZ7vCqUOlhCVceqfidJ9DaRUsfZ3mR8epnHm57hvspbFbePo6ss
-         24O/ZVJSUZFdwi8i/dSHcaaQQY500It4/vNH5YciE+joKZ1N+SKxD2e2oHom7CCcNOqU
-         s7kmd8Hz2yvmbqOQH4+U+K9Nng7GlUhFHqo1sRe0/QgLf5867ctMargaRk6sGCrCOXv9
-         xyMj96xdlMMqI6urmm0+l+IBm63CzY65xRdfyageyVY/KLwy7G9a9lcR2yTP4McV+5eE
-         saiQ==
-X-Forwarded-Encrypted: i=1; AL+hErGebCPjktOKfLHkDTiV6YChKgpqpv9MTnmMHN6v7i0Q8Fw/QWrHL2+f1IPPbT2lAcEHME3atqRW1CvlM6rWPzw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4jWjqrgENeth2TRMfNx5BY+OmwryFaX1H4TNVXytwFxrq8NNK
-	J+iw7OsfxsRUcqecbncPyE2hepMIPOB8igB/C4ujNXaOUlVg4NTiUVEQ7O1cp7nU
-X-Gm-Gg: AZFdTZcfYtZ9p/P54oxqQ5Mk+s7zlTuDPh0TBVL3WSnN32yjQtC6GN48CyDtQQJmYFv
-	Rz1D5p3fE6C6NqkidzfxAQkJIRJdye8j/6nJR04AjE3mGcolTWshX/f62GxP1/jPf36UVKv5Kol
-	gJDPubdO5B1EPYafua2OAy2OX134AbnworUm9i2IxNFgS16YZJCgigsgRKRu1rZDuLBoK3/+OLW
-	ffQnj/c1ats7pNBQqapmrC5xNqsnyS9OK/RcbEXgNi4Qclm7LTxO5ATQkNPJEAtDDyjelBM0H/A
-	yMbqXjTYe50L5yQRx40LeHLKTLQq1hsxmkznRdJ6hWpGRNnE2Z99F/Dsn1FLjEI5AUttAIv/1Iy
-	fDifxHN7ztm5lR/H/Z79771/md0B9YvZhXpj6cWIACP6S2B2gbODr75YpX/U2S24wz2DMoZTqgX
-	K7JaazrrgNDByo7KdTi4ML0KdtdyKXWnG8BY3+e5rV8v+ghSCG3DFLATOobunmsIbVQp1Y8yedy
-	elNlnGtYM4w99tLURltxMCrQ/WegoTMBs8ByD7FtOn+IjUsY7mxWGKejE2AAEmzIJ5b9KzXyMSo
-	I7UYZJcX6isTXY6yIGJ+hn1VKNHk/MPL3i/L3wxZEePit1aDMUrWIpjbX3/PI6Vaow0M9KHHQvC
-	01B4=
-X-Received: by 2002:a05:7301:d816:10b0:386:aa60:d560 with SMTP id 5a478bee46e88-386aa60de28mr25183733eec.8.1796043824548;
-        Mon, 30 Nov 2026 05:03:44 -0800 (PST)
-Received: from netdev-dev.asreekum-thinkpadt14gen5.punetw6.csb ([125.16.97.114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm24420552eec.12.2026.11.30.05.03.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 05:03:43 -0800 (PST)
-From: Aswin Sreekumar <ash1994achu@gmail.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	Aswin Sreekumar <ash1994achu@gmail.com>
-Subject: [PATCH net-next] netfilter: xt_cgroup: use %pe to print error pointer
-Date: Mon, 30 Nov 2026 18:33:26 +0530
-Message-ID: <20261130130326.56204-1-ash1994achu@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=jaLv8eya
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796047126;
+	bh=z8nDKs6GDVr934cQ7k9+tIXCGtTASRFIR65KbtlvWR0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=jaLv8eyaWESxbGXt/hITZyyhXeBvg5yWVoApevqUgSRXUqn/8goSQgBzEjn99Qe4X
+	 HG0oyR6c+Cbw80SCw47qBrbWiYF429FIbfSmLLRBPkt2dRzJgmV7LOBD6z0AmG0Nra
+	 2xDwYgEASgCvWSP1VRwzWXedIqfvlOGFP3YTfV84QL5hgTJ761ZNTXZb+pNkBldPgG
+	 40Iz0l1pPqhqRCTmBRmGN2dCzZRp3lbRKFQhXQNEXM2EAHP6c7gvY1ZT5ke+Urlzqb
+	 pTNtaG8KeqqPddmWktunbhwmyIMUovvtrBCPmxK412ZlxuUwJF4KnGQV4H6bH8XAZT
+	 b98RzHU0XdpMg==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 1D73460076;
+	Mon, 30 Nov 2026 14:58:46 +0100 (CET)
+Date: Mon, 30 Nov 2026 14:58:43 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+Cc: syzbot <syzbot@kernel.org>, syzkaller-bugs@googlegroups.com,
+	coreteam@netfilter.org, "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>, Florian Westphal <fw@strlen.de>,
+	Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>,
+	Fernando Fernandez Mancera <ffmancera@riseup.net>, horms@kernel.org,
+	phil@nwl.cc, syzbot@lists.linux.dev
+Subject: Re: [PATCH] netfilter: nft_synproxy: only handle a plain SYN or a
+ plain ACK
+Message-ID: <aw2BE9rsPbQPchpX@chamomile>
+References: <4feea54c-bd91-4ff1-aae5-9ba4bb835449@mail.kernel.org>
+ <awtPMiZD8FDDwuC1@chamomile>
+ <ee5ce6cf-0cc7-4486-b555-87291a166dc2@gmail.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -99,45 +72,61 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <ee5ce6cf-0cc7-4486-b555-87291a166dc2@gmail.com>
 
-cgroup_mt_check_v1() and cgroup_mt_check_v2() log the failure from
-cgroup_get_from_path() with %ld and PTR_ERR(). Switch to the %pe format
-specifier and pass the error pointer directly. This prints the symbolic
-error name (e.g. errno=-EINVAL instead of errno=-22) and drops the
-explicit PTR_ERR() conversion.
+On Mon, Nov 30, 2026 at 01:17:22PM +0100, Krystian Kaniewski wrote:
+> On 11/28/26 23:01, Pablo Neira Ayuso wrote:
+> > On Fri, Nov 27, 2026 at 10:50:14AM +0000, syzbot wrote:
+> >> From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+> >>
+> >> nft_synproxy_eval_v4() and nft_synproxy_eval_v6() check tcp->syn and
+> >> tcp->ack without excluding other TCP control flags, unlike the xtables
+> >> SYNPROXY targets. As a result, a SYN+ACK (or SYN+FIN / SYN+RST) packet
+> >> reaching nft_synproxy is misidentified as an initial client SYN and
+> >> triggers another SYN+ACK reply, while FIN+ACK and RST+ACK packets enter the
+> >> client ACK branch and can be dropped with NF_DROP instead of continuing
+> >> through the ruleset.
+> >>
+> >> On loopback, when an nftables input rule evaluates nft_synproxy, a local
+> >> SYN causes it to send a SYN+ACK back over loopback, which hits the same
+> >> rule again and matches tcp->syn. This creates an infinite SYN+ACK feedback
+> >> loop in softirq context that saturates the CPUs, starves tasks holding or
+> >> waiting on rtnl_mutex, and triggers hung task warnings (such as "INFO: task
+> >> kworker/R-ipv6_:60 blocked for more than 143 seconds" in
+> >> addrconf_dad_work).
+> >>
+> >> Fix this in nft_synproxy_do_eval() by returning early when tcp->syn ==
+> >> tcp->ack || tcp->fin || tcp->rst before dispatching to
+> >> nft_synproxy_eval_v4() or nft_synproxy_eval_v6(). This ensures nft_synproxy
+> >> only handles a plain SYN or a plain ACK (without FIN or RST), while valid
+> >> TCP segments outside the client handshake such as SYN+ACK, FIN+ACK, and
+> >> RST+ACK—as well as other segments with FIN, RST, or neither SYN nor ACK
+> >> set—continue through the ruleset unchanged with regs->verdict.code left as
+> >> NFT_CONTINUE.
+> > 
+> > This patch is a duplicate, there is a patch to address this in the ML.
+> > 
+> 
+> Thanks, Pablo. I agree that this addresses the same bug as Nguyen's
+> patch:
+> 
+> https://lore.kernel.org/netfilter-devel/20261005151257.9128-1-ngocthang2710.1999@gmail.com/
 
-Only the error message format changes; behaviour is otherwise unchanged.
+Actually, there is a patch before that patch which already addresses
+this issue by Fernando F. Mancera.
 
-Signed-off-by: Aswin Sreekumar <ash1994achu@gmail.com>
----
- net/netfilter/xt_cgroup.c | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/net/netfilter/xt_cgroup.c b/net/netfilter/xt_cgroup.c
-index 28e6cd51b..619b1eb4d 100644
---- a/net/netfilter/xt_cgroup.c
-+++ b/net/netfilter/xt_cgroup.c
-@@ -70,8 +70,7 @@ static int cgroup_mt_check_v1(const struct xt_mtchk_param *par)
- 
- 		cgrp = cgroup_get_from_path(info->path);
- 		if (IS_ERR(cgrp)) {
--			pr_info_ratelimited("invalid path, errno=%ld\n",
--					    PTR_ERR(cgrp));
-+			pr_info_ratelimited("invalid path, errno=%pe\n", cgrp);
- 			return -EINVAL;
- 		}
- 		info->priv = cgrp;
-@@ -110,8 +109,7 @@ static int cgroup_mt_check_v2(const struct xt_mtchk_param *par)
- 
- 		cgrp = cgroup_get_from_path(info->path);
- 		if (IS_ERR(cgrp)) {
--			pr_info_ratelimited("invalid path, errno=%ld\n",
--					    PTR_ERR(cgrp));
-+			pr_info_ratelimited("invalid path, errno=%pe\n", cgrp);
- 			return -EINVAL;
- 		}
- 		info->priv = cgrp;
--- 
-2.56.1
-
+> I did not notice that posting before submitting this patch. Sorry for
+> the duplicate.
+> 
+> One difference is that this version enforces the protocol-independent
+> TCP flag invariant once in nft_synproxy_do_eval(), before the IPv4 and
+> IPv6 dispatch, instead of duplicating the same checks in both protocol
+> helpers. This also prevents the two paths from diverging later.
+> 
+> Would you prefer to fold that form into the existing patch? Otherwise,
+> please disregard this submission as a duplicate.
+> -- 
+> Krystian Kaniewski
