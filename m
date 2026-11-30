@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796073946;
-	b=OhnVY67Qr5Yinz9TGYK2Ll8Vpk0pxm1+rzDQfiCsNe9hEYHZ4CDHqSD7jyhhMwjs401Y
-	 Zat06zr3M0Un7MgaASsVJ6tcz1FP1z+BdZWdQQi37AS4h2BHk/QVJdfgQDJOLAS3y8azY
-	 L3pMbfuY/z9vmEubvmSNEvzCqR3fUTh0ld8s369rG1/pDRMGC/YTxqzs4LeRfyMnWSHKy
-	 +LzkPkVRtzns7Mdt0cV5mlrlc+tmsU+mNAqNh5XhxiYQuHc/+kWAo3t9SDdksqN2gTPC0
-	 aaWXUf8hZxvr3NjHlr46n5bZhnkDusvgS6krqjVMijqyuKw371UqopcEdlMA/mY4pkg==
+	t=1796073947;
+	b=vhss8kHw9GaLGIWNViO8fx6kWCYbkO41ogyWDqvAcpY9eqwAoeca78joNX6WyMbp4k+4
+	 Zqs5kN2yNahxD7YqoPxOFdOZir8y00csTNnZIQ58VHvzk0W/9PiGI1vC4JHSplw+4vbZp
+	 SQc3iWT8WelS+lSR/JUx1OBx59SsQvItMYWLDKCniAzVMwDIUYyRDVMNCU96JGAVldFTU
+	 q77zRDye8p4HAyxrwyC111i9P3KjwNwhW68OJ8VrFChrZRhaNaiESYGCSXDbJhGhlzuZP
+	 KmX0umlOjdEWMHrwH39WiRXRxnJ4AcuxrObzWSHw09GvK0X0aH0Cd1ZJospjW93BR3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796073947;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=LM2AcrnUy14scTk7llhQZMHvzDMRSdn4op+LrUBfz2Q=;
-	b=xMwbWGR+GCHM5A/ZdaWOVplW4ZIFa3sWlbA3VHdTr86lp0BJHu99w2k7kkVO09C8kN2S
-	 AxLO+DnVvWo9i56Jnoob2553UE8X1cpqTw5miGsNXDn1zNimCbOX1diOPy/2cPR1Q3zMB
-	 6WIf0uNOUYahF3OfO6yJc5vd68IVvhHnEEMI3IIbbcT5rcC/b7EU6qndNOMpNSXJGBwva
-	 EtqytWH/F8ArQKEHi1XFgOS9hKK1Pmk7mIFTpUIJfsNZ3l8TTsQLwod1ELcsLceCTxAe9
-	 7pFDOq7YXK6WE1kWTYm5kqVqoMeTZmtoGOThkl3Y7dDmdRWrp5K3l8vkPOhcES7YKYg==
+	bh=3Lnc49AWQMCmdTsSXfhTvcnoOYTRqlTkDMKMjTZIfZ8=;
+	b=ff67EsFZv7CsliWdpsYuVwq02OBN2+269a0Yux0bgeuoB1btp9SsMdae3pcUbKag/Avo
+	 pknctrRZRFk3y7I5ROQEmd3KJcQHn6jQTX7C+NYhlvJmYgLQ5XUcV0nT1SsgWLPawyfkU
+	 jCx0a+oD0foEtoKuTJORxFY7IJKFbV5O6FNLwi8EPmPMsXT40y2r6nFtWfCF04L6XMD2C
+	 OBJb9uhxm/ogOKJaC5WMH2BlyBTthDmwhWp6pC0CnJxkPOVF2873HkLt2GjnQZhkEUs+p
+	 KBcRZydB1srJhEzzIptZUP5pkkWGSyBY7VQtzQxXP029AU9J5sNGUvbuWydyQQj4XKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=n4udJs1u;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=pUCLJ+HP;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC0D2606A320
-	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 21:25:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC0D2606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36B15606A31A
+	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 21:25:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36B15606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=n4udJs1u
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=pUCLJ+HP
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796073944;
-	bh=LM2AcrnUy14scTk7llhQZMHvzDMRSdn4op+LrUBfz2Q=;
+	s=2025; t=1796073945;
+	bh=3Lnc49AWQMCmdTsSXfhTvcnoOYTRqlTkDMKMjTZIfZ8=;
 	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=n4udJs1u1oXlsD8y3YT0bMv0lVgmP9EOfCfb8a3PRedecLI2EV9+euh5Gtujg8Ij1
-	 bgl2rqFJyZ88Do+X8mBoQub3Cgsg3inRYsVcNlduLD5dlcVi4BelYmuJUiGSQax8ab
-	 7Dtl/yaI6q88PvTWplJ/2mSYWnKaXteq2u7rQoNtjvpyiDEtG82XJydarfSDO8pDWo
-	 2LEXrsbt8+vDneHN7cwcALnh+A0rQK8j/rEhQWxT51IHlxG4R/erUQJQ4+uo1U04YV
-	 E50lU4SjQIhBA6PlwsRKx1zQ9p1hd3jrtVVGxZa8HJVxDW/HnM+L9zmX/5q5+9KiqB
-	 I7mc3KzLW5URg==
+	b=pUCLJ+HPjGYGKFD33VQ2LNPYGSalzt9QeY01a9b2UoJYtbwxSPOlDpc8AF0yKg6fq
+	 fLlW5aQ/lWcZsPVt4Uz3Lp3s0g+Yu98sAsj0j0chtqR/1cFZRVDUEv0xkw3njHhRL7
+	 LBdUxkxuMXoYVWG2gv49S4RnUVT9h4tHtU0RzDXwRXCPP0XlTCL2/AYMrWWxVzBRgx
+	 hA3zn6NDarD2yiE17d90L18RzLFvzfHB+K3CpUCHZxh5Lvi2g/vMprigy5iMnUfWMW
+	 vad2awEDGWvJcgjLm/v32+593iduqsoLcYm9wYUIT6Mo3+ykNwcjNH2nsD5c6p81hB
+	 FfwYU5PuXF4XQ==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 2ABC06008C
-	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 22:25:44 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id 3166C6008D
+	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 22:25:45 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
-Subject: [PATCH net 01/10] netfilter: conntrack: prevent helper extension relocation
-Date: Mon, 30 Nov 2026 22:25:30 +0100
-Message-ID: <20261130212539.992130-2-pablo@netfilter.org>
+Subject: [PATCH net 02/10] netfilter: xt_IDLETIMER: restrict to init_net
+Date: Mon, 30 Nov 2026 22:25:31 +0100
+Message-ID: <20261130212539.992130-3-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130212539.992130-1-pablo@netfilter.org>
 References: <20261130212539.992130-1-pablo@netfilter.org>
@@ -65,104 +65,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jaeyeong Lee <iostreampy@proton.me>
+From: Zhiling Zou <zhilinz@nebusec.ai>
 
-nf_ct_ext_add() may relocate an unconfirmed conntrack's extension blob
-when the current allocation is too small. struct nf_conn_help embeds the
-hlist head for the master's expectations. The first expectation's
-lnode.pprev therefore points into that extension blob.
+IDLETIMER keeps its timer registry, reference counts, and sysfs files in
+module-global state, while Xtables invokes checkentry and destroy for
+rules in individual network namespaces. A matching label from another
+namespace can therefore reuse and control an existing timer.
 
-An nftables CT expectation object can link an expectation before a later
-NAT expression adds extensions to the same unconfirmed conntrack. If an
-addition relocates the blob, the copied hlist head still points to the
-expectation, but the expectation's pprev continues to point into the
-freed old blob. Removing the expectation later executes hlist_del_rcu()
-and writes through this stale pointer.
+The sysfs interface is global and cannot represent per-namespace labels
+with the current target design. Reject IDLETIMER rules outside init_net
+so that global state stays in the namespace it was built for.
 
-Reserve enough storage for every extension whenever the helper extension
-is added. Account for the alignment padding that may be required between
-extensions so the reservation is independent of their addition order.
-No expectation can be linked before its master has a helper extension,
-so subsequent additions fit in the existing allocation and cannot
-invalidate expectation list pointers. Conntracks without helpers are
-unaffected.
-
-Fixes: 857b46027d6f ("netfilter: nft_ct: add ct expectations support")
+Fixes: 0902b469bd25 ("netfilter: xtables: idletimer target implementation")
 Cc: stable@vger.kernel.org
-Signed-off-by: Jaeyeong Lee <iostreampy@proton.me>
+Reported-by: Vega <vega@nebusec.ai>
+Signed-off-by: Zhiling Zou <zhilinz@nebusec.ai>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/netfilter/nf_conntrack_extend.c | 31 +++++++++++++++++++----------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ net/netfilter/xt_IDLETIMER.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/net/netfilter/nf_conntrack_extend.c b/net/netfilter/nf_conntrack_extend.c
-index 0da105e1ded9..e5e04e0ec40a 100644
---- a/net/netfilter/nf_conntrack_extend.c
-+++ b/net/netfilter/nf_conntrack_extend.c
-@@ -54,35 +54,38 @@ static const u8 nf_ct_ext_type_len[NF_CT_EXT_NUM] = {
- #endif
- };
+diff --git a/net/netfilter/xt_IDLETIMER.c b/net/netfilter/xt_IDLETIMER.c
+index 71b78b5da698..2449c091cdf6 100644
+--- a/net/netfilter/xt_IDLETIMER.c
++++ b/net/netfilter/xt_IDLETIMER.c
+@@ -28,6 +28,7 @@
+ #include <linux/kobject.h>
+ #include <linux/workqueue.h>
+ #include <linux/sysfs.h>
++#include <net/net_namespace.h>
  
-+#define NF_CT_EXT_TYPE_SIZE(type) \
-+	ALIGN(sizeof(type), __alignof__(struct nf_ct_ext))
+ struct idletimer_tg {
+ 	struct list_head entry;
+@@ -308,6 +309,9 @@ static int idletimer_tg_checkentry(const struct xt_tgchk_param *par)
+ 	struct idletimer_tg_info *info = par->targinfo;
+ 	int ret;
+ 
++	if (!net_eq(par->net, &init_net))
++		return -EOPNOTSUPP;
 +
- static __always_inline unsigned int total_extension_size(void)
- {
- 	/* remember to add new extensions below */
- 	BUILD_BUG_ON(NF_CT_EXT_NUM > 10);
+ 	ret = idletimer_tg_helper(info);
+ 	if(ret < 0)
+ 		return -EINVAL;
+@@ -341,6 +345,9 @@ static int idletimer_tg_checkentry_v1(const struct xt_tgchk_param *par)
+ 	struct idletimer_tg_info_v1 *info = par->targinfo;
+ 	int ret;
  
- 	return sizeof(struct nf_ct_ext) +
--	       sizeof(struct nf_conn_help)
-+	       NF_CT_EXT_TYPE_SIZE(struct nf_conn_help)
- #if IS_ENABLED(CONFIG_NF_NAT)
--		+ sizeof(struct nf_conn_nat)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_nat)
- #endif
--		+ sizeof(struct nf_conn_seqadj)
--		+ sizeof(struct nf_conn_acct)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_seqadj)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_acct)
- #ifdef CONFIG_NF_CONNTRACK_EVENTS
--		+ sizeof(struct nf_conntrack_ecache)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conntrack_ecache)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_TIMESTAMP
--		+ sizeof(struct nf_conn_tstamp)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_tstamp)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_TIMEOUT
--		+ sizeof(struct nf_conn_timeout)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_timeout)
- #endif
- #ifdef CONFIG_NF_CONNTRACK_LABELS
--		+ sizeof(struct nf_conn_labels)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_labels)
- #endif
- #if IS_ENABLED(CONFIG_NETFILTER_SYNPROXY)
--		+ sizeof(struct nf_conn_synproxy)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_synproxy)
- #endif
- #if IS_ENABLED(CONFIG_NET_ACT_CT)
--		+ sizeof(struct nf_conn_act_ct_ext)
-+		+ NF_CT_EXT_TYPE_SIZE(struct nf_conn_act_ct_ext)
- #endif
- 	;
- }
-@@ -112,6 +115,14 @@ void *nf_ct_ext_add(struct nf_conn *ct, enum nf_ct_ext_id id, gfp_t gfp)
- 	newlen = newoff + nf_ct_ext_type_len[id];
- 
- 	alloc = max(newlen, NF_CT_EXT_PREALLOC);
-+	/*
-+	 * nf_conn_help contains the expectation list head.  Once an
-+	 * expectation is linked, its lnode.pprev points into this allocation,
-+	 * so later extension additions must not be allowed to relocate it.
-+	 */
-+	if (id == NF_CT_EXT_HELPER)
-+		alloc = max(alloc, total_extension_size());
++	if (!net_eq(par->net, &init_net))
++		return -EOPNOTSUPP;
 +
- 	new = krealloc(ct->ext, alloc, gfp);
- 	if (!new)
- 		return NULL;
+ 	if (info->send_nl_msg)
+ 		return -EOPNOTSUPP;
+ 
 -- 
 2.47.3
 
