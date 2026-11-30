@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075514;
-	b=Je1cYwK9c0dzkyYYSWJwFPGBM7RM0O8Ix/PFDvHgk9TttOE0TijEy6TXwOXDw/OWipyD
-	 RqKENoNAjzLI8QDlZx3DCiq9IrqKuYlmhSMx8Gvd+wwOE7W9ohqmUFXFFu3SlJFIIY1vf
-	 fnqsthb2XOgsmnvYjfXwmYsNKjpMzcORIYfWORCZcj7eO+chkL/3Am5Wfh1TQF8vZI+GN
-	 9+I/mynijDk9/6Ik1NiD+aYjGJeNQFVshBRAjo9Djpf3A1zSmwnKS0F3k+N+FuRrA8IqA
-	 ES6obEW93wXb2TP6Bx50wHz8fYp1FSzjbSjy2eNGJpfSeal9rhpK/FtfUoDMbNLyC0Q==
+	t=1796075516;
+	b=Uma3xAwqzxsPNB9mvfVxyWblfLGSr3E6w1+UWQObgbhkgoMJk7lWfm2hQ+fBhv1tcbqg
+	 Be5fEw+aWh8FerFc28hKf3X5dL+05gyI/gPy3hL75ZTb9OkBRTDHN4Sw0vyu1Q01+Kboe
+	 rL4Ecz4iZ1ioyUpv1iiL5jGr7Ji305+fDkHfYyWdPYbUJT0zRMkrLPo6Id76US4BWi1Yf
+	 BeLuf59jnCqSuR/m+v0LLJUB08RqGUHmSiJOhXkcFXnMZhRNEkLVQApjPo1JsPISESMtq
+	 sxVZV9rqPE7gqFlR5o24RaYKhN6y5eSiDGxchzL3XujSHt8eAdX8DUkIaCx/0qZTMdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075514;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075516;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=xZ3eqTZp6NQwb56oG2R4X/2aLhW4tkf227FdSJvTBLY=;
-	b=ug8/oMRf4g8X5fdB3RH89FiMr/lUuws9isJaJ5DnLWgmGKEBsjQjY/xJjUX7HgLFSDGe
-	 Eytf+iNIX75MyU6fRZdkea2htZ0GdzFkK0CiUttbOT4h1XCVwKcey6Hl9oa+n+di/HN8t
-	 Hslg9hHqUtqERC9AFSHz7IYpSA32VlfFlT859OLbNWlcmsnvlC/xpl4/A20AlN6WX+qyU
-	 it6AzutPzMXyKsWNnFw2XzeDx9a7M2OHdKFB1F7goq+lMRuWQUGNYubRB0C025h6UEpY0
-	 MuIO8UA+kdIwO8Vdp2zIaaemVWWuKOc9Rk9b5aU3l5DEsVqHVZJqwPgfPAeFA/oLDag==
+	bh=S7xkWiqqFqg9jXR+/p6MoARXsQBC0WdioQvUUUYQego=;
+	b=Rx2XHdzW0bem2T4/fM9p4j92eEXCCkAO1ZoHl9rWTtApjCH1v/oAj7kWPzFroShoJ7ny
+	 1hHsPXfV/j3kG6LVKLmx9cCJZ70qVBVEUURmO//9nu5h+I76kD12VkuGicHufNm/GnEGb
+	 oQbeHemgqoTDsLBYV7qhGI9C4OwPqzgWywFvL29DLBNRLfSmUuAqgT/rgC+IGJHuHYXYF
+	 0vKmi9JyFO3pBaJrBnJnkkbjhQnxxqdr+JoseF2gTWh/NBB52qu/OQjpn6AmbJpI00FY3
+	 dgOLuPE/HzmPyZhoweNqLl+zA3UWNzbrOkfiVgbLlAEm5JsxPIDgO/23EgI0BaiulGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=lvJ3QXFB;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=OdzVbyDh;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23DB606A680;
-	Mon, 30 Nov 2026 21:51:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C23DB606A680
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F11606A681;
+	Mon, 30 Nov 2026 21:51:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83F11606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=lvJ3QXFB
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=OdzVbyDh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796075512;
-	bh=xZ3eqTZp6NQwb56oG2R4X/2aLhW4tkf227FdSJvTBLY=;
+	s=2025; t=1796075513;
+	bh=S7xkWiqqFqg9jXR+/p6MoARXsQBC0WdioQvUUUYQego=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=lvJ3QXFBuZvwKup0k8Bh4LZvXP5bgSmeCJcwzRlHUohhxN8DJvxzT6+F+ZGkgyxN8
-	 TrtIbHNEmwSIZINV3cRtymhomP0gPjO3lKSF6E4aTveRw0sMf7Fd+zXsKCVvRO74x3
-	 rkxQwtkYwRuPkj7hFy10l1HgNaWAYGIlFnA3YvXQ5oTekzrNHwO/tm0voFAUYLOcti
-	 /cuU3CqMlmfLvRHr1K1FFE8bcbWTqTSC8cUGYaNTuZVcunqaxf+D5Ey2MwNGwGX583
-	 tGADficH1JGJPlMmI5DisMCDL22PbUSPU6Kc1u5D/dHxn3sB6PKg5/6GaT23vWHO2d
-	 mvTYTdpRLur9w==
+	b=OdzVbyDhDpKsB15g5KonE5NQbeB+eRyyyS8MfYFI0vyQnXkUTSC/je5fw/RXGC4Of
+	 E3asTDI5EgzrsGd1bEqrvjsytRmEsHvktFvkwiijk+ynNrYghwC5uCxwfnmd4uFg0y
+	 T15FOfKvpmil6YI9WKVd49mCAPm0Uz01G6CIRUY5oIuEq/Lz+zBU2pa0V2LKrRBSxs
+	 FSk+/dgXrOUb4cdbTf2xZ+NzF6SJ5+UFez+S2y/WBwkYvmzISSxT9T5iJ4Gl8V264Q
+	 VEQ82PuwcCnmSElTS5VrVMAmi8ZVeuqCV0y4WSbJ/9c8/rIQDmfPSPc10p+LyM57uy
+	 V+xsHa4NiNgUg==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 77FFA6007D;
-	Mon, 30 Nov 2026 22:51:51 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id E0EE560081;
+	Mon, 30 Nov 2026 22:51:52 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net 04/10] netfilter: conntrack: wait for RCU readers before freeing the hash
-Date: Mon, 30 Nov 2026 22:51:35 +0100
-Message-ID: <20261130215141.1009148-5-pablo@netfilter.org>
+Subject: [PATCH net 05/10] netfilter: nft_synproxy: only handle pure SYN and ACK packets
+Date: Mon, 30 Nov 2026 22:51:36 +0100
+Message-ID: <20261130215141.1009148-6-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130215141.1009148-1-pablo@netfilter.org>
 References: <20261130215141.1009148-1-pablo@netfilter.org>
@@ -73,65 +73,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Chengfeng Ye <nicoyip.dev@gmail.com>
+From: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-nf_ct_get_tuple_skb() calls into conntrack under rcu_read_lock() without
-holding a module reference. CAKE can use this hook to look up a packet
-without an attached conntrack, even during nf_conntrack module teardown.
+nft_synproxy treats any segment with SYN set as a client's initial SYN
+and any segment with ACK set as the client's final ACK. A SYN-ACK thus
+gets answered with a fresh SYN-ACK cookie.
 
-nf_conntrack_cleanup_end() clears nf_ct_hook but frees nf_conntrack_hash
-without waiting for existing readers. The grace period in per-net cleanup
-runs while the hook is still published, so a later reader can race as
-follows:
+If that reply is routed back to the same host, e.g. to a peer address
+covered by an address on lo, it re-enters the input hook, is answered
+again, and never stops. Every such SYN starts its own endless loop over
+the loopback backlog, so NET_RX softirq keeps the CPU busy and memory
+fills with skbs and rtable entries until workqueues stall and the
+machine OOMs.
 
-  CPU 0 (packet path)                 CPU 1 (module teardown)
-  rcu_read_lock()
-  ct_hook = rcu_dereference(nf_ct_hook)
-                                     RCU_INIT_POINTER(nf_ct_hook, NULL)
-                                     kvfree(nf_conntrack_hash)
-  ct_hook->get_tuple_skb()
-    nf_conntrack_find_get()
-      access freed hash bucket
-  rcu_read_unlock()
+Use the same flag checks as ip(6)t_SYNPROXY: SYN without ACK, FIN or
+RST is an initial SYN; ACK without SYN, FIN or RST is the client ACK.
+Anything else falls through to the next expression.
 
-The same missing grace period affects initialization failure after
-nf_conntrack_init_end() publishes the hook. During module teardown,
-KASAN reported:
-
-  BUG: KASAN: vmalloc-out-of-bounds in __nf_conntrack_find_get.isra.0
-  Read of size 8 at addr ffffc900012e2ae0 by task poc/90
-  Call Trace:
-   __nf_conntrack_find_get.isra.0+0xf87/0x10c0 [nf_conntrack]
-   nf_conntrack_get_tuple_skb+0x255/0x400 [nf_conntrack]
-   nf_ct_get_tuple_skb+0x75/0xb0
-   cake_hash+0xfdb/0x1e10
-   cake_enqueue+0x5cd/0x36e0
-   dev_qdisc_enqueue+0x40/0x170
-   __dev_queue_xmit+0x1e90/0x3110
-
-Wait for an RCU grace period after clearing nf_ct_hook, before releasing
-the hash table and the remaining conntrack resources.
-
-Fixes: b60a60405fb9 ("netfilter: Add nf_ct_get_tuple_skb global lookup function")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chengfeng Ye <nicoyip.dev@gmail.com>
+Fixes: ad49d86e07a4 ("netfilter: nf_tables: Add synproxy support")
+Reported-by: syzbot+d7795c8487ca4e20ed88@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d7795c8487ca4e20ed88
+Reported-by: syzbot+d0d2f1a65f45b319d25d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d0d2f1a65f45b319d25d
+Signed-off-by: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+Reviewed-by: Fernando Fernandez Mancera <fmancera@suse.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/netfilter/nf_conntrack_core.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/netfilter/nft_synproxy.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
-index 931b76aacd93..0cb5320883bd 100644
---- a/net/netfilter/nf_conntrack_core.c
-+++ b/net/netfilter/nf_conntrack_core.c
-@@ -2454,6 +2454,7 @@ void nf_conntrack_cleanup_start(void)
- void nf_conntrack_cleanup_end(void)
- {
- 	RCU_INIT_POINTER(nf_ct_hook, NULL);
-+	synchronize_rcu();
- 	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
- 	kvfree(nf_conntrack_hash);
+diff --git a/net/netfilter/nft_synproxy.c b/net/netfilter/nft_synproxy.c
+index 554a96a000f4..ad43faf1dd1b 100644
+--- a/net/netfilter/nft_synproxy.c
++++ b/net/netfilter/nft_synproxy.c
+@@ -53,13 +53,13 @@ static void nft_synproxy_eval_v4(const struct nft_synproxy *priv,
+ 	struct synproxy_net *snet = synproxy_pernet(net);
+ 	struct sk_buff *skb = pkt->skb;
  
+-	if (tcp->syn) {
++	if (tcp->syn && !(tcp->ack || tcp->fin || tcp->rst)) {
+ 		/* Initial SYN from client */
+ 		nft_synproxy_tcp_options(opts, tcp, snet, &info);
+ 		synproxy_send_client_synack(net, skb, tcp, opts);
+ 		consume_skb(skb);
+ 		regs->verdict.code = NF_STOLEN;
+-	} else if (tcp->ack) {
++	} else if (tcp->ack && !(tcp->fin || tcp->rst || tcp->syn)) {
+ 		/* ACK from client */
+ 		if (synproxy_recv_client_ack(net, skb, tcp, opts,
+ 					     ntohl(tcp->seq))) {
+@@ -84,13 +84,13 @@ static void nft_synproxy_eval_v6(const struct nft_synproxy *priv,
+ 	struct synproxy_net *snet = synproxy_pernet(net);
+ 	struct sk_buff *skb = pkt->skb;
+ 
+-	if (tcp->syn) {
++	if (tcp->syn && !(tcp->ack || tcp->fin || tcp->rst)) {
+ 		/* Initial SYN from client */
+ 		nft_synproxy_tcp_options(opts, tcp, snet, &info);
+ 		synproxy_send_client_synack_ipv6(net, skb, tcp, opts);
+ 		consume_skb(skb);
+ 		regs->verdict.code = NF_STOLEN;
+-	} else if (tcp->ack) {
++	} else if (tcp->ack && !(tcp->fin || tcp->rst || tcp->syn)) {
+ 		/* ACK from client */
+ 		if (synproxy_recv_client_ack_ipv6(net, skb, tcp, opts,
+ 						  ntohl(tcp->seq))) {
 -- 
 2.47.3
 
