@@ -1,45 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796058217;
-	b=FZWcWawmvxPa1ivQ0roErgWXOyRejXd3gPqwH4ilwuAPsLvcDeKIvBstuJ9VWh3AqpsQ
-	 7geIbKbvYneu0rZ15P89lvEbKFz7TvMK6jXbklYWmvlrX5fShIWeFDJNmaSK7CQgMH/CN
-	 hIPMOiYJLJfF94nQMLfGYLBoA1ZGsoC5j8Kj9xoXh/ndwC4H1KgE2I6QEMQ/4ARm2ON9U
-	 ctIyNuZlaJOJqAgwBbBd8+n88eZPv7xKBFcpONL/vgAYvNs1WD0U07Cka4ZUrbS7R6VTV
-	 Kpfj4fvpXecrcrNft648QPRn8AzaZa+CtXzMJ2YEU0Fcbo54j2+hPYv4DngBI+nlRmw==
+	t=1796069868;
+	b=yMBaizKg4zlZqerpwZxcX3KouklLUBpSR4fiKoQZTQobXMBEYeEGESQpYwS9OzxKv8q1
+	 RaZHPXaGkpIFSmDTMv4SPZWHTU4ofWDyq6AbgCp91aWMcZcJrlqvg67cL9kqhJI4I5cvw
+	 QHn4P2ylQyq5daw+IJLU4+mYIFOy4dn4N+IFvYuHDYCAKJrWR2D6zPmg0wWKLqyLPOfUt
+	 A6RnZKABfL+YJqL8wsZgsET7aABUqa7hkUA41h+xpmmm/1OS+mKXE/E9s4NcQTq/vDLng
+	 Svfr4lcd0YKSs6Ja12K9XwX45mL46b9uWL/2B/XKNL58JBBisbMwLcRDgEWIASf9tyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796058217;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=22g6zOmIs3NXGz0GU5ul9eWYk5cAIpRHxewePb2wcg0=;
-	b=qnZ9JECBRqCdI7kr26QdIN4H+gO48wOkI09hWLrVIAIgcsqfz0BfC+SLMaN2ZENlN7kl
-	 gOl0pEqmedM5ld8WJnUWaldceuWiyu2vz9yv7Uslp+ucKOCqBXXwI5GVmQ4UB9isEvPGI
-	 DEAHvHyOFfG4SjEtsBdroOdq1jqqtk5+qmzdhdId1uYsSUqc7O8Y+yT5XDNyHwMXvPYaC
-	 ogQi0v4YlBUuW0fb+9Y0MFx888mfmV87bWq8SsVGnkVAFt/zTNJ6pWAp7D5iNpcrS7i8f
-	 EzCkUGXyqJuBqMWNUHL26LjR4ZUMkSl49G0Z2CQIZ02IL/aDM+o/e4qUYbap+NYXF/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069868;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:Content-Language:To:
+	 Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=oYIzlhbKG1vDNnVnObVA8NNvgz/s38KqJ+tsMtXJPWI=;
+	b=1jgC0nVxpN5t3qCkNiUEHxVf/q/YS3n1eW2h9xmv0XKHdYUDeWHVavW1aeDPVwV0M+f9
+	 ArhRCi5Kg1ryUstQeqQY2q1FDo00TLj/XS3nhXHqw2RtFNW/pECswXhOs7gkg9L4AECr8
+	 FSrtoFT76ZmGomqkuqpe8xs/o1Egpi4aHVWPVLTCMyn2jbtAtmUPP0xj/uDX2SgIn4QMJ
+	 LhyVhN5phz0vrtYFF+Pzmu6a6q1eqMk7LmRB6KU633ZM8l6JA7sE8jROIk1fg2TyJJHHu
+	 lYU8sd7KRcjeJlWsttKebCCNq4Qonj+9DuBvCJpTcR49zIfSUpCNta5yT/JKnI+bbDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=strlen.de;
-	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
-	arc=none smtp.remote-ip=91.216.245.30
-Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=blackwall.org;
+	spf=none smtp.mailfrom=blackwall.org;
+	dkim=pass header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=WAaWkurN;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FFA606A31C
-	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 17:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7FFA606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
-Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 5A4D36045B; Mon, 30 Nov 2026 18:03:35 +0100 (CET)
-From: Florian Westphal <fw@strlen.de>
-To: <netfilter-devel@vger.kernel.org>
-Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next v12 5/5] netfilter: ipset: re-add forceadd support
-Date: Mon, 30 Nov 2026 18:00:17 +0100
-Message-ID: <20261130170017.28897-6-fw@strlen.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261130170017.28897-1-fw@strlen.de>
-References: <20261130170017.28897-1-fw@strlen.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C30606A32C
+	for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 20:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85C30606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=blackwall.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=blackwall.org header.i=@blackwall.org header.a=rsa-sha256 header.s=google header.b=WAaWkurN
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a32576da88so6382802f8f.3
+        for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 12:17:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blackwall.org; s=google; t=1796069867; x=1796674667; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oYIzlhbKG1vDNnVnObVA8NNvgz/s38KqJ+tsMtXJPWI=;
+        b=WAaWkurNiIF7Wkkb0Nx+gnnoxIPCtsolIoYryIEOyoFXsEoWGj+j57Ly1HIwmeMKLg
+         ZkmrT53VuVTfTud8ol7xM648Y6wBYhAxsB8G6gpIlijvx4TquxGEGgmzRyBR4ABomwKf
+         XMkDX0leZMhgE/hc2s7gY6CI/2DDKA1YNIZzaZwpoz9WSgBp/Plwmwd7duLGZha6o5h5
+         ejg03mAJ/iVQ1LTnoCLzqqXF5r+52C/FOolafoezKTsD10C3VN/4uiBUha+HZ9kIXEYE
+         PL02/Wmjlmgomcpdh80YAs/e+1NE6wsm9NhP+pZEh8DPLF/bJqJ28S0ZPmet2USBZELB
+         5U9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796069867; x=1796674667;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oYIzlhbKG1vDNnVnObVA8NNvgz/s38KqJ+tsMtXJPWI=;
+        b=C+fnLKjF+fisnA0GDRv4Y7tAjqMt55ciByBR6KMoUM42I9NrXO3+86uXe/S1U4M8Ye
+         Eay+ewOLMdNMIOmPD92b7iDSA4WD/l8ieA42GcTV5BSGQheWrQVKf9oT2zaM8gbKArow
+         pfgFA22TSOmuAiCRttDtvNmOn81KQ0wRi1c3/5Rxge4T/VJAl6p6u3prlAOfHcE4yxpY
+         lW0a84fDsuJ628g5zsYVhAVEwgei3KLBHgc8hCgl4/933bCCdQ8KumCNcHIuCDI7JewF
+         RNFXV7NyH1+E1rKLnU16KOSETxXceYzqvM4u8G4dAy5DWEejpLWEelXyCR4FdxrKb+rV
+         hkfg==
+X-Forwarded-Encrypted: i=1; AL+hErEOBQpgP+YKBqElRfREEmEa/DfmestaTwBBp4gYhjVTEVyPk54DCXEIf1rTpgVrEhCxqe1TY4Pek5yYwRUJwQQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+hX4EFIM1oBq63E5NWoZrcbLfqi1PdqLi6akqJOIE8fzAxB4gf
+	HQ5+tPH9o12ceRKC/sammLAgjXGP/akuteMvYv48jCBZ9DoQeynnhDBCNDOJewVGG/8=
+X-Gm-Gg: AZFdTZez34tnbX5Z8dg/nv78Zp8Loc/1Qw+Ga+V/SkPKMBpxqOjyymZOBtjh3+fFIB9
+	3jD8M2sel5JysASI1Eah4UjN5T2QZN6Jw3ezXnTIemnJRCS1YcOPNbyn6SXDF/R8tBFw77M1SYC
+	TxFhndJXrSSgp2NuODcXe92yoHQ4CeTKagdI9ThFSvulhMY9jrDKfZ4v5Ki/c559oRB/Ap/Vp9+
+	oTE5uBn7rjexyFqssufwJe0nGxNIvLthQxYxrP3n/Wga3X2GCJ8Ur7GDx2p0vvcWDMVPR+VBVEP
+	o76qUjn2p2MO4dTBkqbJHQK5xI1dNZ7u0zonhkW7oTByLSON86Dv7KFJZ7wp7GiEhrjgyOY1t+K
+	1vzQVFapIDYAmuuQxImIzYuHDmiYRaeuoxpcOjNqBxWrkTTbv905v68K51oc5Kx+y5zpOkxNTsG
+	NfRKOsdsUJuq8uYjzKG1x2un06OlBt0ZsB37hekazYH+EQdvrA0lhnDz5bv1R2dEQolIuQueXdB
+	Pqt7aoIhxFB0WEu6eCH1F+C6M7/F3SqZbeZ2ipL11U8nhf1TLzshIDzhMPxtWw748tf5CVh6gpD
+	2Qj8RWhBeR8NKTYN5ay9YlwujcOeBkRZlOjm354XWmCjb3Fo6+x1ANkejo0=
+X-Received: by 2002:a05:6000:2b94:b0:4a8:714:7ad4 with SMTP id ffacd0b85a97d-4abb59e28a5mr42889009f8f.32.1796069866325;
+        Mon, 30 Nov 2026 12:17:46 -0800 (PST)
+Received: from [192.168.0.161] (78-154-14-127.ip.btc-net.bg. [78.154.14.127])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a68048esm69872817f8f.29.2026.11.30.12.17.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 12:17:45 -0800 (PST)
+Message-ID: <b6a545aa-0327-459b-9400-1d6fae012ff1@blackwall.org>
+Date: Mon, 30 Nov 2026 22:17:44 +0200
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -49,191 +91,83 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] netfilter: nf_queue: do not queue BPF syncookie
+ request sockets
+Content-Language: en-US, bg
+To: Pablo Neira Ayuso <pablo@netfilter.org>, Weiming Shi <bestswngs@gmail.com>
+Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Xiang Mei <xmei5@asu.edu>, co+685321905e91e206@bugs.sh
+References: <20261129161228.4185092-2-bestswngs@gmail.com>
+ <aw1ieNBG88kMLaob@chamomile>
+From: Nikolay Aleksandrov <razor@blackwall.org>
+In-Reply-To: <aw1ieNBG88kMLaob@chamomile>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The rhashtable conversion removed the SET_WITH_FORCEADD eviction logic.
+On 30/11/2026 13:48, Pablo Neira Ayuso wrote:
+> On Sun, Nov 29, 2026 at 08:12:29AM -0800, Weiming Shi wrote:
+>> bpf_sk_assign_tcp_reqsk() allocates a request socket with
+>> inet_reqsk_alloc(ops, sk, false), stores the listener in
+>> req->rsk_listener without taking a reference, and attaches it to the
+>> skb with skb->destructor = sock_pfree.  Because neither the request
+>> socket (rsk_refcnt == 0) nor req->rsk_listener is refcounted, the
+>> listener pointer is only valid within the ingress RCU read-side
+>> critical section.
+>>
+>> __nf_queue() lets the skb outlive that critical section while waiting
+>> for a userspace verdict.  Its prefetched-socket check only handles
+>> !sk_is_refcounted(sk), which is false for TCP_NEW_SYN_RECV because
+>> sk_fullsock() is false for request sockets, and
+>> nf_queue_entry_get_refs() only pins state->sk (NULL at prerouting).
+>> If the listener is closed and its RCU grace period elapses while the
+>> packet is queued, reinjection returns the freed req->rsk_listener from
+>> skb_steal_sock() into inet_steal_sock() and tcp_v[46]_rcv():
+>>
+>>    BUG: KASAN: slab-use-after-free in tcp_v4_rcv (include/net/sock.h:2295
+>>     include/net/inet_hashtables.h:458 include/net/inet_hashtables.h:496
+>>     net/ipv4/tcp_ipv4.c:2121)
+>>    Read of size 1 at addr ffff888025542812 by task exploit/194
+>>    Call Trace:
+>>     tcp_v4_rcv (net/ipv4/tcp_ipv4.c:2121)
+>>     ip_protocol_deliver_rcu (net/ipv4/ip_input.c:207)
+>>     ip_local_deliver_finish (net/ipv4/ip_input.c:241)
+>>     ip_local_deliver (net/ipv4/ip_input.c:262)
+>>     ip_rcv_finish (net/ipv4/ip_input.c:492)
+>>     nfqnl_reinject (net/netfilter/nfnetlink_queue.c:544)
+>>     nfqnl_recv_verdict (net/netfilter/nfnetlink_queue.c:1905)
+>>     ...
+>>     __x64_sys_sendto (net/socket.c:2286)
+>>
+>> Reject prefetched unrefcounted TCP_NEW_SYN_RECV request sockets in
+>> __nf_queue() with -ENOTCONN before the !sk_is_refcounted() check so
+>> nf_queue() drops the skb.  Calling skb_orphan() instead would discard
+>> the validated request socket and cause tcp_v[46]_rcv() to fail
+>> cookie_tcp_check() and send a spurious RST on reinjection.  Matching
+>> on !refcount_read(&sk->sk_refcnt) instead of inet_reqsk(sk)->syncookie
+>> also avoids a data race against reqsk_timer_handler() updating
+>> num_timeout in the same bitfield byte on hashed request sockets.
+> 
+> Cc: Nikolay.
+> 
+> I have seen working on this. I am not sure if this will require more
+> checks in more spots (and more follow up incremental patches), which
+> would be better to avoid.
+> 
 
-Add mtype_remove_random() helper to look up a random key slot: a group
-for IP_SET_HASH_WITH_MULTI sets, or a plain element otherwise. If there
-is one, try to evict it and allow add of the new element just like
-before the rhashtable conversion.
+Indeed, this has been a part of larger set of fixes that were deferred
+recently since a different proposal has been discussed in the past[2]:
+https://lore.kernel.org/bpf/20261123084138.723275-1-razor@blackwall.org/
+https://lore.kernel.org/bpf/3c96d878-0326-43c2-9869-e941cae675f4@linux.dev/
 
-ipset "forceadd" documentation says:
-"When sets created with this option become full the next addition to the
- set may succeed and evict a random  entry  from  the set."
+[2] and before that has been discussed:
+https://lore.kernel.org/netdev/20260403015851.148209-1-jiayuan.chen@linux.dev/
+https://lore.kernel.org/netdev/20260608125846.157004-1-jiayuan.chen@linux.dev/
 
-IOW, there is no guarantee of sucessful eviction or probability.
-Arguments could be made both for higher or lower eviction probability.
-Due to lack of specification simple one-shot-random-draw is used.
-
-Signed-off-by: Florian Westphal <fw@strlen.de>
----
- No changes.
-
- net/netfilter/ipset/ip_set_hash_gen.h | 101 +++++++++++++++++++++++++-
- 1 file changed, 97 insertions(+), 4 deletions(-)
-
-diff --git a/net/netfilter/ipset/ip_set_hash_gen.h b/net/netfilter/ipset/ip_set_hash_gen.h
-index f362ccbafd76..193a5e87989f 100644
---- a/net/netfilter/ipset/ip_set_hash_gen.h
-+++ b/net/netfilter/ipset/ip_set_hash_gen.h
-@@ -165,6 +165,8 @@ static const union nf_inet_addr zeromask = {};
- #undef mtype_kadt
- #undef mtype_uadt
- 
-+#undef mtype_remove_random
-+#undef mtype_remove_cmpfn
- #undef mtype_warn_full
- #undef mtype_new_elem
- #undef mtype_add_replace_old
-@@ -235,6 +237,8 @@ static const union nf_inet_addr zeromask = {};
- #define mtype_kadt		IPSET_TOKEN(MTYPE, _kadt)
- #define mtype_uadt		IPSET_TOKEN(MTYPE, _uadt)
- 
-+#define mtype_remove_random	IPSET_TOKEN(MTYPE, _remove_random)
-+#define mtype_remove_cmpfn	IPSET_TOKEN(MTYPE, _remove_cmpfn)
- #define mtype_warn_full		IPSET_TOKEN(MTYPE, _warn_full)
- #define mtype_new_elem		IPSET_TOKEN(MTYPE, _new_elem)
- #define mtype_add_replace_old	IPSET_TOKEN(MTYPE, _add_replace_old)
-@@ -994,6 +998,93 @@ mtype_rht_size(struct ip_set *set, u32 *elements, size_t *ext_size)
- #endif
- }
- 
-+static int mtype_remove_cmpfn(struct rhashtable_compare_arg *arg, const void *obj)
-+{
-+	return 0; /* always match */
-+}
-+
-+/**
-+ * mtype_remove_random() - Remove a random element from the set (forceadd)
-+ * @set: Pointer to the ip_set
-+ * @locked: Group whose lock the caller holds, or NULL.
-+ *
-+ * When sets created with forceadd option become full the next addition
-+ * to the set may succeed and evict a random entry from the set.
-+ * Best-effort: no linear scan; 'return false' is fine.
-+ *
-+ * Return: true if an element was evicted, false otherwise.
-+ */
-+static bool
-+mtype_remove_random(struct ip_set *set, const void *locked)
-+{
-+	u32 k[HKEY_DATALEN / sizeof(u32)];
-+	struct htype *h = set->data;
-+
-+	/* make sure k[] doesn't eat too much stack space */
-+	BUILD_BUG_ON(sizeof(k) > 64);
-+
-+	/* The real hashfn is needed instead of a "get_random_u32" stub,
-+	 * because rhashtable_lookup() might fail to constant-fold the
-+	 * params below, in which case it would fall back to h->params
-+	 * hashfn.
-+	 */
-+	get_random_bytes(k, sizeof(k));
-+
-+#ifdef IP_SET_HASH_WITH_MULTI
-+	{
-+		static const struct rhashtable_params ip_set_hash_grp_rnd_params = {
-+			.head_offset	= offsetof(struct mtype_group, node),
-+			.key_offset	= offsetof(struct mtype_group, key),
-+			.hashfn		= mtype_rht_hashfn,
-+			.obj_hashfn	= mtype_group_obj_hashfn,
-+			.obj_cmpfn	= mtype_remove_cmpfn,
-+			.key_len	= HKEY_DATALEN,
-+		};
-+		struct mtype_group *grp;
-+		struct mtype_rht_elem *e;
-+
-+		grp = rhashtable_lookup(&h->ht, k, ip_set_hash_grp_rnd_params);
-+		if (!grp || grp == locked)
-+			return false;
-+
-+		/* The group the caller holds is skipped above.  Another
-+		 * group's lock may be held by a concurrent add: don't wait.
-+		 * Best-effort: no linear scan, 'return false' is fine.
-+		 */
-+		if (!spin_trylock_bh(&grp->lock))
-+			return false;
-+		e = hlist_entry_safe(grp->iface_list.first,
-+				     struct mtype_rht_elem, node);
-+		if (!e) {
-+			spin_unlock_bh(&grp->lock);
-+			return false;
-+		}
-+		mtype_group_remove_elem(set, h, grp, e);
-+		mtype_group_unlock(h, grp);
-+		return true;
-+	}
-+#else
-+	{
-+		static const struct rhashtable_params ip_set_hash_rnd_params = {
-+			.head_offset	= offsetof(struct mtype_rht_elem, node),
-+			.key_offset	= offsetof(struct mtype_rht_elem, elem),
-+			.hashfn		= mtype_rht_hashfn,
-+			.obj_hashfn	= mtype_rht_obj_hashfn,
-+			.obj_cmpfn	= mtype_remove_cmpfn,
-+			.key_len	= HKEY_DATALEN,
-+		};
-+		struct mtype_rht_elem *e;
-+
-+		e = rhashtable_lookup(&h->ht, &k, ip_set_hash_rnd_params);
-+		if (!e || rhashtable_remove_fast(&h->ht, &e->node, mtype_rht_params))
-+			return false;
-+
-+		ipset_hash_elem_destroy_free(set, e);
-+		return true;
-+	}
-+#endif
-+}
-+
- /**
-  * mtype_new_elem() - allocate and initialize a replacement/new element
-  * @set: Pointer to the ip_set
-@@ -1003,6 +1094,7 @@ mtype_rht_size(struct ip_set *set, u32 *elements, size_t *ext_size)
-  * @flags: Add flags (IPSET_FLAG_*)
-  * @old: The element we're replacing (can be NULL)
-  * @flag_exist: Whether the request carried IPSET_FLAG_EXIST
-+ * @locked: Group whose lock the caller holds (multi types), or NULL
-  *
-  * Common to both the plain rhashtable and the "multi" group element
-  * insertion paths: validates the maxelem condition, allocates
-@@ -1015,7 +1107,8 @@ mtype_rht_size(struct ip_set *set, u32 *elements, size_t *ext_size)
- static struct mtype_rht_elem *
- mtype_new_elem(struct ip_set *set, struct htype *h, const struct mtype_elem *d,
- 	       const struct ip_set_ext *ext, u32 flags,
--	       const struct mtype_rht_elem *old, bool flag_exist)
-+	       const struct mtype_rht_elem *old, bool flag_exist,
-+	       const void *locked)
- {
- 	bool flag_replace = !!old;
- 	struct mtype_rht_elem *e;
-@@ -1037,7 +1130,7 @@ mtype_new_elem(struct ip_set *set, struct htype *h, const struct mtype_elem *d,
- 		 * its pretty much pointless, userspace can just retry once
- 		 * gc has fired, resp. decrease the gc interval.
- 		 */
--		if (1) {
-+		if (!SET_WITH_FORCEADD(set) || !mtype_remove_random(set, locked)) {
- 			mtype_warn_full(set, h);
- 			return ERR_PTR(-EMFILE);
- 		}
-@@ -1180,7 +1273,7 @@ mtype_add(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 			goto out_rcu_unlock;
- 		}
- 
--		e = mtype_new_elem(set, h, d, ext, flags, old, flag_exist);
-+		e = mtype_new_elem(set, h, d, ext, flags, old, flag_exist, grp);
- 		if (IS_ERR(e)) {
- 			mtype_group_unlock(h, grp);
- 			ret = PTR_ERR(e);
-@@ -1208,7 +1301,7 @@ mtype_add(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 		old = NULL;
- 	}
- 
--	e = mtype_new_elem(set, h, d, ext, flags, old, flag_exist);
-+	e = mtype_new_elem(set, h, d, ext, flags, old, flag_exist, NULL);
- 	if (IS_ERR(e)) {
- 		ret = PTR_ERR(e);
- 		goto out_rcu_unlock;
--- 
-2.56.1
-
+Cheers,
+  Nik
