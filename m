@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796075520;
-	b=KkbFom+3T9fqtkhQCaD/4F6tBU1DWydU+2BqnoG38KkeADNpNxRysuVeP+7pP0ylvyZU
-	 ylVtxw7Pjj+vs05EIcH8ySrMMUhGypxgV+ZCxaeYsURwECkokPKqpwug87KGmWJ1pVWAf
-	 n6C1uCS14hDOpCryhq51Snj7GlFuwkf5kb0XL8s74JrEAPF6SIq9nBtQsvHaheveWIbsK
-	 sI80qZkGLCpXIq1V1smPPfkkQoaR3nGZWRlJgGRfsvRycJmuP0kpFHWHPuLAiSEy+UNhl
-	 d49Mw9v1bJ40tpt6XnzTtPIvE6zVGHTLIlR3u7pXy29tIJ1ZWwy2n56+l0JGqU4u7VA==
+	t=1796075521;
+	b=CeGXJbnnJsYXgmLsT+leO9yaI5FG0GD3oqhgok5ttcR6S+uYBUZhO8be4CBtfRhv6ike
+	 EFZieSPfcxRfuX0IKzFMiIRiyz9cpSN8H2IhVaTEJPFltMMHprrOkIcIxevCtwVKSdvE+
+	 3HibxxtBfCE4NzAsemyhuQAdLzGLiuXN0fYZjHfulDMG60Fzzv0Du/czqAGVHZmgwa6kP
+	 76tStHucwJprBT2toLVpTPIk02FS6+snP9C/j0/lw4UxbWfZv6zuaM+IL81SkznzuEyI9
+	 Amny6hoWDzrkyGBx3Xu7mDpHNF7lmuZ1uqpbXz/twhwjhWgu16iDoJIIPdsXM9XnjmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796075520;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796075521;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=S5pjpKisdcP74r7xiRVTINdDHzvU1QTwgpFBUQtaYJI=;
-	b=ZpNxU2uvcDSFUEmH9T+1J00DKdRV/kr9lbHhEOyyjiNq6RevmOWzlQaob+kAacNjKcct
-	 gGk2QBN1HWte8z3dDGvg4koLzPXeIA386Run/t7ul+A024gXoqfRRwKdiukfZbNntVfBO
-	 ocURMLyy2nm8Ph8xMigEQ21q6PCrMBjvZNEbjoBNil8DFNVkVO7f+sr74jLYzw7SYN2Pr
-	 YSaWSE0KGepuGzi2oeu25lSUxt8rMTpJAXwXJk0P1MQXgeRj4ihdS7PPwyCh5SlOpsM7w
-	 +9WL1a4eSMW8AfldXYZEtXFJWcNRQK2w0gpXyYIlnjRY/SZH0AY6u4qVVg7e01rIWuA==
+	bh=3lK7ep+f78JKdu6ySuF7g0ystKCy9AVfiPCXUh6ThcM=;
+	b=PpbzyH7komkTIsVjw7EKUqMyIIDjQ13fe44H4hsDI5vLqsFhufhIP8lakWdeINo+4ULV
+	 KcBpHzZYYMaXVvbe0qqPK205PdXW+P/zmzhsuod9pCAMg6WjVRE3tSTYUCjCJD8Y0phep
+	 iAL72GaBCO5oMC1M/5dhiR9aJL/nETGrOpPJfIL1oa0cWgTOdXN5zbg9C+Fag669wtVpW
+	 bnj3qUGdYGhb4wEq+FlREcdpPdtViinkvyX16i6C10edAa2hHz1J0DVpVZ1iOuLO68yd8
+	 ycIfL16TCWVrtImxB28PDcT9NfI312SyYzmaoX6ykjbgR5exJWJ7Av+/J4rCzm3NsFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=PmYQKNdS;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=BlKPBDBI;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B22FA606A334;
-	Mon, 30 Nov 2026 21:51:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B22FA606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 497F8606A696;
+	Mon, 30 Nov 2026 21:52:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 497F8606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=PmYQKNdS
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=BlKPBDBI
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796075518;
-	bh=S5pjpKisdcP74r7xiRVTINdDHzvU1QTwgpFBUQtaYJI=;
+	s=2025; t=1796075519;
+	bh=3lK7ep+f78JKdu6ySuF7g0ystKCy9AVfiPCXUh6ThcM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PmYQKNdSM2mtzH0C2IUwMZkvSOajG3JW5jN4CijMf4NSN0GLbNVOLg0Kh3IJ9AASW
-	 Jn92/7nmBP0xtyeuRTC83pTXTvyNdEig0tKmobRaF1PtjXP8KuewYnpsgXaMQh2rUe
-	 QeLdOl9NC5ZdyWT2b3xHMMfP2fXOxoBY9x53/aiTEI+ouTbXuVrRV9XgsOTsofek+c
-	 nz2b4hwCu7W6/uhlxZveGa9TE2XGD1ZFhESzItACzfWuMZ9JvGUUAD7MdmPJUbyKEK
-	 8FSWSn6zDrjbXNCjFynRAvnRRL6g8puExEpH8Ue+hUzjyzQx2hxBAtuwEhQwc8BXV1
-	 gfzLHO3F04yFw==
+	b=BlKPBDBIl7IirwtSU6fwEFSdSaP0HztjwjBW/hRGywdwLZTzE3CHR7W1oEx9U7Jpj
+	 qyccZ4edXaLrnSErZWU3GGWc6jR6UmKpnI5uIwXyAUDzv6tEAys1sEhPFCHhxxqFN0
+	 1uq7qtEpj3NWm9IBfZs7CDsTRUSxnFMTEiaTf7UtVewU6o+xUMx6FMDbN2r2PTmIyr
+	 LsycCya/pz3LAY2aCwd67oyCQkIZeSdl07wOjS2Qp1WXyvFgBXGzl6RL3IqJ3ouwl/
+	 +TfBogM1kU0NW3j9iaoAL+wYeiut94uH+FGTrItjHKESDg72E/zuJvyYjcfAljx9QS
+	 TVDjpB4n+FNDw==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 6D62E6005F;
-	Mon, 30 Nov 2026 22:51:57 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id E4A3D60060;
+	Mon, 30 Nov 2026 22:51:58 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net 08/10] netfilter: bridge: detach conntrack template on invalid IP frames
-Date: Mon, 30 Nov 2026 22:51:39 +0100
-Message-ID: <20261130215141.1009148-9-pablo@netfilter.org>
+Subject: [PATCH net 09/10] netfilter: synproxy: fix double tsoff application in server ACK TSecr
+Date: Mon, 30 Nov 2026 22:51:40 +0100
+Message-ID: <20261130215141.1009148-10-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261130215141.1009148-1-pablo@netfilter.org>
 References: <20261130215141.1009148-1-pablo@netfilter.org>
@@ -73,94 +73,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Luxiao Xu <rakukuip@gmail.com>
+From: Florian Westphal <fw@strlen.de>
 
-A bridge rule such as nftables `ct zone set` can attach a conntrack
-template with IP_CT_NEW to an skb before nf_ct_bridge_pre() runs. When
-a frame has an ETH_P_IP or ETH_P_IPV6 protocol, nf_ct_bridge_pre()
-performs header pull, length trimming, and nf_ct_br_ip_check() /
-nf_ct_br_ipv6_check() validation before invoking defragmentation and
-nf_conntrack_in().
+When SYNPROXY is active with timestamp options enabled, the handshake ACK
+sent to the backend carries a TSecr that is off by synproxy->tsoff.
 
-If any of those six checks fails, nf_ct_bridge_pre() returns NF_ACCEPT
-immediately without passing the skb to nf_conntrack_in(), which would
-normally clear skb->_nfct and drop the template reference on parse
-failure. Because nft_ct_get_eval() evaluates NFT_CT_STATE from ct and
-ctinfo before rejecting template objects, the retained template causes
-malformed, truncated, or wrong-version IP frames to match `ct state new`
-instead of `ct state invalid`.
+The code swaps tsval and tsecr before calling synproxy_send_server_ack().
+The ACK is built with the correct TSecr (the server's TSval), but it
+re-enters ipv4_synproxy_hook() on its way out, where
+synproxy_tstamp_adjust() adds tsoff to TSecr a second time.
 
-Jump to a shared error path that calls nf_reset_ct(skb) before returning
-NF_ACCEPT on all IPv4 and IPv6 header/length rejection paths so the
-template reference is released and the frame is treated as invalid,
-even on kernels without downstream template filtering in ct readers.
+Since commit 3ba075278c11 ("tcp: be less liberal in TSEcr received while in
+SYN_RECV state") Linux TCP performs stricter validation and such backends
+will drops the ACK. This will delay connection establishment until the
+server SYN-ACK retransmit, which may take a few seconds.
 
-[ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
-  exhausted. --pablo ]
+Replace the swap() by explicit initialisation of tsval/tsecr for both
+the server and client ACKs.  Build the server ACK with TSecr
+pre-compensated (server TSval - tsoff), so that the adjustment on
+re-entry yields the server's actual TSval.
 
-Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
-Cc: stable@vger.kernel.org
-Reported-by: VEGA <vega@nebusec.ai>
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
-Signed-off-by: Luxiao Xu <rakukuip@gmail.com>
-Signed-off-by: Ren Wei <weir@nebusec.ai>
-Acked-by: Florian Westphal <fw@strlen.de>
+Fixes: 48b1de4c110a ("netfilter: add SYNPROXY core/target")
+Reported-and-tested-by: Dominik Shaim Ulrich <info@openservis.cz>
+Closes: https://lore.kernel.org/netfilter-devel/CAFvzkdAXBNAWcHFNo6akAo63Wd8B_jvhkt=AEmuLR9fgPBEfGg@mail.gmail.com/
+Signed-off-by: Florian Westphal <fw@strlen.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/bridge/netfilter/nf_conntrack_bridge.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ net/netfilter/nf_synproxy_core.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-diff --git a/net/bridge/netfilter/nf_conntrack_bridge.c b/net/bridge/netfilter/nf_conntrack_bridge.c
-index 8c83dc05114b..aa1e01213e84 100644
---- a/net/bridge/netfilter/nf_conntrack_bridge.c
-+++ b/net/bridge/netfilter/nf_conntrack_bridge.c
-@@ -257,28 +257,28 @@ static unsigned int nf_ct_bridge_pre(void *priv, struct sk_buff *skb,
- 	switch (skb->protocol) {
- 	case htons(ETH_P_IP):
- 		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
--			return NF_ACCEPT;
-+			goto invalid;
+diff --git a/net/netfilter/nf_synproxy_core.c b/net/netfilter/nf_synproxy_core.c
+index 9dd681596c70..559db2c972f8 100644
+--- a/net/netfilter/nf_synproxy_core.c
++++ b/net/netfilter/nf_synproxy_core.c
+@@ -661,6 +661,7 @@ ipv4_synproxy_hook(void *priv, struct sk_buff *skb,
+ 	const struct ip_ct_tcp *state;
+ 	struct tcphdr *th, _th;
+ 	unsigned int thoff;
++	u32 tsval, tsecr;
  
- 		len = skb_ip_totlen(skb);
- 		if (pskb_trim_rcsum(skb, len))
--			return NF_ACCEPT;
-+			return NF_DROP;
+ 	ct = nf_ct_get(skb, &ctinfo);
+ 	if (!ct)
+@@ -742,13 +743,18 @@ ipv4_synproxy_hook(void *priv, struct sk_buff *skb,
+ 				  NF_SYNPROXY_OPT_WSCALE |
+ 				  NF_SYNPROXY_OPT_SACK_PERM);
  
- 		if (nf_ct_br_ip_check(skb))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		bridge_state.pf = NFPROTO_IPV4;
- 		ret = nf_ct_br_defrag4(skb, &bridge_state);
- 		break;
- 	case htons(ETH_P_IPV6):
- 		if (!pskb_may_pull(skb, sizeof(struct ipv6hdr)))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		len = sizeof(struct ipv6hdr) + skb_ipv6_payload_len(skb);
- 		if (pskb_trim_rcsum(skb, len))
--			return NF_ACCEPT;
-+			return NF_DROP;
- 
- 		if (nf_ct_br_ipv6_check(skb))
--			return NF_ACCEPT;
-+			goto invalid;
- 
- 		bridge_state.pf = NFPROTO_IPV6;
- 		ret = nf_ct_br_defrag6(skb, &bridge_state);
-@@ -293,6 +293,10 @@ static unsigned int nf_ct_bridge_pre(void *priv, struct sk_buff *skb,
- 		return ret;
- 
- 	return nf_conntrack_in(skb, &bridge_state);
+-		swap(opts.tsval, opts.tsecr);
++		tsval = opts.tsval;
++		tsecr = opts.tsecr;
 +
-+invalid:
-+	nf_reset_ct(skb);
-+	return NF_ACCEPT;
- }
++		opts.tsval = tsecr;
++		opts.tsecr = tsval - synproxy->tsoff;
+ 		synproxy_send_server_ack(net, state, skb, th, &opts);
  
- static unsigned int nf_ct_bridge_in(void *priv, struct sk_buff *skb,
+ 		nf_ct_seqadj_init(ct, ctinfo, synproxy->isn - ntohl(th->seq));
+ 		nf_conntrack_event_cache(IPCT_SEQADJ, ct);
+ 
+-		swap(opts.tsval, opts.tsecr);
++		opts.tsecr = tsecr;
++		opts.tsval = tsval;
+ 		synproxy_send_client_ack(net, skb, th, &opts);
+ 
+ 		consume_skb(skb);
+@@ -1093,6 +1099,7 @@ ipv6_synproxy_hook(void *priv, struct sk_buff *skb,
+ 	struct synproxy_options opts = {};
+ 	const struct ip_ct_tcp *state;
+ 	struct tcphdr *th, _th;
++	u32 tsval, tsecr;
+ 	__be16 frag_off;
+ 	u8 nexthdr;
+ 	int thoff;
+@@ -1181,13 +1188,18 @@ ipv6_synproxy_hook(void *priv, struct sk_buff *skb,
+ 				  NF_SYNPROXY_OPT_WSCALE |
+ 				  NF_SYNPROXY_OPT_SACK_PERM);
+ 
+-		swap(opts.tsval, opts.tsecr);
++		tsval = opts.tsval;
++		tsecr = opts.tsecr;
++
++		opts.tsval = tsecr;
++		opts.tsecr = tsval - synproxy->tsoff;
+ 		synproxy_send_server_ack_ipv6(net, state, skb, th, &opts);
+ 
+ 		nf_ct_seqadj_init(ct, ctinfo, synproxy->isn - ntohl(th->seq));
+ 		nf_conntrack_event_cache(IPCT_SEQADJ, ct);
+ 
+-		swap(opts.tsval, opts.tsecr);
++		opts.tsecr = tsecr;
++		opts.tsval = tsval;
+ 		synproxy_send_client_ack_ipv6(net, skb, th, &opts);
+ 
+ 		consume_skb(skb);
 -- 
 2.47.3
 
