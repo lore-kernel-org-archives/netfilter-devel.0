@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796165122;
-	b=PcjphkjUBa6nDyrV73BfgcNvtUDWEy5jWNfuyY+FQG7HUry91ACy3X/xtN2EFN4pguUk
-	 j1SwzJsPDsikUTyJMx5s0x7b5yXrUewhX2yDLwPlS8rGH8Zw09X4x+MX/WI7QAQggo8me
-	 /ZKQQER2/k7qKJIPVETd6GrBQjO9pPHR94De5+P0SPnDbhb2g77oV7KD/J6VxsnVskHiC
-	 lvMoruXe5BOF4aPnQxXTLGxh2H4ir5OOU9jzhqxOufoSZ+eZLO03fEahveXN5smUSibwo
-	 ZiCcFIMA9FLDOlqRvdOAXyrN+nHnWoW3xBQqEkZh+VNI7PN9rT4ESveosNIYU+FQHVA==
+	t=1796165124;
+	b=WyXaHRrbIDeVC4LBn46qfEAsLdl+DP7ZiFP9+1KgeDPpKSQIe1CzyHW1p+VZrWvcMH26
+	 eBldPrzIn2a6LcytHdpQzcARrUVm63/aDNkbb2XNM/+1t5Ax8fCpNLyflbMnYW6zmcurH
+	 /M5VscNiPHtOdm1u+R8dCw02UZkSkuQDfUVCcCXQcA2G/ODO91bIVUHY3F5zjfrC12T1z
+	 DgznHBC1BVnyqN97xVZKZ2711FdF1Y+kQWIi5CXeeP+0HyrIaHBNmrFF0+kFMEDfDANED
+	 AbO6H7aP2kfKX8kCyA9CRMOFjhbSg4NlYY9X8KaOTTiU/pJ4k9qhWGzucPpdds83c3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796165122;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796165124;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=c4FNx5oltuOld8wB+YoSdDQqqGzfuQFgCmIGFVsxm4g=;
-	b=WeK3OCyMn//yUOJAHhcfQpXyF298/A1tBA1E5CZgrucxcIrKEhOokrBZaQvt/1P/c5VE
-	 4xjU1LKuK1HVs3e/9AO9vlryJcjR1Yu2hayAlIeKKDy/ZcPgFTHcw6hGv2mq1awmGSEY3
-	 WQoqmUquXDcLX7gPyYTvdytHcp3EEZ5F1+/1O/pfAWQ/lbTLUeLfZYg2P35ZaLSqATQLI
-	 0EcvCrjxTb0ddqzgKB5bAthUmWU92qm7DboKqXMDh2dXpvQ6fnkelB5gLYskEIbArxHIe
-	 HWAF2azPLSSVbUb7uaTyMyneUWq2kRZPQ31j25RwuDHywHKU1X8aAxImW7IQ4udtvJw==
+	bh=zOlu+XhqF9s8OUDtVtxg5E3OqDWeITGELmAdRGqDlC4=;
+	b=swJWnCelzIySYYw5Mae6wQbdbjcnW1m36V8ovy9GJs94qyE3fLfE0mA35VtjoVWz67In
+	 UZMrlB4oO6SQkXfuYdzCxia0skQ6wwFAE0yONcmmgSoo+h2ylveJ8Uf0VXGnFHQfu26zV
+	 IY6e1wvah8AokwM/4fwOid1piZmTmPEGjjLHPM7O6C+CSWTwaRJAnSkBQ6jfddktK9Vcz
+	 FIY19c8jpguRNBnXqncaRxI4m8MzooDGLCCoeuu/S/m58PYRp3MkSPhbNGX9p1ktPI6kH
+	 DEFwB9T/FVX+ViQe2HIZ1Yt6CdiMRWt/Lu85U/CkJPYAT5nSt9UgWLGFwDeDXUCldWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCcuBPyx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsf+DAg9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D26606A322;
-	Tue,  1 Dec 2026 22:45:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F21B606A320;
+	Tue,  1 Dec 2026 22:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCcuBPyx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75AAF1F0089A;
-	Tue,  1 Dec 2026 22:45:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsf+DAg9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FB41F00893;
+	Tue,  1 Dec 2026 22:45:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796165122;
-	bh=c4FNx5oltuOld8wB+YoSdDQqqGzfuQFgCmIGFVsxm4g=;
+	s=k20260515; t=1796165124;
+	bh=zOlu+XhqF9s8OUDtVtxg5E3OqDWeITGELmAdRGqDlC4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=LCcuBPyxwbDxWkvH4OAmtK5CLBjQqlolakAgpxDdgNLbh0W5Aex2qKZgIcfBITFvU
-	 5bL/Qmef12RkGp78XvoYGS/RU+rhpELHTIfp9gjqYo2cEWT43PAa/55c1jWOk3cfyv
-	 5M8RJ/DVT1+pVqLwhqmugwBr9vDbf3pojMhzFH6S/kOWkLAGAisOUGuUiv/5dhA8XO
-	 S6ntRi/lmVYaVad5xo/eiidtS7DTu1CIe13KfmBXjoFACOwe44TNvNSRyNPjw+Vbdj
-	 s5Y8LUfY3tuAveqrOB1iuEl4O4WKx0cUKfwJaHjDRgQOd03oPuei7MuCG8J/fdtqwi
-	 4AinvFeNFwDXw==
-Subject: Re: [PATCH net 01/10] netfilter: conntrack: prevent helper extension
- relocation
+	b=hsf+DAg9WPTXjAL0g2E39IK3+MXt0KyrB0MnqYZVfh4pWK+HfkyXLa7wh1rPWFloA
+	 aKpoY/KZVEUM39s/dtYuho+WcQXp0nk9SjUCfUpdMOz9dH5685wtOH8rHZ6BD00+KQ
+	 CLpKrvFFxfLAPVThACO2fzN+qbqssVGpg19W1Qc9YT4SnZsMxjSSXctWs3ZrpkkeDK
+	 IiXPCoyLLfNVhiYQDkSgudXBMjQetV1wk+LlgpzupQhsG7EaBaTJ3Jo0j4P5g0gcCQ
+	 ML/nRlvIUvXxf8eli6yu1BZ4vBB37qp5ujGIu462pR3t6RxHe8hf2nL5UQc2x2DnAV
+	 ld00MdBYScoBQ==
+Subject: Re: [PATCH net 08/10] netfilter: bridge: detach conntrack template on
+ invalid IP frames
 From: netdev-bot+sashiko@kernel.org
 To: pablo@netfilter.org
 Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
  netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
-Date: Tue, 01 Dec 2026 22:45:20 +0000
-Message-ID: <179616512099.3146.14146314326211595367@kernel.org>
-In-Reply-To: <20261130215141.1009148-2-pablo@netfilter.org>
-References: <20261130215141.1009148-2-pablo@netfilter.org>
-X-sashiko-severity: Medium
+Date: Tue, 01 Dec 2026 22:45:23 +0000
+Message-ID: <179616512327.3146.16191156456927532457@kernel.org>
+In-Reply-To: <20261130215141.1009148-9-pablo@netfilter.org>
+References: <20261130215141.1009148-9-pablo@netfilter.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
@@ -64,87 +64,111 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The commit message describes a use-after-free path that the
-  tree no longer has.
+- [Low] In nf_ct_bridge_pre()
+  (net/bridge/netfilter/nf_conntrack_bridge.c), the patch changes the…
 
 --
 
-netfilter: conntrack: prevent helper extension relocation
+netfilter: bridge: detach conntrack template on invalid IP frames
 
-When nf_ct_ext_add() adds the helper extension, it now reserves enough
-room for every extension type, including alignment padding. Later
-extension additions to the same unconfirmed conntrack then cannot move
-the extension blob. The goal is to keep an expectation's lnode.pprev
-from pointing into freed memory.
+This makes nf_ct_bridge_pre() jump to a shared error path when the IPv4
+or IPv6 header pull or validation checks fail. That path calls
+nf_reset_ct(), so a conntrack template attached by an earlier bridge rule
+is released and the frame is treated as ct state invalid. The patch also
+changes a failed pskb_trim_rcsum() to return NF_DROP instead of NF_ACCEPT.
 
-> An nftables CT expectation object can link an expectation before a later
-> NAT expression adds extensions to the same unconfirmed conntrack. If an
-> addition relocates the blob, the copied hlist head still points to the
-> expectation, but the expectation's pprev continues to point into the
-> freed old blob. Removing the expectation later executes hlist_del_rcu()
-> and writes through this stale pointer.
+Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
 
-[Severity: Medium]
-Is this description still accurate for the tree this patch applies to?
+> diff --git a/net/bridge/netfilter/nf_conntrack_bridge.c b/net/bridge/netfilter/nf_conntrack_bridge.c
+> index 8c83dc05114ba..aa1e01213e842 100644
+> --- a/net/bridge/netfilter/nf_conntrack_bridge.c
+> +++ b/net/bridge/netfilter/nf_conntrack_bridge.c
+> @@ -257,28 +257,28 @@ static unsigned int nf_ct_bridge_pre(void *priv, struct sk_buff *skb,
+>  	switch (skb->protocol) {
+>  	case htons(ETH_P_IP):
+>  		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
+> -			return NF_ACCEPT;
+> +			goto invalid;
+>  
+>  		len = skb_ip_totlen(skb);
+>  		if (pskb_trim_rcsum(skb, len))
+> -			return NF_ACCEPT;
+> +			return NF_DROP;
 
-The baseline already has commit 3679da4ad8be ("netfilter: nft_ct: move
-custom expectation support to helper"). It carries the same Fixes: tag
-(857b46027d6f) and has the same reporter.
+[Severity: Low]
 
-After that commit, nft_ct_expect_obj_eval() in net/netfilter/nft_ct.c
-never calls nf_ct_expect_related(). It only adds the helper extension,
-stores the parameters and attaches the internal helper:
+The commit message says:
 
-	help = nf_ct_helper_ext_add(ct, GFP_ATOMIC);
-	...
-	expect_data->obj = *priv;
-	expect_data->obj.helper = NULL;
-	expect_data->dir = CTINFO2DIR(ctinfo);
+  [ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
+    exhausted. --pablo ]
 
-	if (help && refcount_inc_not_zero(&priv->helper->ct_refcnt))
-		rcu_assign_pointer(help->helper, priv->helper);
+Is memory exhaustion the only way this call can fail? For a
+CHECKSUM_PARTIAL skb, pskb_trim_rcsum_slow() can return -EINVAL without
+allocating anything:
 
-The expectation is now linked only in ct_expect_help(), which runs as
-helper->help():
+net/core/skbuff.c:pskb_trim_rcsum_slow() {
+    ...
+	} else if (skb->ip_summed == CHECKSUM_PARTIAL) {
+		int hdlen = (len > skb_headlen(skb)) ? skb_headlen(skb) : len;
+		int offset = skb_checksum_start_offset(skb) + skb->csum_offset;
 
-	if (nf_ct_expect_related(exp, 0) != 0)
-		ret = NF_ACCEPT;
+		if (offset + sizeof(__sum16) > hdlen)
+			return -EINVAL;
+	}
+    ...
+}
 
-Every caller of helper->help() runs it after all extensions have been
-added:
+pskb_trim_rcsum_complete() can also return -EFAULT. This happens for
+CHECKSUM_COMPLETE skbs with unreadable frags when len > skb_headlen(skb).
 
-- nf_confirm() calls it right before nf_ct_seq_adjust() and
-  nf_conntrack_confirm().
-- tcf_ct_act() in net/sched/act_ct.c calls it after the comment "This
-  has to be done after all the extensions are already added".
-- net/openvswitch/conntrack.c calls it after the comment "all the
-  extensions must be allocated before the call".
+Both failures come from packet contents and layout, not from memory
+pressure.
 
-None of these paths seem to call nf_ct_ext_add() once the expectation
-is linked. So the relocation of a linked expectation's pprev described
-above does not look reachable through nft_ct in this tree.
+Here, len comes straight from the unvalidated iph->tot_len, or from
+payload_len on the IPv6 path. nf_ct_br_ip_check() and
+nf_ct_br_ipv6_check() have not checked it yet. So can the same malformed
+header now get a different verdict depending on skb->ip_summed?
 
-The change still looks reasonable as hardening, since it removes the
-ordering rule between extension additions and helpers. On older stable
-trees without 3679da4ad8be, it would also close the original bug.
+Take a bridged non-GSO IPv4 frame whose tot_len is smaller than ihl * 4:
 
-However, the message describes a live use-after-free and carries
-Fixes: and Cc: stable tags, but it does not mention 3679da4ad8be.
-Could the message say how this patch relates to 3679da4ad8be? For
-example, is it a second fix for the same bug, an alternative backport,
-or hardening? That would tell stable maintainers whether they need one
-of the two patches or both.
+  CHECKSUM_PARTIAL:
+    pskb_trim_rcsum() -> pskb_trim_rcsum_slow() returns -EINVAL
+    -> NF_DROP
+
+  CHECKSUM_NONE / CHECKSUM_UNNECESSARY:
+    pskb_trim_rcsum() succeeds
+    nf_ct_br_ip_check() fails -> goto invalid
+    -> nf_reset_ct(), NF_ACCEPT
+
+A tap or veth sender can produce such CHECKSUM_PARTIAL frames by using a
+virtio_net_hdr with NEEDS_CSUM. The IPv6 trim path has the same ordering.
+
+The commit body also says the shared error path covers "all IPv4 and
+IPv6 header/length rejection paths". The two trim-failure paths don't
+take it. With Cc: stable, frames in these cases that used to be bridged
+are now dropped.
+
+Dropping on trim failure matches ip_rcv_core() and br_validate_ipv4().
+Both drop on any pskb_trim_rcsum() failure, so well-formed traffic should
+not be affected.
+
+Could the note be updated to cover these non-ENOMEM failures? Another
+option would be to run the header/length checks before the trim. Then
+every malformed header reaches the invalid label, and NF_DROP is kept for
+real trim failures.
+
+>  
+>  		if (nf_ct_br_ip_check(skb))
+> -			return NF_ACCEPT;
+> +			goto invalid;
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130215141.1009148-2-pablo%40netfilter.org
