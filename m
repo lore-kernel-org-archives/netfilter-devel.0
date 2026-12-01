@@ -1,74 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796092323;
-	b=zHuwvLnkHAjzD+509aGeoy5HJxuOYry3q2F1ZPJc79KsH1Zrl5fK5LtotToQCqxs1mDZ
-	 RTgCPW8NdKdaFij028TeFxVGU2kMGrsOb547CHW9s6DAwDIcyzz8tRcgd8GpcXW6M8CmZ
-	 5hqL7EFdBumgRM7IiuMQFdFyBTePnrvutUgorhgRhA3fkxtgtyCP7OOs0E6XlWZONR2nI
-	 kBahq4HZULnbiqrLO5BaCd2jvZKshFcG+yhK2MtyF1N3vvK5/uWjg3f4wYm5evazDeDGl
-	 bLgvB83CfUPRS0NFM4wAxNOUl8qD+t9WhWFJUsIDDv+KUrX2qE9HCmKZMoCpGizfe5A==
+	t=1796093932;
+	b=EuyrE5BiyX9BXSfS6NPYX3c86tQMR/JK1WFgRIlpTxc0sfIhWtRhmTRVOIhwlJcdFcMh
+	 ihPeq5x71s6VmU8DTt2Tgfxos/RgtLL3MwMamoc6MxelirQFH++1imPAiFocDWM7GkzHT
+	 omqVeWvrRmx2pxfn0t6uLdRRSAGfcFuUYU9Nkwn6ZzYyHh7RyP8QyD2WRsCdQIATjZCSr
+	 FB2fS43l/EyzGotsUXZWfI3wh1lGSVlKz9DOzZq3PoIB8H7xgXBydaIaJTPJs1oLMuZDa
+	 EgsweRANI4qUeZaQcxtzQjTBxaMT+jy0O407vId87gxln9+4yiA+Uac9kXIZs4MjVng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796092323;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=bi7xSY6U9lLDmEWKpGM05Qk4BfCFcugHV6Iic95Z5Wo=;
-	b=wAV4K/VdfOnuyAC2pZD4J/KZ/nP8w0WFwbD76RuMtN+a8M1Wnm3bnHNj4XiQ3tG5cuAW
-	 0tjtmWQk0lCkf6pYH8VTt25wxWBFMwG6VMKvkFUK8GBihrbZoPs1BZ2GixjyrK2VFij20
-	 lYREpVk5hf2IhZESNTCANVRO5qC1SUYtfKHz/T8/xWaJtt4bjcHq7ku10gcy+w4Kkpr/Y
-	 9L5GFV74MK0mwXihqNchdQNueNjiWBcMN54tiZC61V/RNYccoX+9a4zey2uXnxGcmXYYk
-	 /XbyAhJoPXIkOB45BlNfWU7gYMRWopZa4BKqB4fqog9y1x96uiBliKgzqhBKspf0drQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796093932;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=HPY9LjdCZix5uzy0Ajrk6sw+C/9cCdlG13rxRYO9+0M=;
+	b=vs2vdOwkeKb9bqNVIWCWj8GUDBBUqxX+TpUW5kun+e/3sImQRW9IbzW+1IgLHU/TwitZ
+	 WrSONofG0wFP5turTqAshTGnXnzmmAUcH97ZdFBlR8ZO+2lptz1eKnNAYxteUjLyaz8Pw
+	 xOhCqj9H8Zlk0AcNv/S5U4c82bU4RmcVDMCCTyqsEUzo8p13VnPZVjUOuHb5rgB0tyFzD
+	 5zrE+du2xywXFWBnXQZ4xwyPanMVbuRBD09nC9Fw28j6s9Iq6wUWUSJcKSuqfn7QOxzGD
+	 KmX9ZS/6Jhsatwh2rSy8jAhm5WIS/fVMLjxwZrNhTFPFML8PVW52bBdOOJ+cSoPh/Ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IL9amOVb;
-	arc=none smtp.remote-ip=209.85.160.200
-Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0BVJqn6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F97606A31A
-	for <netfilter-devel@vger.kernel.org>; Tue,  1 Dec 2026 02:32:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82F97606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE0A606A31A;
+	Tue,  1 Dec 2026 02:58:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=IL9amOVb
-Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-544019b1831so202888261cf.0
-        for <netfilter-devel@vger.kernel.org>; Mon, 30 Nov 2026 18:32:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796092322; x=1796697122; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bi7xSY6U9lLDmEWKpGM05Qk4BfCFcugHV6Iic95Z5Wo=;
-        b=IL9amOVbT/KOO13RZKYa4cKik0DU5Wf3tvDvhfnI4hcqm2IO7h0xiXUJ6N85SqEp65
-         cgl1nn/zaVWxvZMmWyUfPBrPD61Xg5bB2WrCyZiV5eovgHMx1wla8/8A70sP2ncOhVG5
-         DhCKERSK4QB3Iw51BAtbc1Fm8mcU1CfEvuR/n57rsf15JpYPKNCivldWEcXHzDLZ23uh
-         3CKyvx9OG36h6hY40V7IEZc+o19Y1WrDS087+VV9kjXhJG+DQswBbvNtTxljzE7kMzZC
-         S7svQcc4ODo2EVqkkmGgrJ1Ov7b38fcUeHGgRK6+4iR/mXMoGwZ6PWpdahwYY2M6mK7h
-         HDMg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796092322; x=1796697122;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bi7xSY6U9lLDmEWKpGM05Qk4BfCFcugHV6Iic95Z5Wo=;
-        b=NN9fxTWAQQ0XYMdmoSsMH/617Y4ieYnVR4xanKnpQiYqwSmFPQvLC2R8eXzTq3U/T5
-         iz5e9XenCy2452X6PFKL4jIxfy46NIgJrJJPcGjriqw6Xsw/dyweN4z/4IWggS6GolEB
-         Cu7HW/aUUfgtej/MNynw/P7nn3MziCuZtgObVBQWNGX11Nr2xeOK2ftKBaLZop3NYEdu
-         SIrSKQpOGvjJzIu16srBH6scXGnmvJvLqU6vV6dGmFudWQbz+oVr2bjEX7nG8GA/DSW2
-         dAqYLu1Lf2g3mXtAHl3lvxlVtSnVmktXxu6rcYdcJF4T3v2CsSe4g0OwWt4QNhK8WuKv
-         rVxg==
-X-Forwarded-Encrypted: i=1; AL+hErFWXIVNhWnHOhZZRWn8R+WGaBCAUC6CB1jpxGXfhTzk9jZlYzcPoGvAbE7pqxif33Jd6t1ufB1GjKsadsW60Bc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9h/iN1mac62WHwPn1LGwBP4VZ2XhL+M8M9eNgNbMbrwf2HFshf
-	6Yj9LuqxnRiDBDqI0Z47WpBxfK9tq2Al55gFwtLd2ziz1kAKBqTtYHmUcITBa+g2/ZJNGJHcXqG
-	Qtygd7Pu7lw==
-X-Received: from qtxo6.prod.google.com ([2002:a05:622a:446:b0:536:7013:6443])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622a:1f13:b0:55b:df9e:369a
- with SMTP id d75a77b69052e-55d769940f8mr641887891cf.11.1796092322147; Mon, 30
- Nov 2026 18:32:02 -0800 (PST)
-Date: Mon, 30 Nov 2026 21:32:01 -0500
-In-Reply-To: <20261124163358.755345-3-theodorlarionov@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0BVJqn6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FF521F00898;
+	Tue,  1 Dec 2026 02:58:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796093931;
+	bh=HPY9LjdCZix5uzy0Ajrk6sw+C/9cCdlG13rxRYO9+0M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Q0BVJqn6tZ4yC8b3wlMjWQzSUhH0UzNds+XD7Xk1XCcSpd301PoMIImhoqwKaLXUQ
+	 uFYm8syvTOkUG/gTBIgc0xMA11ElkqzKeEslh0UcOc9ljxiZDqMcjWRfd7PqrzUYcS
+	 bxM1rs5hUnteghVE7FPTD3BwgQR/wvoC5Lmd5JjTeINZ72GuEgfCGK6qH8t4Umtlzk
+	 KhFWv2vhCx/pPjQoQ1OpGi0M23cvYfV/4RM9czOiJVc1EyV/sP2Vx8PAKk/Zarx9/u
+	 rQQ80DMsDAMwR9itwIdY6zts5YMOwIdlOljQEjBnaX9T7Fad6pjjF/+0RFCHbqD5kQ
+	 Rxq0DZd+v7Z7Q==
+Subject: Re: [PATCH] netfilter: nft_set_rbtree: clear stale rbe_end on
+ unexpired start element
+From: netdev-bot+sashiko@kernel.org
+To: huxinyao@kylinsec.com.cn
+Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ horms@kernel.org, netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 02:58:50 +0000
+Message-ID: <179609393053.3146.3884162948995523449@kernel.org>
+In-Reply-To: <54EEAAE000DA2911+1796007358.199103-1-huxinyao@kylinsec.com.cn>
+References: <54EEAAE000DA2911+1796007358.199103-1-huxinyao@kylinsec.com.cn>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -77,76 +63,145 @@ List-Subscribe: <mailto:netfilter-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261124163358.755345-1-theodorlarionov@gmail.com> <20261124163358.755345-3-theodorlarionov@gmail.com>
-Message-ID: <willemb.16c5ebb9e573d@google.com>
-Subject: Re: [PATCH net v3 2/2] net: unset the mac header of a pskb copy that
- points into headroom
-From: willemb@google.com
-To: Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>, "David S . Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, Pablo Neira Ayuso <pablo@netfilter.org>, 
-	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	Theodor Arsenij Larionov Trichkine <theodorlarionov@gmail.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+MIME-Version: 1.0
 
-Theodor Arsenij Larionov Trichkine wrote:
-> __pskb_copy_fclone() copies the data from skb->data onwards but keeps
-> the mac_header offset, so if the link-layer header was pulled, the
-> copy's mac header points into uninitialised headroom. With nft dup, a
-> link-layer payload load on the copy at LOCAL_OUT or POST_ROUTING reads
-> those bytes, and a set element hands them to userspace:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
->    BUG: KMSAN: kernel-infoleak in _copy_to_iter
+Critical: 0 · High: 2 · Medium: 0 · Low: 0
 
-> Unset the mac header in that case. Callers that use the copy's mac
-> header push the link-layer header before copying, as
-> maybe_deliver_addr() in the bridge does, so the header is copied and
-> stays valid.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> Depends on "netfilter: nf_dup: do not duplicate packets from
-> br_netfilter"; without it, a tcp reset reject of a bridged dup copy
-> reads out of bounds.
+- [High] The fix is incomplete: the insert-time GC has the same flaw and
+  the patch does not touch it.
+- [High] The fix is also incomplete inside nft_rbtree_gc_scan().
 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Suggested-by: Florian Westphal <fw@strlen.de>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Theodor Arsenij Larionov Trichkine  
-> <theodorlarionov@gmail.com>
-> ---
->   net/core/skbuff.c | 2 ++
->   1 file changed, 2 insertions(+)
+--
 
-> diff --git a/net/core/skbuff.c b/net/core/skbuff.c
-> index 85d5caa08887..e38d0de59e06 100644
-> --- a/net/core/skbuff.c
-> +++ b/net/core/skbuff.c
-> @@ -2278,6 +2278,8 @@ struct sk_buff *__pskb_copy_fclone(struct sk_buff  
-> *skb, int headroom,
->   	}
+netfilter: nft_set_rbtree: clear stale rbe_end on unexpired start element
 
->   	skb_copy_header(n, skb);
-> +	if (skb_mac_header_was_set(n) && skb_mac_offset(n) < 0)
-> +		skb_unset_mac_header(n);
+This patch resets rbe_end to NULL in nft_rbtree_gc_scan() when the loop
+skips an unexpired start element. The aim is to stop the scan from erasing
+a live interval's end element along with a lower, expired start element
+whose own end was removed separately.
 
-     skb_copy_header() copies skb->mac_header verbatim without adjusting for
-     (headroom - skb_headroom(skb)). If a caller invokes __pskb_copy() with
-     headroom < skb_headroom(skb) on an skb whose MAC header was pulled into
-     headroom (skb_mac_offset(skb) < 0), skb_mac_offset(n) = skb->mac_header
-     - headroom can be >= 0, leaving n->mac_header set and pointing at an
-     arbitrary offset inside n->data (or even past n->tail/n->end).
+> diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
+> index 9d685899da701..2f7887e97ce1e 100644
+> --- a/net/netfilter/nft_set_rbtree.c
+> +++ b/net/netfilter/nft_set_rbtree.c
+> @@ -911,8 +911,10 @@ static void nft_rbtree_gc_scan(struct nft_set *set)
+>  			rbe_end = rbe;
+>  			continue;
+>  		}
+> -		if (!__nft_set_elem_expired(&rbe->ext, tstamp))
+> +		if (!__nft_set_elem_expired(&rbe->ext, tstamp)) {
+> +			rbe_end = NULL;
+>  			continue;
+> +		}
 
-     Checking (skb_mac_offset(skb) < 0 || skb_mac_offset(n) < 0) handles both
-     cases: it unsets mac_header whenever the source MAC header was not
-     copied (skb_mac_offset(skb) < 0) as well as when a larger headroom
-     leaves the unadjusted offset in n's headroom (skb_mac_offset(n) < 0).
+[Severity: High]
+Does the insert-time GC in nft_rbtree_gc_elem() need the same fix?
 
->   out:
->   	return n;
->   }
-> --
-> 2.34.1
+Its rb_prev() walk skips every node that is not an active end element.
+That includes the start elements of live intervals:
 
+net/netfilter/nft_set_rbtree.c:nft_rbtree_gc_elem() {
+    ...
+	while (prev) {
+		rbe_prev = rb_entry(prev, struct nft_rbtree_elem, node);
+		if (nft_rbtree_interval_end(rbe_prev) &&
+		    nft_set_elem_active(&rbe_prev->ext, NFT_GENMASK_ANY))
+			break;
 
+		prev = rb_prev(prev);
+	}
 
+	rbe_prev = NULL;
+	if (prev) {
+		rbe_prev = rb_entry(prev, struct nft_rbtree_elem, node);
+		nft_rbtree_gc_elem_move(net, set, priv, rbe_prev);
+	}
+    ...
+}
+
+Take the precondition from the commit message: start_B has expired and
+end_B was removed via NFT_MSG_DELSETELEM. The tree, from high to low key,
+is then:
+
+    end_A, start_A (live), start_B (expired)
+
+Suppose a NEWSETELEM's overlap walk in __nft_rbtree_insert() reaches
+start_B. It would then do:
+
+__nft_rbtree_insert()
+    nft_rbtree_gc_elem(set, priv, start_B)
+        skips start_A
+        nft_rbtree_gc_elem_move(end_A)
+
+end_A matches neither rbe_le nor rbe_ge, so the -EAGAIN branch is not
+taken and the insert goes on:
+
+			removed_end = nft_rbtree_gc_elem(set, priv, rbe);
+			if (removed_end == rbe_le || removed_end == rbe_ge)
+				return -EAGAIN;
+
+At commit, nft_rbtree_commit() rebuilds the array with start_A unpaired.
+There are two possible results:
+
+  - start_A's .from slot is overwritten by the next start element, and
+    interval A drops out of lookups.
+  - If A is the highest interval, it is emitted with to == NULL and
+    becomes open-ended.
+
+The insert path and the commit-time scan use the same batch tstamp. So
+this can happen before nft_rbtree_gc_scan() ever runs, and the change
+above does not prevent it.
+
+Should the walk in nft_rbtree_gc_elem() stop at the first active start
+element without erasing anything?
+
+[Severity: High]
+Can rbe_end still go stale through the earlier inactive-element check in
+this loop?
+
+		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
+			continue;
+
+This path leaves rbe_end unchanged.
+
+nft_rbtree_gc_scan() is called from nft_rbtree_commit(), which
+nft_set_commit_update() calls from nf_tables_commit() before the
+generation cursor flips. At that point, elements added in the current
+batch still have ext->genmask = nft_genmask_cur() from nft_add_set_elem().
+This check therefore skips them.
+
+Start from end_X, start_X, end_Y, start_Y, with start_Y expired, and
+consider a single batch:
+
+  1) DELSETELEM start_X
+  2) NEWSETELEM start_X' between end_Y and end_X. The overlap walk stops
+     at end_Y, so the insert-path GC does not run on start_Y.
+  3) DELSETELEM end_Y only. This is allowed because __nft_rbtree_insert()
+     cleared start_rbe_cookie in step 2, so
+     nft_rbtree_deactivate_same_interval() returns true.
+
+At commit, nft_trans_elems_remove() erases start_X and end_Y before
+set->ops->commit() is called. nft_rbtree_gc_scan() then does:
+
+    sees end_X                -> rbe_end = end_X
+    sees start_X' (pending)   -> inactive continue, rbe_end kept
+    sees start_Y (expired)    -> nft_rbtree_gc_elem_move(end_X)
+
+After the generation flip, start_X' is live, but its end element has
+already been erased and queued for freeing.
+
+Should rbe_end also be cleared when an inactive start element is skipped?
+Alternatively, should the code check that rbe_end is the immediate in-tree
+neighbour of rbe before collecting it?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/54EEAAE000DA2911%2B1796007358.199103-1-huxinyao%40kylinsec.com.cn
