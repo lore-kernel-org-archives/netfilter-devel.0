@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796165124;
-	b=WyXaHRrbIDeVC4LBn46qfEAsLdl+DP7ZiFP9+1KgeDPpKSQIe1CzyHW1p+VZrWvcMH26
-	 eBldPrzIn2a6LcytHdpQzcARrUVm63/aDNkbb2XNM/+1t5Ax8fCpNLyflbMnYW6zmcurH
-	 /M5VscNiPHtOdm1u+R8dCw02UZkSkuQDfUVCcCXQcA2G/ODO91bIVUHY3F5zjfrC12T1z
-	 DgznHBC1BVnyqN97xVZKZ2711FdF1Y+kQWIi5CXeeP+0HyrIaHBNmrFF0+kFMEDfDANED
-	 AbO6H7aP2kfKX8kCyA9CRMOFjhbSg4NlYY9X8KaOTTiU/pJ4k9qhWGzucPpdds83c3Q==
+	t=1796165123;
+	b=3iJK1LF3rDSkWq/Zke6XiRsmus4UOyfnHXvoEnbv/IycD6aR1cr8vAV2FfomK99OYM/V
+	 U0r7KZbMYYIZNCUh1QfOOim00yjpCisFTWpx7Gj2zqRyrkK7t0CE+IZQ85iCAgjMZjXCO
+	 PB/ZyIZ+J05whoLpnbxG3sh9CtUmZnb8+5GxfcIuS4C0R7GF/B4f7B2fOqhDXhBvl3eRf
+	 9roRKLb/bn7O/izSQ1TtnsEP6bLUiRMze6gh9w3ZduMdyefkrJy9iKwTnuXVHhfbYCSOA
+	 k6NZxuEpDSVuxwxi+FEX8pYMIYOd3Eins1HgvDvCyVUPDhO2B5NXGWlsBOKjfNxcqPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796165124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796165123;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=zOlu+XhqF9s8OUDtVtxg5E3OqDWeITGELmAdRGqDlC4=;
-	b=swJWnCelzIySYYw5Mae6wQbdbjcnW1m36V8ovy9GJs94qyE3fLfE0mA35VtjoVWz67In
-	 UZMrlB4oO6SQkXfuYdzCxia0skQ6wwFAE0yONcmmgSoo+h2ylveJ8Uf0VXGnFHQfu26zV
-	 IY6e1wvah8AokwM/4fwOid1piZmTmPEGjjLHPM7O6C+CSWTwaRJAnSkBQ6jfddktK9Vcz
-	 FIY19c8jpguRNBnXqncaRxI4m8MzooDGLCCoeuu/S/m58PYRp3MkSPhbNGX9p1ktPI6kH
-	 DEFwB9T/FVX+ViQe2HIZ1Yt6CdiMRWt/Lu85U/CkJPYAT5nSt9UgWLGFwDeDXUCldWA==
+	bh=NMWQgIZZcbzCWanaLRqb3yye9wbVKfn4IfTtTs+IxSM=;
+	b=THRrOkh3jgD6KIgjj4rKtd2AV60sD1Q4nrumR5Wzs6LZzP9Jli5oiTM0RWSrff1FT32M
+	 mMs5WdwHE/uHRQkiZNycESvHn6Q9zUGBNTQ8lPnoBYaKvKs7kWQeYiiNkxxe1AwjYi24p
+	 jTaf2DISboV/nrMMaBzlZYPWYlVBodLS0ByWaOt4SEOkhsJ9GZl5Qxzfnjmuvs1c/cvn1
+	 vOkNnTOdn06dLxWO20XuLFIzisetkNPStrBgs4HU0jiDnpjsT8pAOSWmo7/9X8/a3gXrp
+	 LmGJhKmogVn2pwwOfwClIo/XMGggVwcBWyKZFa4Hc+hsBjAqA2EJk2vBPBtkF+ftZPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsf+DAg9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV2bFCBI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F21B606A320;
-	Tue,  1 Dec 2026 22:45:24 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsf+DAg9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7FB41F00893;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6491D606A337;
 	Tue,  1 Dec 2026 22:45:23 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EV2bFCBI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94FD41F000C1;
+	Tue,  1 Dec 2026 22:45:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796165124;
-	bh=zOlu+XhqF9s8OUDtVtxg5E3OqDWeITGELmAdRGqDlC4=;
+	s=k20260515; t=1796165123;
+	bh=NMWQgIZZcbzCWanaLRqb3yye9wbVKfn4IfTtTs+IxSM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hsf+DAg9WPTXjAL0g2E39IK3+MXt0KyrB0MnqYZVfh4pWK+HfkyXLa7wh1rPWFloA
-	 aKpoY/KZVEUM39s/dtYuho+WcQXp0nk9SjUCfUpdMOz9dH5685wtOH8rHZ6BD00+KQ
-	 CLpKrvFFxfLAPVThACO2fzN+qbqssVGpg19W1Qc9YT4SnZsMxjSSXctWs3ZrpkkeDK
-	 IiXPCoyLLfNVhiYQDkSgudXBMjQetV1wk+LlgpzupQhsG7EaBaTJ3Jo0j4P5g0gcCQ
-	 ML/nRlvIUvXxf8eli6yu1BZ4vBB37qp5ujGIu462pR3t6RxHe8hf2nL5UQc2x2DnAV
-	 ld00MdBYScoBQ==
-Subject: Re: [PATCH net 08/10] netfilter: bridge: detach conntrack template on
- invalid IP frames
+	b=EV2bFCBIo0ToJm9bErx8pzXgRYtEdkpY4lQB0bK66VMDNSDI44uHghcHPgaZ9Ii7A
+	 nydx98mgOAEegim0kvRs3rMHRNySe0jgd70yyGN+jgZY7i1wC8hDK/msu42DofNJSq
+	 tXiaYfLfqT2JZ+jcwZse0xaR/FPhJwkDLq6QAqC4G8vbTN4G2PW3buZ8mvAmsiBe3K
+	 NTkpqIad88UHYYPq4HGFNIR/ixP6AW1zatj1SzdfSt1kXXEO1tmH01pPsBSGvttZKY
+	 A0Rl9ENP2Lb6RrerLzTpMn9h/Yhz4YWkJELWTdSwVEeJaakdasNUmRfAtVNQ6O3bKk
+	 wtwKizB0bTpyQ==
+Subject: Re: [PATCH net 06/10] netfilter: conntrack: limit master chain depth
 From: netdev-bot+sashiko@kernel.org
 To: pablo@netfilter.org
 Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
  netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
-Date: Tue, 01 Dec 2026 22:45:23 +0000
-Message-ID: <179616512327.3146.16191156456927532457@kernel.org>
-In-Reply-To: <20261130215141.1009148-9-pablo@netfilter.org>
-References: <20261130215141.1009148-9-pablo@netfilter.org>
+Date: Tue, 01 Dec 2026 22:45:22 +0000
+Message-ID: <179616512219.3146.18170714509207765392@kernel.org>
+In-Reply-To: <20261130215141.1009148-7-pablo@netfilter.org>
+References: <20261130215141.1009148-7-pablo@netfilter.org>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -70,103 +69,102 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] In nf_ct_bridge_pre()
-  (net/bridge/netfilter/nf_conntrack_bridge.c), the patch changes the…
+- [Low] This patch makes nf_ct_expect_alloc() return NULL for a permanent
+  reason: nf_ct_master_acceptable(me) fails when the conntrack already…
 
 --
 
-netfilter: bridge: detach conntrack template on invalid IP frames
+netfilter: conntrack: limit master chain depth
 
-This makes nf_ct_bridge_pre() jump to a shared error path when the IPv4
-or IPv6 header pull or validation checks fail. That path calls
-nf_reset_ct(), so a conntrack template attached by an earlier bridge rule
-is released and the frame is treated as ct state invalid. The patch also
-changes a failed pskb_trim_rcsum() to return NF_DROP instead of NF_ACCEPT.
+This commit caps the ct->master chain depth at 8 levels.
+nf_ct_expect_alloc() now refuses to allocate an expectation once the
+master chain is too deep. A ctnetlink_find_get_master() helper performs
+the same check for ctnetlink conntrack and expectation creation, and
+returns -EMLINK.
 
-Closes: https://sashiko.dev/#/patchset/3cf187b612fd78f8835fa9dad870326ce380f82f.1785479514.git.zhilinz@nebusec.ai
-
-> diff --git a/net/bridge/netfilter/nf_conntrack_bridge.c b/net/bridge/netfilter/nf_conntrack_bridge.c
-> index 8c83dc05114ba..aa1e01213e842 100644
-> --- a/net/bridge/netfilter/nf_conntrack_bridge.c
-> +++ b/net/bridge/netfilter/nf_conntrack_bridge.c
-> @@ -257,28 +257,28 @@ static unsigned int nf_ct_bridge_pre(void *priv, struct sk_buff *skb,
->  	switch (skb->protocol) {
->  	case htons(ETH_P_IP):
->  		if (!pskb_may_pull(skb, sizeof(struct iphdr)))
-> -			return NF_ACCEPT;
-> +			goto invalid;
+> diff --git a/net/netfilter/nf_conntrack_expect.c b/net/netfilter/nf_conntrack_expect.c
+> index 06242c86e1dc8..62e434cd57c9f 100644
+> --- a/net/netfilter/nf_conntrack_expect.c
+> +++ b/net/netfilter/nf_conntrack_expect.c
+> @@ -299,13 +299,22 @@ void nf_ct_unexpect_related(struct nf_conntrack_expect *exp)
+>  }
+>  EXPORT_SYMBOL_GPL(nf_ct_unexpect_related);
 >  
->  		len = skb_ip_totlen(skb);
->  		if (pskb_trim_rcsum(skb, len))
-> -			return NF_ACCEPT;
-> +			return NF_DROP;
+> -/* We don't increase the master conntrack refcount for non-fulfilled
+> - * conntracks. During the conntrack destruction, the expectations are
+> - * always killed before the conntrack itself */
+> +/**
+> + * nf_ct_expect_alloc - allocate a new conntrack expectation
+> + * @me: The conntrack to be used as master.
+> + *
+> + * The master conntrack refcount is not incremented; expectations
+> + * are always killed before the master conntrack is destroyed.
+> + *
+> + * Return: a new expectation on success or NULL on failure.
+> + */
+>  struct nf_conntrack_expect *nf_ct_expect_alloc(struct nf_conn *me)
+>  {
+>  	struct nf_conntrack_expect *new;
+>  
+> +	if (!nf_ct_master_acceptable(me))
+> +		return NULL;
+> +
 
 [Severity: Low]
 
-The commit message says:
+With this change, nf_ct_expect_alloc() also returns NULL for a permanent
+condition: the master already has 8 or more ancestors. Callers can't tell
+this apart from a transient GFP_ATOMIC failure, and the kernel-doc above
+still only says "NULL on failure".
 
-  [ While at it, drop packet if pskb_trim_rcsum() fails, when memory is
-    exhausted. --pablo ]
+Every in-tree caller treats NULL as out of memory, and most of them drop
+the packet. For example, help() in nf_conntrack_ftp.c does this:
 
-Is memory exhaustion the only way this call can fail? For a
-CHECKSUM_PARTIAL skb, pskb_trim_rcsum_slow() can return -EINVAL without
-allocating anything:
+	exp = nf_ct_expect_alloc(ct);
+	if (exp == NULL) {
+		nf_ct_helper_log(skb, ct, "cannot alloc expectation");
+		ret = NF_DROP;
 
-net/core/skbuff.c:pskb_trim_rcsum_slow() {
-    ...
-	} else if (skb->ip_summed == CHECKSUM_PARTIAL) {
-		int hdlen = (len > skb_headlen(skb)) ? skb_headlen(skb) : len;
-		int offset = skb_checksum_start_offset(skb) + skb->csum_offset;
+Other callers follow the same pattern:
 
-		if (offset + sizeof(__sum16) > hdlen)
-			return -EINVAL;
-	}
-    ...
-}
+  - irc, tftp, amanda, sane and sip process_register_request() do the
+    same thing.
+  - sip set_expected_rtp_rtcp() jumps to err1 while ret is still NF_DROP.
+  - The h323 expect_*() helpers, including expect_callforwarding(),
+    return -1. That turns into goto drop / NF_DROP in q931_help(),
+    h245_help() and ras_help().
 
-pskb_trim_rcsum_complete() can also return -EFAULT. This happens for
-CHECKSUM_COMPLETE skbs with unreadable frags when len > skb_headlen(skb).
+nft_ct_expect_obj_eval() also drops here:
 
-Both failures come from packet contents and layout, not from memory
-pressure.
+	exp = nf_ct_expect_alloc(ct);
+	if (!exp)
+		return NF_DROP;
 
-Here, len comes straight from the unvalidated iph->tot_len, or from
-payload_len on the IPv6 path. nf_ct_br_ip_check() and
-nf_ct_br_ipv6_check() have not checked it yet. So can the same malformed
-header now get a different verdict depending on skb->ip_summed?
+That function returns NF_ACCEPT when nf_ct_expect_related() fails.
 
-Take a bridged non-GSO IPv4 frame whose tot_len is smaller than ihl * 4:
+ct->master is fixed when the conntrack is created. Once a conntrack hits
+the depth limit, won't every packet that tries to create an expectation
+be dropped, retransmissions included?
 
-  CHECKSUM_PARTIAL:
-    pskb_trim_rcsum() -> pskb_trim_rcsum_slow() returns -EINVAL
-    -> NF_DROP
+The commit message says this "restricts the number of call
+forward/redirects that h323 and sip helpers will follow". It looks like
+the 8th h323 call forward, or SIP SDP on a deeply nested ct, would break
+the session rather than the helper just not following it. The helper log
+would also report "cannot alloc expectation" as the reason.
 
-  CHECKSUM_NONE / CHECKSUM_UNNECESSARY:
-    pskb_trim_rcsum() succeeds
-    nf_ct_br_ip_check() fails -> goto invalid
-    -> nf_reset_ct(), NF_ACCEPT
+Separately, the commit message says:
 
-A tap or veth sender can produce such CHECKSUM_PARTIAL frames by using a
-virtio_net_hdr with NEEDS_CSUM. The IPv6 trim path has the same ordering.
+  For too long chains, ctnetlink returns -ENOMEM when creating long master
+  chains through expectations, ...
 
-The commit body also says the shared error path covers "all IPv4 and
-IPv6 header/length rejection paths". The two trim-failure paths don't
-take it. With Cc: stable, frames in these cases that used to be bridged
-are now dropped.
+Is that still accurate? ctnetlink_create_expect() now calls
+ctnetlink_find_get_master() first and returns -EMLINK in this case. Only
+the nfqueue glue path, ctnetlink_glue_attach_expect() ->
+ctnetlink_alloc_expect(), would still return -ENOMEM.
 
-Dropping on trim failure matches ip_rcv_core() and br_validate_ipv4().
-Both drop on any pskb_trim_rcsum() failure, so well-formed traffic should
-not be affected.
-
-Could the note be updated to cover these non-ENOMEM failures? Another
-option would be to run the header/length checks before the trim. Then
-every malformed header reaches the invalid label, and NF_DROP is kept for
-real trim failures.
-
->  
->  		if (nf_ct_br_ip_check(skb))
-> -			return NF_ACCEPT;
-> +			goto invalid;
+>  	new = kmem_cache_zalloc(nf_ct_expect_cachep, GFP_ATOMIC);
+>  	if (!new)
+>  		return NULL;
 
 [ ... ]
 
