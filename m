@@ -1,49 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796163012;
-	b=BOg1m/qEezPKZKOMwlozObyTtfcONNZuH3ohsQufO7jq3QtbGLMXJiX2QOoQYWgcXsy3
-	 C0IgoU7otlW4bXWnV6AZD/gMBrKVxaJ67ts+QrNGbLAd2A2OnZI0h0nwaL2iw148J3dl0
-	 B5j2AlUgFRbQt5/6m1uZ526eqBaEmvR6cNeUbZvUpzJgBNm4GM2JFJEJ7Uxcd5/RP2EoK
-	 /VJNK9iTcQtqenHKYunwdGkXiP9KgMQTVAY9S+x0JU+rE2ZAR7/lM1qWg2RtTMlqahgLA
-	 D7qrQSw3LRBGLGZGqIi+/JTX21vhnPQe85UT8ywEkkEJxp/6jWXnNR1XJ0sLDQrxweg==
+	t=1796165122;
+	b=PcjphkjUBa6nDyrV73BfgcNvtUDWEy5jWNfuyY+FQG7HUry91ACy3X/xtN2EFN4pguUk
+	 j1SwzJsPDsikUTyJMx5s0x7b5yXrUewhX2yDLwPlS8rGH8Zw09X4x+MX/WI7QAQggo8me
+	 /ZKQQER2/k7qKJIPVETd6GrBQjO9pPHR94De5+P0SPnDbhb2g77oV7KD/J6VxsnVskHiC
+	 lvMoruXe5BOF4aPnQxXTLGxh2H4ir5OOU9jzhqxOufoSZ+eZLO03fEahveXN5smUSibwo
+	 ZiCcFIMA9FLDOlqRvdOAXyrN+nHnWoW3xBQqEkZh+VNI7PN9rT4ESveosNIYU+FQHVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796163012;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=woXDkLvM+J4Z2iDNXKM5qax0A1eAi4KP60HGuufi6cM=;
-	b=HhjD2xiR9lUbadUMwW/1TTCjS42XIMOpToJCM9Jneu/lxysbJn08Lveo0W4EXIVSnbfl
-	 FyxC2QALWIUqtETpTxPx2V3gu6wYIpfcz97CoCjYS87IeIUJ/MH0EQMBfEEmi6kdq7BbN
-	 TeoAYXVJgnqUghWsfy4lQgTrHKzfSYbqspegoc+H7OLU+B8L1rc6n3rIT8xUvryi8uzw7
-	 TyZzPM5AxW8fnPHW8WqkKSbry+aARlMLLACCjr9f7JBP9wYYa7kBvMeT1z7PIC4VNwfdf
-	 +aAv4z4j4DEuNPD1Ba5HxpIez1pI2ErXXxzDy9IsgTOo2HRFBAENCiI1ZNfHPNJ1KSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796165122;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=c4FNx5oltuOld8wB+YoSdDQqqGzfuQFgCmIGFVsxm4g=;
+	b=WeK3OCyMn//yUOJAHhcfQpXyF298/A1tBA1E5CZgrucxcIrKEhOokrBZaQvt/1P/c5VE
+	 4xjU1LKuK1HVs3e/9AO9vlryJcjR1Yu2hayAlIeKKDy/ZcPgFTHcw6hGv2mq1awmGSEY3
+	 WQoqmUquXDcLX7gPyYTvdytHcp3EEZ5F1+/1O/pfAWQ/lbTLUeLfZYg2P35ZaLSqATQLI
+	 0EcvCrjxTb0ddqzgKB5bAthUmWU92qm7DboKqXMDh2dXpvQ6fnkelB5gLYskEIbArxHIe
+	 HWAF2azPLSSVbUb7uaTyMyneUWq2kRZPQ31j25RwuDHywHKU1X8aAxImW7IQ4udtvJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC8Ev+Hg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCcuBPyx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7606606A322;
-	Tue,  1 Dec 2026 22:10:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D26606A322;
+	Tue,  1 Dec 2026 22:45:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC8Ev+Hg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B7971F000C1;
-	Tue,  1 Dec 2026 22:10:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCcuBPyx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 75AAF1F0089A;
+	Tue,  1 Dec 2026 22:45:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796163011;
-	bh=woXDkLvM+J4Z2iDNXKM5qax0A1eAi4KP60HGuufi6cM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=VC8Ev+HgIN3OXNOj8IDXbzYWqvy1qRnKmX6QoKD6Yp6ncG+iyYby2IsfhMPn92fGE
-	 +4Csd0eTrGCyB/NhZgv46DxG+31TuvMv6YRPLZXAYx4C9KBd4pwn1lfXwY85HcdC2Z
-	 ueZnp4iV0Y9fw6Oe7ECrWwH70ZtnbU0t7TrZlWfvy0ODFrjDyVS5N0LE5X3WKdCEA2
-	 BEQXXv95SCGD1mGaomzNcRwoUyp+MuCKfCX3qiHq76FNy0Eg1ZKgl0bxIIKesPnG/r
-	 KmgC7OO7nDFrbuNhnY/DFFv05zEym6bOp9KiJKoZ0UrRZ7Vcey0ZckHKWfnzT+xN+j
-	 DuFx+HzsP23jw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34700380821E;
-	Tue,  1 Dec 2026 22:10:11 +0000 (UTC)
+	s=k20260515; t=1796165122;
+	bh=c4FNx5oltuOld8wB+YoSdDQqqGzfuQFgCmIGFVsxm4g=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=LCcuBPyxwbDxWkvH4OAmtK5CLBjQqlolakAgpxDdgNLbh0W5Aex2qKZgIcfBITFvU
+	 5bL/Qmef12RkGp78XvoYGS/RU+rhpELHTIfp9gjqYo2cEWT43PAa/55c1jWOk3cfyv
+	 5M8RJ/DVT1+pVqLwhqmugwBr9vDbf3pojMhzFH6S/kOWkLAGAisOUGuUiv/5dhA8XO
+	 S6ntRi/lmVYaVad5xo/eiidtS7DTu1CIe13KfmBXjoFACOwe44TNvNSRyNPjw+Vbdj
+	 s5Y8LUfY3tuAveqrOB1iuEl4O4WKx0cUKfwJaHjDRgQOd03oPuei7MuCG8J/fdtqwi
+	 4AinvFeNFwDXw==
+Subject: Re: [PATCH net 01/10] netfilter: conntrack: prevent helper extension
+ relocation
+From: netdev-bot+sashiko@kernel.org
+To: pablo@netfilter.org
+Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
+ netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
+Date: Tue, 01 Dec 2026 22:45:20 +0000
+Message-ID: <179616512099.3146.14146314326211595367@kernel.org>
+In-Reply-To: <20261130215141.1009148-2-pablo@netfilter.org>
+References: <20261130215141.1009148-2-pablo@netfilter.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -53,60 +63,88 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 01/10] netfilter: conntrack: prevent helper extension
- relocation
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179616300975.1032040.12657474547471272558.git-patchwork-notify@kernel.org>
-Date: Tue, 01 Dec 2026 22:10:09 +0000
-References: <20261130215141.1009148-2-pablo@netfilter.org>
-In-Reply-To: <20261130215141.1009148-2-pablo@netfilter.org>
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
- netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
 
-Hello:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-This series was applied to netdev/net.git (main)
-by Pablo Neira Ayuso <pablo@netfilter.org>:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-On Mon, 30 Nov 2026 22:51:32 +0100 you wrote:
-> From: Jaeyeong Lee <iostreampy@proton.me>
-> 
-> nf_ct_ext_add() may relocate an unconfirmed conntrack's extension blob
-> when the current allocation is too small. struct nf_conn_help embeds the
-> hlist head for the master's expectations. The first expectation's
-> lnode.pprev therefore points into that extension blob.
-> 
-> [...]
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Here is the summary with links:
-  - [net,01/10] netfilter: conntrack: prevent helper extension relocation
-    https://git.kernel.org/netdev/net/c/9efdefb098e5
-  - [net,02/10] netfilter: xt_IDLETIMER: restrict to init_net
-    https://git.kernel.org/netdev/net/c/9f841ee30156
-  - [net,03/10] netfilter: synproxy: prevent unbounded recursion in transmit path
-    https://git.kernel.org/netdev/net/c/62d0ccd038ec
-  - [net,04/10] netfilter: conntrack: wait for RCU readers before freeing the hash
-    https://git.kernel.org/netdev/net/c/46a9489976c3
-  - [net,05/10] netfilter: nft_synproxy: only handle pure SYN and ACK packets
-    https://git.kernel.org/netdev/net/c/b3d348de3e99
-  - [net,06/10] netfilter: conntrack: limit master chain depth
-    https://git.kernel.org/netdev/net/c/fe32ee624fcc
-  - [net,07/10] netfilter: conntrack: skip unconfirmed entries in /proc/net/nf_conntrack
-    https://git.kernel.org/netdev/net/c/09ef4f3696ff
-  - [net,08/10] netfilter: bridge: detach conntrack template on invalid IP frames
-    https://git.kernel.org/netdev/net/c/75dc1bad7897
-  - [net,09/10] netfilter: synproxy: fix double tsoff application in server ACK TSecr
-    https://git.kernel.org/netdev/net/c/3b09b4aa5f54
-  - [net,10/10] netfilter: nf_tables: only disable tables on a dormant transition
-    https://git.kernel.org/netdev/net/c/ee5c04c7d9d5
+- [Medium] The commit message describes a use-after-free path that the
+  tree no longer has.
 
-You are awesome, thank you!
+--
+
+netfilter: conntrack: prevent helper extension relocation
+
+When nf_ct_ext_add() adds the helper extension, it now reserves enough
+room for every extension type, including alignment padding. Later
+extension additions to the same unconfirmed conntrack then cannot move
+the extension blob. The goal is to keep an expectation's lnode.pprev
+from pointing into freed memory.
+
+> An nftables CT expectation object can link an expectation before a later
+> NAT expression adds extensions to the same unconfirmed conntrack. If an
+> addition relocates the blob, the copied hlist head still points to the
+> expectation, but the expectation's pprev continues to point into the
+> freed old blob. Removing the expectation later executes hlist_del_rcu()
+> and writes through this stale pointer.
+
+[Severity: Medium]
+Is this description still accurate for the tree this patch applies to?
+
+The baseline already has commit 3679da4ad8be ("netfilter: nft_ct: move
+custom expectation support to helper"). It carries the same Fixes: tag
+(857b46027d6f) and has the same reporter.
+
+After that commit, nft_ct_expect_obj_eval() in net/netfilter/nft_ct.c
+never calls nf_ct_expect_related(). It only adds the helper extension,
+stores the parameters and attaches the internal helper:
+
+	help = nf_ct_helper_ext_add(ct, GFP_ATOMIC);
+	...
+	expect_data->obj = *priv;
+	expect_data->obj.helper = NULL;
+	expect_data->dir = CTINFO2DIR(ctinfo);
+
+	if (help && refcount_inc_not_zero(&priv->helper->ct_refcnt))
+		rcu_assign_pointer(help->helper, priv->helper);
+
+The expectation is now linked only in ct_expect_help(), which runs as
+helper->help():
+
+	if (nf_ct_expect_related(exp, 0) != 0)
+		ret = NF_ACCEPT;
+
+Every caller of helper->help() runs it after all extensions have been
+added:
+
+- nf_confirm() calls it right before nf_ct_seq_adjust() and
+  nf_conntrack_confirm().
+- tcf_ct_act() in net/sched/act_ct.c calls it after the comment "This
+  has to be done after all the extensions are already added".
+- net/openvswitch/conntrack.c calls it after the comment "all the
+  extensions must be allocated before the call".
+
+None of these paths seem to call nf_ct_ext_add() once the expectation
+is linked. So the relocation of a linked expectation's pprev described
+above does not look reachable through nft_ct in this tree.
+
+The change still looks reasonable as hardening, since it removes the
+ordering rule between extension additions and helpers. On older stable
+trees without 3679da4ad8be, it would also close the original bug.
+
+However, the message describes a live use-after-free and carries
+Fixes: and Cc: stable tags, but it does not mention 3679da4ad8be.
+Could the message say how this patch relates to 3679da4ad8be? For
+example, is it a second fix for the same bug, an alternative backport,
+or hardening? That would tell stable maintainers whether they need one
+of the two patches or both.
+
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261130215141.1009148-2-pablo%40netfilter.org
