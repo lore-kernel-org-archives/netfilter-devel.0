@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.143.172.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232744;
-	b=mXYOB7zY5y2I4Pm2bD+WIlpsYJnSzkBUyJA7DfvMKWoWY9fOAZX47jlqvg6t+5ook/nf
-	 eSSE6DDq6T6USnHA3OVbonGifN6OKMRVyCiXk+8Qa9ELOr8bZCvpV1civcTJWCpY8il1v
-	 +VF7W2Vl/OZxCUEOP2MF4xlHvhJtiTWstD4Ygv50A3B0RPGDTHweu9lPLloHoz+IP/1Te
-	 lYu+tmqzYCW5uCdTK9Ury4MSVLfACM8RPQdhymTK7FTtuxLYJu1IVoXD2S4cn2b1Vw5wL
-	 gc7AZMMt2fIDkArSXO7zMEOWWiy6sqMoDyFIHuTWbTNaB3+amefJFF7xZSRTYA2WxFA==
+	t=1796259713;
+	b=eA3OElKWSxWWr1bffRgk1iU3Tef9vdpTVraMvkTHw9kwwzGWqXR4a/VNXKmmhDScp/Y1
+	 bMKU03zKlQgf8aKKx6GJQmvS4VI7jMsffvfCua0s3LkxxLi0Ap3UsyvFFpvhasfzJS9zx
+	 baIbvDU/9BUcr9wh5v0i5Pr/mZzTQ5YwqC60b5L1okOwSPVh+tuWgjXEHBp9RZb1Kf6e1
+	 sr32+ttH8otfptnWlVIPuQ2wVEStx12JMgJHs5WJGvRK8xs8gdj91zTJPDH4ekSoNf8Gc
+	 JkLV3uEl+ypEIe7E8zM7eDBYMACtzyF619D8Iu2Y9GOPVXaJwiKSFNZG7L+MFRp/vkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232744;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Bar:X-Rspamd-Report:X-Rspamd-Score:
-	 DKIM-Signature;
-	bh=DmerrrLC0N2PG6/O+dZcITqqYmuMw0y+I03Ph3SvPw4=;
-	b=GqtfCc/ZH/o2amaOt0nYTC1cHRkMnZ9dGe8OGo7mP2dbtk63ctDVthU6r0RC7X8acjDk
-	 TWF49m5mycvUjlSRtA1KM/PmDP5jnPnXMN1szknVO5Ra0a96w8zoKwGe6oLiex9dWNkwY
-	 VjrgUfkKxNjsimh+1IBbALxNRg0ufQgCrBD3Bn+es5zZrtoUbZrJchkq4+ZevoLQ1rjpM
-	 x5Eldf+jS2OR8hNBFSM9H3LtzOI4DgRx8vG9KkNCO7a9R8E9oglP1CtjfesE9g4mT11EZ
-	 YIgUqYTG8PV2+pDuG+Esw/HhTVJoEM/p72AMbkI6eCukTkuawdwsWutvAwWIx95U8wQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796259713;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=a/RSHEyKdMPJEKe6DHgFc/DqjXNjan8ePUDHVyXiWho=;
+	b=qxIUPxhZmqt1BWZoU1mUjoeZV5vpyKyd2o3dVZ0mW+TqcRt7xnwms7FVhmoCokgBcEpF
+	 AxyoRAbct+oLacUYfhVug/EVU0P84TqcBRHzzMdSoTXvCdnlpj+zS179YzBq3tbWqREbP
+	 4GSWbY/1AC2VlE2FvpOaddj57bYBDCL680xE8uSxyZV930TIRb43fPUqRH8o0TMDeXbdW
+	 1U+gdRozPO4KbHsfuvfo28EQTV8MFSfINm+KH6BElv9Kjw12FLEHE+H6qQrECoK3Es8li
+	 Z49qiLKCuW3EMG05YtfJQDpVT5vcXfxXgWKTQx2EP5bPjujbUgjDuPRK4yyOYCXQgAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lausen.nl;
-	spf=pass smtp.mailfrom=lausen.nl;
-	dkim=pass header.d=lausen.nl header.i=@lausen.nl header.a=rsa-sha256 header.s=uberspace header.b=j6e+PM6h;
-	arc=none smtp.remote-ip=95.143.172.20
-Received: from mailgate01.uberspace.is (mailgate01.uberspace.is [95.143.172.20])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=dCt3k097;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42083606A682
-	for <netfilter-devel@vger.kernel.org>; Wed,  2 Dec 2026 17:32:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42083606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lausen.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lausen.nl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCAC606A322
+	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 01:01:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCAC606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=lausen.nl header.i=@lausen.nl header.a=rsa-sha256 header.s=uberspace header.b=j6e+PM6h
-Received: from devico.uberspace.de (devico.uberspace.de [185.26.156.185])
-	by mailgate01.uberspace.is (Postfix) with ESMTPS id A110A610B6
-	for <netfilter-devel@vger.kernel.org>; Wed, 02 Dec 2026 18:32:14 +0100 (CET)
-Received: (qmail 20704 invoked by uid 990); 2 Dec 2026 17:32:14 -0000
-Authentication-Results: devico.uberspace.de;
-	auth=pass (plain)
-Received: from unknown (HELO unknown) (::1)
-	by devico.uberspace.de (Haraka/3.1.1) with ESMTPSA; Wed, 02 Dec 2026 18:32:14 +0100
-From: Leonard Lausen <leonard@lausen.nl>
-To: netdev@vger.kernel.org
-Cc: leonard@lausen.nl,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Shuah Khan <shuah@kernel.org>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH net-next 2/2] selftests: netfilter: cover IPv6 prefix suppression with a PMTU exception
-Date: Wed,  2 Dec 2026 17:30:22 +0000
-Message-ID: <20261202173023.17220-3-leonard@lausen.nl>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202173023.17220-1-leonard@lausen.nl>
-References: <20261202173023.17220-1-leonard@lausen.nl>
+	dkim=pass (2048-bit key, unprotected) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=dCt3k097
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796259703;
+	bh=a/RSHEyKdMPJEKe6DHgFc/DqjXNjan8ePUDHVyXiWho=;
+	h=From:To:Subject:Date:From;
+	b=dCt3k09704Awgf2ADMg001d0WeySUcERp8YLqqN1R0vGNFoNv1Y2Zg7Y5PUoIVBGw
+	 EQblEbJcASIbxhWN/hSkVSdHj+2xlri4OKfl6hlC53h1DgPgvC0UzCV5XHY3nI9ntm
+	 Vwrb1LlB8CtPgl9Rs1q5zsEuHsDU07msUMi3H2aFcX/N49gXylLTsNc/J66YYZACiK
+	 11PfQXRANGnfrvXiRSUBNflDDNQMOicIgMjKuV12TDPqggeT/gRF2vpw9TGMOzi3QO
+	 wG7kM9hRtB0+HWWfTGZEtbO3ar+LeBH6nMTxRiSAr2m9iz1F6OOR8Wi72Kf/u8/iqg
+	 BlQjFw15Tgtlw==
+Received: from localhost.localdomain (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with ESMTPSA id 5E49B60058
+	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 02:01:43 +0100 (CET)
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: netfilter-devel@vger.kernel.org
+Subject: [PATCH nf] netfilter: flowtable: force a cleanup before unbinding flow_block
+Date: Thu,  3 Dec 2026 02:01:39 +0100
+Message-ID: <20261203010139.1291510-1-pablo@netfilter.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -76,81 +62,117 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Bar: -----
-X-Rspamd-Report: REPLY(-4) BAYES_HAM(-2.999999) MID_CONTAINS_FROM(1) MIME_GOOD(-0.1) R_MISSING_CHARSET(0.5)
-X-Rspamd-Score: -5.599999
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=lausen.nl; s=uberspace;
-	h=from:to:cc:subject:date;
-	bh=x8bm/fPaBX3yCPqU8Bj16u8dF3tAscTDs+7C6bRDjVQ=;
-	b=j6e+PM6huq24471XkgSjsL/WGHNarZvZ0rZCb/nSUqihLwtneTVhAdFn36+B4nzKVgj7v3AV0E
-	wESjQvVRQRvhllB2GU8cViz9gvT1db6aD04ZpoUSNNM/3UF+Atyt2Ywusx7UCqAuHK/C7LUhzsgW
-	nZSaWXbecTG96DE9B6KFJdhiC7iVZTdDIs4FDLe/IICp7VBCNqp25t7DWXjNeGf+70nmSJjGfc2y
-	1gIZm2my+0cMf5Yz4ALJ4Knfw6JfuQDsFLf3UP4oBvpnrn9olSs8/E2wRZgmh95njx4a7Ykhx0VT
-	MDzIk2VpzLozJz8+fVx7krZIO1f/1RYxdnKXipsiMdgTKplkwt8mPhHuqplBCCDe057YdtFsqfFF
-	CWVO6PyWXU0oszqtcR2d9YBWBI0EGkb4bQ/hX2Wo32l81k9PY3tz4/5Opug7K5nCqlmLTE14/1Zk
-	CRLIyrcs+F0ZZeLJK7IStyaxLAFPp18QSTSHUK4YHJDe+PJn2/Cw7GnFK4JQSwAfssrfapnjoicW
-	SvjOFAwVgu+W0WEoC4rLfszXxyMJRvIh1Lw24a/f8k2ZTDl1QAZF0ZRGK9nBwiYVaX959hOj8UO6
-	TxcjQGtSFsEBY6nj0if+UGsTS5obrWPi6vERxL5QIrABqv3XU/WpqfvMzaXfisXHAv75YMlo2EC/
-	A=
 
-Create a PMTU exception for the first table's default route using the
-existing peer namespace and an MTU-1280 route. Temporarily bypass
-suppression while sending an oversized echo request, and require an
-ordinary route lookup to show the resulting MTU before removing the
-bypass rule.
+When deleting a flowtable, the flow table entries in hardware are left
+behind because the flow_block gets removed before the flowtable is
+cleaned up, so FLOW_CLS_DESTROY commands are ignored.
 
-Reuse test_fib_suppress() to check that both nftables and an ordinary
-route lookup then select the later table. On the pre-fix kernel, this
-new case fails while the other six suppression checks pass.
+Add a new function to stop flowtable GC and force a clean up of the
+flowtable entries in hardware when unbinding the flow_block. Add a new
+flag to discard addition of new flow entries in hardware while the
+forced cleanup is going on.
 
-Signed-off-by: Leonard Lausen <leonard@lausen.nl>
+This approach is slow and it discard new entries for other devices while
+the unbinding happens, but it allows for reloading a ruleset without
+hitting -EBUSY.
+
+Fixes: 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable binding")
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
-This adds the PMTU case deferred from the earlier series, using the
-suppression helper and six checks already merged in a0bf14e17fb2.
+v1: this is exploring an alternative approach to delaying cleanup from the
+    destroy_worker.
 
- .../selftests/net/netfilter/nft_fib.sh        | 21 ++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ include/net/netfilter/nf_flow_table.h |  3 +++
+ net/netfilter/nf_flow_table_core.c    | 11 +++++++++++
+ net/netfilter/nf_flow_table_offload.c | 13 +++++++++++++
+ 3 files changed, 27 insertions(+)
 
-diff --git a/tools/testing/selftests/net/netfilter/nft_fib.sh b/tools/testing/selftests/net/netfilter/nft_fib.sh
-index 25e13197f057..175bdfa825c9 100755
---- a/tools/testing/selftests/net/netfilter/nft_fib.sh
-+++ b/tools/testing/selftests/net/netfilter/nft_fib.sh
-@@ -893,7 +893,8 @@ ip netns exec "$nsrouter" nft delete table ip6 filter
- # The router's logging RPF rules have already been removed here.
- if ip -net "$nsrouter" -6 rule add pref 100 to dead:1::99 table 128 \
- 	suppress_prefixlength 0; then
--	ip -net "$nsrouter" -6 route add table 128 default dev veth1 || exit 1
-+	ip -net "$nsrouter" -6 route add table 128 default \
-+		via dead:2::99 dev veth1 || exit 1
- 	ip -net "$nsrouter" -6 route add table 129 dead:1::/64 \
- 		dev veth0 || exit 1
- 	ip -net "$nsrouter" -6 rule add pref 101 to dead:1::99 \
-@@ -907,6 +908,24 @@ if ip -net "$nsrouter" -6 rule add pref 100 to dead:1::99 table 128 \
- 	ip -net "$nsrouter" -6 route del table 128 dead:1::/64 \
- 		dev veth1 || exit 1
+diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
+index 9bb46457c192..604022963357 100644
+--- a/include/net/netfilter/nf_flow_table.h
++++ b/include/net/netfilter/nf_flow_table.h
+@@ -83,6 +83,7 @@ struct nf_flowtable {
+ 	struct delayed_work		gc_work;
+ 	struct flow_block		flow_block;
+ 	struct rw_semaphore		flow_block_lock; /* Guards flow_block */
++	u8				unbinding;
+ 	possible_net_t			net;
+ };
  
-+	# Seed a PMTU exception while bypassing suppression of its parent route.
-+	ip -net "$ns2" -6 route add dead:1::99/128 via dead:2::1 \
-+		dev eth0 mtu 1280 || exit 1
-+	ip netns exec "$ns2" sysctl -qw net.ipv6.conf.all.forwarding=1
-+	ip -net "$nsrouter" -6 rule add pref 99 to dead:1::99 \
-+		table 128 || exit 1
-+	ip netns exec "$nsrouter" ping -6 -I dead:2::1 -M do -s 1400 -c 1 -W 1 \
-+		dead:1::99 > /dev/null 2>&1
-+	if ! ip -net "$nsrouter" -6 route get dead:1::99 from dead:1::1 |
-+		grep -q 'mtu 1280'; then
-+		echo "FAIL: could not create PMTU exception"
-+		exit 1
-+	fi
-+	ip -net "$nsrouter" -6 rule del pref 99
-+	test_fib_suppress "suppress cached default route" veth0 || ret=1
-+	ip -net "$ns2" -6 route del dead:1::99/128
-+	ip netns exec "$ns2" sysctl -qw net.ipv6.conf.all.forwarding=0
+@@ -324,6 +325,8 @@ struct flow_offload_tuple_rhash *flow_offload_lookup(struct nf_flowtable *flow_t
+ void nf_flow_table_gc_run(struct nf_flowtable *flow_table);
+ void nf_flow_table_gc_cleanup(struct nf_flowtable *flowtable,
+ 			      struct net_device *dev);
++void nf_flow_table_gc_cleanup_force(struct nf_flowtable *flowtable,
++				    struct net_device *dev);
+ void nf_flow_table_cleanup(struct net_device *dev);
+ 
+ int nf_flow_table_init(struct nf_flowtable *flow_table);
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index d5652e45ee04..3ca9f96f41c8 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -759,6 +759,17 @@ void nf_flow_table_gc_cleanup(struct nf_flowtable *flowtable,
+ 	nf_flow_table_offload_flush(flowtable);
+ }
+ 
++void nf_flow_table_gc_cleanup_force(struct nf_flowtable *flowtable,
++				    struct net_device *dev)
++{
++	cancel_delayed_work_sync(&flowtable->gc_work);
++	nf_flow_table_offload_flush(flowtable);
++	nf_flow_table_iterate(flowtable, nf_flow_table_do_cleanup, dev);
++	nf_flow_table_gc_run(flowtable);
++	nf_flow_table_offload_flush(flowtable);
++	queue_delayed_work(system_power_efficient_wq, &flowtable->gc_work, 0);
++}
 +
- 	for type in blackhole unreachable prohibit; do
- 		ip -net "$nsrouter" -6 route replace "$type" default \
- 			table 128 || exit 1
+ void nf_flow_table_cleanup(struct net_device *dev)
+ {
+ 	struct nf_flowtable *flowtable;
+diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
+index 11434cfb105b..5d806202e88d 100644
+--- a/net/netfilter/nf_flow_table_offload.c
++++ b/net/netfilter/nf_flow_table_offload.c
+@@ -1055,6 +1055,9 @@ static void flow_offload_work_handler(struct work_struct *work)
+ 	net = read_pnet(&offload->flowtable->net);
+ 	switch (offload->cmd) {
+ 		case FLOW_CLS_REPLACE:
++			if (unlikely(READ_ONCE(offload->flowtable->unbinding)))
++				goto out;
++
+ 			flow_offload_work_add(offload);
+ 			NF_FLOW_TABLE_STAT_DEC_ATOMIC(net, count_wq_add);
+ 			break;
+@@ -1069,6 +1072,7 @@ static void flow_offload_work_handler(struct work_struct *work)
+ 		default:
+ 			WARN_ON_ONCE(1);
+ 	}
++out:
+ 	smp_mb__before_atomic();
+ 	clear_bit(NF_FLOW_PENDING, &offload->flow->flags);
+ 
+@@ -1282,11 +1286,20 @@ static int nf_flow_table_offload_cmd(struct flow_block_offload *bo,
+ {
+ 	int err;
+ 
++	if (cmd == FLOW_BLOCK_UNBIND) {
++		WRITE_ONCE(flowtable->unbinding, 1);
++		nf_flow_table_gc_cleanup_force(flowtable, dev);
++	}
++
+ 	nf_flow_table_block_offload_init(bo, dev_net(dev), cmd, flowtable,
+ 					 extack);
+ 	down_write(&flowtable->flow_block_lock);
+ 	err = dev->netdev_ops->ndo_setup_tc(dev, TC_SETUP_FT, bo);
+ 	up_write(&flowtable->flow_block_lock);
++
++	if (cmd == FLOW_BLOCK_UNBIND)
++		WRITE_ONCE(flowtable->unbinding, 0);
++
+ 	if (err < 0)
+ 		return err;
+ 
 -- 
-2.55.0
+2.47.3
 
