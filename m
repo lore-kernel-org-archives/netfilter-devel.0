@@ -1,57 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796259713;
-	b=eA3OElKWSxWWr1bffRgk1iU3Tef9vdpTVraMvkTHw9kwwzGWqXR4a/VNXKmmhDScp/Y1
-	 bMKU03zKlQgf8aKKx6GJQmvS4VI7jMsffvfCua0s3LkxxLi0Ap3UsyvFFpvhasfzJS9zx
-	 baIbvDU/9BUcr9wh5v0i5Pr/mZzTQ5YwqC60b5L1okOwSPVh+tuWgjXEHBp9RZb1Kf6e1
-	 sr32+ttH8otfptnWlVIPuQ2wVEStx12JMgJHs5WJGvRK8xs8gdj91zTJPDH4ekSoNf8Gc
-	 JkLV3uEl+ypEIe7E8zM7eDBYMACtzyF619D8Iu2Y9GOPVXaJwiKSFNZG7L+MFRp/vkg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796259713;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=a/RSHEyKdMPJEKe6DHgFc/DqjXNjan8ePUDHVyXiWho=;
-	b=qxIUPxhZmqt1BWZoU1mUjoeZV5vpyKyd2o3dVZ0mW+TqcRt7xnwms7FVhmoCokgBcEpF
-	 AxyoRAbct+oLacUYfhVug/EVU0P84TqcBRHzzMdSoTXvCdnlpj+zS179YzBq3tbWqREbP
-	 4GSWbY/1AC2VlE2FvpOaddj57bYBDCL680xE8uSxyZV930TIRb43fPUqRH8o0TMDeXbdW
-	 1U+gdRozPO4KbHsfuvfo28EQTV8MFSfINm+KH6BElv9Kjw12FLEHE+H6qQrECoK3Es8li
-	 Z49qiLKCuW3EMG05YtfJQDpVT5vcXfxXgWKTQx2EP5bPjujbUgjDuPRK4yyOYCXQgAA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=dCt3k097;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796260176;
+	b=acp3jgPF+gOCJ0D66it/e6G1/cLC9NYJjbBFoR3J84+ePUjxKGChgxAWqUYSlE9mnqDf
+	 dv6ZJTM02KQ8hX4Yr3A6f8Lh4wYZkGOzxorXzom1LP5SmOK9FfOBDBQGQ3yHvXjhG+9Hc
+	 zhkZLrMkuzRRx1qO/mr2eCgwozfxy0ANzWZ5+3po1Us5ElUOOtGU76kvJq8FPd/1/D2af
+	 /2FTlG6VRc6YwGMnXJl8toVVRl57e/m+Wm5r+SUnXBZ3DH0ItyCuCOQQ1UIRPhGJUc+Wl
+	 OZrMvgFyidPeB7YbTWAuahV+eCIHFywrKhHS8ctIx3uRU6f74wJDZxvyVLyUBRl6ZZw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796260176;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Message-ID:
+	 In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Importance:User-Agent:X-Mailer;
+	bh=MEwSzIkEIpVPg4I9mfscvLcr0NQ1Fkwj39AkpnAhPzE=;
+	b=5imxt4BuB3bwhXkuuXibanx8BoeUknT26J8NXj2jfUQt/uDUGm6JMlASMUro6JEeKFj3
+	 0WLX8B515VLI92Xc5CI3xvnF852gAdIRuz4xLj/WFQk0xOL89WHjF5NRpFVxVOHzYoYq/
+	 h/r6pkaQuH7K+d3El6jpuEekzf8s1ZFDsD0V+fPgCti3hCG0+lUkX4numVFdEEvc/88kF
+	 PhC3rCU1LWZn0uF1T3s6B10P4TzgDc52oAPrE3C4l3jh/2MknK+iqcg4POC7TV/DmY2AU
+	 pufD0BLtodGCvXVHtTWXACmSbHFb3GvpeMPJ/+6UP83EDcKsI3PsAQ38Yxu6MrupGSA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=asgari.net;
+	spf=pass smtp.mailfrom=asgari.net;
+	dkim=pass header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=JcdbxdbZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.50
+Received: from sender-of-o50.zoho.eu (sender-of-o50.zoho.eu [136.143.169.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBCAC606A322
-	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 01:01:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBCAC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6985606A322;
+	Thu,  3 Dec 2026 01:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6985606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=asgari.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asgari.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=dCt3k097
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796259703;
-	bh=a/RSHEyKdMPJEKe6DHgFc/DqjXNjan8ePUDHVyXiWho=;
-	h=From:To:Subject:Date:From;
-	b=dCt3k09704Awgf2ADMg001d0WeySUcERp8YLqqN1R0vGNFoNv1Y2Zg7Y5PUoIVBGw
-	 EQblEbJcASIbxhWN/hSkVSdHj+2xlri4OKfl6hlC53h1DgPgvC0UzCV5XHY3nI9ntm
-	 Vwrb1LlB8CtPgl9Rs1q5zsEuHsDU07msUMi3H2aFcX/N49gXylLTsNc/J66YYZACiK
-	 11PfQXRANGnfrvXiRSUBNflDDNQMOicIgMjKuV12TDPqggeT/gRF2vpw9TGMOzi3QO
-	 wG7kM9hRtB0+HWWfTGZEtbO3ar+LeBH6nMTxRiSAr2m9iz1F6OOR8Wi72Kf/u8/iqg
-	 BlQjFw15Tgtlw==
-Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 5E49B60058
-	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 02:01:43 +0100 (CET)
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: netfilter-devel@vger.kernel.org
-Subject: [PATCH nf] netfilter: flowtable: force a cleanup before unbinding flow_block
-Date: Thu,  3 Dec 2026 02:01:39 +0100
-Message-ID: <20261203010139.1291510-1-pablo@netfilter.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=asgari.net header.i=@asgari.net header.a=rsa-sha256 header.s=zmail header.b=JcdbxdbZ
+ARC-Seal: i=1; a=rsa-sha256; t=1796260101; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=Wk+1DFh4vwZq5pu3k+lg+9KoWJQls1NYn8mH8H75P842H2THLeg3yKlCSZWQAxCNDuHHoodDxB2kUYGjJS1rUL22virX90McSH34aYBcVUcoGVvr+loDpuTgdps4gFXkpjgmqh0ocJ8L0asLcuGpsntPQ2L1eU2b3J3bY4FBrCM=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1796260101; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=MEwSzIkEIpVPg4I9mfscvLcr0NQ1Fkwj39AkpnAhPzE=; 
+	b=Y1ABSj53Qhwo+SGT9Xp3/kntbAe3nkO8600lB8Qz+i1B22wTV0Zs3PTL25BQo7XFobcwSB7qe1dx2zJtdT9TAneR2DDkqC8bQMKal2fgAAsAjnI7zCuv5P80xK4Wa6PBi8any2cEMGSE8+k1BXBkod8qxXeHxNdFP7/wceBXDf8=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=asgari.net;
+	spf=pass  smtp.mailfrom=alireza@asgari.net;
+	dmarc=pass header.from=<alireza@asgari.net>
+DKIM-Signature: a=rsa-sha256; b=JcdbxdbZD41WQUrCUTrSLKenrfDUEHkrasV0u6p7uhnOrct8SPkwHNS4vlHihoWwetyP3p7t+2WMAK6sYPC/onAIx1z84Do7TGZDQYYc1fqt+NN2+LznxVgrevrxD85XrhF6tONR+nurjP3yzzOtPQmprvC2QrrxjbJDabuNf/Q=; c=relaxed/relaxed; s=zmail; d=asgari.net; v=1; bh=MEwSzIkEIpVPg4I9mfscvLcr0NQ1Fkwj39AkpnAhPzE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: from mail.zoho.eu by mx.zoho.eu
+	with SMTP id 1796260099785260.68242869912706; Thu, 3 Dec 2026 02:08:19 +0100 (CET)
+Date: Thu, 03 Dec 2026 02:08:19 +0100
+From: Alireza Asgari <alireza@asgari.net>
+To: "Florian Westphal" <fw@strlen.de>
+Cc: "netfilter-devel" <netfilter-devel@vger.kernel.org>,
+	"linux-mm" <linux-mm@kvack.org>,
+	"Johannes Weiner" <hannes@cmpxchg.org>,
+	"Michal Hocko" <mhocko@kernel.org>,
+	"Roman Gushchin" <roman.gushchin@linux.dev>,
+	"Shakeel Butt" <shakeel.butt@linux.dev>,
+	"Muchun Song" <muchun.song@linux.dev>,
+	"Andrew Morton" <akpm@linux-foundation.org>,
+	"David Hildenbrand" <david@kernel.org>,
+	"Pablo Neira Ayuso" <pablo@netfilter.org>,
+	"Phil Sutter" <phil@nwl.cc>, "Shuah Khan" <shuah@kernel.org>,
+	"Tejun Heo" <tj@kernel.org>,
+	"Vladimir Davydov" <vdavydov.dev@gmail.com>,
+	"Chris Down" <chris@chrisdown.name>,
+	"Zhang Jiao" <zhangjiao2@cmss.chinamobile.com>,
+	"Song Hu" <husong@kylinos.cn>, "cgroups" <cgroups@vger.kernel.org>,
+	"netdev" <netdev@vger.kernel.org>,
+	"linux-kselftest" <linux-kselftest@vger.kernel.org>
+Message-ID: <1a23971f6b0.1bb54762693766.1734365631840356032@asgari.net>
+In-Reply-To: <avuHxb9In-dIYj_G@strlen.de>
+References: <20261115-b4-nfqueue-memory-accounting-v1-0-b9cc30819997@asgari.net> <20261115-b4-nfqueue-memory-accounting-v1-6-b9cc30819997@asgari.net> <avuHxb9In-dIYj_G@strlen.de>
+Subject: Re: [PATCH RFC nf-next 6/9] netfilter: nfqueue: account saved skb
+ bytes per queue
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -61,118 +82,83 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+Importance: Medium
+User-Agent: Zoho Mail
+X-Mailer: Zoho Mail
 
-When deleting a flowtable, the flow table entries in hardware are left
-behind because the flow_block gets removed before the flowtable is
-cleaned up, so FLOW_CLS_DESTROY commands are ignored.
+Hi Florian,
 
-Add a new function to stop flowtable GC and force a clean up of the
-flowtable entries in hardware when unbinding the flow_block. Add a new
-flag to discard addition of new flow entries in hardware while the
-forced cleanup is going on.
+Thanks for the review, and sorry for the slow reply.
 
-This approach is slow and it discard new entries for other devices while
-the unbinding happens, but it allows for reloading a ruleset without
-hitting -EBUSY.
+> I think u32 is fine for those.
 
-Fixes: 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable binding")
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
----
-v1: this is exploring an alternative approach to delaying cleanup from the
-    destroy_worker.
+I used u64 because the byte allowance is derived from queue_maxlen, and
+the multiplication can exceed 4 GiB. I don't have a use case for more
+than that in one queue. I'd keep the packet limit as configured, compute
+the byte allowance in u64, and cap it at U32_MAX before storing it.
+Would that match what you had in mind?
 
- include/net/netfilter/nf_flow_table.h |  3 +++
- net/netfilter/nf_flow_table_core.c    | 11 +++++++++++
- net/netfilter/nf_flow_table_offload.c | 13 +++++++++++++
- 3 files changed, 27 insertions(+)
+> I'd suggest DEBUG_NET_WARN_ONCE() here, unless you have a strong
+> preference/reason for a full splat here.
 
-diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-index 9bb46457c192..604022963357 100644
---- a/include/net/netfilter/nf_flow_table.h
-+++ b/include/net/netfilter/nf_flow_table.h
-@@ -83,6 +83,7 @@ struct nf_flowtable {
- 	struct delayed_work		gc_work;
- 	struct flow_block		flow_block;
- 	struct rw_semaphore		flow_block_lock; /* Guards flow_block */
-+	u8				unbinding;
- 	possible_net_t			net;
- };
- 
-@@ -324,6 +325,8 @@ struct flow_offload_tuple_rhash *flow_offload_lookup(struct nf_flowtable *flow_t
- void nf_flow_table_gc_run(struct nf_flowtable *flow_table);
- void nf_flow_table_gc_cleanup(struct nf_flowtable *flowtable,
- 			      struct net_device *dev);
-+void nf_flow_table_gc_cleanup_force(struct nf_flowtable *flowtable,
-+				    struct net_device *dev);
- void nf_flow_table_cleanup(struct net_device *dev);
- 
- int nf_flow_table_init(struct nf_flowtable *flow_table);
-diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index d5652e45ee04..3ca9f96f41c8 100644
---- a/net/netfilter/nf_flow_table_core.c
-+++ b/net/netfilter/nf_flow_table_core.c
-@@ -759,6 +759,17 @@ void nf_flow_table_gc_cleanup(struct nf_flowtable *flowtable,
- 	nf_flow_table_offload_flush(flowtable);
- }
- 
-+void nf_flow_table_gc_cleanup_force(struct nf_flowtable *flowtable,
-+				    struct net_device *dev)
-+{
-+	cancel_delayed_work_sync(&flowtable->gc_work);
-+	nf_flow_table_offload_flush(flowtable);
-+	nf_flow_table_iterate(flowtable, nf_flow_table_do_cleanup, dev);
-+	nf_flow_table_gc_run(flowtable);
-+	nf_flow_table_offload_flush(flowtable);
-+	queue_delayed_work(system_power_efficient_wq, &flowtable->gc_work, 0);
-+}
-+
- void nf_flow_table_cleanup(struct net_device *dev)
- {
- 	struct nf_flowtable *flowtable;
-diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
-index 11434cfb105b..5d806202e88d 100644
---- a/net/netfilter/nf_flow_table_offload.c
-+++ b/net/netfilter/nf_flow_table_offload.c
-@@ -1055,6 +1055,9 @@ static void flow_offload_work_handler(struct work_struct *work)
- 	net = read_pnet(&offload->flowtable->net);
- 	switch (offload->cmd) {
- 		case FLOW_CLS_REPLACE:
-+			if (unlikely(READ_ONCE(offload->flowtable->unbinding)))
-+				goto out;
-+
- 			flow_offload_work_add(offload);
- 			NF_FLOW_TABLE_STAT_DEC_ATOMIC(net, count_wq_add);
- 			break;
-@@ -1069,6 +1072,7 @@ static void flow_offload_work_handler(struct work_struct *work)
- 		default:
- 			WARN_ON_ONCE(1);
- 	}
-+out:
- 	smp_mb__before_atomic();
- 	clear_bit(NF_FLOW_PENDING, &offload->flow->flags);
- 
-@@ -1282,11 +1286,20 @@ static int nf_flow_table_offload_cmd(struct flow_block_offload *bo,
- {
- 	int err;
- 
-+	if (cmd == FLOW_BLOCK_UNBIND) {
-+		WRITE_ONCE(flowtable->unbinding, 1);
-+		nf_flow_table_gc_cleanup_force(flowtable, dev);
-+	}
-+
- 	nf_flow_table_block_offload_init(bo, dev_net(dev), cmd, flowtable,
- 					 extack);
- 	down_write(&flowtable->flow_block_lock);
- 	err = dev->netdev_ops->ndo_setup_tc(dev, TC_SETUP_FT, bo);
- 	up_write(&flowtable->flow_block_lock);
-+
-+	if (cmd == FLOW_BLOCK_UNBIND)
-+		WRITE_ONCE(flowtable->unbinding, 0);
-+
- 	if (err < 0)
- 		return err;
- 
--- 
-2.47.3
+Agreed. I'll use DEBUG_NET_WARN_ON_ONCE(inst->mem_used) for the teardown
+check.
+
+Thanks,
+Alireza
+
+
+
+
+From: Florian Westphal <fw@strlen.de>
+To: <alireza@asgari.net>
+Cc: <netfilter-devel@vger.kernel.org>, <linux-mm@kvack.org>, "Johannes Weiner"<hannes@cmpxchg.org>, "Michal Hocko"<mhocko@kernel.org>, "Roman Gushchin"<roman.gushchin@linux.dev>, "Shakeel Butt"<shakeel.butt@linux.dev>, "Muchun Song"<muchun.song@linux.dev>, "Andrew Morton"<akpm@linux-foundation.org>, "David Hildenbrand"<david@kernel.org>, "Pablo Neira Ayuso"<pablo@netfilter.org>, "Phil Sutter"<phil@nwl.cc>, "Shuah Khan"<shuah@kernel.org>, "Tejun Heo"<tj@kernel.org>, "Vladimir Davydov"<vdavydov.dev@gmail.com>, "Chris Down"<chris@chrisdown.name>, "Zhang Jiao"<zhangjiao2@cmss.chinamobile.com>, "Song Hu"<husong@kylinos.cn>, <cgroups@vger.kernel.org>, <netdev@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+Date: Mon, 16 Nov 2026 23:46:29 +0100
+Subject: Re: [PATCH RFC nf-next 6/9] netfilter: nfqueue: account saved skb bytes per queue
+
+ > Alireza Asgari via B4 Relay <devnull+alireza.asgari.net@kernel.org> wrote: 
+ > > --- a/net/netfilter/nfnetlink_queue.c 
+ > > +++ b/net/netfilter/nfnetlink_queue.c 
+ > > @@ -92,6 +92,8 @@ struct nfqnl_instance { 
+ > >      unsigned int    queue_total; 
+ > >      unsigned int    id_sequence;        /* 'sequence' of pkt ids */ 
+ > >      struct list_head queue_list;        /* packets in queue */ 
+ > > +    u64 mem_limit; 
+ > > +    u64 mem_used; 
+ >  
+ > I think u32 is fine for those.  Or do you see a use case for 2**32 mbyte 
+ > worth of queued packets? 
+ >  
+ > > +/* All release paths use the saved admission cost, including notification undo. */ 
+ > > +static void nfqnl_mem_uncharge(struct nfqnl_instance *queue, 
+ > > +                   struct nf_queue_entry *entry) 
+ > > +{ 
+ > > +    lockdep_assert_held(&queue->lock); 
+ > > +    queue->mem_used -= entry->truesize; 
+ > > +    entry->truesize = 0; 
+ > > +} 
+ > > + 
+ > >  static struct nfqnl_instance * 
+ > >  instance_create(struct nfnl_queue_net *q, u_int16_t queue_num, u32 portid) 
+ > >  { 
+ > > @@ -152,6 +176,7 @@ instance_create(struct nfnl_queue_net *q, u_int16_t queue_num, u32 portid) 
+ > >      inst->queue_num = queue_num; 
+ > >      inst->peer_portid = portid; 
+ > >      inst->queue_maxlen = NFQNL_QMAX_DEFAULT; 
+ > > +    inst->mem_limit = nfqnl_mem_limit(NFQNL_QMAX_DEFAULT); 
+ > >      inst->copy_range = NFQNL_MAX_COPY_RANGE; 
+ > >      inst->copy_mode = NFQNL_COPY_NONE; 
+ > >      spin_lock_init(&inst->lock); 
+ > > @@ -199,6 +224,7 @@ static void instance_destroy_work(struct work_struct *work) 
+ > >      rcu_read_lock(); 
+ > >      nfqnl_flush(inst, NULL, 0); 
+ > >      rcu_read_unlock(); 
+ > > +    WARN_ON_ONCE(inst->mem_used); 
+ >  
+ > I'd suggest DEBUG_NET_WARN_ONCE() here, unless you have a strong 
+ > preference/reason for a full splat here. 
+ > 
+
 
