@@ -1,49 +1,42 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796272817;
-	b=zAYDB7UziSq6P3uB7+DVX9B0DtoG84mZAIrKe+KTNg6wFDJocQx9L5bCoktv3o6SawZk
-	 ztUWqqZNWW+QtnS6djWG+Rc5g3M8d7EXND/hiOiT+m5XvFjtDAXU4ngNPKKqlKBz7Z/8T
-	 U4TrWnaHJH9C+OR+1SA5ovbuoOHGQELOC/idfW0+Nz8O6AaOLL6K8g2Euipsyd2Rr/p8G
-	 tmMBs0o6Ku30LIN0qPVhS5e6twl+BwP9F8i0IEkr34JYfEtK+IKmAHLv5RHfbxbLYOih6
-	 QZrLafCdU4EHTxB4BDtMw5FdSxx6PVc0TZbpPl87uEm86mxrajjajTGhnEHfabhrQqQ==
+	t=1796277645;
+	b=mwUqCaonqCr0sMSz8zE10D7yOUlY3gP4O+ZxxXMxIt/bLZL8TdXAcTCqpLTwCuGs2H77
+	 R+ig4bD7r9g8go5xtAYE3qwXnLD8V/umjDzdTQx0jbkqqq6PBiG0y+h0f7r8FS4JrAMYn
+	 shU/dLsFGwqiLKTe3ZgAlLufh/UVcpEGeERHCHSCG5OCNU2d68OI6Oa92FlrL27Z/k0f1
+	 LXTM2j5eNmB0EDr/9U2InJo8UXV2mCR1vtOVhBq5VV4NJnDH1DkpkmSeHrj/FUcDg6Fl3
+	 9XDfFi/GYCWNOLgLZOTgSPyDAHkOv2Ps3Jk1RX3Ozsktl1KG6or4rkpjzy8d4F6Og0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796272817;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=wYgL21y3dACIkMIw0whzNRTth7RvglxpyYxzaxk/GhA=;
-	b=ChtkEouy883I478AWIhT4Owpwt3My9u+ZYy6iuua8pPG360OntMP4DdiG7FSf64OBfYD
-	 0D0M+12gMk/O4WJkruK/qlZ+lYLm8OXSoeiMGb8P6RF/CSfH+lZs1iQzGwAO1q7VEaR/F
-	 snPriug5GjuP1nY9S70IBsJj2Fgi5quHwuR2dWJ1xCZ+QD7Dq5PzMNrOmmIu6WRrUB8/u
-	 91ehP99IuP+r30hKW+tCWgtyeR/lYae4HSfGmQwWoy8aveM2FzAGl8v84uajR7EXXYDB4
-	 u+2mtxZUys0FXnYWI/cAIlf9tO7B9H7dcL1rhSBhmwY2Pgxr5XUipGAaM6zm8rJVhNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277645;
+	h=DMARC-Filter:Received:From:To:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=DgUlpMDl/oSlENhRFJbvTIRDf1jTzjkUVoKO6xczNko=;
+	b=KFiU+4D2R8SHQJY7iRlIJJpBEj1IrlA7s7qzVhGb02KCIZ8B+1jvxESLQHPQ+gl+rNLj
+	 qu1Q9mu1gv3Zxp2+B8atyIcLP+Z9qFiOJkvtot5wUeADsag2AlmqGBx0VebEQPm6ULAeE
+	 7GYkMm2wcRCxuUqrFyouIeyuoBDaB6zPtZXIpPZUa3wtrL1XFWh5GNfIcyRcvYwqyn3+X
+	 wHtH3IsX2qLgJfRuGHG3F3YKqUYUZsEgrrcTumd+2FK13La9uYSjl9HpVRwk5XUZCPVLz
+	 XzcRCrzkzmy/0NN0bXvRGK31C+6bMEtErkyNLDQEtdcH82coq9yU7SucFQtXqKe3A6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1Q9BKG+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=strlen.de;
+	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
+	arc=none smtp.remote-ip=91.216.245.30
+Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EDCA606A6B4;
-	Thu,  3 Dec 2026 04:40:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1Q9BKG+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB0341F008A0;
-	Thu,  3 Dec 2026 04:40:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796272816;
-	bh=wYgL21y3dACIkMIw0whzNRTth7RvglxpyYxzaxk/GhA=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=H1Q9BKG+pl7aYHkg5kDnnVnIXZKGadKhQnO8JElZKkeZmbAkkZKuD3laY4ieSIThf
-	 +AR1+K4HIyGfE66Im/dwXcuBphvZ5CoQnAvVtDoOWW5+caKFERfroakloU1jrQLGiQ
-	 G5TdCLzKz//7tsgPHzp5ZrILKsuoZ7FooJx4bqTE/wdDUIhP1CtKsB3rmHQRtJyJq/
-	 a/B2t+eHcrd/WTtldeQl40tMYzgMLw97Bj7Q3YZU8IOYWf6nZiUcC5EPVFimoa9fOU
-	 JgTmnZQKx91b693cM8P4Hr/vu7VVhWWsq07RUNjh9FM40KaI2d6wVhtk6B+DKJ2dEZ
-	 3vlfB+47R8KEw==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8233808236;
-	Thu,  3 Dec 2026 04:40:16 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3D45606A32C
+	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 06:00:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3D45606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
+Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
+	id 3BEF360331; Thu, 03 Dec 2026 07:00:36 +0100 (CET)
+From: Florian Westphal <fw@strlen.de>
+To: <netfilter-devel@vger.kernel.org>
+Subject: [PATCH nft] doc: mention existence of the catch-all element, '*'
+Date: Thu,  3 Dec 2026 07:00:29 +0100
+Message-ID: <20261203060031.15001-1-fw@strlen.de>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -53,46 +46,98 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2] selftests: netfilter: fix nft_nat_zones.sh diagnostics
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179627281525.2359732.15935342758824810123.git-patchwork-notify@kernel.org>
-Date: Thu, 03 Dec 2026 04:40:15 +0000
-References: <20261125084416.23282-1-zhiqizhangg@gmail.com>
-In-Reply-To: <20261125084416.23282-1-zhiqizhangg@gmail.com>
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- shuah@kernel.org, netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
- netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
 
-Hello:
+Reported-by: Chris Hall <netfilter@gmch.uk>
+Signed-off-by: Florian Westphal <fw@strlen.de>
+---
+ doc/libnftables-json.adoc | 19 +++++++++++++++++++
+ doc/nft.txt               | 20 ++++++++++++++++++++
+ 2 files changed, 39 insertions(+)
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Wed, 25 Nov 2026 16:44:16 +0800 you wrote:
-> nft_nat_zones.sh starts all client pings in the background and then
-> uses a bare wait to collect them. In bash, wait with no arguments
-> returns zero after all known children have been waited for, so a ping
-> failure does not set ret. The diagnostic after that wait is also outside
-> the client loop, so it would name only the final client even if it ran.
-> 
-> Store each ping PID and wait for it next to the matching client
-> namespace. This makes failed pings set ret and reports the client that
-> actually failed.
-> 
-> [...]
-
-Here is the summary with links:
-  - [v2] selftests: netfilter: fix nft_nat_zones.sh diagnostics
-    https://git.kernel.org/netdev/net-next/c/9065c850b80d
-
-You are awesome, thank you!
+diff --git a/doc/libnftables-json.adoc b/doc/libnftables-json.adoc
+index 697fdfa42212..59057ee1f7c3 100644
+--- a/doc/libnftables-json.adoc
++++ b/doc/libnftables-json.adoc
+@@ -421,6 +421,25 @@ be used.
+ 
+ Multiple elements may be given in an array.
+ 
++The string `"*"` is special: It denotes the catch-all element, which matches
++if the lookup key does not match any other element of the set. In maps it
++provides the default value for lookup keys not matching any other element:
++----
++{ "map": {
++	"family": "ip",
++	"table": "nat",
++	"name": "snat_map",
++	"type": "ipv4_addr",
++	"map": "ipv4_addr",
++	"elem": [
++		[ "10.0.0.1", "192.168.10.1" ],
++		[ "*", "192.168.20.1" ]
++	]
++}}
++----
++The catch-all element may also be used with a formal *elem* object, the
++*val* property then is the string `"*"`.
++
+ === ELEMENT
+ [verse]
+ ____
+diff --git a/doc/nft.txt b/doc/nft.txt
+index a7ef9a7183b5..9c42f89a1986 100644
+--- a/doc/nft.txt
++++ b/doc/nft.txt
+@@ -769,6 +769,10 @@ in the set (which for intervals means that it’s contained in any of them).
+ See <<BITMASK_TYPE>> for the subtle differences between syntactically similarly
+ looking equality checks of sets and bitmasks.
+ 
++The elements of a set may include a catch-all element, an asterisk `*`,
++which matches if the lookup key does not match any other element in the set.
++See the ELEMENTS section below for details.
++
+ MAPS
+ -----
+ [verse]
+@@ -777,6 +781,9 @@ MAPS
+ *list maps* ['family'] ['table']
+ 
+ Maps store data based on some specific key used as input. They are uniquely identified by a user-defined name and attached to tables.
++A map may contain a catch-all element, an asterisk `*`, which provides the
++mapping for keys that do not match any other element in the map. See the
++ELEMENTS section below for details.
+ 
+ [horizontal]
+ *add*:: Add a new map in the specified table.
+@@ -836,6 +843,7 @@ ____
+ {*add* | *create* | *delete* | *destroy* | *get* | *reset* } *element* ['family'] 'table' 'set' *{* 'ELEMENT'[*,* ...] *}*
+ 
+ 'ELEMENT' := 'key_expression' 'OPTIONS' [*:* 'value_expression']
++'key_expression' := 'expression' | *
+ 'OPTIONS' := [*timeout* 'TIMESPEC'] [*expires* 'TIMESPEC'] [*comment* 'string']
+ 'TIMESPEC' := ['num'*d*]['num'*h*]['num'*m*]['num'[*s*]]
+ ____
+@@ -846,6 +854,18 @@ matches the data part in its type definition. When deleting from maps, it may
+ be specified but is optional as 'key_expression' uniquely identifies the
+ element.
+ 
++The 'key_expression' may also be the catch-all element, which is represented
++by an asterisk `*`. The catch-all element matches if the lookup key does not
++match any other element of the set. It can be used to specify a default
++value in maps, including verdict maps, and it may carry element options and
++statements like any other element. A set may not contain more than one
++catch-all element.
++
++.*Using a catch-all element to specify a default verdict*
++------------------
++nft add rule filter input ip saddr vmap { 192.168.1.0/24 : accept, 192.168.2.0/24 : accept, * : drop }
++------------------
++
+ *create* command is similar to *add* with the exception that none of the
+ listed elements may already exist.
+ 
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.56.1
 
