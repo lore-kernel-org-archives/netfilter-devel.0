@@ -1,45 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313544;
-	b=NoKHEpux2v1SWJ50z2C7frSOLRBOzyrdOSQmoDgets8osg3kA+WBYWUY59/Vm2OvxixE
-	 7trJyteXkvdTxG79NhwyFSEqpAibclkzEeOQTnMpqdOKx0en1Z+JYjQnCPiMQHY+dzUpv
-	 X8uQ9NBxEcytmyT1WWf9Obdz+9gNMmuRV9pT0YQm1iRD47rFS38Fss4cFhdlPVmPBJUbv
-	 jpP4wApWtVCnxb9itrI0eITYNtrDwLc3I9gMNMkw1MGLx0a6AYi2yKLEKvnlOse3iN42k
-	 tgoySIZH8VQvBcT2VxBMX9Ml0/+V/doUZdYJ00xfVo8O/sZQXyzZp5MoxnC6EfUMGrA==
+	t=1796319246;
+	b=CP5VB4t84rJYVzb3bMLEMF9qmeupR8LfqxbjYs7rebOQRPE2aft4c9MBjhX6yCYLhVcs
+	 7mwTJlU3SnHKW4YNE5AbQ2y0MdeWF7fcrYtkVjhVG1tHKm+VPSx5SaLTNaErhadn2sp3y
+	 LHza4HRJwO4qSeVx1UqDnpy4kd4+zA3YioVlAcOFJ5eaoqMQF0IJnTHSbJfBmuBg1M4Fn
+	 LpmJMTIWPm8HMLuXPXOf7T6/FTP2ENz7XGiNIa6C62sZCGkL62Rpa4AE8y7gfjJ8x7gat
+	 uA/cR5cX9hLqlUlpmszhwNLt6WDXyvCkf4vgXAWVGidji7LQNjImaMP1gl2RQORUfeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313544;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=CfJILAxiNybCKAm9WZHTEHArfT/oUqtK7Z0fec3a4HE=;
-	b=U9yWK6fQJoROO5/mXu8dVStWZymzOZpwLnvMQCYrDJASUSb294UHSNQSEkIB/Dc1wShM
-	 YNqyp5nMFSDPBAS2yYPJlKnMNBE40kqBxwhjDK1XNqiQP7vG2k1Sqow2U8HZH0P7tKcZ5
-	 ye8xnEUQKfXSq4n9j+3B8Qg4BAAb0ebpZyHxvDh6J5E0ON/vJ3vc432NIhCXhUKi4AL/D
-	 gFKqYk//yY2R3P9Az/Q+gIlWYaZSBCkALyCzkoMYuU+AM4nLYtVDaiACIkPTXQehXFROJ
-	 PoVCnUDXNUdrf/3w61vcnrKItRidbrWFRV81ff9iBg1iKHmABnXgukZtel1fMg7WDUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796319246;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=XblXgIPBh/JTrvw0njHIhz1RADWLgtQDj9QvCcfZTjY=;
+	b=mVCBpwzMV4hlec0E08oXcy9bTkJAjaH9qqV4ayrKhi2ilX659IEMG7r2ynY5pfIdSIts
+	 CNuh/R84hXTCoKfB/XBMhJvmRAkhydnOlUXVpiMw2NMf3z8JET5bnRudiZcow7cg3X2BN
+	 4COm0OUliV6qYlehYRIf7wOBjHRn9z6UUIyQJ+L/pEwxnpW5vwsR20ND/W/k6n4f/Fu0J
+	 WGQJxKPHBXYjIJGnQfOjdcaBxdaH1WsJDG47IU7QgVvwCFB/kwGc35r3HXWEKNDJKWJv6
+	 h4MZHJxAazWUoO7zKJSmmvAosZlBEvnFlyrbntGKmIVaioxZgRdai8b8zBsX+5Nf+GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=strlen.de;
-	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
-	arc=none smtp.remote-ip=91.216.245.30
-Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsDY7vsL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B0F4606A337
-	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 15:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B0F4606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
-Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id DE03C60538; Thu, 03 Dec 2026 16:59:01 +0100 (CET)
-From: Florian Westphal <fw@strlen.de>
-To: <netfilter-devel@vger.kernel.org>
-Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next v4 9/9] netfilter: nft_ct: validate hook and priority for ct zone set
-Date: Thu,  3 Dec 2026 16:58:12 +0100
-Message-ID: <20261203155812.8873-10-fw@strlen.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203155812.8873-1-fw@strlen.de>
-References: <20261203155812.8873-1-fw@strlen.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4398E606A32C;
+	Thu,  3 Dec 2026 17:34:06 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NsDY7vsL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6AC491F00893;
+	Thu,  3 Dec 2026 17:34:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796319245;
+	bh=XblXgIPBh/JTrvw0njHIhz1RADWLgtQDj9QvCcfZTjY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NsDY7vsLkD38A0+GCHhpGHGGsp62wxe/uXpJ2Pc3soU9Bl8R4ShVx36q0KSknJAt/
+	 uYWSp4Sy+f9Ib1ME4Xz4H/gPiGXH7D5VTe4ixYchDKVbRMzxAAlNSqesAAWAEV99S2
+	 LTyOqbVEZt64bYgYhNkWhn4NWF1RqNwlk9k3T1e1KT76/ScgChTm1wFNTqjkPTiUEe
+	 Nra+BQxtY2rw7n/NO+1i2405uJsBqkFp3XElGnk4BbBk9JYxr1la5j7DTdSaixeECw
+	 WWakai8AXtZKHVz8Cm2FG4HDUH+QwUZLQsQXVJA2NBz+lMhjh9QRYcIui91tURIzFE
+	 PF82fhHf560BA==
+Subject: Re: [PATCH net-next 1/2] ipv6: Use the FIB prefix length when
+ suppressing cached routes
+From: netdev-bot+sashiko@kernel.org
+To: leonard@lausen.nl
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, pablo@netfilter.org, fw@strlen.de,
+ phil@nwl.cc, shuah@kernel.org, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, linux-kselftest@vger.kernel.org
+Date: Thu, 03 Dec 2026 17:34:03 +0000
+Message-ID: <179631924394.3146.336826619374005468@kernel.org>
+In-Reply-To: <20261202173023.17220-2-leonard@lausen.nl>
+References: <20261202173023.17220-2-leonard@lausen.nl>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -49,253 +65,154 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Setting a conntrack zone template via "ct zone set" only makes sense
-before the real conntrack hook runs: nft_ct_set_zone_eval() attaches a
-shared per-cpu template conntrack entry to the skb so that both defrag
-engine and nf_conntrack_in() can pick up the requested zone when creating
-the real connection.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-If the rule runs too late, e.g. in a NAT type chain or at a priority after
-conntrack, nft_ct_set_zone_eval() is a no-op because of the already
-attached conntrack entry: the rule loads fine but silently has no effect.
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
-Add a .validate callback that mirrors what the classic xtables CT target
-does: it is restricted to the 'raw' table and therefore tied to the
-'before conntrack' priority (PREROUTING/OUTPUT, ahead of conntrack).
-Restrict the expression to PREROUTING/OUTPUT, to base chains with priority
-before conntrack, to non-NAT chain types, and to families where that
-hook/priority namespace is actually meaningful (ip, ip6, inet, bridge).
-Other families are rejected.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Bridge is further limited to prerouting only: locally originating
-traffic is tracked at the IP layer already.
+- [High] The fix reads the prefix length from rt->from, the route that
+  created the cached exception.
+- [Low] Baseline decision: false positive.
 
-inet ingress is not supported: its priority is not ordered against the
-conntrack hook, so the priority check cannot be applied there.  Such
-rulesets were accepted before, but only worked as a side effect of hook
-ordering.  netdev ingress is not supported anymore for consistency.
+--
 
-This could be re-added if a use-case emerges by tracking min/max prio
-per hook, but at this time it is better to err on the side of caution.
+ipv6: Use the FIB prefix length when suppressing cached routes
 
-The generic chain validation cache (struct nft_chain_validate_state) has
-to take the chain priority into account for this: without it, a regular
-chain first validated from a prerouting chain at priority -300 would be
-skipped when reached from a prerouting chain at priority 0, bypassing the
-priority check.  Track the min/max priority a chain was validated for.
-This only works for validators whose accepted priorities form one
-contiguous range that does not depend on hook or chain type, which holds
-for ct zone set and the nft_compat NF_IP_PRI_RAW check.
+This patch changes fib6_rule_suppress() so that suppress_prefixlen is
+compared against the prefix length of the parent FIB entry (rt->from)
+instead of rt6i_dst.plen. PMTU and redirect exceptions are /128 even under
+a default route, so they could slip past suppress_prefixlength 0. If the
+parent is gone, the old rt6i_dst.plen check is still used.
 
-Fixes: edee4f1e9245 ("netfilter: nft_ct: add zone id set support")
-Signed-off-by: Florian Westphal <fw@strlen.de>
----
- include/net/netfilter/nf_tables.h |  4 +++
- net/netfilter/nf_tables_api.c     | 51 ++++++++++++++++++++++++++++---
- net/netfilter/nft_ct.c            | 42 +++++++++++++++++++++++++
- 3 files changed, 93 insertions(+), 4 deletions(-)
+Link: https://lore.kernel.org/netdev/20261117091340.GA581197@shredder/
 
-diff --git a/include/net/netfilter/nf_tables.h b/include/net/netfilter/nf_tables.h
-index 9d597482363d..a1ab2701bc4a 100644
---- a/include/net/netfilter/nf_tables.h
-+++ b/include/net/netfilter/nf_tables.h
-@@ -1106,10 +1106,14 @@ enum nft_chain_types {
-  *
-  *	@hook_mask: the hook numbers and locations the chain is linked to
-  *	@depth: the deepest call chain level the chain is linked to
-+ *	@prio_min: lowest priority the chain was validated with
-+ *	@prio_max: highest priority the chain was validated with
-  */
- struct nft_chain_validate_state {
- 	u8			hook_mask[NFT_CHAIN_T_MAX];
- 	u8			depth;
-+	s32			prio_min;
-+	s32			prio_max;
- };
- 
- /**
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index 8b94b5e7dbdb..e0b97fd559f7 100644
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -123,6 +123,12 @@ static void nft_validate_state_update(struct nft_table *table, u8 new_validate_s
- 	table->validate_state = new_validate_state;
- }
- 
-+static bool nft_chain_vstate_valid_prio(const struct nft_chain_validate_state *v,
-+					s32 priority)
-+{
-+	return v->prio_min <= priority && priority <= v->prio_max;
-+}
-+
- static bool nft_chain_vstate_valid(const struct nft_ctx *ctx,
- 				   const struct nft_chain *chain)
- {
-@@ -137,9 +143,10 @@ static bool nft_chain_vstate_valid(const struct nft_ctx *ctx,
- 	hooknum = base_chain->ops.hooknum;
- 	type = base_chain->type->type;
- 
--	/* chain is already validated for this call depth */
-+	/* chain is already validated for this call depth and priority */
- 	if (chain->vstate.depth >= ctx->level &&
--	    chain->vstate.hook_mask[type] & BIT(hooknum))
-+	    chain->vstate.hook_mask[type] & BIT(hooknum) &&
-+	    nft_chain_vstate_valid_prio(&chain->vstate, base_chain->ops.priority))
- 		return true;
- 
- 	return false;
-@@ -2782,6 +2789,29 @@ int nft_chain_add(struct nft_table *table, struct nft_chain *chain)
- 
- static u64 chain_id;
- 
-+static void nft_chain_vstate_init(struct nft_chain_validate_state *v)
-+{
-+	memset(v, 0, sizeof(*v));
-+
-+	/* Inverted.  A chain at priority P can skip validation
-+	 * if min <= P <= max.
-+	 *
-+	 * The inverted start fails the test for all values of P.
-+	 * nft_chain_vstate_update() will shrink prio_min to P
-+	 * and grow prio_max to P, so that after first run:
-+	 * prio_min == prio_max == P.  A subsequent validation
-+	 * request will only skip if P1 == P2 and revalidate
-+	 * otherwise, including an update of either prio_min or
-+	 * prio_max.
-+	 *
-+	 * This assumes that the priorities accepted by a validator form
-+	 * one contiguous range that depends neither on hook nor chain type.
-+	 * This holds for ct zone set and the nft_compat NF_IP_PRI_RAW check.
-+	 */
-+	v->prio_min = INT_MAX;
-+	v->prio_max = INT_MIN;
-+}
-+
- static int nf_tables_addchain(struct nft_ctx *ctx, u8 family, u8 policy,
- 			      u32 flags, struct netlink_ext_ack *extack)
- {
-@@ -2850,6 +2880,7 @@ static int nf_tables_addchain(struct nft_ctx *ctx, u8 family, u8 policy,
- 	}
- 	ctx->chain = chain;
- 
-+	nft_chain_vstate_init(&chain->vstate);
- 	INIT_LIST_HEAD(&chain->rules);
- 	chain->handle = nf_tables_alloc_handle(table);
- 	chain->table = table;
-@@ -4181,15 +4212,21 @@ static void nf_tables_rule_release(const struct nft_ctx *ctx, struct nft_rule *r
- 	nf_tables_rule_destroy(ctx, rule);
- }
- 
-+static void nft_chain_vstate_reinit(struct nft_chain_validate_state *v)
-+{
-+	nft_chain_vstate_init(v);
-+}
-+
- static void nft_chain_vstate_update(const struct nft_ctx *ctx, struct nft_chain *chain)
- {
- 	const struct nft_base_chain *base_chain;
- 	enum nft_chain_types type;
- 	u8 hooknum;
-+	s32 prio;
- 
- 	/* ctx->chain must hold the calling base chain. */
- 	if (WARN_ON_ONCE(!nft_is_base_chain(ctx->chain))) {
--		memset(&chain->vstate, 0, sizeof(chain->vstate));
-+		nft_chain_vstate_reinit(&chain->vstate);
- 		return;
- 	}
- 
-@@ -4202,6 +4239,12 @@ static void nft_chain_vstate_update(const struct nft_ctx *ctx, struct nft_chain
- 	chain->vstate.hook_mask[type] |= BIT(hooknum);
- 	if (chain->vstate.depth < ctx->level)
- 		chain->vstate.depth = ctx->level;
-+
-+	prio = base_chain->ops.priority;
-+	if (prio < chain->vstate.prio_min)
-+		chain->vstate.prio_min = prio;
-+	if (prio > chain->vstate.prio_max)
-+		chain->vstate.prio_max = prio;
- }
- 
- /** nft_chain_validate - loop detection and hook validation
-@@ -4280,7 +4323,7 @@ static int nft_table_validate(struct net *net, const struct nft_table *table)
- 
- err:
- 	list_for_each_entry(chain, &table->chains, list)
--		memset(&chain->vstate, 0, sizeof(chain->vstate));
-+		nft_chain_vstate_reinit(&chain->vstate);
- 
- 	return err;
- }
-diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
-index 598063ed87e3..673ce3c3cc1e 100644
---- a/net/netfilter/nft_ct.c
-+++ b/net/netfilter/nft_ct.c
-@@ -11,6 +11,7 @@
- #include <linux/module.h>
- #include <linux/netlink.h>
- #include <linux/netfilter.h>
-+#include <linux/netfilter_ipv4.h>
- #include <linux/netfilter/nf_tables.h>
- #include <net/netfilter/nf_tables_core.h>
- #include <net/netfilter/nf_conntrack.h>
-@@ -755,6 +756,46 @@ static const struct nft_expr_ops nft_ct_set_ops = {
- };
- 
- #ifdef CONFIG_NF_CONNTRACK_ZONES
-+static int nft_ct_set_zone_validate(const struct nft_ctx *ctx,
-+				    const struct nft_expr *expr)
-+{
-+	unsigned int hooks;
-+	int err;
-+
-+	/* Setting the zone template only makes sense before conntrack has
-+	 * assigned a zone to the packet, i.e. in prerouting and output,
-+	 * and only if this rule runs before the conntrack hook itself.
-+	 * Locally originated bridge traffic is conntrack'd by the IP stack,
-+	 * not on the bridge, so only prerouting applies there.
-+	 */
-+	switch (ctx->family) {
-+	case NFPROTO_IPV4:
-+	case NFPROTO_IPV6:
-+	case NFPROTO_INET:
-+		hooks = (1 << NF_INET_PRE_ROUTING) | (1 << NF_INET_LOCAL_OUT);
-+		break;
-+	case NFPROTO_BRIDGE:
-+		hooks = (1 << NF_INET_PRE_ROUTING);
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	err = nft_chain_validate_hooks(ctx->chain, hooks);
-+	if (err)
-+		return err;
-+
-+	if (nft_is_base_chain(ctx->chain)) {
-+		const struct nft_base_chain *basechain = nft_base_chain(ctx->chain);
-+
-+		if (basechain->type->type == NFT_CHAIN_T_NAT ||
-+		    basechain->ops.priority >= NF_IP_PRI_CONNTRACK)
-+			return -EOPNOTSUPP;
-+	}
-+
-+	return 0;
-+}
-+
- static const struct nft_expr_ops nft_ct_set_zone_ops = {
- 	.type		= &nft_ct_type,
- 	.size		= NFT_EXPR_SIZE(sizeof(struct nft_ct)),
-@@ -762,6 +803,7 @@ static const struct nft_expr_ops nft_ct_set_zone_ops = {
- 	.init		= nft_ct_set_init,
- 	.destroy	= nft_ct_set_destroy,
- 	.dump		= nft_ct_set_dump,
-+	.validate	= nft_ct_set_zone_validate,
- };
- #endif
- 
+> diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
+> index 7efb0515b5c8b..2f43e4e48e0d0 100644
+> --- a/net/ipv6/fib6_rules.c
+> +++ b/net/ipv6/fib6_rules.c
+
+[ ... ]
+
+> @@ -298,10 +300,13 @@ INDIRECT_CALLABLE_SCOPE bool fib6_rule_suppress(struct fib_rule *rule,
+>  	if (rt->rt6i_idev)
+>  		dev = rt->rt6i_idev->dev;
+>  
+> +	from = rcu_dereference(rt->from);
+> +	plen = from ? from->fib6_dst.plen : rt->rt6i_dst.plen;
+> +
+
+[Severity: High]
+Is rt->from always the fib6_info that was matched in the table this rule
+is evaluating?
+
+When routes use nexthop objects, the exception bucket lives in the
+nexthop's shared fib6_nh. Every fib6_info that references the same nhid
+shares that bucket, across tables. fib6_check_nexthop() says as much:
+
+net/ipv4/nexthop.c:fib6_check_nexthop() {
+	/* fib6_src is unique to a fib6_info and limits the ability to cache
+	 * routes in fib6_nh within a nexthop that is potentially shared
+	 * across multiple fib entries.
+	...
+}
+
+ip6_pol_route()->rt6_find_cached_rt() finds the bucket through res->nh.
+It then matches only on daddr, plus saddr when subtrees are enabled:
+
+net/ipv6/route.c:rt6_find_cached_rt() {
+	...
+	bucket = fib6_nh_get_excptn_bucket(res->nh, NULL);
+	rt6_ex = __rt6_find_exception_rcu(&bucket, daddr, src_key);
+	...
+}
+
+Nothing checks that rt6_ex->rt6i->from == res->f6i. One bucket can hold
+exceptions with different parents, which is why
+fib6_nh_flush_exceptions() filters on ->from:
+
+net/ipv6/route.c:fib6_nh_flush_exceptions() {
+	...
+			if (!from ||
+			    rcu_access_pointer(rt6_ex->rt6i->from) == from)
+				rt6_remove_exception(bucket, rt6_ex);
+	...
+}
+
+Can the bypass still happen with a setup like this?
+
+  ip -6 rule add fwmark 1 lookup 200
+  ip -6 rule add lookup main suppress_prefixlength 0
+  ip -6 rule add lookup 100        (VPN table)
+
+  table 200: 2001:db8::/32 via nhid 1
+  main:      default via nhid 1
+
+1. A remote ICMPv6 Packet Too Big arrives for a marked flow to D.
+   __ip6_rt_update_pmtu() sets res.f6i to the /32 route and res.nh to the
+   shared fib6_nh, then calls rt6_insert_exception().
+
+2. An unmarked flow to D matches the default route in main.
+   rt6_find_cached_rt() returns the exception from step 1.
+
+3. fib6_rule_suppress() computes plen as 32. That is greater than 0, so
+   the route is not suppressed.
+
+The traffic then leaves via main instead of falling through to table 100.
+
+The opposite direction looks like a new regression. Suppose the exception
+was created through a default route (from->fib6_dst.plen == 0), and
+another table matches a more specific route on the same nexthop:
+
+- The old code saw plen 128 and accepted the route.
+- With this patch, plen is 0, so the specific route is suppressed and the
+  lookup falls through to later rules.
+
+The fib6_table_lookup branch above already uses res->f6i->fib6_dst.plen,
+which is the entry matched in this table. On the rt6_info path, the
+matched res.f6i in ip6_pol_route() is dropped before fib6_rule_suppress()
+runs.
+
+Could the matched entry be passed through instead? Another option would
+be for rt6_find_cached_rt() to skip exceptions whose ->from does not match
+res->f6i.
+
+The selftest added later in the series does not use nexthop objects, so it
+would not catch this case.
+
+>  	/* do not accept result if the route does
+>  	 * not meet the required prefix length
+>  	 */
+> -	if (rt->rt6i_dst.plen <= rule->suppress_prefixlen)
+> +	if (plen <= rule->suppress_prefixlen)
+>  		goto suppress_route;
+
+[Severity: Low]
+This isn't a bug, but with only this patch applied, no in-tree test
+reaches the rt6_info branch of fib6_rule_suppress() with a cached /128
+exception under suppress_prefixlength 0.
+
+The IPv6 suppression cases in nft_fib.sh go through fib6_lookup() with
+lookup_ptr == fib6_table_lookup. fib_suppress_test() in fib_tests.sh only
+checks that nothing crashes.
+
+The next patch in the series closes this gap. It is "selftests:
+netfilter: cover IPv6 prefix suppression with a PMTU exception" and adds a
+"suppress cached default route" case to nft_fib.sh.
+
+That case creates an MTU 1280 exception under the default route. It then
+checks the device returned by:
+
+  ip -6 route get dead:1::99 from dead:1::1
+
+That lookup goes through ip6_pol_route() and reaches the new rt->from
+logic.
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202173023.17220-1-leonard%40lausen.nl
