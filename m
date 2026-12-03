@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313531;
-	b=jxc26nHkH5irLEqJnPnnFmvdAHQaKHbamK59XuuKGcpYQWVQpKuwgqby0xy5c7wL7ood
-	 r+o92JNY24srU2CFezwAMKv0RAkEAApS6WvQsLvORyLOVk+ZJCVFNk30dvBKDOf/gOZX1
-	 PwZZx4gXsR1cA2BUA6qz1ALjiU9LtSSGoOxeZrAzWDcbCMDbMAdSbeYFLSA7j6arbV9cS
-	 zRjrjmhnNCwe7lm8lju5wKBYUaVGUxCo1/Ok3NBRs6J66X4Aet/xOemqZya2RrRnDxhAC
-	 VhuPW4rjK+tFJfjRU/VSvCcJBD84H2z4+iBoceimzS1nD7Ml+RpPRGY1UQ2Ae+E85EQ==
+	t=1796313526;
+	b=Z7b4qJqrwpy2DU7vHC9PKqYHRCvIwPUZEYKycJYJhb8GkR2tA1J4Ce6Vt46VHNSSAtmv
+	 ipr8Itz5PzMEjR+C3w8Fo4aEghAhuHNS1l3JgPBhQ/shCFS/45vYEdfrsAHYHDQm0i+dp
+	 sPRwxmOUfgJn7Zh5Id3faA7pvfUx9ta+BfmX0zZYQ5mkrQTd8Ao5DB39KTOZ2m/3/zBZh
+	 Tp66AbOjjcYdUQEIWU+DZZAYoh3uDKT1gsOOlWOKwKXDzD0cpfmatcDiWDw2IliXeGcb1
+	 rEFPYeo60Kwh5B0z9DExqLGeEr2m6CkZQAXy9uL0MANP+y6oA6xYIezvSiFSnVr84+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313526;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=x8SAG5++dSyoM8WkCStmRQ6rX4Wu+sI4nvM/I2Uiv18=;
-	b=udITn3mtwvbMc//DIIrf1HO9PWzzeJNaDzimCVPHkcl00AzF2GOhL5ix4K8J+opKuOhd
-	 Zo3caFyp23niNtYe+I1MmbczOp4J2ebWIiUk072aGmJuEQ1iIijIWU35AADgUIUO8SKVo
-	 x70WJivAEgQOunaI4gjKQQpoe3qREPhAATdVqPSLGbDhSeiSRQz6q4tiOdbQXrMnjchpt
-	 x272X6FwTr8Pl8ZA6TTGBeVu6yK3rwVClRXGdWgt/NAXfRwBVJFfxh5XFZV+ztI9nXgZP
-	 OVkh6cCzRqc3d7HWwBMKAXv/JF002p60pFL36f9iKneBezLq7BzlOGz8ow9GIFGUBIg==
+	bh=cDcZrgrIbIR/bitTNBWv0nTJYswmFnibXAKLhOz7DBs=;
+	b=rG5b0iZ0U3sZSnvO/4iqVHF4nRHl6369ph/l03vD2zhIT7iFnK918GGMxjHlevGU0p6S
+	 Fb/ZbaLXppOVuua54m+J8AoQwvvLzmvW/1Ni+C0m1JoBq62kFidkb9RaVBgyGWpHyL7+I
+	 C+7yMNS8peK1M73eYEX7qmLmvNLJbHZagJHlUTTCVt/icubgO2i5Ruav0z9wdHK5JcJgo
+	 llPgW6AVOUM/DBa5laHwLDgWrKM0bAO1mibLNagz3jinrSuSminM9DW7LzwFq7r7CPyzT
+	 Kbh0vme/wMgbTXA9bixNjexy4ieaJCg+z8q+9CBP1bhJt0thUIL5m02zwzd0KNFWDPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,20 +24,20 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A81BB606A322;
-	Thu,  3 Dec 2026 15:58:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A81BB606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63092606A32D;
+	Thu,  3 Dec 2026 15:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63092606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 1AFB660678; Thu, 03 Dec 2026 16:58:49 +0100 (CET)
+	id CF91A60678; Thu, 03 Dec 2026 16:58:44 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>,
 	stable@vger.kernel.org
-Subject: [PATCH nf-next v4 6/9] netfilter: conntrack: harden helper invocation with tuple revalidation
-Date: Thu,  3 Dec 2026 16:58:09 +0100
-Message-ID: <20261203155812.8873-7-fw@strlen.de>
+Subject: [PATCH nf-next v4 5/9] netfilter: conntrack: replace open-coded helper invocation
+Date: Thu,  3 Dec 2026 16:58:08 +0100
+Message-ID: <20261203155812.8873-6-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203155812.8873-1-fw@strlen.de>
 References: <20261203155812.8873-1-fw@strlen.de>
@@ -52,194 +52,237 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Complete hardening of the connection tracking helper invocation sequence
-initiated in the previous refactoring commits.
+Replace duplicated logic with the new nf_ct_call_helper() function.
 
-1. Tuple Verification: Extracts the *current* tuple from the packet and
-   verify it matches the connection tracking entry's tuple, either as-is
-   (not yet NATed: act_ct and OVS may run the helper before a later
-   ct action with nat translates the packet) or inverted against the
-   other direction (already NATed, as on the netfilter hook path).
-   This prevents helpers from being invoked on packets that may have been
-   modified after the initial connection lookup, e.g. via act_ct ->
-   pedit.  This also prevents the helper from operating on ICMP(v6) PMTU
-   errors.
+The skip of sequence adjustment for packets received via loopback only
+makes sense for the netfilter hooks, where such packets were already
+adjusted on the output path.  OVS and act_ct do not run the netfilter
+hooks, so nf_ct_helper() always adjusted sequence numbers.  Add a
+'from_hook' argument to nf_ct_call_helper() so that nf_ct_helper()
+keeps doing so.
 
-2. L4 Header Sanity: For TCP, ensure a full and sane header is present
-   (doff).  For UDP, ensure the full header is present and that uh->len is
-   neither smaller than the header nor larger than the remaining packet,
-   as helpers compute the payload length from it.  UDP packets larger than
-   64KiB have uh->len == 0 and are rejected for helpers on purpose: helpers
-   deal with small signalling messages, and some (snmp, nat payload
-   mangling) cannot handle uh->len == 0.  The packet is still tracked,
-   only the helper invocation is skipped.
+One behavior change is intentional: if the helper's ->help callback is
+NULL (helper is being unregistered), nf_ct_helper() used to return
+without adjusting sequence numbers.  Now it continues with sequence
+adjustment, like nf_confirm() always did.  The connection may already
+have been mangled, so later packets need the adjustment.
 
-Also adds missing 'nhoff' to ipv6_skip_exthdr(), this would be required
-for conntrack over bridges.
+Check the helper's family against nf_ct_l3num(ct) instead of the
+caller-supplied protocol.  nf_ct_call_helper() parses the packet according
+to nf_ct_l3num(ct), so the helper selection and the header parsing now
+always use the same family, even if act_ct or OVS see a packet whose
+family differs from the attached conntrack's family.
+
+The proto argument of nf_ct_helper() is therefore unused; remove it.
+
+This bug is ancient and always existed ever since conntrack was added
+to the kernel.  Before unprivileged user and namespaces
+(5eaf563e5329, b33c77ef23dd) this required CAP_NET_ADMIN, so only
+privileged users could trigger it.
 
 Fixes: 9fb9cbb1082d ("[NETFILTER]: Add nf_conntrack subsystem.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- net/netfilter/nf_conntrack_proto.c | 115 ++++++++++++++++++++++++++++-
- 1 file changed, 112 insertions(+), 3 deletions(-)
+ include/net/netfilter/nf_conntrack_helper.h |  4 +-
+ net/netfilter/nf_conntrack_ovs.c            | 57 ++-------------------
+ net/netfilter/nf_conntrack_proto.c          | 18 +++++--
+ net/openvswitch/conntrack.c                 |  4 +-
+ net/sched/act_ct.c                          |  2 +-
+ 5 files changed, 22 insertions(+), 63 deletions(-)
 
-diff --git a/net/netfilter/nf_conntrack_proto.c b/net/netfilter/nf_conntrack_proto.c
-index 40f08f846b33..97dd02ec59dc 100644
---- a/net/netfilter/nf_conntrack_proto.c
-+++ b/net/netfilter/nf_conntrack_proto.c
-@@ -131,11 +131,88 @@ static bool in_vrf_postrouting(const struct nf_hook_state *state)
- 	return false;
- }
+diff --git a/include/net/netfilter/nf_conntrack_helper.h b/include/net/netfilter/nf_conntrack_helper.h
+index 3279bef21014..191420feb9b9 100644
+--- a/include/net/netfilter/nf_conntrack_helper.h
++++ b/include/net/netfilter/nf_conntrack_helper.h
+@@ -123,13 +123,13 @@ int __nf_ct_try_assign_helper(struct nf_conn *ct, struct nf_conn *tmpl,
+ 			      gfp_t flags);
  
-+/* Helpers and seqadj assume that a full, sane L4 header is present at
-+ * protoff.  The tuple lookup only pulls the port numbers, so validate the rest.
-+ */
-+static bool nf_confirm_l4_hdr_ok(const struct sk_buff *skb,
-+				 unsigned int protoff, u8 protonum)
-+{
-+	unsigned int l4len = skb->len - protoff;
-+
-+	switch (protonum) {
-+	case IPPROTO_TCP: {
-+		const struct tcphdr *th;
-+		struct tcphdr _tcph;
-+
-+		th = skb_header_pointer(skb, protoff, sizeof(_tcph), &_tcph);
-+		if (!th)
-+			return false;
-+
-+		return th->doff * 4 >= sizeof(*th) && l4len >= th->doff * 4;
-+	}
-+	case IPPROTO_UDP: {
-+		const struct udphdr *uh;
-+		unsigned int udplen;
-+		struct udphdr _uh;
-+
-+		/* Mirrors udp_error(): helpers compute the payload length
-+		 * as uh->len - sizeof(struct udphdr).
-+		 *
-+		 * uh->len is 0 for UDP packets larger than 64KiB (ipv6 jumbogram,
-+		 * big GSO skb).  Helpers do not support those: they handle small
-+		 * signalling messages only, and some of them (snmp, nat payload
-+		 * mangling) cannot cope with uh->len == 0.  Rejecting them here is
-+		 * intentional: the helper is skipped, the packet is still tracked.
-+		 */
-+		uh = skb_header_pointer(skb, protoff, sizeof(_uh), &_uh);
-+		if (!uh)
-+			return false;
-+
-+		udplen = ntohs(uh->len);
-+		return udplen >= sizeof(*uh) && udplen <= l4len;
-+	}
-+	}
-+
-+	return true;
-+}
-+
-+/**
-+ * nf_confirm_get_protoff() - Validate skb and get L4 header offset for helpers
-+ * @skb: The socket buffer; must have a valid network header, pulled to L3.
-+ * @net: The network namespace of the connection tracking entry.
-+ * @ct:  The connection tracking entry associated with the packet.
-+ * @ctinfo: The current connection track information (state) of the packet.
-+ * @protoffp: Offset of the L4 header, written only on success.
-+ * @pnum: L4 protocol number, written only on success.
-+ *
-+ * The caller must hold rcu_read_lock().
-+ *
-+ * Re-extracts the tuple from the packet and verifies that it matches the
-+ * connection tracking entry, either as-is (packet not NAT-translated yet,
-+ * e.g. tc/OVS before a later ct action with nat) or inverted against the
-+ * other direction (NAT already applied, as on the netfilter hook path).
-+ * This prevents helpers and seqadj from running on packets that were
-+ * modified after the connection lookup, e.g. via act_ct -> pedit, and on
-+ * ICMP(v6) error packets related to the connection.
-+ *
-+ * For TCP and UDP, also verifies that a full and sane L4 header is present
-+ * at the L4 offset (tcp data offset, udp length field).
-+ *
-+ * A false return covers both packets that cannot be processed (fragment,
-+ * truncated or malformed header) and packets whose tuple does not match
-+ * the connection tracking entry.
-+ *
-+ * Return: true on success, false if the packet must not be passed to
-+ * helpers or seqadj.
-+ */
+ int nf_ct_helper(struct sk_buff *skb, struct nf_conn *ct,
+-		 enum ip_conntrack_info ctinfo, u16 proto);
++		 enum ip_conntrack_info ctinfo);
  bool nf_confirm_get_protoff(struct sk_buff *skb, struct net *net,
  			    struct nf_conn *ct,
  			    enum ip_conntrack_info ctinfo,
- 			    unsigned int *protoffp, u8 *pnum)
+ 			    unsigned int *protoffp, u8 *pnum);
+ int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
+-		      enum ip_conntrack_info ctinfo);
++		      enum ip_conntrack_info ctinfo, bool from_hook);
+ int nf_ct_add_helper(struct nf_conn *ct, const char *name, u8 family,
+ 		     u8 proto, bool nat, struct nf_conntrack_helper **hp);
+ 
+diff --git a/net/netfilter/nf_conntrack_ovs.c b/net/netfilter/nf_conntrack_ovs.c
+index fe525b324af4..5e7b72149fa5 100644
+--- a/net/netfilter/nf_conntrack_ovs.c
++++ b/net/netfilter/nf_conntrack_ovs.c
+@@ -10,18 +10,10 @@
+ 
+ /* 'skb' should already be pulled to nh_ofs. */
+ int nf_ct_helper(struct sk_buff *skb, struct nf_conn *ct,
+-		 enum ip_conntrack_info ctinfo, u16 proto)
++		 enum ip_conntrack_info ctinfo)
  {
-+	unsigned int nhoff = skb_network_offset(skb);
-+	struct nf_conntrack_tuple tuple, invert;
-+	enum ip_conntrack_dir dir;
- 	unsigned int protoff;
- 	__be16 frag_off;
- 	int start;
-@@ -144,12 +221,13 @@ bool nf_confirm_get_protoff(struct sk_buff *skb, struct net *net,
- 	case NFPROTO_IPV4:
- 		if (ip_is_fragment(ip_hdr(skb)))
- 			return false;
--		protoff = skb_network_offset(skb) + ip_hdrlen(skb);
-+		protoff = nhoff + ip_hdrlen(skb);
- 		*pnum = ip_hdr(skb)->protocol;
- 		break;
- 	case NFPROTO_IPV6:
- 		*pnum = ipv6_hdr(skb)->nexthdr;
--		start = ipv6_skip_exthdr(skb, sizeof(struct ipv6hdr), pnum, &frag_off);
-+		start = ipv6_skip_exthdr(skb, nhoff + sizeof(struct ipv6hdr),
-+					 pnum, &frag_off);
- 		if (start < 0 || frag_off)
- 			return false;
+-	int (*helper_cb)(struct sk_buff *skb, unsigned int protoff,
+-			 struct nf_conn *ct,
+-			 enum ip_conntrack_info conntrackinfo);
+ 	const struct nf_conntrack_helper *helper;
+ 	const struct nf_conn_help *help;
+-	unsigned int protoff;
+-	int err;
+-
+-	if (ctinfo == IP_CT_RELATED_REPLY)
+-		return NF_ACCEPT;
  
-@@ -160,6 +238,37 @@ bool nf_confirm_get_protoff(struct sk_buff *skb, struct net *net,
- 		return false;
- 	}
+ 	help = nfct_help(ct);
+ 	if (!help)
+@@ -32,53 +24,10 @@ int nf_ct_helper(struct sk_buff *skb, struct nf_conn *ct,
+ 		return NF_ACCEPT;
  
-+	if (protoff > skb->len)
-+		return false;
-+
-+	if (!nf_ct_get_tuplepr(skb, nhoff, nf_ct_l3num(ct), net, &tuple))
-+		return false;
-+
-+	dir = CTINFO2DIR(ctinfo);
-+
-+	/* Either the packet has not been NAT-translated yet.  This is the case
-+	 * for tc and OVS: a ct action without nat may look up the connection
-+	 * and the helper may run before a later ct action with nat translates
-+	 * the packet.  The packet tuple then matches the conntrack tuple in
-+	 * this direction.
-+	 */
-+	if (!nf_ct_tuple_equal(&tuple, nf_ct_tuple(ct, dir))) {
-+		/* Or NAT has been applied already (netfilter hooks, or a
-+		 * previous tc/OVS ct action with nat): packet in original
-+		 * direction has been subject to SNAT, i.e. inverted reply dir.
-+		 * Packet in reply direction has been subject to DNAT, i.e.
-+		 * inverted original direction.
-+		 */
-+		if (!nf_ct_invert_tuple(&invert, &tuple))
-+			return false;
-+
-+		if (!nf_ct_tuple_equal(&invert, nf_ct_tuple(ct, !dir)))
-+			return false;
-+	}
-+
-+	if (!nf_confirm_l4_hdr_ok(skb, protoff, tuple.dst.protonum))
-+		return false;
-+
- 	*protoffp = protoff;
- 	return true;
+ 	if (helper->nfproto != NFPROTO_UNSPEC &&
+-	    helper->nfproto != proto)
+-		return NF_ACCEPT;
+-
+-	switch (proto) {
+-	case NFPROTO_IPV4:
+-		protoff = ip_hdrlen(skb);
+-		proto = ip_hdr(skb)->protocol;
+-		break;
+-	case NFPROTO_IPV6: {
+-		u8 nexthdr = ipv6_hdr(skb)->nexthdr;
+-		__be16 frag_off;
+-		int ofs;
+-
+-		ofs = ipv6_skip_exthdr(skb, sizeof(struct ipv6hdr), &nexthdr,
+-				       &frag_off);
+-		if (ofs < 0 || (frag_off & htons(~0x7)) != 0) {
+-			pr_debug("proto header not found\n");
+-			return NF_ACCEPT;
+-		}
+-		protoff = ofs;
+-		proto = nexthdr;
+-		break;
+-	}
+-	default:
+-		WARN_ONCE(1, "helper invoked on non-IP family!");
+-		return NF_DROP;
+-	}
+-
+-	if (helper->l4proto != proto)
+-		return NF_ACCEPT;
+-
+-	helper_cb = rcu_dereference(helper->help);
+-	if (!helper_cb)
++	    helper->nfproto != nf_ct_l3num(ct))
+ 		return NF_ACCEPT;
+ 
+-	err = helper_cb(skb, protoff, ct, ctinfo);
+-	if (err != NF_ACCEPT)
+-		return err;
+-
+-	/* Adjust seqs after helper.  This is needed due to some helpers (e.g.,
+-	 * FTP with NAT) adusting the TCP payload size when mangling IP
+-	 * addresses and/or port numbers in the text-based control connection.
+-	 */
+-	if (test_bit(IPS_SEQ_ADJUST_BIT, &ct->status) &&
+-	    !nf_ct_seq_adjust(skb, ct, ctinfo, protoff))
+-		return NF_DROP;
+-	return NF_ACCEPT;
++	return nf_ct_call_helper(skb, ct, ctinfo, false);
  }
-@@ -203,7 +312,7 @@ int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
- 	 * adjusted in the netfilter hooks on the output path.  Callers outside
- 	 * of the netfilter hooks (act_ct, OVS) have no such earlier pass.
- 	 */
--	if (from_hook && nf_is_loopback_packet(skb))
-+	if (seqadj_needed && from_hook && nf_is_loopback_packet(skb))
- 		seqadj_needed = false;
+ EXPORT_SYMBOL_GPL(nf_ct_helper);
+ 
+diff --git a/net/netfilter/nf_conntrack_proto.c b/net/netfilter/nf_conntrack_proto.c
+index bd93d9a1f2b3..40f08f846b33 100644
+--- a/net/netfilter/nf_conntrack_proto.c
++++ b/net/netfilter/nf_conntrack_proto.c
+@@ -169,6 +169,11 @@ bool nf_confirm_get_protoff(struct sk_buff *skb, struct net *net,
+  * @skb:    The socket buffer containing the packet to be processed.
+  * @ct:     The connection tracking entry associated with this packet.
+  * @ctinfo: The current connection track information (state) of the packet.
++ * @from_hook: True when called from a netfilter hook (nf_confirm), false for
++ *             act_ct and OVS, which do not run the netfilter hooks.
++ *
++ * The caller must hold rcu_read_lock(). The caller must have pulled
++ * @skb up to the network header (L3).
+  *
+  * This function calls the l4 connection tracking helper (e.g. ftp, sip...) if
+  * one was assigned to the connection.
+@@ -183,7 +188,7 @@ bool nf_confirm_get_protoff(struct sk_buff *skb, struct net *net,
+  * Return: verdict (NF_ACCEPT, NF_DROP, ...)
+  */
+ int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
+-		      enum ip_conntrack_info ctinfo)
++		      enum ip_conntrack_info ctinfo, bool from_hook)
+ {
+ 	struct net *net = nf_ct_net(ct);
+ 	const struct nf_conn_help *help;
+@@ -193,7 +198,13 @@ int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
+ 
+ 	help = nfct_help(ct);
+ 
+-	seqadj_needed = test_bit(IPS_SEQ_ADJUST_BIT, &ct->status) && !nf_is_loopback_packet(skb);
++	seqadj_needed = test_bit(IPS_SEQ_ADJUST_BIT, &ct->status);
++	/* Packets looped back via lo already had their sequence numbers
++	 * adjusted in the netfilter hooks on the output path.  Callers outside
++	 * of the netfilter hooks (act_ct, OVS) have no such earlier pass.
++	 */
++	if (from_hook && nf_is_loopback_packet(skb))
++		seqadj_needed = false;
  	if (!help && !seqadj_needed)
  		return NF_ACCEPT;
+ 
+@@ -211,7 +222,6 @@ int nf_ct_call_helper(struct sk_buff *skb, struct nf_conn *ct,
+ 				 enum ip_conntrack_info conntrackinfo);
+ 		int ret;
+ 
+-		/* rcu_read_lock()ed by nf_hook */
+ 		helper = rcu_dereference(help->helper);
+ 		if (helper) {
+ 			if (helper->l4proto && helper->l4proto != pnum)
+@@ -264,7 +274,7 @@ unsigned int nf_confirm(void *priv,
+ 	if (!ct || in_vrf_postrouting(state))
+ 		return NF_ACCEPT;
+ 
+-	ret = nf_ct_call_helper(skb, ct, ctinfo);
++	ret = nf_ct_call_helper(skb, ct, ctinfo, true);
+ 	if (unlikely(ret != NF_ACCEPT)) {
+ 		if (ret == NF_DROP)
+ 			NF_CT_STAT_INC_ATOMIC(state->net, drop);
+diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
+index d3326edcabf7..5768cfe8f594 100644
+--- a/net/openvswitch/conntrack.c
++++ b/net/openvswitch/conntrack.c
+@@ -825,7 +825,7 @@ static int __ovs_ct_lookup(struct net *net, struct sw_flow_key *key,
+ 		 * before the call.
+ 		 */
+ 		if (nf_ct_is_confirmed(ct) && !cached) {
+-			int err = nf_ct_helper(skb, ct, ctinfo, info->family);
++			int err = nf_ct_helper(skb, ct, ctinfo);
+ 
+ 			err = verdict_to_errno(err);
+ 			if (err)
+@@ -1032,7 +1032,7 @@ static int ovs_ct_commit(struct net *net, struct sw_flow_key *key,
+ 		/* Call the helpers now.  We couldn't do this before as
+ 		 * all the extensions must be allocated before the call.
+ 		 */
+-		err = nf_ct_helper(skb, ct, ctinfo, info->family);
++		err = nf_ct_helper(skb, ct, ctinfo);
+ 		err = verdict_to_errno(err);
+ 		if (err)
+ 			return err;
+diff --git a/net/sched/act_ct.c b/net/sched/act_ct.c
+index 7602733d7f6b..500aa2639a8c 100644
+--- a/net/sched/act_ct.c
++++ b/net/sched/act_ct.c
+@@ -1115,7 +1115,7 @@ TC_INDIRECT_SCOPE int tcf_ct_act(struct sk_buff *skb, const struct tc_action *a,
+ 	 * extensions are already added.
+ 	 */
+ 	if (nf_ct_is_confirmed(ct) ? (!cached && !skip_add) : commit) {
+-		err = nf_ct_helper(skb, ct, ctinfo, family);
++		err = nf_ct_helper(skb, ct, ctinfo);
+ 		if (err != NF_ACCEPT)
+ 			goto nf_error;
+ 	}
 -- 
 2.56.1
 
