@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313535;
-	b=e+sbC6LM15Kk6oWl+hmbiSvZGHBMR5SGYuC3qnTxkal57nuKICR2Ql9xAhyEtzMhAhsP
-	 ShNs+9b61kwlKXJdwncpeIMxxr5XUHkCEUoDT7dSLjYr+2ZIFUYSeyp6a5lnkg/tC5KQT
-	 kGurdXpdPg4n+yYw93Tbi24thjaDuANxdOOKAmWEvi2sUndvyxcD+mfJrzE6kHDT5jW2z
-	 h08t92c+7wd9NhFgZKNunk4zHg9bkcFDtUc6F0yDRbKqYib0mJikmYMQyHnF8jtJC464t
-	 hOGYcGpglBwTBkNoEXUjS98xRdUnvkIfGnQYMqeXFiqmBVD3oMBJw/Pt3pvtz/efzDw==
+	t=1796313539;
+	b=UaG2WE9jr2ZeiWNPkC5VKKki75apXwU1+LcV8lehh2+1cNyHqNWppuPeDrH7cwAK9Elv
+	 O8GkvXyO0mXWQW9ynHNfRK4K7euguQcOzWSk4jE+IRvY4D+1kicojN3LiiyqL2b4L9giL
+	 pcnTpDtqCDxlL42mLu6O1tzJMQcqJWR04PSJdaEDehBFMhTSSlK9Ka6uUy4URBoiAyGZO
+	 wbIhMUrv+KfLCmTySvppNp5evFLkAjN+hotAxZ8Uibqn6n+un1xJylXStCtNe9eTuxUjr
+	 0x3u/+N1/D8wUxgBFh29J332GPTvoj22Q2O5OlGjp+LyLOckWEJkpyyhyKaHFU0/w0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313535;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313539;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=OOfc+LfJ/+e8nFPvaXn7IilCFz2IveroyHHi3Aruud0=;
-	b=xGs81acnKcQgRldqxZ6cl0678f+ms4PYVNt1JyXkWnWj2DIvcZEn2GC5hXdQkcRyS1lz
-	 3qkh9fwRc1rOFH1HMT99/5GDQJgNGvEO1pwSRy0/IJKmBDx8xkkgoa/CSA9g/N7NK1tCR
-	 vaRlCdJpmqHvaCru6TlD5YQtuDh46/V8IRHnW1BSfQlHz39Y+DLdx6IxPWUecsWJ+inCV
-	 elpAUtFRWDmhlwRtNWHEKjDrsvtzquogWJqmy0nHihypriulN3QluSBezxlmuoUcSWVz4
-	 ptjS4tra8Zdn/VNO0Y+ANeGW8rz77ETHbYZlpfux0M/O09KyzL3uc1MfSGvgJk17mRg==
+	bh=tEReytntFiDWWOjw2n3zSHkNI8Xf0YWJ6yX0tGuD0Yc=;
+	b=10H0bOoa9nA30QNNFlnaiTs2fIo25kRkXEiRW5VE6mRowhdh5IXW43gOzOBAlbI3MLFJ
+	 1HP2iO1Zojek4UCKwMSGfico8eRTnfiLMTucejrFYJDsvQ4LsNoDTtMi974Krsl4/bWd4
+	 UHQIoQ3QhPRbuTY7n38AyLpibXJuWtfqMTGQkUdahiDk30DDGfpz90qOS3A56yqzXei03
+	 Upc1lVGGwEULEtIgCVjNmuLnxDWB/YYRokEd+8zZNEBebmD57cVMG27DkoRRhl1rh12c2
+	 tDLQJCgcjp5WJwfdPCEzHNDvPUdTskjR+l9bIPepYeriQpti/Yt7v8yT1f4zBP/cnYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,20 +24,20 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D90606A32D;
-	Thu,  3 Dec 2026 15:58:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D90606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 479D0606A322
+	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 15:58:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 479D0606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 5C82160538; Thu, 03 Dec 2026 16:58:53 +0100 (CET)
+	id 9B14E60538; Thu, 03 Dec 2026 16:58:57 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>,
-	stable@vger.kernel.org
-Subject: [PATCH nf-next v4 7/9] netfilter: conntrack: confirm ct when helper validation fails
-Date: Thu,  3 Dec 2026 16:58:10 +0100
-Message-ID: <20261203155812.8873-8-fw@strlen.de>
+	Kyle Zeng <kylebot@openai.com>
+Subject: [PATCH nf-next v4 8/9] netfilter: nft_ct: validate timeout object protocol
+Date: Thu,  3 Dec 2026 16:58:11 +0100
+Message-ID: <20261203155812.8873-9-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203155812.8873-1-fw@strlen.de>
 References: <20261203155812.8873-1-fw@strlen.de>
@@ -52,62 +52,115 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nf_confirm_cthelper() is called via nf_conntrack_update() when a packet
-that was queued to a userspace conntrack helper is reinjected with an
-ACCEPT verdict.
+nft_ct_timeout_obj_eval() only compares the timeout object protocol with
+packet metadata. A packet header can be changed after conntrack attaches
+an entry, so this metadata does not necessarily describe the entry.
 
-When the l4 header can't be located -- the packet is a fragment, or the
-header chain is malformed, or userspace rewrote the packet such that it
-no longer matches the conntrack tuple -- the function returns NF_ACCEPT
-without confirming the conntrack entry.
+Timeout objects contain protocol-specific arrays. Attaching an object for
+a protocol with fewer timeout states to an entry for one with more states
+lets the conntrack tracker read beyond the object.
 
-This is wrong for packets that were queued from the confirm hook itself,
-which is the expected case: the userspace helper queues the packet from
-within nf_confirm(), i.e. before the conntrack entry was added to the
-hash table.  On reinject there is no later hook that could confirm the
-entry, so the skb leaves the host with an unconfirmed conntrack entry
-attached.
+Require the object protocol to match the conntrack tuple protocol before
+attaching it. This mirrors validation by named timeout policies and
+nftables conntrack helper objects.
 
-The entry is never inserted into the conntrack hash table, so later
-packets of the same flow create new (unconfirmed) entries and nat,
-helper and expectation state is lost.
+Based on original patch from Kyle Zeng, who also authored this commit
+message.
 
-Skip helper and seqadj processing as before, but fall through to
-nf_conntrack_confirm().
+While at it, switch nft_ct_helper_obj_eval over to the new helper as
+well.
 
-Problem located during an LLM-assisted review of the helper hardening
-series; verified by inspection.  No reproducer: it needs a userspace
-conntrack helper whose verdict rewrites the reinjected packet into a
-state that fails header validation.  As this isn't supposed to be
-possible anymore, this patch should not have an observable effect.
-
-Fixes: ee04805ff54a ("netfilter: conntrack: make conntrack userspace helpers work again")
-Cc: stable@vger.kernel.org
+Fixes: 0434ccdcf883 ("netfilter: nf_tables: rework ct timeout set support")
+Signed-off-by: Kyle Zeng <kylebot@openai.com>
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- net/netfilter/nf_conntrack_core.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ net/netfilter/nft_ct.c | 50 ++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 43 insertions(+), 7 deletions(-)
 
-diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
-index 2ceb198c70ac..03c800f29ad5 100644
---- a/net/netfilter/nf_conntrack_core.c
-+++ b/net/netfilter/nf_conntrack_core.c
-@@ -2234,8 +2234,13 @@ static int nf_confirm_cthelper(struct sk_buff *skb, struct nf_conn *ct,
- 		return NF_ACCEPT;
+diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
+index 5a8db5592036..598063ed87e3 100644
+--- a/net/netfilter/nft_ct.c
++++ b/net/netfilter/nft_ct.c
+@@ -839,6 +839,34 @@ static struct nft_expr_type nft_notrack_type __read_mostly = {
+ 	.owner		= THIS_MODULE,
+ };
  
- 	if (!nf_confirm_get_protoff(skb, nf_ct_net(ct), ct, ctinfo, &protoff,
--				   &pnum))
--		return NF_ACCEPT;
-+				   &pnum)) {
-+		/* Helper and seqadj are skipped, but the ct must still be
-+		 * committed: the packet was queued from nf_confirm(), no
-+		 * later hook will confirm it.
-+		 */
-+		return nf_conntrack_confirm(skb);
-+	}
++/**
++ * nft_ct_get_safe() - Return nf_conn with extra checks
++ * @pkt:     nftables packet information structure
++ * @l4proto: The expected Layer 4 protocol
++ *
++ * Returns the conntrack entry only if it is unconfirmed, non-template and
++ * the L4 protocol of its tuple matches the expected L4 protocol.
++ *
++ * This does not look at pkt->tprot: the protocol of the conntrack entry is
++ * what the objects attached here depend on.
++ *
++ * Return: Pointer to the &struct nf_conn if all checks pass; NULL otherwise.
++ */
++static struct nf_conn *nft_ct_get_safe(const struct nft_pktinfo *pkt, u8 l4proto)
++{
++	enum ip_conntrack_info ctinfo;
++	struct nf_conn *ct;
++
++	ct = nf_ct_get(pkt->skb, &ctinfo);
++	if (!ct || l4proto != nf_ct_protonum(ct))
++		return NULL;
++
++	if (READ_ONCE(ct->status) & (IPS_TEMPLATE | IPS_CONFIRMED))
++		return NULL;
++
++	return ct;
++}
++
+ #ifdef CONFIG_NF_CONNTRACK_TIMEOUT
+ static int
+ nft_ct_timeout_parse_policy(void *timeouts,
+@@ -879,14 +907,24 @@ static void nft_ct_timeout_obj_eval(struct nft_object *obj,
+ 				    const struct nft_pktinfo *pkt)
+ {
+ 	const struct nft_ct_timeout_obj *priv = nft_obj_data(obj);
+-	struct nf_conn *ct = (struct nf_conn *)skb_nfct(pkt->skb);
+ 	struct nf_conn_timeout *timeout;
+ 	const unsigned int *values;
++	struct nf_conn *ct;
  
- 	if (test_bit(IPS_SEQ_ADJUST_BIT, &ct->status) &&
- 	    !nf_is_loopback_packet(skb)) {
++	/* Timeout policies hold per-protocol state arrays: attaching an
++	 * object to a conntrack entry of a different protocol makes the
++	 * tracker index past the array (e.g. a UDP policy on a TCP
++	 * connection).  Normally the packet and ct tuple protocols cannot
++	 * drift apart, so this pkt->tprot check would be sufficient, but
++	 * the header can be rewritten after conntrack attached the entry
++	 * (tc, BPF, nft payload mangle), so nft_ct_get_safe() revalidates
++	 * the ct tuple protocol as well.
++	 */
+ 	if (priv->l4proto != pkt->tprot)
+ 		return;
+ 
+-	if (!ct || nf_ct_is_template(ct) || nf_ct_is_confirmed(ct))
++	ct = nft_ct_get_safe(pkt, priv->l4proto);
++	if (!ct)
+ 		return;
+ 
+ 	timeout = nf_ct_timeout_find(ct);
+@@ -1115,14 +1153,12 @@ static void nft_ct_helper_obj_eval(struct nft_object *obj,
+ 				   const struct nft_pktinfo *pkt)
+ {
+ 	const struct nft_ct_helper_obj *priv = nft_obj_data(obj);
+-	struct nf_conn *ct = (struct nf_conn *)skb_nfct(pkt->skb);
+ 	struct nf_conntrack_helper *to_assign = NULL;
+ 	struct nf_conn_help *help;
++	struct nf_conn *ct;
+ 
+-	if (!ct ||
+-	    nf_ct_is_confirmed(ct) ||
+-	    nf_ct_is_template(ct) ||
+-	    priv->l4proto != nf_ct_protonum(ct))
++	ct = nft_ct_get_safe(pkt, priv->l4proto);
++	if (!ct)
+ 		return;
+ 
+ 	switch (nf_ct_l3num(ct)) {
 -- 
 2.56.1
 
