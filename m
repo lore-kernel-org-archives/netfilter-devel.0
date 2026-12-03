@@ -1,71 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288830;
-	b=Khm4vIsygr81sHVGBod16fzxJSzu1KBo3SVF5verwl580U1LMH5nPxIzc2QS3D0RRhKo
-	 ojCwBTMyaxlbXtljsH+OrGsf5S3yGWz3FyUBozYuSW9WGMDd+o7U1rN7zwx57o9o5tLql
-	 inR8OWwK7pDNV36B+FvfvlNrj7HIT27MylAu7Qs3Ac3O4MfXOdMMx4IdrqsfOyn6dsWgw
-	 AmhidVE3/mOm08Ayr/1MqTcArKHWQm5y8IqQ8SzPZOtCAnrGJXY+OM1kf1DoUzZsN+EzG
-	 V2lOiaGME5uzxRISjPZx8x9Le+OxDDumiQ4RY57gk9HwtzHd2GlWnqC5NXbrHoJSwIA==
+	t=1796291389;
+	b=hg008EYRbfaDa5rqGK3RCWhLkCy06i9wn5x7NrnuGXRd1trhy8yddATdeGM7BTa+pRTL
+	 JSzhUBNDQpEc/2ivi6cYKebf+ftJUEgWe6sNvovQTseBi0c5Ml52oPrIgHDbZUqccselY
+	 tvTXh8Ibc9Qj89oAMxKwsrwqJKWj4oQCtt2me/YC6Ttpidh/QZdWEDZjN0IXOsIOwt0WR
+	 hq/nbDhEAZdC1oLjFUoWHWaX/YeIxUJl7Mf8RfPwXFTshNtoz385shhuqyhwZXLvTQOCS
+	 /03KJ/+9B8gtdxlWVwt0pF1hdhBfYjl/Mb9p7KJz7KLUeDqJjKLbMGH7tbn1t+ODf5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288830;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=/45TdZ6SmCWE5U050F5VlVyLLz/V8R4cE0qr3NaMQbQ=;
-	b=ahHdQ+3R0T+MNYGEFSjAyb+0x3Hk+n0K/XSkQhItinZr1hfNIq3J5cidfOyp5zBSLxio
-	 jNhsFCeornTmywELthoMCglHPP9iMD4mCOBVr4b9jwGGxzi/1wPcOJ7umcAEfQqwEV/9B
-	 fCqZazjKkqKUUlWA3wnocCRdMD8/6ZxFay0Wc4sTab3UUJmW+Xbap2tggzmjQ5CMAF4JQ
-	 1frnA4mbG0mR6pWBOnKzg+VED4yuBJs5mc5Mb471PJaJ98uUc5hnJ+D6UnyrCdxRHdunv
-	 FBftkdzUMmsrVvOSJjvW02OjsT6AuG9sAcuCb+UcGHKjJ9IzXKJNz6T4jmsQxbZLHaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291389;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 X-Mailer;
+	bh=3+DclFbr+htpGGTBOfhxtzlPft2pt6nAQ5TBMMeVKPA=;
+	b=FvEXvm7BxcgA1egEtB+sieOkToBsVtZSw/TYS1PNyKyQBTQk82S1FSx03E7PAu4ybm8J
+	 eWJ99lR246/EKY3uLDKMRl84h6rQ/SLNeygsd9lJxTQqRkHmzNz1YVCe8TfmbGazFHiT2
+	 XaZh4hOj5aLxjq48kNLEG0IRIOE14ocqx0gvt8qXgsePHWkn1txs9KSiuGjkWO/Qgda5x
+	 XMh4c0gimGpWqShWy42E5mHlHS/ecnMQHNKNRwyxyhFjvjC8ZN+3WeLYLBLzbANrbk5Lt
+	 LOPnYfORd3HJVJfgt4+9gSsWmgSZ/qn7yUURYf87Jfy/iFGYZAEy4iVJcSqE/N9QsEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="ZA+Nf/LQ";
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B400606A32F;
-	Thu,  3 Dec 2026 09:07:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B400606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBZrHPZC;
+	arc=none smtp.remote-ip=209.85.215.195
+Received: from mail-pg1-f195.google.com (mail-pg1-f195.google.com [209.85.215.195])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB353606A332
+	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 09:49:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB353606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=ZA+Nf/LQ
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YBZrHPZC
+Received: by mail-pg1-f195.google.com with SMTP id 41be03b00d2f7-cdb9f760337so436006a12.0
+        for <netfilter-devel@vger.kernel.org>; Thu, 03 Dec 2026 01:49:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=ZA+Nf/LQ+iyBAkIBKt8tePV5rMvJjVFBZgZcIqQxU+fgGw/GrGSj01Nauj4rF03OGsIzd7BunzyYV
-	 UipxjT2FN94s3nYSG0z7oOc+p7Y8CR1lVYR35KJt1C6JQRdAZbucFSNfifxae7Gs8eXNDqznCVdUlU
-	 7OrPW0OuluD2RFSo=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b1131342b7-65b71;
-	Thu, 03 Dec 2026 17:07:00 +0800 (CST)
-X-RM-TRANSID:2ee36b1131342b7-65b71
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b11310a2f6-6530e;
-	Thu, 03 Dec 2026 17:07:00 +0800 (CST)
-X-RM-TRANSID:2ee16b11310a2f6-6530e
-From: lvjunyu <lvjunyu@cmss.chinamobile.com>
-To: pablo@netfilter.org
-Cc: fw@strlen.de,
-	phil@nwl.cc,
-	netfilter-devel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	lvjunyu <lvjunyu@cmss.chinamobile.com>
-Subject: [PATCH v4 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
-Date: Thu,  3 Dec 2026 17:05:52 +0800
-Message-ID: <20261203090554.158077-2-lvjunyu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261203090554.158077-1-lvjunyu@cmss.chinamobile.com>
-References: <20261008054228.752274-1-lvjunyu@cmss.chinamobile.com>
- <20261203090554.158077-1-lvjunyu@cmss.chinamobile.com>
+        d=gmail.com; s=20260707; t=1796291387; x=1796896187; darn=vger.kernel.org;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3+DclFbr+htpGGTBOfhxtzlPft2pt6nAQ5TBMMeVKPA=;
+        b=YBZrHPZC/iiA4Jf/2B4mjxyqPHNCNtQajp4lLFlDsUvJpueYRLPzhoa4ZkTb6YMz0y
+         pTxp/MANQcKzg1eEePN+k5NxujsDb67tzF/UIVi92Of2pRBlCG1kTZmUHarcuCKm/KnJ
+         Kcs+uu1KlLa4d9Ex7Z4wA+Cs//yppVZPWvQFK8NXWZg40X86KNLUepkFZg2gnCG7vAYX
+         uZkGZDhaUx7MXS3fw8AbgRF4M518IK4rKN++xhA3PnuzdhJUg46xaqBJTEWUAbyZjSHa
+         r1I3mDCW1ZDn68XBaBBcvRZxHxhKEJo3J0MmcuXdikSkJqASjAiz0KkZjlZS2wZEr48f
+         NYmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796291387; x=1796896187;
+        h=content-disposition:content-type:mime-version:message-id:subject:cc
+         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3+DclFbr+htpGGTBOfhxtzlPft2pt6nAQ5TBMMeVKPA=;
+        b=2wId7E7RZzXwcPCXCeGQtFPZhy8Yt0nfdQ5YC5oB+VPBKd4gT+r5I0Foodf0YTA3RU
+         f1WdRgB2vfTdER0GOjknpxWf/z99NHL7YBygBmBYEOkb7gmBUAuRfwcyowxfxhv9gyww
+         Vism0PbxztKqHRnRDYKozF/EkpQoZbpdXa3gK+PM4Hwg24v9iolOQGt607oQNxVuJJdf
+         lQeReKJDN1gVcCq3v92nHNLeOB5ptiVsOaZXXTo1u0TdFO4O/V+lmXoZeycY3kHsdbxr
+         +vUEiCqjYpytZ3nI6Gyk9Eg2R/vFs6/XndYuuUONLyzfAwRRLaCH7sIuuJ8ABJIafeKZ
+         OnjA==
+X-Gm-Message-State: APuU4Z8t0dxrPStUk0VRlq0obzw2n9sLngvfOnZacahkZOvvLPj3dBS6
+	o0uRyMJ9wIg+kxoiFPCVfEbb+g/kLl1B+FvFrN1sI+m7wke67t3adZOzTsB/Mz1joRk=
+X-Gm-Gg: AZFdTZebUwVJu//WKw5WgHqqDXH4NQ9tMpPCEFC4eM5V09V5IYzpnlDX28d3rfmVfpH
+	zBycZeMuZktS+LZQeXgLtNIYcHVnm/UdVRtSwVfuGTjBaKGPHtyhSNXchuOD7r0qCioW8fhO19j
+	8qchULSmBj9XGAXZtAFicgmd9JkyUx1nMl9tcNGrJEKkU/XbUf0CtH4KkChFnNoXKe4orhywaUz
+	CioZq8ThlzHIyznBO1dfx0pAk416pRxWC9HXIv7lDH++xNnRc5TUG7oX2RVentdbh5HKPFWV0u+
+	B3vOIGAQTqE6cFEAPP3uoADyrfq87HSYcxYIMOxgBUmGMBiDuOXRcqGnT48Ye+wANVPJXA7mVJR
+	GuBEm2uIfizk7yMmVy1IU/aiywHPxDuMFgtLFI+MtIYDB+Y88r5oT1rzOocESoVzkmZybCuO2V3
+	neGJ0a0ZueyTR89dYlgzKU+HTftfk8LqsXcU2khPnclqEKZ0tjxyv7LJbQtpq0oc4FDMYA3d+UN
+	TvsNCWH081Y6SurPU+8q0qbBSS24Ft0IC0jqSSCn+vvOlI+C1YIxiNrxgGPf1RnKeTgTUy0HYNw
+	v9IJLcF5zPt0GDA2mSv8IA==
+X-Received: by 2002:a17:902:d584:b0:2f1:3c0f:bafc with SMTP id d9443c01a7336-2f19715e248mr12067245ad.18.1796291386995;
+        Thu, 03 Dec 2026 01:49:46 -0800 (PST)
+Received: from hhost ([2409:8a55:3161:29f0:7f14:2cb3:33a0:f9a3])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f051a566f7sm206285005ad.41.2026.12.03.01.49.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:49:46 -0800 (PST)
+Date: Thu, 3 Dec 2026 17:49:09 +0800
+From: Xingyuan Mo <hdthky0@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>
+Cc: "open list:NETFILTER" <netfilter-devel@vger.kernel.org>,
+	"open list:NETFILTER" <coreteam@netfilter.org>,
+	Xingyuan Mo <hdthky0@gmail.com>, stable@vger.kernel.org
+Subject: [PATCH nf] netfilter: nf_nat: don't kill an unconfirmed conntrack on
+ oif change
+Message-ID: <20261203094859.2263418-1-hdthky0@gmail.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -75,88 +100,70 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+X-Mailer: git-send-email 2.43.0
 
-When MASQUERADE --random-fully rewrites the outer UDP source port and
-address of a VXLAN-encapsulated packet whose inner header has
-CHECKSUM_PARTIAL, the outer UDP checksum is not updated correctly.
+nf_nat_inet_fn() runs nf_ct_kill_acct() on the conntrack when a
+connection that has already been set up for masquerade shows up at
+POST_ROUTING with an output device other than the one the masquerade
+target recorded. Nothing guarantees that this conntrack was confirmed
+by then.
 
-udp_set_csum() takes the LCO (Local Checksum Offload) branch for
-encapsulated CHECKSUM_PARTIAL non-GSO packets, writing a complete
-(folded and complemented) checksum into uh->check while leaving
-csum_start pointing at the inner transport header.  In this state:
+ipmr forwards a multicast packet by cloning the skb for every vif and
+running each clone through NF_INET_FORWARD and ip_output(), so every
+clone reaches POST_ROUTING with its own output device while the
+conntrack created at PRE_ROUTING is still unconfirmed, because
+ip_mr_input() is a dst.input handler and LOCAL_IN with its nf_confirm
+hook is never crossed. If the first clone gets masqueraded and is then
+dropped by a postrouting hook that runs before nf_confirm, the second
+clone finds NAT already initialised for the connection, takes the
+oif_changed path and calls nf_ct_delete() on the unconfirmed
+conntrack. clean_from_lists() then unlinks
+tuplehash[IP_CT_DIR_ORIGINAL].hnnode, whose pprev is NULL until
+confirmation, and writes through the NULL pointer.
 
-  - inet_proto_csum_replace2() is a no-op (pseudohdr=false,
-    CHECKSUM_PARTIAL)
-  - nf_csum_update() -> inet_proto_csum_replace4(pseudohdr=true)
-    takes the pseudo-header branch which treats uh->check as an
-    uncomplemented seed, applying the address delta with the wrong
-    sign
+An unconfirmed conntrack is not linked into any list, so there is
+nothing to delete. Drop the packet and leave the conntrack to be
+released by the last skb holding a reference to it.
 
-Fix this by using the offload target (csum_start + csum_offset) to
-distinguish the LCO state from the seed/offload state, and temporarily
-flipping ip_summed to CHECKSUM_NONE so both the address and port updates
-use csum_replace*() (the complete-checksum path).
+KASAN report:
+  BUG: KASAN: null-ptr-deref in __nf_ct_delete_from_lists+0x1b3/0x290
+  Write of size 8 at addr 0000000000000000 by task poc119/577
+  Call Trace:
+   __nf_ct_delete_from_lists+0x1b3/0x290
+   nf_ct_delete.part.0+0x119/0x320
+   nf_ct_kill_acct+0xbe/0xd0
+   nf_nat_inet_fn+0x2aa/0x450
+   nf_nat_ipv4_out+0x96/0x200
+   nf_hook_slow+0x69/0x140
+   ip_mc_output+0x413/0x500
+   ip_mr_output+0x119/0x810
+   ipmr_queue_fwd_xmit.constprop.0+0x512/0x520
+   ip_mr_forward+0x5d9/0x5e0
+   ip_mr_input+0x273/0x730
 
-Test results (10 connections, single netns vxlan + veth environment):
-  Before fix: ~1080ms avg first-connection latency, 10 SYN retransmits,
-              UdpInCsumErrors incremented per connection
-  After fix:  ~29ms avg first-connection latency, 0 SYN retransmits,
-              UdpInCsumErrors unchanged
-
-Fixes: faec18dbb0405 ("netfilter: nat: remove l4proto->manip_pkt")
+Fixes: c65ef8dc7b1c ("netfilter: nf_nat: Also handle non-ESTABLISHED routing changes in MASQUERADE")
 Cc: stable@vger.kernel.org
-Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+Signed-off-by: Xingyuan Mo <hdthky0@gmail.com>
 ---
- net/netfilter/nf_nat_proto.c | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ net/netfilter/nf_nat_core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/netfilter/nf_nat_proto.c b/net/netfilter/nf_nat_proto.c
-index 64b9bac228ea..6779e9f2812d 100644
---- a/net/netfilter/nf_nat_proto.c
-+++ b/net/netfilter/nf_nat_proto.c
-@@ -54,9 +54,39 @@ __udp_manip_pkt(struct sk_buff *skb,
- 		portptr = &hdr->dest;
- 	}
- 	if (do_csum) {
-+		/* When udp_set_csum() takes the LCO branch (encapsulated
-+		 * CHECKSUM_PARTIAL, non-GSO), uh->check holds a complete
-+		 * (folded and complemented) checksum while csum_start
-+		 * points at the inner transport header, not at this outer
-+		 * udphdr.  In that state:
-+		 *   - nf_csum_update() -> inet_proto_csum_replace4(pseudohdr=true)
-+		 *     takes the pseudo-header branch and applies the address
-+		 *     delta with the wrong sign (to an uncomplemented seed).
-+		 *   - inet_proto_csum_replace2(pseudohdr=false) is a no-op:
-+		 *     neither branch is taken for CHECKSUM_PARTIAL when
-+		 *     pseudohdr is false.
-+		 * Temporarily flip ip_summed so both use the csum_replace*()
-+		 * path that correctly updates the complete checksum.
-+		 *
-+		 * The seed/offload branch of udp_set_csum() sets csum_start
-+		 * to the outer UDP header, so the offload-target test
-+		 * below distinguishes the two states.
-+		 */
-+		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
-+			   !skb_is_gso(skb) &&
-+			   (skb->head + skb->csum_start + skb->csum_offset) !=
-+			   (unsigned char *)&hdr->check;
+diff --git a/net/netfilter/nf_nat_core.c b/net/netfilter/nf_nat_core.c
+index 5329881ce2fff..f9e9a6e5b1594 100644
+--- a/net/netfilter/nf_nat_core.c
++++ b/net/netfilter/nf_nat_core.c
+@@ -959,6 +959,9 @@ nf_nat_inet_fn(void *priv, struct sk_buff *skb,
+ 	return nf_nat_packet(ct, ctinfo, state->hook, skb);
+ 
+ oif_changed:
++	if (!nf_ct_is_confirmed(ct))
++		return NF_DROP;
 +
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_NONE;
-+
- 		nf_csum_update(skb, iphdroff, &hdr->check, tuple, maniptype);
- 		inet_proto_csum_replace2(&hdr->check, skb, *portptr, newport,
- 					 false);
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_PARTIAL;
-+
- 		if (!hdr->check)
- 			hdr->check = CSUM_MANGLED_0;
- 	}
+ 	nf_ct_kill_acct(ct, ctinfo, skb);
+ 	return NF_DROP;
+ }
 -- 
 2.43.0
-
-
 
