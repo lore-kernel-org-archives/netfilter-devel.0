@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313510;
-	b=b5b/159feVVn7j8yUS5C2Rmwus8ccAJcUnwJNjIYYPBkU27iIq6+csEA0M+GF85h/P9h
-	 qzjlt0FSLlfRacMpmPhgN+qJ4yUO/momLRcG381x0ajRlPI/q/bTtpBX13WNGjBYn1ILZ
-	 qYA+R0Z5lq82lD5R83aKdOL7cFmePJoLSo4mlbFYFQiEGXXuXuak8jZXQMEhEPpa9GEyb
-	 cxR8dvbyJlqfMzrzU4EcIz2jtkwGvNKq9zbcd5ivXZ6d23ya1z8Dvxnq5fke80VpuoB6b
-	 M1K0YO4bf4n74O/HFeJYgVx+v3Ix3D68LaHex64DBmAapMg0MipcCuCc/KxSBzNVe1Q==
+	t=1796313514;
+	b=0j5S861hduQEht5Vj4LuvrKHxXhD0e/ZTpupRTHvxljwCs/K+MG1vVjILfkYVllFqVka
+	 76HpCSLhYObHfU+ySQcANn+udpGRad1RgaMVjyref3yJh7DYlpzfAGMjTNoD5rynANh0t
+	 rvOF8daEkhK51Yipai7KK8WbFXlsxFHKE5TCNwnPI4did+y8DHaarQGQSb8fJbfLN6Zwr
+	 U4PgCw9ZshU73ZGqYNU0+nvdODgfnpNH1u5WfjFKP3AqA5duBRVsm1ApPjKJE3a9LU8D6
+	 lcEsASq6d9m8LmpYL0jiPXuPF5eMtDah9OjblDHcWNTA/HMaCJ0vIa6kcwYEEn0AxFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313510;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313514;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=A6YciM8QAl6gJ+tuIBufKjlx15h9eEvYy/UtYxQWOcs=;
-	b=ZIYjjhv2Y+7FK71QwZ45WSXjBrlowmKT5K4GbumLzHzEbRw4GOLqLXxHsaCjeCdSnaUA
-	 3b0I3zrA8dlLxnRZVsHJgyJWivb7m5CetG6sI54K0CztcqjRCIz/avd59Q1XNFGNNtY24
-	 ylSY1ga14nAjQuxGDcGdcm4naUc1F5I/lo7UsNAK3DGmR5ADE48rRzy/PISjmpWlpjJ8g
-	 Ctt4K8n9HtZAMrp1qiYL9BvxGd/5XtSVjHnsiTu5UtbAHN5LQsv0Pktquq/dOuhiyHUu7
-	 cqgbC9b0n31YInMQlJP8BXzXgmjbvrBXHABG6sCuYp8MoVThp6q2khFjFibZt4rlVNA==
+	bh=Ajk8EPrjzuCJn89MCC1IWtVqRNhxEBpXo6kq0HnEdWY=;
+	b=LKm/5GzSyvOeJb01XD4Z0XIu6aQCMuesmMPxMVjPL5LtS88MAeSU+Zkaa8/Pcn6FR1Zu
+	 +MENFv/E1Bmwjuktgjh6+zHzJvD/nKsTuR5NhNobKUJD2K4ZmzkM1iXUudj5qvTHBJqjj
+	 lBUB98OlMOSHtWFAhfQ+58b4GLX/SOq8wNGT6XOxAA7oycSWPxt+QVw2va2XEIj7qaQ7M
+	 sM53+bfe1/BVXwkgDr4TS1IctQANmythgVkmAwaStt3akEpW4XQItDgpsAoE+VF9ewAFv
+	 lRyakZF1LhtfW51UuZQRqjlUh5JTavyHNvd4ZT0aqVEGt4MRgHgVQuTqYCehmpQzS8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,20 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AFC2606A322
-	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 15:58:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AFC2606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B143B606A684;
+	Thu,  3 Dec 2026 15:58:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B143B606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id C4A0160538; Thu, 03 Dec 2026 16:58:27 +0100 (CET)
+	id 11EDC60538; Thu, 03 Dec 2026 16:58:32 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
-Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next v4 1/9] netfilter: nfnetlink_cthelper: reject l4 protocol 0
-Date: Thu,  3 Dec 2026 16:58:04 +0100
-Message-ID: <20261203155812.8873-2-fw@strlen.de>
+Cc: Florian Westphal <fw@strlen.de>,
+	stable@vger.kernel.org
+Subject: [PATCH nf-next v4 2/9] netfilter: nf_conntrack_h323: register H.245 helper as TCP
+Date: Thu,  3 Dec 2026 16:58:05 +0100
+Message-ID: <20261203155812.8873-3-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203155812.8873-1-fw@strlen.de>
 References: <20261203155812.8873-1-fw@strlen.de>
@@ -51,37 +52,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A userspace helper is created with helper->l4proto taken from
-NFCTH_TUPLE_L4PROTONUM, which accepts any u8 value, including 0.
+The H.245 helper is only ever assigned to the TCP child connection that
+expect_h245() creates, and h245_help() parses a TCP header via
+get_tpkt_data().  Yet it is registered with IPPROTO_UDP.
 
-Such a helper can never be assigned to a connection by tuple lookup,
-as no connection has protocol 0.  But a conntrack helper with l4proto 0
-is treated as protocol agnostic by the l4 protocol check added to
-nf_ct_call_helper().  Userspace helpers parse protocol specific payload
-and must never be exempt from that check.
+This has been harmless for the conntrack core path, which invokes
+helpers without comparing helper->l4proto to the protocol of the
+connection the helper is attached to.  The OVS/act_ct path
+(nf_ct_helper() in nf_conntrack_ovs.c) does compare, so the H.245
+helper was skipped for the TCP child connections there; after this
+change h245_help() also runs on that path.
 
-Reject protocol 0 via netlink policy so this cannot happen.
+LLM finding, no bug report.
 
-LLM finding, no bug report, considered a cleanup.
-
+Fixes: f587de0e2feb ("[NETFILTER]: nf_conntrack/nf_nat: add H.323 helper port")
+Cc: stable@vger.kernel.org
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- net/netfilter/nfnetlink_cthelper.c | 2 +-
+ net/netfilter/nf_conntrack_h323_main.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/netfilter/nfnetlink_cthelper.c b/net/netfilter/nfnetlink_cthelper.c
-index a09b2fdbf9b4..b5e4433c32bc 100644
---- a/net/netfilter/nfnetlink_cthelper.c
-+++ b/net/netfilter/nfnetlink_cthelper.c
-@@ -68,7 +68,7 @@ nfnl_userspace_cthelper(struct sk_buff *skb, unsigned int protoff,
- 
- static const struct nla_policy nfnl_cthelper_tuple_pol[NFCTH_TUPLE_MAX+1] = {
- 	[NFCTH_TUPLE_L3PROTONUM] = NLA_POLICY_MAX(NLA_BE16, NFPROTO_IPV6),
--	[NFCTH_TUPLE_L4PROTONUM] = { .type = NLA_U8, },
-+	[NFCTH_TUPLE_L4PROTONUM] = NLA_POLICY_MIN(NLA_U8, 1),
- };
- 
- static int
+diff --git a/net/netfilter/nf_conntrack_h323_main.c b/net/netfilter/nf_conntrack_h323_main.c
+index 4cb1665bba02..a259319e7b1f 100644
+--- a/net/netfilter/nf_conntrack_h323_main.c
++++ b/net/netfilter/nf_conntrack_h323_main.c
+@@ -1718,7 +1718,7 @@ static int __init h323_helper_init(void)
+ 	nf_ct_helper_init(&nf_conntrack_helper_ras[1], AF_INET6, IPPROTO_UDP,
+ 			  "RAS",
+ 			  &ras_exp_policy, 0, ras_help, NULL, THIS_MODULE);
+-	nf_ct_helper_init(&nf_conntrack_helper_h245, AF_UNSPEC, IPPROTO_UDP,
++	nf_ct_helper_init(&nf_conntrack_helper_h245, AF_UNSPEC, IPPROTO_TCP,
+ 			  "H.245",
+ 			  &h245_exp_policy, 0, h245_help, NULL, THIS_MODULE);
+ 	nf_ct_helper_init(&nf_conntrack_helper_q931[0], AF_INET, IPPROTO_TCP,
 -- 
 2.56.1
 
