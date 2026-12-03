@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286797;
-	b=RxI/NyRJuZrvSIuRLZkLMqLVijsuKqQx1HupKwaeVs4R8+hXcEbgrTUr+QSbrOwz8Xq1
-	 gMvLusBQnbqvxSu73gxHraar8qeBhgB8LI8Dx/usqSjy8p7lEaECiF9NCmb34cwaPME+e
-	 guEMzlbibwAYzKrVCr8lwsFqf+gEBmtuMbTX3CU51fe4gCYcrsmgN8/TSw+CcdoJmG97q
-	 8SbsqC3NVy9/cTUJh2qFMPluTFRxVXauaP7fI8ZJdGNcVQZC8ghKXLynOV8PTs6SqwA8/
-	 497IbzVLOpm4cXZd3UifpKBG8hXSV8BlYrIcwvnnqNd+Lj1TQm/6syWDgrOrd2Zt33Q==
+	t=1796287236;
+	b=iZtng9m/NmdXGBMh7tKp8eGLejWLySmVyPegS2TnttNkp0YyLUkZnMKR5qvKdFUComiC
+	 za0JjLzdBY8LRU+unEEDcBmxTUmcrYEomatJT6speRc4s3nPS/pxXnBfXcswC73UVhRS3
+	 i2aLR0fkQP+JQU+fYRAv1GsXDmEIOYlZFFG6OXCbuW3Nx2WTFBUHW7JMEQcSTKyG+ZGj+
+	 um39Z+Tw0CS+Rw94MyYwae4ExFVeVrKhmBH7ixiavF9fy3xV4++WHCGn75ap0skDdlRbZ
+	 nBQQXyh4cLSYxEEBYU1ncp2Dgoqz0uC3Q1NksIeSUsOj3n/HmI+ANZnOWbJt1tDxyHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286797;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796287236;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=nXOGZkEuHxPNapBj0bGTJynhX614S5xcncoMZbDi0Ng=;
-	b=Gwh5a90xTQCEyGlOv/Ub1tyhDbu3fmBTZAcgGXptjL6EH2CBZFrURo/0+mev4io5x5UN
-	 gaJ7PZeyL5rvb0vvBtv4I28oJxBAvAeatNFtjb5sAOy9Z41+BLs07RIQ6LeQPL8sLfMHo
-	 SeZAAzW5/s6hV9xWx0JKEKCQePFNtCn6OE1yRichsusYzOB55GFRO5Qg181gFzwC4AUvD
-	 +PPtR3y4S4Gad6RomT+4qqli7yNlkCPl/oMDefC2kiMSAWfhcf0MGEkXLFKlZWpIZRaxG
-	 ++IP36jcqNJeRADXnVO6gOtyVuvGGIZfec24dHdkrDw875bIbBa00Z3ldUnxRV+CQoA==
+	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
+	b=fGHzEG4mwIYYX7vKBsovW3RgeeOGnvEvsLj0hQmSWOHF3Y3+G/pOXgtGX6lwfZXZ3h3f
+	 3DfO5JSHEEvSxPMqPwtUWPsKa5xxsFT1zUSeG/Oc00sv/zYXx88wdv1ViCw7jvXmXSUMI
+	 woiGyXOdoRDjMr94RqWc8bNPu7SAWXBfbfWvFOGPKWfhqeVjQ2fGedjSJrAYIPReyn4Oe
+	 M2gYRR4QTdPN2R9UemOFitG/iQOJ4lhm+3xSCz4TSnxoirx3SLkHqLCVWxWt9KqtW+LMD
+	 YDz15iX5zvvrnMdieilD6i6UyxgniVJVK6hLwm8ahKj7iIuFbtNf8dX4K4VVkInWBuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BG97oMav;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKpangjh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00207606A336
-	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 08:33:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 581A9606A335
+	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 08:40:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BG97oMav
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB2F81F0089B
-	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 08:33:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mKpangjh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F10D01F0089A
+	for <netfilter-devel@vger.kernel.org>; Thu,  3 Dec 2026 08:40:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286796;
-	bh=nXOGZkEuHxPNapBj0bGTJynhX614S5xcncoMZbDi0Ng=;
+	s=k20260515; t=1796287236;
+	bh=XL45Wv5pB5BO39wM4bHCbsxqrNrtL4otphCDB1BRlyk=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=BG97oMav1Z+bPca02aZqWRTTuzy5XOwmt2PWdmvBWsludgLLkRTyCYLG3qFYLS+m8
-	 0ZsoBH9Bn+YdqQC8MGN+w6t4SfH6krblIiBO8q+jvZlkiDXNZuuuCvoUgJTxIUtS9d
-	 6rH1Ww3oMNX1MH1NAsMUNoxjjEMvA95r2Y6gJ6A6CtzGkTzIdmiVQ3wyGugsDOgBwE
-	 qrR0fBZVZHQ64TUPOVy9jagKWVYwE6jilChRMk5XQ9dRbm2LOGwiuQXBB/GZgHGnuh
-	 9XffEl2U8o6ylMSMpRsSBwDkMs7FfUF9ERO/fhZA2RhGzm4Uk2CuJV4077HmO6fJ1m
-	 9DU81lqIifiUg==
-Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c3683264fcso1926262e87.2
-        for <netfilter-devel@vger.kernel.org>; Thu, 03 Dec 2026 00:33:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHul9PKs2aHByTrQyOWjTPJeW5n/x4RBZ2w4AoHILtVmOA/i2INHuFSz2rlvNmCGVRw4+k7ck8iNKzd8VNSBLo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Wlcdyek2nnct0QfPcjD7DcvR1MXrQczlVgSFiW2pe33RfwzwM
-	3luYceA3nkQ+n4eUYIXAmI3KKYUpc/1rlmMsdpOMOlabhyNaZ8M4wlwI8K75EkQpTGfEd9abMBK
-	2D0JiceCYcUVwIxJAUqCWTBLFvRjfTmc=
-X-Received: by 2002:a05:6512:1193:b0:5c1:57d3:efd0 with SMTP id
- 2adb3069b0e04-5c1bc80fd63mr12170083e87.35.1796286795561; Thu, 03 Dec 2026
- 00:33:15 -0800 (PST)
+	b=mKpangjh5NUM5LLxUcTlmipnWpVRSaEGphHJBNqJuA4nK5W8SsiWnmoVw+QpPWdLi
+	 sCIo4K2q2k25qHAnhSfCm17IefZspuahYn8iuR89NgalX3TBUo3YCJDiXQ0EJBE55d
+	 0J0nCQPEdptKo6o495UEsgfEJXTUHfBjZfs3carCxYO07ip9GbcqPM5AnKAJfQT7mj
+	 vSQUvE5JVbj6mf0zUdaF50dQLf3cSaCR4ntQy+QIOe7CMXVSHOQGWn0eiBojl1k+HY
+	 EBEFz/L5MIrsdWHam62FdF9ya3oJ+i1BbSWmq6oDF4Z0xNCwDakkteFdzP+xO7Tp65
+	 alNgVwhE69C6Q==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c1a3374400so11527569e87.2
+        for <netfilter-devel@vger.kernel.org>; Thu, 03 Dec 2026 00:40:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEFiLQQFamlJ97yO9YanZDdP6gnNfuFR3Lt+xqWeixuHH6+JMDzXuNXQnnGxfQ6uGSsf7lYmP6CaExLamHGg9U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+UIMvH0PVAnHUa9KCp8jTTDYTi0QcglS+f32YVm5jfKru/LLP9
+	ajaYk0b79/eWcikategcyUY80KlMxdVsNsTKejc2fZVo0H+LsvXG4du1udYPge0gsXsXRDqwF36
+	RLeqyudf2VVMhCboC+5Fw1z8lhMPQU6s=
+X-Received: by 2002:a05:6512:2342:b0:5bf:f39f:cfc1 with SMTP id
+ 2adb3069b0e04-5c1bc800ad8mr12623670e87.31.1796287234698; Thu, 03 Dec 2026
+ 00:40:34 -0800 (PST)
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -59,15 +59,15 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-1-703175c6340c@gmail.com>
-In-Reply-To: <20261125-almondplus-offload-rfc-v1-1-703175c6340c@gmail.com>
+References: <20261125-almondplus-offload-rfc-v1-0-703175c6340c@gmail.com> <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
+In-Reply-To: <20261125-almondplus-offload-rfc-v1-5-703175c6340c@gmail.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 09:33:03 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkMSKSUe75hnaUfm7OcWiHJxcDJ9M2H-TW15gh5di2yKQ@mail.gmail.com>
-X-Gm-Features: Aa3M54qs6TD_yIsrxitpTYGFNFfn_sPVRNWewOA9bc71rnkFKR-CFuP3Hoe31QE
-Message-ID: <CAD++jLkMSKSUe75hnaUfm7OcWiHJxcDJ9M2H-TW15gh5di2yKQ@mail.gmail.com>
-Subject: Re: [PATCH RFC net-next 1/7] dt-bindings: net: dsa: allow the QCA
- four-byte tag protocol
+Date: Thu, 3 Dec 2026 09:40:21 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
+X-Gm-Features: Aa3M54oZcU-EeQaD9e3crPc0rtw6mY_vxxPM0jQ2BifFhC4MKmhDlv6AnBqJUZE
+Message-ID: <CAD++jL=Jz=nZj8Sb3gWbt2UqzD8F+Nz_Lf8GNiXk2mXkSx9-fA@mail.gmail.com>
+Subject: Re: [PATCH RFC net-next 5/7] net: dsa: qca8k: select the four-byte
+ format before port activation
 To: filipp.dunsky@gmail.com
 Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>, 
 	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
@@ -90,20 +90,29 @@ Hi Fil,
 On Wed, Nov 25, 2026 at 9:50=E2=80=AFPM Fil Dunsky via B4 Relay
 <devnull+filipp.dunsky.gmail.com@kernel.org> wrote:
 
->      enum:
->        - dsa
->        - edsa
-> +      - qca4
+> From: Fil Dunsky <filipp.dunsky@gmail.com>
+>
+> Select the requested format from the CPU ports before DSA chooses its
+> tagger. Stop packet actors and verify the switch header state before
+> opening user ports. Use MDIO for management and preserve both conduit
+> MTUs.
+>
+> On teardown, retire flowtable lookups before changing the format.
+> Restore and verify the two-byte baseline before releasing the format
+> hold. The initial supported topology is the CS7542 dual-conduit QCA8337
+> arrangement; unsupported topologies remain rejected.
+>
+> Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
 
-Why should this be selectable in the device tree?
+Over 1000 lines of code added to the QCA driver?
 
-dsa-tag-protocol is documented as:
+Just to handle daisy-chaining this with another tagger, or something?
 
-"Useful when a device supports multiple protocols and
- the default is incompatible with the Ethernet device."
-
-So when does this situation occur? Does this device
-*really* support multiple protocols??
+The idea with the taggers are to work independently of one another,
+not to incur enormous patches to handle this or that special case, they
+should be re-usable independently of how they are chained together
+so this patch is just one big warning sign that something is off with this
+patch series.
 
 Yours,
 Linus Walleij
