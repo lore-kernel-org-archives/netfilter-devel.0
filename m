@@ -1,64 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=151.80.46.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391671;
-	b=PE8NejozILYBio8NTJPpB2Cv7OQ2XFDagR/2A9q8s3FTg+M6/QstlXGG33kxsAbCZJfh
-	 s136+aS3JgkqfKlboRf/JaHlk78FN0EfXgLgOqRRD9qK3woRok/96sOrou61wYvPmjLKp
-	 93Wt4HinI2wFve0IeiKB3mohOk8JLvapDvIkWT+QQIABJQTGoSRP0bxDgF4YSOn0dblHa
-	 U/A24h1MZ10iFipHHOyTCmf9IT/Bm3NQ8ZHQXEsXDxHjnDot9IkKs1lyEFnXYTvvNvt8L
-	 a2uk4tpUd1G/orNynYKQLO90VhKx7PQe4F6IJ5Pcxn7ZxyQyJOgRrgjZdC0/cWyVlhQ==
+	t=1796392911;
+	b=XReauAUMGmM8bLd+XnTSsxIWPXK0WmmiwtNCAV+mW72n2SJSpODib0grl9xX/o1WW6KA
+	 mxiekOxOcm6Tso4yOa8qG2GyXssstzvTJPsPQAtSLiF46AQi0O9ssrenbXC+CuV8g26RS
+	 5F8OB6wf9slxp613lyyt3sdqh+CJLQijvI6PI8Vy2Sc9nEtBzu3TKIQTNl8cRsY2WWc10
+	 B/5x443yBDVI3iRt/2GnlMmoHfYOU3XeGXzu3LLLReV4lYQhSwxVvAyNO9UIstpXXxzGg
+	 sjelBUqD8DUkxfUBgRGKuw5oW1D1wt68ASCDjSdyqf/+N4IBexaOt2uNs94/zpCs0zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391671;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=oq/RULe9d9OZ6ir3BzlttKpo1lxGbDNesKLO0a3d4vA=;
-	b=PfALuVOi01UR0KijP6gWccp9TBaWnej9RiUi0jDBGbs2TrIBamVWdEci0RGSE2mRWF/m
-	 /Ns84yjiU5ui0k7Knrv8XLfi1LiIcQYVjOEO3Q+uwjrj1nT5fPiJOokPRczV+V57T6gLx
-	 QPcLSCMqzDPzyUn3TXjuarED6AXdPIOIdz88K7kGUVjpcoYkfo6OOA3e4AI6PhY2ez5X1
-	 O6hFHsQT5+1EP66/sMQ/3V6CWUzR4wNZTHfGK0cPtd9N2NDz5IKFJ3dt3TXjSiUCu6mZB
-	 D9MKdccdsiay21n/S9YQSE7SRx+hBGEY7z2tlUw89CCTaXOVC/c4um0nbvvMScGTvHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392911;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=K+K+kemzN3USZIPn7t1p4HtwS4wtfol2RY25OghtyOw=;
+	b=DNbaDe6xI0t8MZKiBbFtXlGVyV+T3QvE1Tqdn4IIhy+FQpBjcmL8a2q3/VOojy4fSHof
+	 7y/VE03AnPmFf3pMQaOfgE31xUWQTULL8u6T9AafnsuUlN8wW1I5/yqajxIgCgP4ZGgO5
+	 juH40BGKNdZ2VplrYHm7jb0la1V7hqKEqr8rfideK+xUMAz0WQNBQ9a2bmLVlQypI4Z+7
+	 X8gXOvyYCJJjrLaoM1AM1V3YIqS+YTCKBZNkEwmE2BmLdXkrHdE4SGYirhdJqaDhZX318
+	 AroGGMDL6YFMhl7pPTyaIgKViex5My7BC8K3jqN+qL5UvLOUr8g5G3dFsJ/J2DjggmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=nwl.cc;
-	spf=pass smtp.mailfrom=nwl.cc;
-	dkim=pass header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=ZosFb3I+;
-	arc=none smtp.remote-ip=151.80.46.58
-Received: from orbyte.nwl.cc (orbyte.nwl.cc [151.80.46.58])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HsJ6hsV6;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C430D606A32C
-	for <netfilter-devel@vger.kernel.org>; Fri,  4 Dec 2026 13:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C430D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nwl.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nwl.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C1C2606A330
+	for <netfilter-devel@vger.kernel.org>; Fri,  4 Dec 2026 14:01:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C1C2606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=ZosFb3I+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nwl.cc;
-	s=mail2022; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=oq/RULe9d9OZ6ir3BzlttKpo1lxGbDNesKLO0a3d4vA=; b=ZosFb3I+oKNYXlyDj6O+aklQ8u
-	Y4/NSY0TNIZMDpNIFFIHLIZGdAaMdGuF+shPvzz7IOjyvwaiduZ+QlcgY8rg7XfCPO09uBPdleWBG
-	hZau2PXz9rdaDQ5BV9FmzpDh7noKiSgRt2aXYZbHEhdBDxxz94Jo/FN0oaObdPf/SM1wRG4NlLOqd
-	mv/kAhOdtb2LmAoglrya8Bati9NnkUOeTrbG7hgwJ2brXMD4egBLfcEnhKZ7ujURzt07sbAoZYjwZ
-	FKqv4Pd//Vy6ROWCAyFK4fQz5Oi/ijHJWvis0dy2I9zbO9O8QYbohM5NudMjY4e9lrayHLVyfFfLU
-	lfzk+ifg==;
-Received: from n0-1 by orbyte.nwl.cc with local (Exim 4.100.2)
-	(envelope-from <phil@nwl.cc>)
-	id 1xZTX5-00000002aRa-0WWV;
-	Fri, 04 Dec 2026 14:41:03 +0100
-Date: Fri, 4 Dec 2026 14:41:03 +0100
-From: Phil Sutter <phil@nwl.cc>
-To: "Geetha Bal Rohit (Telenor Sverige AB)" <rohit.geetha-bal@telenor.se>
-Cc: Rohit Geetha Bal <rohitgbal@gmail.com>,
-	"netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>
-Subject: Re: [PATCH] trace: Fix incorrect ICMP code representation
-Message-ID: <axLC77DN0ef2jXy2@orbyte.nwl.cc>
-References: <20261125195405.2279-1-rohit.geetha-bal@telenor.se>
- <awibX916hTQGJi81@orbyte.nwl.cc>
- <AMDPR10MB992174199F4356276E01F84062B74A2@AMDPR10MB992174.EURPRD10.PROD.OUTLOOK.COM>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=HsJ6hsV6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=K+
+	K+kemzN3USZIPn7t1p4HtwS4wtfol2RY25OghtyOw=; b=HsJ6hsV6Gq/PMOWICk
+	eH2ml1HJXR7+Qewpl5QAMOQ3CU92dAlc8Q4vLaTuLSdhHXbK11p5TEodd+B9W9ki
+	HNxBQOjjg1hP4IKE3ESR11F+WKNHVgylHTJ8lJ9MEy5tY8NMURzLBZRnR+itIsEI
+	UJoZU+t6CEfxKOv4u9KfZeCq0=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAHAXGNxxJrgdCiJw--.17364S2;
+	Fri, 04 Dec 2026 22:00:47 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc
+Cc: coreteam@netfilter.org,
+	netfilter-devel@vger.kernel.org,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH nf-next] netfilter: xt_TPROXY: enable defrag after protocol validation
+Date: Fri,  4 Dec 2026 22:00:44 +0800
+Message-Id: <20261204140044.1822125-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -68,20 +62,68 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <AMDPR10MB992174199F4356276E01F84062B74A2@AMDPR10MB992174.EURPRD10.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgAHAXGNxxJrgdCiJw--.17364S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7WrWDXr1rAFWkGF43JrWkZwb_yoW8Cw1Up3
+	W7A34xJFWUWry2kw4kJr4rXay5urWrGr4Ik3s8K3s2qF1DCF48tayxtrW8uas0k3s5Ka43
+	tF4UtayDC345AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UY9a9UUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7g90FGsSx4+IkgAA3q
 
-Hi Rohit,
+Both tproxy_tg4_check() and tproxy_tg6_check() enable defragmentation
+before validating the rule protocol. If protocol validation fails,
+the target destructor is not called, leaving the defragmentation
+user count elevated.
 
-On Fri, Dec 04, 2026 at 11:28:22AM +0000, Geetha Bal Rohit (Telenor Sverige AB) wrote:
-> Sorry for taking you down this rabbit hole! :( Looks like I might have been testing with an older Ubuntu version. I'm running nftables v1.0.9 (Old Doc Yak #3).
+Move protocol validation before enabling defragmentation to avoid
+leaking references on rejected rules.
 
-OK, I'll declare "downstream issue" here then. Do them a favor and test
-on an up to date Ubuntu before reporting to them if it still happens.
+Found by a self-developed static analysis tool and compile-test passed.
 
-> Thanks for your patience and for the helpful feedback!
+Fixes: de8c12110a13 ("netfilter: disable defrag once its no longer needed")
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+---
+ net/netfilter/xt_TPROXY.c | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-You're welcome!
+diff --git a/net/netfilter/xt_TPROXY.c b/net/netfilter/xt_TPROXY.c
+index 5f60e7298a1e..cf710d758d0d 100644
+--- a/net/netfilter/xt_TPROXY.c
++++ b/net/netfilter/xt_TPROXY.c
+@@ -173,15 +173,10 @@ tproxy_tg6_v1(struct sk_buff *skb, const struct xt_action_param *par)
+ static int tproxy_tg6_check(const struct xt_tgchk_param *par)
+ {
+ 	const struct ip6t_ip6 *i = par->entryinfo;
+-	int err;
+-
+-	err = nf_defrag_ipv6_enable(par->net);
+-	if (err)
+-		return err;
+ 
+ 	if ((i->proto == IPPROTO_TCP || i->proto == IPPROTO_UDP) &&
+ 	    !(i->invflags & IP6T_INV_PROTO))
+-		return 0;
++		return nf_defrag_ipv6_enable(par->net);
+ 
+ 	pr_info_ratelimited("Can be used only with -p tcp or -p udp\n");
+ 	return -EINVAL;
+@@ -196,15 +191,10 @@ static void tproxy_tg6_destroy(const struct xt_tgdtor_param *par)
+ static int tproxy_tg4_check(const struct xt_tgchk_param *par)
+ {
+ 	const struct ipt_ip *i = par->entryinfo;
+-	int err;
+-
+-	err = nf_defrag_ipv4_enable(par->net);
+-	if (err)
+-		return err;
+ 
+ 	if ((i->proto == IPPROTO_TCP || i->proto == IPPROTO_UDP)
+ 	    && !(i->invflags & IPT_INV_PROTO))
+-		return 0;
++		return nf_defrag_ipv4_enable(par->net);
+ 
+ 	pr_info_ratelimited("Can be used only with -p tcp or -p udp\n");
+ 	return -EINVAL;
+-- 
+2.25.1
 
-Cheers, Phil
