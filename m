@@ -1,57 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796421751;
-	b=rvKTqhvYPoAdFHxyr9E5gqs314xo3BIIpqmnr9GT768At++RQMeSriqgS29Pf0MuTO/B
-	 nKrZDT4S8ugAQt17hPND6cR3IKo8kekP5uinFeVM6B6WnEIPD8cdK3SemkejmsdTwPLhD
-	 SfN8QXCOliOyy2PRrLfKIaffRX9pbRfw4JyafuLljXZYhmjXNllyePDD1YSLtL9zWbSRl
-	 NW41CIteKG6vbMLXK3YlXN5rsAnoCv4vHCSFbFpIKZOzQoys3E6WN7NCBhkAzgff1gKXS
-	 vx7hHpJ0VEFl/ugodNFgKADrDIgH1w0nN9CXV7C4ML9XrKUifKKZWQ2rekwrZZvh5RA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796421751;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=U3GH+HCR68PfomAPupJaTO4pGteRIbwSGMwqzmkIC/M=;
-	b=QAy1n9uLuMCVaaUoWw1AHpj54ke2Hc2X7NzoDUdKfSj2UBcVAecGLDsyb/pYTx/nqueD
-	 50GFM/vifW2UPx/DzeSeuWs8AOZmUhAf+sBKS+tOIEfW1kNCa4PslC8TIryJJN+f6MXGQ
-	 C1+IgaMEup4mxwOQWcEdIZWZAkD+2WE6g8J+F6rxtmh3PJfCAV8LobKfQEM6pEcwxs7eO
-	 RRXyzLNDauNgysAuj5OSmPDUQzNhFrKNCHy4G5uumCT8WxMlH5wlEDrBZNThPJwsltUS9
-	 mJnsxg+tVNVSeIAaX5MGz2tvXu8ZUutKUyWlBwlAKHIlxko5lUcriKU0ZAgbn/e7lNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=manycgN0;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796424969;
+	b=b1tCR/k6L7OqS1fJUF8JpENFX2tXbVqdwrHuBkO+26OYvkN0eYyV1Dy4WL7rO9G3a7X3
+	 CFJqfPfgqxBz5FNhYm+CKvCjKeFGtm2ic2h7GyLniOwDf4Op4RWkLVEG4yTqWte49UwjB
+	 w/FLWLeBlcdwFgPZk8dxQs5QuhgrbDR35Z3GeSDv5oW0FjFUDizaHuYgRf2gvA66W+Zq9
+	 iJvVpZugPeLyC9Jc4IjnPIysfZnN8hoxx9AYsDAEHG5PwUjsCvFS2lxxVg55Ka7X6RJ5L
+	 XYB5J8IYOyH9jj2rexiNupxhzS70uwUxw4EB+JzMUSWs5vO0Hn7B8i8G9xiQN4n4aIg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796424969;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type;
+	bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
+	b=QPjCZM1rw1DjmE6/KVlp0vbXEPUlOdOFdbo0g/01q4m1t7BKSysa/7Ad72pqYGghfiXB
+	 Ab8sa7yCOuGYvrWqzV8BwfdiCKYcwK1bgUoz6Cg90Zf8DAc3g4OmvfxPacNNcEWHefpBL
+	 BhbWHzZAUYwW7v+bcffFZ0MZTHFhqFvmD7JtSoMTWgo1EnK3KabgGgezpLxnk86nWdbEC
+	 bXMLv7+TdHuo9U2uUk4rBl/UOZ/zWp/a6K2bAwe4TrJOZbqj0GE9ayQk9KHo3c1nuMG/d
+	 NCak32Dy3hRJL6EpnE0+C8ihmNp9x/oiYsusyxg5TJuIwvhTyNINP9eGJTRfvlTfr0A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=crHUWgUo;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=B4OaPL7z;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4404606A322
-	for <netfilter-devel@vger.kernel.org>; Fri,  4 Dec 2026 22:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4404606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FFD606A32D
+	for <netfilter-devel@vger.kernel.org>; Fri,  4 Dec 2026 22:56:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FFD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=manycgN0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796421748;
-	bh=U3GH+HCR68PfomAPupJaTO4pGteRIbwSGMwqzmkIC/M=;
-	h=From:To:Subject:Date:From;
-	b=manycgN0++euKe4y2MSUeb+TU7LVNjGhwQGT/c4fgjMwBMgb7IMLa+6ClI+zanODQ
-	 5AQka5lD1cwTIdbQevr40tS0wkzPV52Pmc41/FW07MgcmdsZibgS2SnOqsFSQqpwXA
-	 WknMHg7BnEb7X8fRiapXISi17oC25YYCGmBXK/lFUZeAoRIcKQ2fxu+COi5dKfMXkC
-	 b+htY5IMnzdIy6zi944vm/TxQwk/bWXmGa+kcPesB491TVptqyJQzrPnG9yb0M6Fj/
-	 u+/efyszezARMwlBeZQ120Eos5832crys6pZJugcUESyYDrb2XtOk1aTe04K5ifRYz
-	 l391spxl5zRGA==
-Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 42E4960085
-	for <netfilter-devel@vger.kernel.org>; Fri,  4 Dec 2026 23:02:28 +0100 (CET)
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: netfilter-devel@vger.kernel.org
-Subject: [PATCH nf] netfilter: nf_tables: linearize IP header for bridge and netdev family
-Date: Fri,  4 Dec 2026 23:02:25 +0100
-Message-ID: <20261204220225.1768516-1-pablo@netfilter.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=crHUWgUo;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=B4OaPL7z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796424967;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
+	b=crHUWgUoz3iEUsVrr20YbwdAkqfhM05SRN5N9wh/LhJFlYkIlOoqbUvFcvoetqGDlVmsVi
+	c+KUUxQHGM1tPvo8QXhuCSAyhlxS79xcP87EXBlN22LaJioWCQ9B1951QzWocDZVQo16jV
+	tlnb6SF3wQzueo15bf46CyJn9tXOgqU=
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-411-c4hvMtsBN9OwmiWsZ_Nw8A-1; Fri, 4 Dec 2026 22:56:06 +0000
+X-MC-Unique: c4hvMtsBN9OwmiWsZ_Nw8A-1
+X-Mimecast-MFC-AGG-ID: c4hvMtsBN9OwmiWsZ_Nw8A_1796424965
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a65fca25so2813323eec.0
+        for <netfilter-devel@vger.kernel.org>; Fri, 04 Dec 2026 14:56:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796424965; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KrCAm7YEEGa3y7hsvHTgKMX1jAEnhl64xVxWoW9LkLLzc/Pqn/nGzSRNfWdFuqjl7+
+         7DAn7F/WaPMOgCqrE7V5MtOcZ24/ix3ddfmeGMpDalpkzrhWfazVH5WIrTaMGRxKOqiV
+         Er4eslImZPBkm1RPPQ5sf3Fr20ELoVE4Pq35Thv+ZE+p13c8N+1L9eD7SPDLkqpKfac+
+         JqLRUX6P7mHwOnxTEwHbgGoEDouhzdbCm67EUQK4YTYzLR3ZNuL/+JmfvIOtUG8M0sCU
+         EHbqcaYytrn/I15TLowwMlZBx7gcELlPKSL7hJS38bKbVwFevdlmG/HngoQXBXId5p3v
+         9BzA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
+        fh=rVZCXWCSkqxvPWsWLEIYeLFnKDS692kca0eCJS1TvJU=;
+        b=kV7r/xr4tymetwvdQFpfU2X8mHPGQTqNweXgC+GZ4QcW6klO7KNFprH+T0FTxLE9LN
+         An/kGSiQDCfuBl/RMSSFU0jeYMJuTxNTC1C1l7qViF17+nsb1/RQplUJzqqd1V2rnliX
+         GW1oIJsH3j190Lf8+0Le40ZQ2zAmZsml/XBdF8AF2QbXR3WSLPeStVRColStkMo0v35o
+         Vg10VcXOYHTm9yb6YgCzY8Ro4toANvH5FSzqnCrxHN8uhb7Dr8a3ye/GSNOs56Ghy+s5
+         kT7g/X6fL/svJMJ2HTJ8lvF2mdG3+vk0hMv8bS9C2/HnFV5BS2qCBZMpdbfYE94789A3
+         G8EQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796424965; x=1797029765; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
+        b=B4OaPL7zLIq0RtiwjbtzM6tQNLm52+GwsVqZQWEIkvzjwQWEinlzzcDQhvBQQw24u4
+         NF8QinemSyeZLh+DKEEpzMTsovDNo2LLAcTLeM9gjRutVTn2aPdwMfurjKMD/eHl7Qon
+         nE5cf5tTdXsM7a8n7sScUnRTPWscMxgbzxdJ+KwSOxSZNFUCUIQ+A1ui9SHFRxM5lJ6+
+         ZzUeamqLN6BoUUwiW0iy4rlxtXXjSkOf78Cpf663IfL6/1XhbkWtOlAMfOpMeD935x2A
+         lFxSsT0GIzI5q9v9MGUyFdn+spa/t1H8hCtDglvKSNlQSBilvLmPWtR6RTHfd/gXS5cB
+         SdLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796424965; x=1797029765;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=DFW0cOFGYn+O5mwJrguvKHK5h/M0BQogxcFDmd99hrY=;
+        b=Kv9gDiQfIrF2z51l1GYCGHlS4sgh7CtsVyfHQn6tLTUQwZOJdC2m4bdt4nxHbtWmzO
+         dD1+vVjTQXpv10bM20i2vFnIMALEBpBwIZccr98v8asqZaHsf6X7n0YuW4i7o8b054SI
+         l+I3c87QbXs9jnPBqApwhHaF1Z9GmVya8FCqgK3qcHOdmXD0jW56CTn+DySl4XU5Cq+N
+         LZKe9OZRL9MdzSAhOxxqn/2gYY+8CF2h0q5/JQoEyiuk1NZe8fe8BhBmXoY7QsvszVK8
+         BEsDwpsXLB1oyeC+aUEEqX8qY6GLtkP1TMuSICt3P4jU4QuDn4iD+Clkgmuflc956cRc
+         HQ6g==
+X-Forwarded-Encrypted: i=1; AL+hErFVCFT7+5q7/t5Cy2/AXGvoQ6RM3hTT53fCBuPfuffJfHgq8rHj0T27R1s1Eua7DXXtkXobdYHgehXdpLC11Co=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHyTfYl2NsLzUt/dQOlXodJixqSBHgXEDLhl6DZA4jgv8krBQwO
+	eiSzb18DyGhED2Cl9jmohBK0gQWrHbkHXVnSThhGtIPLyJTSaUIxkJeJWS+WrrrfdKsbOMHnQfU
+	E1ISJy+vVU/O2ZxC7qa3xD0hvZn0PHLTcdL/4IUBus5KpD/9l0rjN13WPfuMHYCMCQ+EuLHF0oK
+	rVDpA0IxGzs91QiDRqiKdLNWZ8CXkz09L8QWfBpVLRlDFy
+X-Gm-Gg: AZFdTZdSOV2H/KH2Su1vozKgAtYPz0WbZ4UwbzKelyFljOFkqRIDMxDJlTwQL0xWmIL
+	Ov6xt/4eFra59VKdDai3Hvfy3Qn7o2mfgGV8q3pz0F3s1ThDNTMbktB/zk7egNqGUGEApv5t8rw
+	weQVfwXyzhd5lWVc83cI3Fbv1v3Hh2nR5pLCY/B3vfZYjn5aycYck9zK57+5FfnyIpDmNtEb4RK
+	3JZrfQOiilGpI0SLqQ=
+X-Received: by 2002:a05:693c:42dc:b0:386:d2a2:135b with SMTP id 5a478bee46e88-387521c81c3mr2956446eec.39.1796424964853;
+        Fri, 04 Dec 2026 14:56:04 -0800 (PST)
+X-Received: by 2002:a05:693c:42dc:b0:386:d2a2:135b with SMTP id
+ 5a478bee46e88-387521c81c3mr2956426eec.39.1796424964392; Fri, 04 Dec 2026
+ 14:56:04 -0800 (PST)
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -61,97 +119,39 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Thomas Walsh <thwalsh@redhat.com>
+Date: Fri, 4 Dec 2026 17:55:52 -0500
+X-Gm-Features: Aa3M54pdyc_2x0uSmKQVh_2jM5IbgbmJFmQxu-AkKLo7kZntcgljs0c9DhmBlQM
+Message-ID: <CAD+aA83UT-jXQ+hS1VjrCd2-VLtfVt8iY8gQ2ZKewqmce2Nq+Q@mail.gmail.com>
+Subject: Re: [PATCH nf v2 2/2] netfilter: br_netfilter: clear stale VLAN tag
+ on refragmented packets
+To: parri.andrea@gmail.com
+Cc: bernhard.thaler@wvnet.at, bridge@lists.linux.dev, coreteam@netfilter.org, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@google.com>, fw@strlen.de, 
+	horms@kernel.org, idosch@nvidia.com, Jakub Kicinski <kuba@kernel.org>, 
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	netfilter-devel@vger.kernel.org, Paolo Abeni <pabeni@redhat.com>, pablo@netfilter.org, 
+	phil@nwl.cc, razor@blackwall.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-ipv6_find_hdr() assumes header is linear, linearize the network header
-when initializing the pktinfo context structure, so redundant validation
-in every expression is not required.
+Hey all,
 
-Update nft_exthdr to use pkt->ethertype, because it is possible to
-observe a skb->protocol set to ETH_P_IP or ETH_P_IPV6 while payload
-contains a truncated IP header. Skip in case nhoff is set, meaning this
-skb comes with layer 2 encapsulation, nft_exthdr does not support
-parsing these skbuffs yet.
+I wanted to provide further justification and testing feedback for this
+patch.
 
-Fixes: ddc8b6027ad0 ("netfilter: introduce nft_set_pktinfo_{ipv4, ipv6}_validate()")
-Reported-by: Xiang Mei <xmei5@asu.edu>
-Link: https://patch.msgid.link/20261126001151.13793-1-xmei5@asu.edu/
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
----
- include/net/netfilter/nf_tables_ipv4.h | 7 +++----
- include/net/netfilter/nf_tables_ipv6.h | 7 +++----
- net/netfilter/nft_exthdr.c             | 4 ++--
- 3 files changed, 8 insertions(+), 10 deletions(-)
+This has been tested in an environment facing issues with packets > 1473
+bytes.
 
-diff --git a/include/net/netfilter/nf_tables_ipv4.h b/include/net/netfilter/nf_tables_ipv4.h
-index e715405a73cb..5df31948c42d 100644
---- a/include/net/netfilter/nf_tables_ipv4.h
-+++ b/include/net/netfilter/nf_tables_ipv4.h
-@@ -21,14 +21,13 @@ static inline void nft_set_pktinfo_ipv4(struct nft_pktinfo *pkt)
- static inline int __nft_set_pktinfo_ipv4_validate(struct nft_pktinfo *pkt,
- 						  int nhoff)
- {
--	struct iphdr *iph, _iph;
- 	u32 len, thoff, skb_len;
-+	struct iphdr *iph;
- 
--	iph = skb_header_pointer(pkt->skb, skb_network_offset(pkt->skb) + nhoff,
--				 sizeof(*iph), &_iph);
--	if (!iph)
-+	if (!pskb_may_pull(pkt->skb, sizeof(*iph)))
- 		return -1;
- 
-+	iph = ip_hdr(pkt->skb);
- 	if (iph->ihl < 5 || iph->version != 4)
- 		return -1;
- 
-diff --git a/include/net/netfilter/nf_tables_ipv6.h b/include/net/netfilter/nf_tables_ipv6.h
-index d7b8c559b795..06c0a57d54f0 100644
---- a/include/net/netfilter/nf_tables_ipv6.h
-+++ b/include/net/netfilter/nf_tables_ipv6.h
-@@ -30,17 +30,16 @@ static inline int __nft_set_pktinfo_ipv6_validate(struct nft_pktinfo *pkt, int n
- {
- #if IS_ENABLED(CONFIG_IPV6)
- 	unsigned int flags = IP6_FH_F_AUTH;
--	struct ipv6hdr *ip6h, _ip6h;
- 	unsigned int thoff = nhoff;
- 	unsigned short frag_off;
-+	struct ipv6hdr *ip6h;
- 	u32 pkt_len, skb_len;
- 	int protohdr;
- 
--	ip6h = skb_header_pointer(pkt->skb, skb_network_offset(pkt->skb) + nhoff,
--				  sizeof(*ip6h), &_ip6h);
--	if (!ip6h)
-+	if (!pskb_may_pull(pkt->skb, sizeof(*ip6h)))
- 		return -1;
- 
-+	ip6h = ipv6_hdr(pkt->skb);
- 	if (ip6h->version != 6)
- 		return -1;
- 
-diff --git a/net/netfilter/nft_exthdr.c b/net/netfilter/nft_exthdr.c
-index 861bab93f435..0ac7afcdb3ce 100644
---- a/net/netfilter/nft_exthdr.c
-+++ b/net/netfilter/nft_exthdr.c
-@@ -52,7 +52,7 @@ static void nft_exthdr_ipv6_eval(const struct nft_expr *expr,
- 	unsigned int offset = 0;
- 	int err;
- 
--	if (pkt->skb->protocol != htons(ETH_P_IPV6))
-+	if (pkt->ethertype != htons(ETH_P_IPV6) || pkt->nhoff)
- 		goto err;
- 
- 	err = ipv6_find_hdr(pkt->skb, &offset, priv->type, NULL, NULL);
-@@ -146,7 +146,7 @@ static void nft_exthdr_ipv4_eval(const struct nft_expr *expr,
- 	unsigned int offset;
- 	int err;
- 
--	if (skb->protocol != htons(ETH_P_IP))
-+	if (pkt->ethertype != htons(ETH_P_IP) || pkt->nhoff)
- 		goto err;
- 
- 	err = ipv4_find_option(nft_net(pkt), skb, &offset, priv->type);
--- 
-2.47.3
+Prior to this potential commit, when bridge-nf-call-iptables=1 and
+net.bridge.bridge-nf-filter-vlan-tagged=1 are set, the first returning
+fragment was untagged, while subsequent fragments contained an 802.1Q
+tag.
 
+Since the IPv4 fragments are forwarded through an untagged bridge port,
+they must be transmitted without 802.1Q tags so the destination
+namespace can successfully reassemble the packets.
+
+This proposed commit solves that issue and we observed no issues during
+testing with this change.
+
+Tested-by: Thomas Walsh <thwalsh@redhat.com>
