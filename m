@@ -1,98 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796400275;
-	b=M0SJwMjmXXdoIGPCEUNXBCTnBc/V9uGW9zqJuQeHM3vxw8nrPeWdZjPGvOcQa4rWAGsp
-	 UKQ6KsGqh9n0c/BiqTaaoMOgmkAa10BVivQkPxUskAJVRa6glWhUBjPs/An4M+uP6zorJ
-	 BQEtw2oB+IlQ3G4up14Nw1M1YFgIBA9CmYO1kCbXFg9LimkxHH75cqssgokvZDXZ8h4SV
-	 IS10xYJfIq2Plm42dYeWpykmVjz5o3oBy3RwwV3fFfMJ5uJUk7byJbstkVTvJo0mQ5V4N
-	 Thym2WHT/MAHOY41uwpXxZnCl83+lkFgRu+qHH73vrmm402qbTocSPf0VNMa6nwssYA==
+	t=1796403775;
+	b=MawIS6AxQmHJeCE/L153/NXIrahMTDv1yw3nX3Z8d61rV5W2rkoPGbiiDREH9eLIhBDH
+	 JwKTcvlva+WZby0aLN9wpAaHv1Lm6suvZRkBrkWXS2Xmu62mX63Lsm7Vw5nfknDsIY6zS
+	 R12y4t67tYPVNgp05fqbjqwc517TaZi3qDCJ7Xt1ZteqNzHujXsaHtQiowNErVRzl0rdh
+	 mrq5TsZDxS36gJqIZ5l3Ud9tDGD8DnN4cMb0LHkqcD1tw3/SULPJFQin+/DQijfcY+sME
+	 /0nQ8+GjYO4PxdG125cQWKmRc1zZkf2BF8H71LodKEUCm/x0cCQr9RD8e744PsfIl8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796400275;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8KcV64+3gQKxSy5KvyaBw1KpSBhTdnaQcDjQVOcu99c=;
-	b=aKdP23P8ZMTBOFKpn0jC6uAtX0Zq/ETu1tZ6azaU4m4JiW/ISmaPj5eQGoG9g9GQKNcs
-	 SuBO/u7MNxzl1r8/wl+NS8Q77NXD9neccArMx8as5Yg+Jd+FYaItLOAFDGWlgTSQPkc/O
-	 x6c+tAw0jvZAnOMYvfFrZSgiJeubqcSCnPAGHfp6uZHFiKYtLQKbSNBWrlrMHwRjy0nQ5
-	 bjDyj6D/8amDDXxwdd9xWp6L11Z0bzBXKxG1/M4rWfDuwxpTCjHMYl2au2q59YQ4dNL2/
-	 qm2O2W2lxWFWFkR/bmi266tJphsZnNJC+BqofP1ccn4EqKFW/wVW5L4w3DX1N8XuaRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796403775;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DtjY2dd+NFR+xqiURxIUX9aBDHFLn2UWlq2hfF/zN0c=;
+	b=35BVgEycNu36MYIJlr8kI2YgRBde7KExyzoQAiMGZvYlfXF2m4b34tTg/Fmn7e8Yesh2
+	 w4P+yp3vK4+gzMechhqyOhVYg8C60R3zSYmduS4FyMyyPYtMHLKLOIZbTOHxa5rg37SOT
+	 KT9tIjpTVj94ZYG8klTrGqMUNvkFqHTgx5hzlPRtcK6IwJ7jJ8avKaJ23bNqSbyO+TWxY
+	 q+8g6ajvxX1kQfI1StyCU5GTOG2HV3VQ6QiLuiImawtGX5uEm8j8Y3jehRUOeTv3I5mw9
+	 rqJYEWF7EL2d7VD9qWD+t4GbhXFR4EoPDiZpbsNiQXcstdFWo0YlqWGmRNvMt3ZTicg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NO4CGWjD;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4i0v9k;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8AD606A32F
-	for <netfilter-devel@vger.kernel.org>; Fri,  4 Dec 2026 16:04:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B8AD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDE9C606A322;
+	Fri,  4 Dec 2026 17:02:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NO4CGWjD
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so9499495e9.1
-        for <netfilter-devel@vger.kernel.org>; Fri, 04 Dec 2026 08:04:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796400274; x=1797005074; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8KcV64+3gQKxSy5KvyaBw1KpSBhTdnaQcDjQVOcu99c=;
-        b=NO4CGWjD5mx7Pgd4Txi3NHoi6BLb/hJjGU1IgIfqeR5FI95Yd2VUoiH6PfwlxnHM+T
-         0Ll4WEMwYW8b+oV94fB43PZtqKhGBYqCJod/erSU9TcKDT7CrnKx59/lUc61ghq4tHy9
-         lfNJzdWnEW9b2s17S9riGOBBrY5TxaIQ8HQgpW96srXlp55TUIg4KhQ4c3nvMUTKH5Lt
-         gmFRE+SMD+/hM34T50eXBxFOK0JorpZS4UliXyAjCdYRPqJXSM+ZMXW15uWDGIby2TxS
-         xP/df6fDDWsJVzYLcxLgowdbfVsHKddCYNHc1C0W+hwAYKsVulIyTVB/mmOGJ/qF1Dc6
-         HX7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796400274; x=1797005074;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8KcV64+3gQKxSy5KvyaBw1KpSBhTdnaQcDjQVOcu99c=;
-        b=EYYpmg1JphfBtpyF+BjXiHSZZCvn6g7zn+80XN+ly6H6pSKroqC6v2wt3xTsfJKOYc
-         f+LAVqgBmJkWMmF3N+8Zktj6/3+qfNUz4W7wMKMdQlAHW5JmENJ68Sc0vZGalfteSU7N
-         xiENyqsCBut32imqiTQrZBWvyZMAGN/yfhNQABqhauBKVN3kDN5Z0jaMMrzidpD+V/Xu
-         /wucDTJd3+IwGNH2bviFh8c36qy/0PttIMNo0Byk2rgxf3O3nFe/dd3dsyPPj3NCnipT
-         oJgVkMhC4YpWxA524+h/VGeLEfdaoeXwdx5KwuphSE6onMS6ToCNBb/3mJmIxHj9zGiy
-         TFpA==
-X-Forwarded-Encrypted: i=1; AL+hErF+YpAHvPvzdQa/qlyPIZqS+m+Nd/zp1T2Nswz+QkJ17toXljESAf/NpJVvOJXexeOKNT3qfD0FWQhqL7qG1b8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+mecrzWS0TmNiySZ6ti0WqN7mWy/Jr2UeFFo0hQQnEMqlBVfue
-	VNl9PJlyXTxW6s7sZ15YWlgJZSzkS2LbywU8+YkPBeYy3d+r7zaNQzJ+
-X-Gm-Gg: AZFdTZeIJz3I9P6GcUiXZw7mmBADoy7BOgHBoTqTFXUd2a13/jTvoknNMIu2zCEnbSF
-	Wz2PpE57+XvlhV1+T7bthVELqN+13SM4B5yAmXaI0D5MR+sYec/d/XUWtK8riRtZ0+JBlTkLswZ
-	2P0WbhI/tTr5S7Hrk23c61pVVWWRfQ+CR3JKKC1W7rqluv83DtVqsPIYEaztXv+ZFELIdshm/CF
-	s6KAap+M6UA2u27TMIVxOrUX/YKo3LCaRUD6qDuAD4YileD0GH1SXwMVgfjkI7EwmigQ0x56wRS
-	8C6CUdp6YlYqgLhOT9abVG8ZO9Z8pVYDjmSXqwig8hH94j/j3bLDWc3sY7FpYXXZG1HSVQQbl/p
-	Q/pzBkE/stXXrB7ucTPOiWzLp3KoxVwCl3Vgxi8eOHRWydd9RdVJ/o92+Ncz9dPpAuErKhOOEzL
-	QEEf9El3abyYRxYUq/McwEv7F4SajhBFxTXm7w7119Uh1DSza1x1V+Egj7m0w9HEeRgvnjR0paf
-	jX8/llreCtUfBRtREx4VvjC3Z0r9+s3Yl3ekF+HELVZBXf0Sz5uJsAUsHu4y9gf0JFlCLhGUkOl
-	WHBNmWS4OiPHYZFXrhL9ciVwrAUGPGKhiQsnU3k=
-X-Received: by 2002:a05:600c:4fd1:b0:4bb:9dbd:feb7 with SMTP id 5b1f17b1804b1-4bbeb8bf3e4mr49921045e9.9.1796400273721;
-        Fri, 04 Dec 2026 08:04:33 -0800 (PST)
-Received: from debian-ql.TELEVIC.com ([84.199.255.188])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe21895edsm158369685e9.15.2026.12.04.08.04.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 08:04:33 -0800 (PST)
-From: Qing Lee <l.qing95@gmail.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH nf] netfilter: ipset: do not exceed maxelem when reusing a deleted slot
-Date: Fri,  4 Dec 2026 17:04:22 +0100
-Message-ID: <20261204160422.181200-1-l.qing95@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179639924046.3305.14799040042850658552@kernel.org>
-References: <179639924046.3305.14799040042850658552@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kV4i0v9k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12DC01F00A0F;
+	Fri,  4 Dec 2026 17:02:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796403775;
+	bh=DtjY2dd+NFR+xqiURxIUX9aBDHFLn2UWlq2hfF/zN0c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kV4i0v9kyn4GF7CxpO6KbPAIGLln/abdkGfOHvE+dlYyrCN3nWofvwPrybYC95j7D
+	 CFg1Z0ag/7MT+MvwLUC2R069/blVd3rHNJl97ZQnQ0y43ZXgIMmd95UnsWyuSYkQb4
+	 u/P/wF6pjH+ZIWEyZusNgjTL+RpRT2MLgI7w8HCeZg6OC/O8ziYIVkzpNzrUUMQDCk
+	 HkJhdUuRcFPc60UEaLF+l0ZOtF/2rhUqVQXLxTgeLcrsOOes2FTESFbG9V5p/ECmba
+	 NTgTEG1ktMc4NTap2wonrwVv2JIRH37+veF51tK3GnTjE7OMjgk61ywxEjB+RkL6Yv
+	 hrPPgbD/lI1yQ==
+Date: Fri, 4 Dec 2026 17:02:46 +0000
+From: Simon Horman <horms@kernel.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	bpf@vger.kernel.org, linux-kernel@vger.kernel.org,
+	mptcp@lists.linux.dev, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: Re: [PATCH net-next v1 0/6] net: avoid stack canaries in TCP/IPv4
+ fast paths
+Message-ID: <20261204170246.GA192805@horms.kernel.org>
+References: <20261124130631.1886963-1-xuanqiang.luo@linux.dev>
+ <20261126102058.1fecf50f@pumpkin>
+ <bffee809-2992-40eb-97c7-72d919de0aed@linux.dev>
+ <20261127104100.3c915088@pumpkin>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -102,22 +85,82 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127104100.3c915088@pumpkin>
 
-Hi,
+On Fri, Nov 27, 2026 at 10:41:00AM +0000, David Laight wrote:
+> On Fri, 27 Nov 2026 15:33:15 +0900
+> Xuanqiang Luo <xuanqiang.luo@linux.dev> wrote:
+> 
+> > On 2026/11/26 at 19:20 David Laight wrote:
+> > > On Tue, 24 Nov 2026 22:06:25 +0900
+> > > Xuanqiang Luo <xuanqiang.luo@linux.dev> wrote:
+> > >   
+> > >> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> > >>
+> > >> With CONFIG_STACKPROTECTOR_STRONG=y, a function that has a local array or
+> > >> passes the address of one of its locals to another function needs a stack
+> > >> canary. The canary is set up and checked on every call, also when the
+> > >> local is only used on a path that almost never runs.
+> > >>
+> > >> This series removes the canary from functions of the TCP/IPv4 fast paths,
+> > >> by returning results by value, by using storage that is not on the stack,
+> > >> or by not calling a function that has nothing to do.
+> > >>
+> > >> Patch 1 returns the two mptcp_space() values in a structure, so that
+> > >> __tcp_select_window() no longer needs a canary.  
+> > > 
+> > > While all (I think) architectures can return a big integer in two
+> > > registers (dx:ax on x86), not all ABI do the same for small structures.
+> > > For those architectures returning a struct by value is implemented by
+> > > passing the address of a hidden on stack structure.
+> > > So code generation may be worse than passing the values by reference.
+> > > I can't remember the list of architectures, mostly old ones - but not
+> > > 32bit x86 because the compiler option was set when regparm=3 was added
+> > > for 2.6.
+> > > (Note that this is different from passing small structures by value.)
+> > > 
+> > > David  
+> > 
+> > Hi David,
+> > 
+> > Good point! thanks for bringing that up.
+> > 
+> > The small-struct-by-value pattern in patches 1 and 4 follows the same
+> > approach Eric used in commit 7a4cd71fa451 ("net: add
+> > vlan_get_protocol_offset_inline() helper"), which returns a 2-field
+> > struct vlan_type_depth to avoid stack canaries in callers.
+> > 
+> > I did note the 8-byte struct ABI distinction you mentioned:
+> > - On the main 64-bit targets (x86_64, arm64, riscv64, ppc64le, loongarch64)
+> >    as well as 32-bit x86 (with -mregparm=3 / reg-struct-return), both
+> >    8-byte structs (struct mptcp_space_info and struct skb_coalesce_res) are
+> >    returned in registers and the stack canaries are dropped cleanly.
+> > - On ABIs that return structs (> 4 bytes on 32-bit ARM EABI, or any struct
+> >    on s390x) via a hidden stack buffer, it indeed falls back to a hidden
+> >    pointer. Even there, the callers previously passed *two* pointers to
+> >    locals (&space/&full_space in patch 1, &fragstolen/&delta_truesize in
+> >    patch 4), so passing one hidden 8-byte return slot should not be worse
+> >    than before, while keeping the code cleaner and type-safe.
+> 
+> There might be a subtle difference in the function itself.
+> I think the result structure gets allocated on stack and then a memcpy()
+> used to copy that to the caller's buffer during the function return.
+> That may, or may not, be faster.
+> 
+> > 
+> > That said, if maintainers prefer packing the two fields into a u64 so that
+> > even 32-bit ARM / s390x return them in registers, I'd be happy to change
+> > patches 1 and 4 to do that in v2.
+> 
+> That is horrid ... and you'd need to use a u128 on 64bit.
+> It really is a shame that C doesn't have a syntax for returning 2 integers
+> even though pretty much all ABI have always supported it.
 
-This bug was observed during real-world testing on an embedded Linux 6.18
-system running an iptables rule with a hash:ip ipset configured with a
-small maxelem (5) and a timeout.
+I think this patch-set takes the right approach.
 
-After a previously inserted entry expired/was removed from a bucket and
-5 other IPs subsequently filled the set to maxelem, inserting another IP
-that hashed into the bucket with the deleted slot succeeded, resulting in
-`ipset list` reporting 6 entries with `maxelem 5`.
+For the series:
 
-From there, I traced the issue to mtype_add() in
-net/netfilter/ipset/ip_set_hash_gen.h, verified it is still present in
-nf.git, and compile-tested the patch with W=1.
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-Thanks,
-Qing
