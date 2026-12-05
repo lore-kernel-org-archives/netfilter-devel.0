@@ -1,155 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.128
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796479065;
-	b=BNGbhCEKxdm51E0t0fxKB1ijYkcdyFrb2iA9mxrf5We8/VwiWY7XT17Du+mR4DVsqgOZ
-	 uXuTIWvS2zjhQN30ewBPMRzRrc5dhqUuTVnZPVtsgC+UsUNAaSM5lipivjm5VSlG6S62X
-	 bUTmRy+S51CG5+sutvcWbwZP2fPcbF7mnU2kv5Lu/XAFSILE6GHefMrok/82PbkMfIU9L
-	 +c5CkDXczBMdgnQ2m81YwD7Bi+BQsXP/FiAYlp48K20XlePBuee5iyuDou+aQ/9fsFDNI
-	 9VgBGRIR6LzgKTBunt+JYGcgn4BLpMsvXmbaYvAD0cOoT+/pisOMW7Te8lLPmEpYsPA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796479065;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:
-	 x-ms-exchange-antispam-messagedata-1:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Ed0j/n2sYq0A7Kys4HOQjb9lN+/cjsLYFnbB1UAXzDw=;
-	b=MT0UhgVKcioLq3wmd+yUMdVEU7P6Aa/J5CQR9v1JJXOMPlgycYiUOn8NgqBaU0YuXv+F
-	 7nlcx0jpo8Rj4oBxV6GzncWqSp6Da8s0mu5bbuuT+LCZk7vtoeE1gSaKCMzhwOt49bOTj
-	 1v/hARn5ooAtkyFyHzacGU+R3kI/bAz9x/0TQxVcB2u8N+ObhdleAePo5OzyRpmqGiQoS
-	 8+sKAIe4thv5bF1o0sIn/Qv8cAN56q89yLHUQrN1m3gdKo8rr+fwFbwf7HFXaZ+gi729X
-	 22cB9P5VmyjH1B3BvCVu8sniIT38lQGtg2bdHxjktU9vq4KqDWZhfgtTRafQmz24WtA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=logics.de;
-	spf=pass smtp.mailfrom=logics.de;
-	dkim=pass header.d=logics99.onmicrosoft.com header.i=@logics99.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-logics99-onmicrosoft-com header.b=jIomb8rD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.128
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11020128.outbound.protection.outlook.com [52.101.69.128])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796505114;
+	b=YM7i2xEml6k7ERazZSdEiSPrzsRB92/AqQuZPTKUoBcxKzP4aGoLcB/UklXaSxOTpCF3
+	 QwDbINOCEXq0XvIxWvanPQntfpOkGYJ+IQX/0opqHsv05fALktJUCs8+0Sju/XdBu6SeP
+	 63m6fZDJYY2sFnOoK49br9iviOK+ujGQUAzXu1JZ72N9lJV3yixVn8ci+qeQZ389NE487
+	 K+NJkZoZEh6TvCi+j+oXzEG6VbnjX9cGL8zWHoQPPdLRv/9lGBqEvllOXOYfUjbmeIUtr
+	 ASss+qjBivPWB8WDB9QzOt6UBJW+GrRo/3gTnmUTar5hXrJifBtXcx2hoLarQlxl+9A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796505114;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=AJrA9X7ExcYJ5hBqvV9HQXMNHlmv5wI5Zeum7bsbNkI=;
+	b=AiXCLQff1xMOxvz87aDqTkxNmeEGWAum+BXFdpEQ9McAcoKx6HNa6TseTniWs9C5A1sK
+	 EkdptnJMzR9YNjWPGbaKPtLxs2qlydJSQZD8xYZQbHOwCLspTuQwLQWY2MvoF22zlj/Hl
+	 AD4JkNy1IjyzTxkq/eMYzE/Z3GFVlYJHws9lHSSKrfHpxue58YGhdqcva9VQzvRCDWBfO
+	 OvU5wXmCcPrjTbzATvqLhFSHKk41H4jSXAVZIj6vGTChr2Q+evefMATbTDGtcWuslCHq1
+	 a3PDtPTNnahXse4ZIQLGiw5vPD0R2uP9nw2lLowaPF0A3oA6mQBbrupMnI+9wJF/1mA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6cph938;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF960606A322
-	for <netfilter-devel@vger.kernel.org>; Sat,  5 Dec 2026 13:57:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF960606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=logics.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=logics.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61D5B606A31F;
+	Sat,  5 Dec 2026 21:11:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=logics99.onmicrosoft.com header.i=@logics99.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-logics99-onmicrosoft-com header.b=jIomb8rD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wOW+sqbec71a5a+LXH368ssIg0ZJllLA/K8S3fVHlDdLlbpFnlcp+fC4DQu7R9QZ1SLdCsJr2gKeJq2AXD7JhQF5ZXho9nwZ6l454iWNiuG2su3HHWM2kbjWtZH6BLH0qCQbQvDAqDn40DIYpqZRexbKC/jR5J2D/Y5ISQA+ZzJ25t1LTsGCp00AWVNpuvtNkTydefwLnUXzhoWTpm7AMArBQykOUNJkALuq3i4Eu2GeTgzLuO2ZGgErjW46eNr04E5cSXsqtXQ883LnJDX3C8EkKsLTbCVBf9hDZLW7HRGubjAmDEuq6LtUOcOmq9IcTUNGtzPgDb3KGc+bykvxJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ed0j/n2sYq0A7Kys4HOQjb9lN+/cjsLYFnbB1UAXzDw=;
- b=GQUTKUp9VP34oTeQAaKahDw8b8jJj3uIJf3icQ1dbGihOdSnZOi1FyfwlMAklXs7eoXdxUf1w5F6P+49VeG0nFBI1DFkuP4pE9uZWugKa41m6Bvkd2F7xlQ/50QP1IGJtaaOB92s1WagqwFi4EswEfq0TDeYjr/zDYdTwPdna2cf/0tVasQzV6Y5bMqnMt+0VpOgGbNCk16z1JlaDdSGnHU5eDsuO3issKYJz/NiBz/u4CwXjteaY3A3QkckYC9lYrjrKnzYLB3xNWPTojTZUj3JORKr8fhXZw4ZRlFA6DXr1zS0nim9pqJ6TA8WgXVNpbRmRrhCJzkItsIpevHisg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=logics.de; dmarc=pass action=none header.from=logics.de;
- dkim=pass header.d=logics.de; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=logics99.onmicrosoft.com; s=selector2-logics99-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ed0j/n2sYq0A7Kys4HOQjb9lN+/cjsLYFnbB1UAXzDw=;
- b=jIomb8rD6btNvi6KnEwFisoMgvNQInoA9tMMlYcobctBncearRe8KqGm7bgXB3Zz6Kvy2hP/x0DfqaR4IS0SbDqh907mWunx+oUT5swYAK+JVauiK/cMF1wE0C4dLnSvJOJ0opyP34Xk3HXC6XbwdnLHfuxL2fmRurNAEIBqQdA=
-Received: from VI1PR09MB4319.eurprd09.prod.outlook.com (2603:10a6:800:15a::16)
- by ZR6PR09MB709058.eurprd09.prod.outlook.com (2603:10a6:910:e0::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
- 2026 13:57:39 +0000
-Received: from VI1PR09MB4319.eurprd09.prod.outlook.com
- ([fe80::815e:4c37:9c86:215]) by VI1PR09MB4319.eurprd09.prod.outlook.com
- ([fe80::815e:4c37:9c86:215%4]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
- 13:57:39 +0000
-From: Niko Fellner <n.fellner@logics.de>
-To: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>, "pablo@netfilter.org"
-	<pablo@netfilter.org>, "fw@strlen.de" <fw@strlen.de>
-CC: Phil Sutter <phil@nwl.cc>, "netfilter-devel@vger.kernel.org"
-	<netfilter-devel@vger.kernel.org>, "coreteam@netfilter.org"
-	<coreteam@netfilter.org>
-Subject: Re: [PATCH v3 nf] netfilter: nf_conntrack_reasm: fix IPv6 transport
- header offset
-Thread-Topic: [PATCH v3 nf] netfilter: nf_conntrack_reasm: fix IPv6 transport
- header offset
-Thread-Index: AQHdhMCWhI4vR8X8Siq3RbC0nqkjeQ==
-Date: Sat, 5 Dec 2026 13:57:39 +0000
-Message-ID:
- <VI1PR09MB43198D7C7620BC4ABBE47D10F2492@VI1PR09MB4319.eurprd09.prod.outlook.com>
-References: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com>
-In-Reply-To: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com>
-Accept-Language: de-DE, en-US
-Content-Language: de-DE
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=logics.de;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: VI1PR09MB4319:EE_|ZR6PR09MB709058:EE_
-x-ms-office365-filtering-correlation-id: 0267db30-52d5-4783-7dc6-08df52d7b965
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|376014|1800799024|10070799003|5023799004|3023799007|18002099003|22082099003|56012099006|261022075727099003|261102123227099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003|261026140227099003|10067099003|38070700021;
-x-microsoft-antispam-message-info:
- F47/xrlYb7MWQRLCoeNJsGT+27uBs/SkfjonTR/LiI/IPj7ZuCNV1BjLS2D9ZmkinRHtq+cXhEmWazGtiB7entrazqYvhZbMJ2unlObMQ99iql6g8VNdhfvgI9ASYr8DtCt3PhXdZV4WS0QiCK1jgAs7/lMlAf5wYGpEvRMjb8tI9yW7u+n1oVCEED1fMo+XcsTJBC2Y5jbqavt2zIDJvI66dMas6d0UQMHe+YrOfaioPM+5gbmxFRyJ9a8Fn/pGvYn3D8Fe8ZTFm9Vl5aE1ho78P07Cvexdgiq24tSURxjFQAcoirf9T3mxWPEwN8OXz77IOOpt8QiT8Zm7apL3iWGmnduerYBk6BBXmagur8DO/pqL1DAXwkLH1bFXCfh08CqpcwSXdpsP3FUpDgMf91OP63VLyVvu5DVJ4msgjeH2m8L1yD5v7zcZZcgzSblUh/dI2MeCkiqjtNk0OWA8Q9DjNezqAbrUzvCi5Ouxi4cUeyAO4qsQBOP6xmK9SkMUB3VWNUTZOOF4x3/1jdj1/blB79widx8YTgJ436kxrT8ohpQ3//mHsX7Srf7So+ySiKCj33vp5WEa+wwPI4L52w+Yf7JAkUfLo+wpcTQcRH0+C1NbT32nzrm5WwxvS0EOpeD1G4VjVBK1GPkGzHII4+eHgLVQRHQA7TtMYFHGnfO4IH8VPLNyFeTKF1RUR+blKK4DogaRs1MgDYRmaPLtfSuy7OjUWUBpMMFCr2CizL8=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:VI1PR09MB4319.eurprd09.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(1800799024)(10070799003)(5023799004)(3023799007)(18002099003)(22082099003)(56012099006)(261022075727099003)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026140227099003)(10067099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?a2U0NzFKMVozc0JXTmllQ3F1NWRWYjBFK3l0aVdYaUdieDlJMndDZys3NWlS?=
- =?utf-8?B?U3kwUmxvYjZ6RUpzdnBGc2FYWXI2Vno3T3F0eFNyb2h1OVVrS0p5MDc5UUFv?=
- =?utf-8?B?MkNWRGFQaFFHeDc2a3FqeVFVYU1qTTBGcm5PSzRmeWx5cmd4U0xCWE94VEt0?=
- =?utf-8?B?eUV2QjhEL1doS29KeFdxelhFOG5kRjByYVNYM1loZ0N3ZWFvRUM5ZjcvQWRr?=
- =?utf-8?B?cS91dGVKdkY4c0xPVzZuV1Vjd3Y2Yk43bE5Id24vUjlzLzVMbFdlWS96OFJN?=
- =?utf-8?B?YnJ3TmIzNDh1OExFNEUrOFVBNkVRUU1IRG5FdWNScmVyL0lRNmtFWlBEa2Vt?=
- =?utf-8?B?Q2pWMytXVDJuK2RGTm1GZXY0a3pSUjdLajlYdmV0VGtvNVQzMGlCZkprcElR?=
- =?utf-8?B?SVlDRWZZOUhuVUxoUk5CdEt2VzhtakFsUlRFR2ZrRDFKVzhzMlY4YmV6TEV6?=
- =?utf-8?B?cklwOS96QlpUcm1iMzQwK1RHR2czRUpvSTFqdTVLbHBFMkR2UVNRM3c5Sm5R?=
- =?utf-8?B?ZHBQYXc4WXhUNEVjNFhFYnN0Yy8zRmI4OWFzTUQwQytnZHFOa0FYL1V6cUZs?=
- =?utf-8?B?NG9CcmliRHlGYVVpbXY0Nlk5N0lKWnVKS0tYK2dLRFFsaXpFMGFnTVFRY2N1?=
- =?utf-8?B?dXBVbXQzbVBKeUZjWmRkazFrYXFLYWcvNUZQKzAzcWVzcnk2Z0F5a3Q0YkpB?=
- =?utf-8?B?VlJrYmcxNE1YMWQ4Z05GUHV4eWJTU2Z5MXhxRlVHNnZwcU5SVFNZdlZ3NVIw?=
- =?utf-8?B?SzBUSHhib1ZrcHROSG9NRUtKUGx6MDlqVDRIM0szdmFXQVVZa1d0dkczaDRN?=
- =?utf-8?B?dHl1bDhHeExzTjEvQml2SlVQa0VnZDdFaUlYUDZNN0lxRlltM0lyck9naXFG?=
- =?utf-8?B?aVVpWVNPeDV5dURNK25RTVpLbUdZVVViUWFVOEhtb0QzWWFML0xKVlJOWDJZ?=
- =?utf-8?B?WlVNYlQrL2c5ejQ2c3c1U0VmT3J5SnZIVGtEQi8yck1sc0xVeG5pUVhBVWJu?=
- =?utf-8?B?dmxyRlFkcUpzaVFCc3lmS2F1Q1lONHBFb2J2UzFJSGlmaHhoMDllTmxkcmQ0?=
- =?utf-8?B?eUZSR2xuNzB0bGlmaFZ2NHcvcUd4QWtmU3g0ZjhZVDhZUW1iMW1WYlZCM2Fw?=
- =?utf-8?B?QTRBYXV2dm5Lbzl6TWpKZ3ZIdm1sUVNaK0lpL0tvVXB6TkZWNHFsMURaOG5w?=
- =?utf-8?B?czlLMDYwbmN0Sk5zb1h4SUxEZXJDOStjWmQwUktVRjR0eFBNUUxOcEtDYzlx?=
- =?utf-8?B?R045N3NhQ2pFWS9YczlDN1NsY21WOEVrSkc0MlhTR3hrR0ZuWTN6LzAzb0F1?=
- =?utf-8?B?OEhaY1VCeGlNSFhyKzJSSWpqczlLTEY2eXdoeUkySmhzcStSUENrMno1OGI1?=
- =?utf-8?B?OGNQc2RhNGJ4a0NPaU1UcGYzQzBOcDFkK2tmMXRWN251ZVRNZG1OUTJSd2Vz?=
- =?utf-8?B?Sk5RRE41YS9jNThxOHFoNW9FMHJKVGFWdlZudjU1QXQ4OXI4MXEvdHp2cXlz?=
- =?utf-8?B?VzZsYjN0clZTdTF0bkphVUE4ZzVrNEtJWmpjN3V0QmtBVkR4OVZ2akpBRTZi?=
- =?utf-8?B?VHF4OVM0b2RsaW9VU3hkYnZPZ0RoMEl4Q0Mra2JJRDA1SHQ3dWJVWUtKWEZx?=
- =?utf-8?B?YjduQ3ZaSmJEcjhnVGMraTBQQlBiMHJCZFRWbWdUWHRwSVJESEVENmVWdTVa?=
- =?utf-8?B?akdQNW9Ld3BtOWwvUmdvNUwzL2tTRmNOdzJPWjRJOU9JbXkyYUswY2M5Uyts?=
- =?utf-8?B?VFNUNzk5STY4VStOMXYrUVJXazNhQldQVmdQN094VUVPYVl1TDNZQVlKcDRo?=
- =?utf-8?B?YVE3SVl1WkY4T21Kek5ydWpWRUZaelF5dVRuVTc0QzRvNlRBQnlaekxUZVUy?=
- =?utf-8?B?NmRVNWFlN0FTcXNiM1BRKzIxR3NVWkRGTDUrc1ZaL0FqQnFPZlh4TmRGR0RZ?=
- =?utf-8?B?ZFlqclJiTjZ2ZlhxM2tmeGluSWhNenJDR2JMbGRlbjFiVndudlFsa3U3Y3NT?=
- =?utf-8?B?cnpOSFc5VXJFQXB2eEhLbWpETkVRQUR5WXZydE42S1dwY1c3aXR0TG0rMlc3?=
- =?utf-8?B?YVU1RnYvYm15TVdBTExyR1RUcDNYNm1VbTNMQ3BMbnI5b2kxeGVRcnV3RWFN?=
- =?utf-8?B?MGdFbnh6MlBHUit4SkMxY2RMNndkY1laWDdNMHlMRDNHWWlUaVA5WWJlY0la?=
- =?utf-8?B?czc1WnBIdW5uZkZWS0MwWWR6OVRsenNDb284Y2txMmRkTHRpR1h2alZkUEI3?=
- =?utf-8?B?dU9uTVVzSHI2SFdZV3FJNUZKV2RweWNSSlVUL1BudFZ2c1ZITkE4RXdwVU5L?=
- =?utf-8?B?aXVEbnMrTDQvMG94aEllVHZDS3pEa2E2N0hIRWhTR1FjZ3ZETXAwdWQrRXVO?=
- =?utf-8?Q?aALGmG4yzJ9FqLp17kl90tYGduTbu+F5o2MDvubmFTacM?=
-x-ms-exchange-antispam-messagedata-1: n+ePYmNX8gM8wg==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J6cph938
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B2231F0092B;
+	Sat,  5 Dec 2026 21:11:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796505114;
+	bh=AJrA9X7ExcYJ5hBqvV9HQXMNHlmv5wI5Zeum7bsbNkI=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=J6cph938Lrz72GVk9cix0Z5jQtNo+ghmzMPLgyw9gwzsDy5wQQS+Z3RDfN01XZWzB
+	 YQU+CtcJRrbcSUX9sFT7zcAK6ADdE4zXVtFLoEdSsc9cEAXjbln9pCHLBoQ7pwsGvq
+	 J8F5HAv8J6eM72IsH8DiQI/N9DfXex6TbArCSdjD5RYExU9PNmwCLZRC1318kUgzD+
+	 rtNl1et/26amy1eSbYw6kX0DSP+/r1QigyEv0uFNQSdEdiOf2Y6o/4rbi4T19vZF1f
+	 z2SKaGZWlvMVUSqLowoIf1V/uZTgdaLIQyzUTs/OIq7uKuhoazYlWrG5+l5v35+ehY
+	 JQ4gFWIYfjqGQ==
+Subject: Re: [PATCH netfilter-next] netfilter: nf_conntrack_sip: tear down
+ expectations on CANCEL
+From: netdev-bot+sashiko@kernel.org
+To: florian.fainelli@broadcom.com
+Cc: netdev@vger.kernel.org, bcm-kernel-feedback-list@broadcom.com,
+ anand.gore@broadcom.com, pablo@netfilter.org, kadlec@netfilter.org,
+ davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ horms@kernel.org, netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ linux-kernel@vger.kernel.org
+Date: Sat, 05 Dec 2026 21:11:53 +0000
+Message-ID: <179650511304.3148.816369446918339593@kernel.org>
+In-Reply-To: <20261201205747.478614-1-florian.fainelli@broadcom.com>
+References: <20261201205747.478614-1-florian.fainelli@broadcom.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -159,28 +65,159 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: logics.de
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: VI1PR09MB4319.eurprd09.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0267db30-52d5-4783-7dc6-08df52d7b965
-X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Dec 2026 13:57:39.1545
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: fdfa9215-653f-430f-b8ab-a8728140f97a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: zsB+gnLz9ORgxogjg9NxsabmjqAa/UyCeFYmlRvFT3tpXKVrUVIOpyeMBIU6p7tY9vHcTk5Kk6Oq31oywxzOiw1GIYfpJceRLVRog9uGcXI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR6PR09MB709058
 
-SGksDQoNCkkgZm91bmQgdGhlIHNhbWUgYnVnIGxhdGVyLCB3aXRoIGFuIEFJIGFzc2lzdGFudCwg
-YW5kIHRlc3RlZCB2MyBvbg0KdG9wIG9mIDI4YTIzMzA5YzhlNCAoQVJDSD11bSwgbmZ0YWJsZXMg
-YW5kIGlwNnRhYmxlcyBydWxlIHNldHMgd2l0aA0KY29ubnRyYWNrKS4NCg0KV2l0aG91dCB0aGUg
-cGF0Y2gsIHBhY2tldHMgd2l0aCBhIERlc3RpbmF0aW9uIE9wdGlvbnMgaGVhZGVyIGluDQpmcm9u
-dCBvZiB0aGUgRnJhZ21lbnQgaGVhZGVyIGFyZSBub3QgZGVsaXZlcmVkIHRvIHRoZSBwcm90b2Nv
-bA0KaGVhZGVyIHRoYXQgY29ubnRyYWNrIGFuZCB0aGUgcnVsZXNldCBldmFsdWF0ZWQuIFdpdGgg
-dGhlIHBhdGNoIHRoZXkNCmFyZSwgYW5kIG15IGNvbnRyb2wgY2FzZXMgKG5vIEZyYWdtZW50IGhl
-YWRlciwgbm8gY29ubnRyYWNrKSBhcmUNCnVuY2hhbmdlZC4NCg0KQSByZXByb2R1Y2VyIGlzIGF2
-YWlsYWJsZTsgSSBoYXZlIHNlbnQgaXQgdG8gdGhlIG1haW50YWluZXJzDQpwcml2YXRlbHkuDQoN
-ClRoZSB0ZXN0IHNjcmlwdHMgYW5kIHRoZSBBUkNIPXVtIGtlcm5lbCBidWlsZHMgd2VyZSBtYWRl
-IGJ5IGFuIEFJDQphc3Npc3RhbnQgKENsYXVkZSBNeXRob3MgNS4yKTsgSSByYW4gdGhlIHRlc3Rz
-IG15c2VsZi4NCg0KVGVzdGVkLWJ5OiBOaWtvIEZlbGxuZXIgPG4uZmVsbG5lckBsb2dpY3MuZGU+
-DQo=
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
+
+Critical: 0 · High: 0 · Medium: 2 · Low: 1
+
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The new CANCEL entry in sip_handlers[]
+  (net/netfilter/nf_conntrack_sip.c:1519) routes every CANCEL request to…
+- [Medium] The commit message misstates RFC 3261 and suggests a bug the
+  code does not have.
+- [Low] Before the patch, no sip_handlers[] entry matched a "CANCEL "
+  request line, so process_sip_request() left the loop and returned…
+
+--
+
+netfilter: nf_conntrack_sip: tear down expectations on CANCEL
+
+This patch adds a CANCEL entry to sip_handlers[] that sends CANCEL
+requests to process_bye_request(). The goal is to release the RTP/RTCP
+expectations created for an INVITE transaction that is being cancelled.
+
+> RFC 3261 requires a CANCEL request to terminate the pending INVITE
+> transaction it targets the same way a BYE would for an established
+> dialog, including releasing any RTP/RTCP expectations created for it.
+
+[Severity: Medium]
+Is this description of RFC 3261 accurate?
+
+Under section 9.2, a CANCEL only asks the UAS to stop a request that is
+still pending. It has no effect once a final response has been sent. When
+it does take effect, the UAS answers the INVITE with 487 Request
+Terminated.
+
+That 487 (CSeq N INVITE) already goes through
+process_sip_response()->process_invite_response():
+
+net/netfilter/nf_conntrack_sip.c:process_invite_response() {
+    ...
+	if ((code >= 100 && code <= 199) ||
+	    (code >= 200 && code <= 299))
+		return process_sdp(skb, protoff, dataoff, dptr, datalen, cseq);
+	else if (ct_sip_info->invite_cseq == cseq)
+		flush_expectations(ct, true);
+    ...
+}
+
+So the expectations for a cancelled INVITE already seem to be released
+without this patch.
+
+The message also says the expectations "created for it" are released.
+However, flush_expectations() removes every media expectation on the
+master conntrack.
+
+Is there a concrete case that the 487 path misses? Without one, and
+without a Fixes: tag, it is hard to tell what bug is being fixed.
+
+The message also leaves out the one behaviour change: expectations are now
+flushed when the CANCEL arrives, even if the CANCEL ends up having no
+effect.
+
+> diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_conntrack_sip.c
+> index b05dc8858d094..1e649bd2c0d8f 100644
+> --- a/net/netfilter/nf_conntrack_sip.c
+> +++ b/net/netfilter/nf_conntrack_sip.c
+> @@ -1516,6 +1516,7 @@ static const struct sip_handler sip_handlers[] = {
+>  	SIP_HANDLER("ACK", process_sdp, NULL),
+>  	SIP_HANDLER("PRACK", process_sdp, process_prack_response),
+>  	SIP_HANDLER("BYE", process_bye_request, NULL),
+> +	SIP_HANDLER("CANCEL", process_bye_request, NULL),
+
+[Severity: Medium]
+Can this remove the media expectations of a call that is established or
+about to be? process_bye_request() ignores its cseq argument and always
+flushes:
+
+net/netfilter/nf_conntrack_sip.c:process_bye_request() {
+    ...
+	flush_expectations(ct, true);
+	return NF_ACCEPT;
+}
+
+flush_expectations() then unlinks every non-signalling expectation on the
+master conntrack. That includes RTP/RTCP/T.38 expectations that nf_nat_sip
+set up for SDP it rewrote.
+
+Nothing checks that the CANCEL targets the INVITE this conntrack is
+tracking. RFC 3261 section 9.1 says the CANCEL's CSeq number equals the
+cancelled request's. process_invite_request() stores that number in
+ct_sip_info->invite_cseq.
+
+Nothing checks that the INVITE is still pending, either.
+
+The response paths are process_invite_response(),
+process_update_response() and process_prack_response(). Each of them
+flushes only when ct_sip_info->invite_cseq == cseq. The 487 sent after a
+successful CANCEL already passes that check.
+
+So the new flush only changes behaviour when the CANCEL should have no
+effect:
+
+  - A CANCEL that crosses a 200 OK. The 200 OK's SDP has already created
+    the answer expectations through
+    process_invite_response()->process_sdp(), and the CANCEL then removes
+    them.
+
+  - A conntrack that carries several dialogs, such as a 5060<->5060
+    proxy/PBX trunk. A CANCEL for one transaction, for example the losing
+    branch of a forked INVITE, removes expectations that another dialog's
+    2xx SDP answer created afterwards.
+
+  - A stale or retransmitted CANCEL, or one whose CSeq does not match
+    invite_cseq.
+
+In those cases, RTP/RTCP that hasn't started yet is no longer RELATED or
+DNAT-translated to the ports in the SDP. The result is one-way audio or
+no audio.
+
+Would comparing cseq against ct_sip_info->invite_cseq, as the response
+paths do, match the stated intent? Or could this rely on the existing 487
+path instead?
+
+[Severity: Low]
+Before this patch, no sip_handlers[] entry matched a "CANCEL " request
+line, so process_sip_request() returned NF_ACCEPT without parsing CSeq.
+With this entry, CANCEL now goes through the CSeq checks:
+
+net/netfilter/nf_conntrack_sip.c:process_sip_request() {
+    ...
+		if (ct_sip_get_header(ct, *dptr, 0, *datalen, SIP_HDR_CSEQ,
+				      &matchoff, &matchlen) <= 0) {
+			nf_ct_helper_log(skb, ct, "cannot parse cseq");
+			return NF_DROP;
+		}
+		cseq = sip_strtouint(*dptr + matchoff, *datalen - matchoff, (char **)&end);
+		if (*dptr + matchoff == end) {
+			nf_ct_helper_log(skb, ct, "cannot get cseq");
+			return NF_DROP;
+		}
+    ...
+}
+
+A CANCEL with a missing or non-numeric CSeq is now dropped instead of
+passed through.
+
+Only CANCELs that break RFC 3261 are affected, and other handled methods
+already get the same drop policy. Should the commit message mention this
+change?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201205747.478614-1-florian.fainelli%40broadcom.com
