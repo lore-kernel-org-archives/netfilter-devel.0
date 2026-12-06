@@ -1,108 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796594044;
-	b=F5goIaMCUjISf+TZhxzqsL4H89Ike00EfXRNIKIcTZtgjIzCycC7DInzt2xHNHmK4h2l
-	 O8MrOACASFDBts/oZfIKdSkbXfl2KGv3A7SqTD9TbK9zk8G5A8w6fhIKB42pV9L9I+UiE
-	 1hrUNc9vg2Ib4vt3KjPYVMY/Stx/x0A+DNo7q8Wk6t5X/amvM0UW8ImVHY60mJqXMe6Q8
-	 NJcYeuqWsLcWgtr/R11iitDDL0GJEYdILM63uIh1Lyps6hHxfmNI/u0OutJRY0BetJiO2
-	 aeP9Z62TPuv80iRcyatH3IQDZXznNQw4xUw/y2+IIt/F4YAnim+ipvwcd1kOeAJnIgg==
+	t=1796598319;
+	b=4R+NWI3XX//YzK0+3iFL/OVWY7+2R6etAIehOvVFdyg1bmVQBggsWS4njfrpKHCVnmCE
+	 P+1b51bjjhnNcKpz57d9KgHfhty3m7iHBZw0KA023itdnnqCn1KnUsZg3fF+U4MzM1m5u
+	 aWSbbxIlQZAoZ9Ti949YTFzO0cq8wqh6MCNyPRb537lb82YXfEITOUKvj0PwHePiJbgby
+	 4YHupeGPY0unVjwYr2igubeA9+4NHSsLl4ILaJoD0RVM9VY2BIhNP1EzAF4A2sHeiCt/B
+	 fKqbxia0NrThZCOWFhC0qXzDSaKMiJCBA2PnvhOBX6O0lll75ZM+mbVWyjUvlGGYIBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796594044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796598319;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Ro7RstoRtd61wHS62Oq049aEPUqUj2q5JuQqL9CKnXw=;
-	b=Iw0YWvm6F9G97oUarrJAXgi6VFU785lqK11Agz75gZtFR4ckq7jae3CNLOa8B+q9QGZE
-	 H15ey9PzyNeMsSU9Ov/j/o/a3JyqFCo9F//0/Bm8RZsmpqY/WuMdqXGKgCi2KUOnGGUqt
-	 rCEkZwsP/itjco1hQB6vTYdpaD5gc6EOHLmgo7hxZGcv8YMFjeJFYEQPYCe3I8aeIrUNh
-	 P+d+Ad53Tg6Isfh1+3nDzT45LgqWviJb7a9D2Kts0If+avoli+i64NYNw64A/tSejlhdy
-	 T/bVEP3q2nfcCzjqQVaeFWVBKkVbmtc7x5XfgWCoETHRmo7R0/qiYlL8ZWU7NPvZETA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=pRCkh0dpHRLFWfxSP3kzRHQkC2khFB5CaRA9OUrdSNU=;
+	b=3QHhyCLBk3u1Zvs7tM3/nLmDz2M+CImDN4DAG1MCOOdV+7p13t7zXr24ZT/2jZ6MzjON
+	 NdYK2YnqWPUgf3qIndD2PK/+wAeK+uskKkQshKMKiZHuebhHeoaWykqkNP3D4otfGHkvO
+	 fcxvvw6i9f+MsABe+lNWOVyG23Tg6OOdwrx662FsW2J38IvW3tkcbuom8w050KQm7XXU5
+	 J1dwPCnQv8JylehVevdDqQE+1MVOPz00uQoSUe+LdE06va05HfN3oUsDuqKnbYrkF80Tu
+	 VDG+jn2ckbxZ0q49oSJyo1G1sWuJJfPuNjADXs+j4CZfUr7Ru03MHfeFQK6Dzi2uA5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPG+5YbM;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dmarc=pass header.from=bairaktaris.de;
+	spf=pass smtp.mailfrom=bairaktaris.de;
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=sOj9TsGJ;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E9C606A322
-	for <netfilter-devel@vger.kernel.org>; Sun,  6 Dec 2026 21:54:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88E9C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25BDF60A6F64
+	for <netfilter-devel@vger.kernel.org>; Sun,  6 Dec 2026 23:05:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25BDF60A6F64
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPG+5YbM
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso2257766f8f.3
-        for <netfilter-devel@vger.kernel.org>; Sun, 06 Dec 2026 13:54:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=sOj9TsGJ
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so3884286a12.0
+        for <netfilter-devel@vger.kernel.org>; Sun, 06 Dec 2026 15:05:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796594043; x=1797198843; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Ro7RstoRtd61wHS62Oq049aEPUqUj2q5JuQqL9CKnXw=;
-        b=hPG+5YbMMK5ZlfJFedT/ZPVax1PWRUrNri/28ZogEuoP1Q/cKrBRoylY4X3F2trspk
-         R6AcsDmMDlIIXuKdWmBVXv3uF8Rffm9L+21+aURril8fZDTH+ZEB3jX/nnRA3WF9qPSh
-         zfJ/gYw76G1iCZ6ZY0N7eyfj4RQguEfeCANXPB06zjOJfKJLPFYIaXcAPXoMXOZG6EHn
-         8a0IgNMk4AFFXcShuncOA2kkhc3iDEr3ez6RzEbyuJdjuIZFvJzgEKWp1AlK7vB8FY8I
-         qfGe0pkNqlkOsYdGPC9bLkMiwPc4Ae2ZFDWEzCEleZnI2j7BnqFe5IONCvh9Lfy6u8dj
-         r8rw==
+        d=bairaktaris.de; s=google; t=1796598317; x=1797203117; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pRCkh0dpHRLFWfxSP3kzRHQkC2khFB5CaRA9OUrdSNU=;
+        b=sOj9TsGJq2MccuCxs9Y1JIvRmb4hifuHgJ/x7h/6mbleMbEerF2hDa8jxCZrCvyi6D
+         VsufIl5bjeZRwgZlB0v5muHr+h4qBbAaVq6FOO5uTTj6G9X3jCZeRmod5ymgJmcJ7ins
+         YpTaU5DYP1CznmIpTy29Zx+FaeygrdZT+2HMO0/p8ehQotiXLSLDxbkZCKCgctQCbkFN
+         gQfmYOnevaSpdy98GqjyNi82dOlTEXdsWe/Znq5oQiIFCmK6UKsrzy7F4/LnYVTOL5lc
+         JEOAedBXhYn7Z2AVGAJZbo+KtYo7hmOnP1g8ny5Mnult4WpEhqSqcv+rV2jUbmKNFR0x
+         yvCQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796594043; x=1797198843;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ro7RstoRtd61wHS62Oq049aEPUqUj2q5JuQqL9CKnXw=;
-        b=k6pa9D9WmQRAyLb0G4mVZ+q8w4ZqCbEZbG6gOB5Zz0GOdlsSYEOxofSa7v2VuJUb8C
-         hsDq2BrkDVa5OzKqo3zmtuNss16jaVlOnafzRsZ4X3h4CU1jtYTuXgo+KTSppFKNlXuX
-         jn8VSt/4b6PC5Q9m9ZJW2gmEJzPYvXUAo96peSCp+qQWdVYClePmRUXoAj/9QGXxUfVk
-         m04uFv65gHkSMMGNF98pQy6S+AtVXaibfs7/EI7nyUNLQKag3N8Dfq/g69kObbVbyvI4
-         jPCjNejDkwAYAC2uwBRQlEEUJVZp+6NlCGqIkjjG7Pn+v8vk1huhhIEh/dBfvg7o+5ZG
-         x2Xw==
-X-Forwarded-Encrypted: i=1; AL+hErEBISJqCraOTpHjXb1hDo4KPjN6sgNdJSRxIJKh21pzvICLQnmFNSlNIsSsFRInTXZG6OvuXc2htdDfzoja0GI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9UWpGB1a8Yvcbz7i9TViBjSThBAPsylUOSh4KcbgW/j2HeQHLq
-	iImveIjnNELBBqh7DARZP1NLlv8CIM6L37+jgazh6V6BQ2Ty8JwjJCGJ
-X-Gm-Gg: AZFdTZdO1c49rPzT8aPja4U4/2rdFtHp2lwaNbMoetDbtBy0/BPtFYESPFWwKPT/7vd
-	zVpcxyK+LjbSttKEiiVgtmL4RT03V37epU3R52sBx8L5w6RVysdj5she9+n8INnOhGqD6FhN+7W
-	Eg2HtPD7wYjVlZ4DdzG9z4qe0Th6XXVgttIGmZ38tBC9ot0glGMI4XDyAolFlYw7PltTHk1E40t
-	+HycyG5wIC/4aat7dXCUD4mNIzBSQ0HRUmCda/kZrJFD6I8aR8BwxivGie2glGaCE6UkZgtHFWA
-	D8W0I2gSc00T1+qiJhgK1DJX7b4kSyvCkWXEuwovPJHZvditbcteiK4Fn2Ni8Lu0iEgbY1jBe/v
-	5rs01H7aVEklTVgUECHor7klHrc5y8arjAryTA2GOVNnzmuE8qvrZxOP5Cjwp9nNS62pZYY9PTW
-	bMjhQqlsCv4LRLfKsXUwUc2p/vQXdK6wj9PGeGNbK3VK98ED9mvapNVZBM5vCg/KQIQzum74nj8
-	Pk3JL/xyhM6yeO3XS19xObMYe+NKNOoX2v3vWb+1d2KUv80pPgj7vl77IcP/2ZJ6VOjZjRIGbP8
-	K72FO1SG6wzAGH1MibIKuvfXjR47D6Qpo5KEqyBmb8qjlAGfUP7qRHMddTFuBYBM8P+yE9Kgvib
-	5
-X-Received: by 2002:a05:600c:37cd:b0:4b6:267a:dd6e with SMTP id 5b1f17b1804b1-4bbeb8eca86mr173854105e9.28.1796594042752;
-        Sun, 06 Dec 2026 13:54:02 -0800 (PST)
-Received: from andreayoga.wind3.hub ([31.189.39.21])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0030c6fsm372300585e9.2.2026.12.06.13.54.01
+        d=1e100.net; s=20260707; t=1796598317; x=1797203117;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pRCkh0dpHRLFWfxSP3kzRHQkC2khFB5CaRA9OUrdSNU=;
+        b=Alb+bbAs0uGTz/9EuKaJwKCFg8JALYEUKgCZ/Cy95Gf6MumoGPNB4Po6FBpfZlaWTT
+         56xaLkODs4F2rUnZsPlF9C+BNS6H5xCdVidnU0gpswsP0QeOHnuDGJrK7K43aEmUBVq3
+         vVddj9fDnbdOlasEnldEUq7azhsyb/WRiF50oX0MOjjsbHqdpPfJarCFpn0y9Ks6LhRa
+         YT0s7Eg5nrNvX8ivZ8OVd1dIXTC/2Ixunqnu7cYp4OzXJQhryYXADjiO54bKoMUsQi9X
+         rXO0OO9moVPWvjBKQxGGtKOY3uLdfpRQgF0SKBeImxw7nf1fWxMFu3QLCftD4grZKYJZ
+         SkPg==
+X-Gm-Message-State: APuU4Z887GtUBhKg4uKPt3apdo+gP3kxsPEc0IAQUigNVBNrA5rHst5P
+	yi8OhGzs19zgwBVhHK6xsxTabk8bNyEE2ntJiped7Zu3Zdn10fO3b3xpEPZe395YxbWNi5cDA6K
+	G9q9ljcjb
+X-Gm-Gg: AZFdTZfXYmSbMT7OoLWrWEsH3udPTgUK5dqO9ktNcXtmhYVMfGUUwdDThhgfcorAVAh
+	cK1N0wFkySrUyHjwmEhDN521I8R8luWjrONl4yD7OOXQJd7daF1dWpTbziWTnqrfBIOHsmJEqWS
+	CZ9I2zrlsRFK93TdoBgU8S3l+JdCmNYKhRlr2UyFRdXtDaDhY23pgqpbNrT/smY5G3hnXQlwZne
+	8VPKUptBu1S/lIbPLg29BxR8JL8zvjqtlcBtqBSqSiLihq2Okh8NOpGIhEC/7ehWv7aSMctoExw
+	ATkakQX7CV3JK4TOO4DhixGkiOaREP7XkWTTJzr0X6hEtUOW6jN22a2GhRVXRJKbsxPm3Yt4Mz4
+	3faIHodWkhjXZvJvIkfyzleKVi7aB5QlRdWlAafGpsaDmJ8Js+VA8s2yJyTjoD8trAlZvgqHxsF
+	xV9GXFqo3+aKhZwqBCHkwawR8g8CSGnv/3dvAS1i62yZSKBxgOxn+d3SA7f3O/U95fH5XiwyfpK
+	AelB+d/givQuEE8Lfjj9w/aWBp8NjHbBpJaOFQMxF6G0i2SGIQoofjw9xD1xryFTYTaxs3ctiGU
+	bXjlJ+nTaKCwuJ9pl4X1TNAgezdsvSTq6kUoKbJ9nNvmbTt0dvKfw66OJ8XwXY1d9zOTNjXKTzs
+	MXI1M/iW8PsVDi/hZDi+ygXVF++5yEjHIFLrXhIuQG1Kdfaj05ZsU9ym0+XEmK2zFbNuTOnU+MG
+	FlNhZglvJ3RQ+NcYroZMR5HD2ZCikJg9DEwXT49DiuqtDBDO0U0smA0F2/yIWI0/ZVkaghtRvjU
+	px4Hchud4MJ93X7WRbz1M8BE3b91t0oMegCYlK5EgI1gyKqond96OajEaUzMrzlry31QF5AXbuC
+	KohI8zMi/BdshTymnMPNh6kVwvlZmW6NYJXZnaXa74I=
+X-Received: by 2002:a17:907:c48c:b0:c42:2f4e:522a with SMTP id a640c23a62f3a-c52624d3568mr549624866b.25.1796598317525;
+        Sun, 06 Dec 2026 15:05:17 -0800 (PST)
+Received: from Desktop.tail070c67.ts.net (p54aff5b2.dip0.t-ipconnect.de. [84.175.245.178])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c525b3b724esm369946266b.42.2026.12.06.15.05.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 13:54:02 -0800 (PST)
-From: Andrea Parri <parri.andrea@gmail.com>
-To: Thomas Walsh <thwalsh@redhat.com>
+        Sun, 06 Dec 2026 15:05:17 -0800 (PST)
+From: Julius Bairaktaris <julius@bairaktaris.de>
+To: netfilter-devel@vger.kernel.org
 Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Florian Westphal <fw@strlen.de>,
 	Phil Sutter <phil@nwl.cc>,
+	Felix Fietkau <nbd@nbd.name>,
 	Nikolay Aleksandrov <razor@blackwall.org>,
 	Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
+	"David S . Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	Simon Horman <horms@kernel.org>,
-	Bernhard Thaler <bernhard.thaler@wvnet.at>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	bridge@lists.linux.dev,
 	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH nf v2 2/2] netfilter: br_netfilter: clear stale VLAN tag on refragmented packets
-Date: Sun,  6 Dec 2026 22:53:54 +0100
-Message-ID: <20261206215355.93487-1-parri.andrea@gmail.com>
+	Shuah Khan <shuah@kernel.org>,
+	coreteam@netfilter.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH nf v2 0/4] netfilter: flowtable: untagged pvid of a bridge port
+Date: Mon,  7 Dec 2026 00:05:12 +0100
+Message-ID: <20261206230517.631458-1-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261206193504.256703-1-thwalsh@redhat.com>
-References: <20261004212429.3648-1-parri.andrea@gmail.com> <20261004212429.3648-3-parri.andrea@gmail.com> <20261206193504.256703-1-thwalsh@redhat.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -114,21 +112,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Sun, Dec 06, 2026 at 02:35:04PM -0500, Thomas Walsh wrote:
-> Prior to this potential commit, when bridge-nf-call-iptables=1 and
-> bridge-nf-filter-vlan-tagged=1 are set, the first returning fragment
-> was untagged, while subsequent fragments contained an 802.1Q tag.
+On a VLAN-filtering bridge over switch ports, with the LAN on an untagged
+bridge VLAN, the software flowtable never matches packets from the LAN
+and, since the transmit path pushes the VLAN itself, sends the replies to
+the LAN tagged. OpenWrt reported it on a realtek switch (Link in 1/4).
 
-[...]
+Patch 1 leaves the untagged PVID of a bridge port out of the flow, for
+switchdev ports as it already is for the others, ignores that tag in the
+lookup when the switch adds it, and offloads only a VLAN that is the
+untagged PVID of the port. Patch 2 adds the software-bridge cases to
+nft_flowtable.sh.
 
-> Tested-by: Thomas Walsh <thwalsh@redhat.com>
+Patch 3 (new) checks a port that keeps the bridge VLAN: with the address
+on the bridge itself, a port that sends the bridge PVID untagged takes
+an untagged frame into its own PVID, which reaches the bridge untagged
+only if the bridge has that VLAN untagged too. Otherwise the frame would
+be routed with the flow of a VLAN it is not in. Patch 4 adds these
+cases to nft_flowtable.sh.
 
-Thanks for testing, and for the report.  That is the pattern my
-reproducer shows on an untagged port.
+The switchdev path was reproduced in QEMU with dsa_loop and a switch
+model on a veth, in three modes, as for v1. nft_flowtable.sh: with v1
+only, the four "other port pvid" checks of patch 4 fail (IPv4 and IPv6,
+two transfer sizes); with this series all 74 checks pass, three runs.
+All runs with KASAN and lockdep. No struct changes size.
 
-Pablo, Florian: the series still applies cleanly to nf/main, where my
-test still fails without it and passes with it.  Is there anything you
-would like changed?  If a resend helps, I can post a v3 with Thomas's tag.
+I used Claude (Anthropic) to help write these patches.
 
-Thanks,
-  Andrea
+Changes in v2:
+- Patches 3 and 4 (new): the PVID check for DEV_PATH_BR_VLAN_KEEP.
+- Patches 1 and 2 unchanged.
+- v1: https://lore.kernel.org/netfilter-devel/20261205211954.22155-1-julius@bairaktaris.de/
+
+
+Julius Bairaktaris (4):
+  netfilter: flowtable: leave the untagged pvid of a bridge port out of
+    the flow
+  selftests: netfilter: nft_flowtable.sh: cover the untagged pvid of a
+    bridge port
+  netfilter: flowtable: check the pvid of a port that keeps the bridge
+    vlan
+  selftests: netfilter: nft_flowtable.sh: cover the bridge pvid kept on
+    a port
+
+ net/netfilter/Kconfig                         |   1 +
+ net/netfilter/nf_flow_table_ip.c              |  41 ++-
+ net/netfilter/nf_flow_table_path.c            |  61 ++++-
+ .../selftests/net/netfilter/nft_flowtable.sh  | 245 ++++++++++++++++++
+ 4 files changed, 338 insertions(+), 10 deletions(-)
+
+
+base-commit: e9d78fc6741ac06d438cf64e314c28e57014432a
+-- 
+2.53.0
+
