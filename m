@@ -1,111 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796634521;
-	b=GhpGgQ+0n9i1GtIfhyBgi+fSrUSkltrXJrIOiW7EpuWGg75LExrqOk5vn1i3Jd+U8sJS
-	 WhA3f5eHZRPCJyfpNEKS8fSlpaB9lxv9LLxHRBqnd5Ks0zlZXTKBiYyV+ffthzbqjhl0c
-	 l2p8qn2LzVV1P0CIkeMUHiO6knXaISYhMXcNpKPhNEHVsGPBnYRHWUZQiD0j2yR6OBVYC
-	 Ns7Z9z2zc9PIorNkGH+MTPtpguHcv7ZkXnXLCNcatrFUDKoQpZHIyy45L6cEO5JAxxKIB
-	 v3ZFSfi0UFSPjAXPLf5CooKwI3WoppzYDs0eoHaCiIhvnOgC8nLd0Jo7Pm+vQBxnM1g==
+	t=1796636022;
+	b=i6sm2l9BjYo0dP7vntMbhZnjx+VrzXR69rkDywxCPVnYsfXu9CqQm6p/M8/Nn4d6KOFh
+	 cqXs4m1DEiskZWJSX+UriNWHW0oyBg3+mYaBa1e5dRqMFfgeJuRp+hPj/Xudn6sNqMF2g
+	 8CbXgQ++udXfukzBR3TPyDeeJ18sCI5fRXy06qNhvNqCLt4PN9lZ8we2+n4H/NHkPYNGB
+	 iYJZuC3rEKy58kBTnMZG/fKvH3IZCluMiPeCk7hrwx3Q3W5/kms1yBRF1h1J44WrY+nHy
+	 /PSf0CoLMYMLjQf5PInTmfQ5NmqPmUlkhPzg/DiTspmEjzHWQqDsyXGym660ctoILRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796634521;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=sQ7hoIqWQiN3j/HzFFli05xo9BA6WuTOcgzHEq3RhdM=;
-	b=UIRw0MNryA2eLuJRIfHyquNmGglSJEE/1sJIhEhVP1oaBg2hlzzhytAp+k3ebhr8qSEN
-	 CL3fWx2NTzku4mi5F7oPFG6jBF4+WYWzGRnS+pI/HCQvqPvPK5yWhKQlUEXjGvloWIQ5u
-	 BRjp9dsENASHMNHBtvlEGAVcgIwXLubc5At2QjJ/FFvNYZ5pwIf8vlfGdFfDn0+3nXoWV
-	 2a5txE1ubkMjiTLLDqSeBJhaxuEltaph0dej2CgqPA9YNn87uDvoTUr+f0MuX8faGmUc1
-	 waM+KgZL2vydsA77NEJQ++G9HP4MIm1ZTs6i87GLILA7t66kajCQHF7yubTMBB/aKWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636022;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=LU12VMkIHjeyi4erSgn+P6Zs57vcKttHT8JIa+MlnoI=;
+	b=kd7rO4ujBZ0Jl4luBXc3h6DHjS7hzgQd14qhVrqZfr8igX4F/ibSyJ0bN5OFRsb/zy+8
+	 VBSlIoHLHGAg3BHiswdRiBAum61zDtkbPbdWU+asuPTtU6AIdKMxt49BxX0K0YT4eo7z1
+	 zzlZgo5PJTPbbyWk+a7PpwECPAq1fyYZ0D7dxZ1UKLC/ydUo7+4Xk4qhJ2Glxn1IYR81p
+	 qyxj3RE9HkPCcVW4AJHdlP82FdrRxIvo8tMf1Fxta66U5J+hx6GDgIczV9ERs50IbTsl0
+	 Uii7cR/ciusolkKjUStfzCq0izac5/jojQKGokMu076+We0CzIWPIohTm8Ps3PUYbjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ANZBTkpB;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X7TJwGWz;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=AWqKM440;
+	arc=none smtp.remote-ip=195.10.208.40
+Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 931E1606A698
-	for <netfilter-devel@vger.kernel.org>; Mon,  7 Dec 2026 09:08:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 931E1606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49CC7606A33F;
+	Mon,  7 Dec 2026 09:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49CC7606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ANZBTkpB;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=X7TJwGWz
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B76jwqO1900750
-	for <netfilter-devel@vger.kernel.org>; Mon, 7 Dec 2026 09:08:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	sQ7hoIqWQiN3j/HzFFli05xo9BA6WuTOcgzHEq3RhdM=; b=ANZBTkpBy9OKAXoc
-	kyv6JrDaxAfTSBlhVdLRX8Cw9lKR2Pl/NodH0KcWbDPk9SK6hwgeJp9fte+e7QWM
-	JjqHkc93bvNvANBxEBJ3ihfV5fN4sgnPPh7/Z/hJEU1t1KxzLOryiyhUaRMp/pQC
-	oxNA3UHN81Bw3QgjYrqYrlXoINlV7jqgZ7UqAi5beIaSplJNvhLuQM+djFF4T+Ql
-	m+F+M53M+XlaChvN/xTfFYszxWdoYZQV89Kq6CM7dUWI+AO5S3RjCOUcN22swHdm
-	Bh5VbczRufDTiNAk+AOg4KwP9l+kl4BCqfPYm193o6CWIGThw5ZBGoj7rLcmS7DQ
-	Hi2VXw==
-Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdpk0ry54-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <netfilter-devel@vger.kernel.org>; Mon, 07 Dec 2026 09:08:39 +0000 (GMT)
-Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7d2ecff433dso2662551137.2
-        for <netfilter-devel@vger.kernel.org>; Mon, 07 Dec 2026 01:08:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796634519; x=1797239319; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=sQ7hoIqWQiN3j/HzFFli05xo9BA6WuTOcgzHEq3RhdM=;
-        b=X7TJwGWzFif3J0ddGRdgVQrWpqJXv8a7d3aw5GQzJeR/qVBphnVOKkmsEU4clctx9/
-         SmO+d/NOP8ZOaMNUf4eq0GbBgHhowTs70GzchEMUiFTlL0g9hsaWmcCUfpWxadBqgk1c
-         KR7qNCRJqQe2JXXHXISyADivhdHOAXs9fObIG03f1PD3+4p/MkUE7bTU3meicUBfzJ9y
-         VTjJZI+7HtK/9qEG3jQyecr+lGtbff42fY9UnYzRj5PmoQi7jJNKoUjTBD1YV+ZNwbbi
-         JlfboypkbOYW7nRDh+caRVvZ2WBiSVj2AE2d0Cie5GHDcKkaG/a5vH03jEj0pz2o9fjW
-         KVHg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796634519; x=1797239319;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=sQ7hoIqWQiN3j/HzFFli05xo9BA6WuTOcgzHEq3RhdM=;
-        b=f58gCnaqctGKztzWFJUULkJwrtF1tLguZuceHEz9slQRnDqN5/uPe/Eh5cNwpyRrS0
-         ZK4xEfTMCd9ub7eNtzZcsedwRkAQwqj0o4XyWXxWZCoDy1wtLBJroOSgbF59foxhZZDb
-         n6TrI/EwPNfaLqSFcClKMdzr7If7BtOmloS8nwXawsvrgC21y4JT7py/2+KNpBdGnTXK
-         oMBwz7YzAszPazIlxE6xdOwgPhzvn5BvS57xJpr1+axk5dFt6ncwy+E5g2W0R0qf86c2
-         u/hY8UkyHmmM+YzS7HWPUGOAYWfS4crWaPsdoaQ2Ix41VmTRTbEvmAIadEEXttBggCnJ
-         X+BA==
-X-Gm-Message-State: AB4q+uG6nDJG7f2x7pBGEHGm5eKBdgvi1zguWTSRv8xb1baBl/TqRBeo
-	V/FZ234eu8R4yMpsOGOgj4AEsyvMiosq9WYAvtZfBs1vhIGagvuxeK8iU3PwF041bNTOKIABQOR
-	Wn5y+hp58W9V4o+nbUEPA2+HrggVTmARXc+LUp2hQTUbM9AO9CPxu6dgDboYKhLhIcjrYVe3uAQ
-	AkTcU=
-X-Gm-Gg: AZFdTZd4eUSOVL1Fcma1gyZbeB5fCG0OVPKJGtp5VXYxCfEq3YWVBlf0jV0tY2Pa0lk
-	6K3JwKlmmmfiUEcnwhjiSyjExVaQiT0/9wt7oz5wzZHg/lE6KJNoFnhs2db/8PGfbyvPcvRQUp7
-	vZZp89dSaLMjpBhVqR0WahqZjP15vxS/5G5wyIQP6abF/kVGiHFVhh3TLcU1uSN8V8qQM7vAQ8W
-	6ZvRMZDRwUKUvyeWssHTecXs/TEz0Ps8aBK4VEhGCP9z2/6JW5DLr+O5NUGyx+cj8fLYI5lAFsv
-	tEe2cIGjVAlndTRgWkALs9uD6plT4zjrr00tmQBdm9y3ZAynFHVYKb1If/q2kyh316YLsc6VO4B
-	3kZPcIaYlKd8d2qhhjYhON5p46GvIhxdIIx5M/F7D5Mu968gnQQ8k1BnVgeKg1lo=
-X-Received: by 2002:a05:6102:3712:b0:7cc:115:ddf4 with SMTP id ada2fe7eead31-7daec80e329mr9011196137.25.1796634518740;
-        Mon, 07 Dec 2026 01:08:38 -0800 (PST)
-X-Received: by 2002:a05:6102:3712:b0:7cc:115:ddf4 with SMTP id ada2fe7eead31-7daec80e329mr9011161137.25.1796634518198;
-        Mon, 07 Dec 2026 01:08:38 -0800 (PST)
-Received: from localhost ([130.25.105.85])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfa05sm23304533f8f.35.2026.12.07.01.08.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 01:08:37 -0800 (PST)
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Date: Mon, 07 Dec 2026 10:08:17 +0100
-Subject: [PATCH nf-next v4 8/8] selftests: netfilter: nft_flowtable.sh: add
- SIT flowtable selftest
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=AWqKM440
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jjcNb3Q8pzFqXV;
+	Mon, 07 Dec 2026 10:33:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796636015;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=LU12VMkIHjeyi4erSgn+P6Zs57vcKttHT8JIa+MlnoI=;
+	b=AWqKM440M0cizKEd2pRStJwAxB2puhHN4pt/TaT/jenN3lXvpdHwN9TR+oG19mmcGg/B81
+	od08Zn+ccVnfGukSGfmb9EGvBsr4VvPPQPeYwmu3mF7cqfuJN7ctDTObLFsdYDkxaCERkC
+	SCyUG0OB3Hn2JjCnz8H0JiJ10+EIB6URYxR1X6ZcVCsmqwPoz5J2xei2pzWRIMr0r6hJiZ
+	1eXocjMJhIFcwi0I6o1LomjBQ9WDvHVNwU0GjTNuaB0YyU0AqYL7bgGDT3BsZYpBKC+zot
+	ZaHB8HPDXH1mxbJswV4TrZDPvNRDKfi2zycrWKZOPERkr12zEsdnktGEOlL5yg==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	coreteam@netfilter.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
+	Beniamino Galvani <bgalvani@redhat.com>,
+	=?UTF-8?q?Daniel=20Gr=C3=B6ber?= <dxld@darkboxed.org>,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Xavier Hsinyuan <XavierHsinyuan@outlook.com>,
+	=?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>,
+	Alberto Leiva Popper <ydahhrk@gmail.com>,
+	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
+	ipv6@lists.monostack.org
+Subject: [RFC net-next v3 02/15] ipv6: allow output fragmentation to reuse a Fragment Header
+Date: Mon,  7 Dec 2026 10:33:08 +0100
+Message-ID: <f21ddba9820b3ad42a640a9dce815b607018ddcd.1796635693.git.ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796635693.git.ralf@mandelbit.com>
+References: <cover.1796635693.git.ralf@mandelbit.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -115,191 +94,172 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-flowtable-sw-accel-ip6ip-sit-v4-8-7c5cfc0eb94d@oss.qualcomm.com>
-References: <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com>
-In-Reply-To: <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
-        Phil Sutter <phil@nwl.cc>, "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-        Shuah Khan <shuah@kernel.org>
-Cc: netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
-        netdev@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfX2YkBfAIsz2u+
- TIPXCmQwy0gtBqJEixydOguRSef9ZkOM/6OIlM+mtqJn3tCX8ZDZn9YHCBDE8bzEDyduofgY2X+
- 31q8zyR7x7TLA8jC3BoZMcldZeKekl8sUfAG8cxjiI/kBCVwFmRd/Iszlnbfoe8uOZpQbKi7TKv
- S+t+bHSvfDfv34DVCsry/6SHkBKEzN1MHGy3/V++tIVC/UyzL2k1ca4ORAFBB0vlFzRQvXVn7bZ
- JQb6fdma6azXz6iUHr6/MSU6YeuC0A761Pc5B6FG5wuQhQokdO3sdsMFnMNtQMEjaSeYFnhanWJ
- rOXy//0l8LssTEFuNjmp/3spZH9mhEUHlqUQaJhCVRzh7nFBAI3AEuii5NmECEenDF/udJJOWEj
- IF9YpmK/wB09BgwqWcwc92pMLL5uDHSfAhki1GwBr6/X4Qw0fcbNEdWoOTaFY01TKCaj4qcLbzJ
- V/d0PyPPGKHr91b2tNw==
-X-Proofpoint-ORIG-GUID: u-gm3EDVN5F0mP-zJYztIjVDBSSUIVlb
-X-Proofpoint-GUID: u-gm3EDVN5F0mP-zJYztIjVDBSSUIVlb
-X-Authority-Analysis: v=2.4 cv=SvIFe/O0 c=1 sm=1 tr=0 ts=6b167797 cx=c_pps
- a=P2rfLEam3zuxRRdjJWA2cw==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=XuXj8uMZMfGkPmKnGZ0A:9 a=a1GBzH_hwgqQkvkP:21
- a=QEXdDO2ut3YA:10 a=ODZdjJIeia2B_SHc_B0f:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyNiBTYWx0ZWRfXxSaOPzGz2rGl
- OFb+ASkBv1RWJe8bg8fLs908v63SByx+Wped+fcrF9y+JPIVFGPa4HVE4RU0G+ghaYQI2e6Zxv1
- lSe4B5PHaN5xvWAArEdGzRBcRffsoZ8=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 lowpriorityscore=0 priorityscore=1501 adultscore=0
- malwarescore=0 spamscore=0 impostorscore=0 suspectscore=0 clxscore=1015
- bulkscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070026
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jjcNb3Q8pzFqXV
 
-Similar to IPIP, IP6IP6 and IPv4 over IPv6, introduce specific selftest
-for SIT flowtable sw acceleration in nft_flowtable.sh.
+IPv4-to-IPv6 translation constructs an IPv6 Fragment Header before the
+target route is selected. If that route has a smaller MTU, IPv6 output
+must split the translated fragment again. Adding another Fragment Header
+would create a new fragment domain instead of subfragmenting the
+original datagram representation.
 
-Add sit1 and sit1.10 devices, route IPv6 over them, and add
-tunnel-specific flow-add rules so check_counters() verifies offload in
-the original direction.  Append the unconditional accept rules after
-the ct-mark counter rule so packets that cannot be offloaded are still
-counted instead of bypassing the counters.  Enable CONFIG_IPV6_SIT in
-the selftest config and restore the IPv6 default routes at cleanup to
-prevent tunnel routes leaking to subsequent tests (e.g. IPsec).
+Allow ip6_fragment to reuse a locally constructed Fragment Header,
+preserving its identification, datagram-relative offset and More
+Fragments state. This mirrors IPv4 refragmentation, whose fragment state
+carries the original offset and whether more fragments follow the input
+fragment. The caller marks such packets with IP6SKB_FRAG_SOURCE.
 
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
- tools/testing/selftests/net/netfilter/config       |  1 +
- .../selftests/net/netfilter/nft_flowtable.sh       | 53 ++++++++++++++++++++++
- 2 files changed, 54 insertions(+)
+ include/linux/ipv6.h  |  1 +
+ include/net/ipv6.h    |  1 +
+ net/ipv6/ip6_output.c | 63 ++++++++++++++++++++++++++++++++++++++++---
+ 3 files changed, 61 insertions(+), 4 deletions(-)
 
-diff --git a/tools/testing/selftests/net/netfilter/config b/tools/testing/selftests/net/netfilter/config
-index 629b2b29ed1a..930374aabec1 100644
---- a/tools/testing/selftests/net/netfilter/config
-+++ b/tools/testing/selftests/net/netfilter/config
-@@ -35,6 +35,7 @@ CONFIG_IP_SCTP=m
- CONFIG_IPV6=y
- CONFIG_IPV6_MULTIPLE_TABLES=y
- CONFIG_IPV6_TUNNEL=m
-+CONFIG_IPV6_SIT=m
- CONFIG_IP_VS=m
- CONFIG_IP_VS_PROTO_TCP=y
- CONFIG_IP_VS_RR=m
-diff --git a/tools/testing/selftests/net/netfilter/nft_flowtable.sh b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-index dcbae9a3d92b..efab3854ddb8 100755
---- a/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-+++ b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-@@ -597,6 +597,10 @@ ip -net "$nsr1" addr add 192.168.210.1/24 dev tun6
- ip -net "$nsr1" addr add fee1:3::1/64 dev tun6 nodad
- ip netns exec "$nsr1" sysctl net.ipv4.conf.tun6.forwarding=1 > /dev/null
+diff --git a/include/linux/ipv6.h b/include/linux/ipv6.h
+index a7421382a916..dced0054e3c6 100644
+--- a/include/linux/ipv6.h
++++ b/include/linux/ipv6.h
+@@ -177,6 +177,7 @@ struct inet6_skb_parm {
+ #define IP6SKB_L3SLAVE         64
+ #define IP6SKB_JUMBOGRAM      128
+ #define IP6SKB_SEG6	      256
++#define IP6SKB_FRAG_SOURCE    512
+ #define IP6SKB_MULTIPATH      1024
+ #define IP6SKB_MCROUTE        2048
+ };
+diff --git a/include/net/ipv6.h b/include/net/ipv6.h
+index 20891c5c2982..3ac4a347afdb 100644
+--- a/include/net/ipv6.h
++++ b/include/net/ipv6.h
+@@ -189,6 +189,7 @@ struct ip6_frag_state {
+ 	int		hroom;
+ 	int		troom;
+ 	__be32		frag_id;
++	bool		not_last_frag;
+ 	u8		nexthdr;
+ };
  
-+ip -net "$nsr1" link add name sit1 type sit local 192.168.10.1 remote 192.168.10.2 ttl 255
-+ip -net "$nsr1" link set sit1 up
-+ip -net "$nsr1" addr add fe01:3::1/64 dev sit1 nodad
-+
- ip -net "$nsr2" link add name tun0 type ipip local 192.168.10.2 remote 192.168.10.1
- ip -net "$nsr2" link set tun0 up
- ip -net "$nsr2" addr add 192.168.100.2/24 dev tun0
-@@ -608,6 +612,10 @@ ip -net "$nsr2" addr add 192.168.210.2/24 dev tun6
- ip -net "$nsr2" addr add fee1:3::2/64 dev tun6 nodad
- ip netns exec "$nsr2" sysctl net.ipv4.conf.tun6.forwarding=1 > /dev/null
+diff --git a/net/ipv6/ip6_output.c b/net/ipv6/ip6_output.c
+index 7c21fe21e63f..47396170e61d 100644
+--- a/net/ipv6/ip6_output.c
++++ b/net/ipv6/ip6_output.c
+@@ -805,6 +805,7 @@ void ip6_frag_init(struct sk_buff *skb, unsigned int hlen, unsigned int mtu,
+ 	state->troom = needed_tailroom;
  
-+ip -net "$nsr2" link add name sit1 type sit local 192.168.10.2 remote 192.168.10.1 ttl 255
-+ip -net "$nsr2" link set sit1 up
-+ip -net "$nsr2" addr add fe01:3::2/64 dev sit1 nodad
-+
- ip -net "$nsr1" route change default via 192.168.100.2
- ip -net "$nsr2" route change default via 192.168.100.1
- 
-@@ -626,6 +634,9 @@ ip netns exec "$nsr1" nft -a insert rule inet filter forward 'meta oif tun0 acce
- ip netns exec "$nsr1" nft -a insert rule inet filter forward \
- 	'meta oif tun6 tcp dport 12345 ct mark set 1 flow add @f1 counter name routed_orig accept'
- ip netns exec "$nsr1" nft -a insert rule inet filter forward 'meta oif tun6 accept'
-+ip netns exec "$nsr1" nft -a insert rule inet filter forward \
-+	'meta oif sit1 tcp dport 12345 ct mark set 1 flow add @f1 counter name routed_orig accept'
-+ip netns exec "$nsr1" nft -a add rule inet filter forward 'meta oif sit1 accept'
- ip netns exec "$nsr1" nft -a insert rule inet filter forward \
- 	'meta oif "veth0" tcp sport 12345 ct mark set 1 flow add @f1 counter name routed_repl accept'
- 
-@@ -652,6 +663,19 @@ if ! test_tcp_forwarding_nat "$ns1" "$ns2" 1 "IP4IP6 tunnel"; then
- 	ret=1
- fi
- 
-+ip -6 -net "$nsr1" route delete default
-+ip -6 -net "$nsr1" route add default via fe01:3::2
-+ip -6 -net "$nsr2" route delete default
-+ip -6 -net "$nsr2" route add default via fe01:3::1
-+
-+if test_tcp_forwarding "$ns1" "$ns2" 1 6 "[dead:2::99]" 12345; then
-+	check_counters "flow offload for ns1/ns2 SIT tunnel"
-+else
-+	echo "FAIL: flow offload for ns1/ns2 with SIT tunnel" 1>&2
-+	ip netns exec "$nsr1" nft list ruleset
-+	ret=1
-+fi
-+
- # Create vlan tagged devices for IPIP traffic.
- ip -net "$nsr1" link add link veth1 name veth1.10 type vlan id 10
- ip -net "$nsr1" link set veth1.10 up
-@@ -682,6 +706,13 @@ ip netns exec "$nsr1" nft -a insert rule inet filter forward \
- 	'meta oif tun6.10 tcp dport 12345 ct mark set 1 flow add @f1 counter name routed_orig accept'
- ip netns exec "$nsr1" nft -a insert rule inet filter forward 'meta oif tun6.10 accept'
- 
-+ip -net "$nsr1" link add name sit1.10 type sit local 192.168.20.1 remote 192.168.20.2 ttl 255
-+ip -net "$nsr1" link set sit1.10 up
-+ip -net "$nsr1" addr add fe01:5::1/64 dev sit1.10 nodad
-+ip netns exec "$nsr1" nft -a insert rule inet filter forward \
-+	'meta oif sit1.10 tcp dport 12345 ct mark set 1 flow add @f1 counter name routed_orig accept'
-+ip netns exec "$nsr1" nft -a add rule inet filter forward 'meta oif sit1.10 accept'
-+
- ip -net "$nsr2" link add link veth0 name veth0.10 type vlan id 10
- ip -net "$nsr2" link set veth0.10 up
- ip -net "$nsr2" addr add 192.168.20.2/24 dev veth0.10
-@@ -699,6 +730,11 @@ ip -net "$nsr2" link set tun6.10 up
- ip -net "$nsr2" addr add 192.168.220.2/24 dev tun6.10
- ip -net "$nsr2" addr add fee1:5::2/64 dev tun6.10 nodad
- ip netns exec "$nsr2" sysctl net.ipv4.conf.tun6/10.forwarding=1 > /dev/null
-+
-+ip -net "$nsr2" link add name sit1.10 type sit local 192.168.20.2 remote 192.168.20.1 ttl 255
-+ip -net "$nsr2" link set sit1.10 up
-+ip -net "$nsr2" addr add fe01:5::2/64 dev sit1.10 nodad
-+
- ip -6 -net "$nsr2" route delete default
- ip -6 -net "$nsr2" route add default via fee1:5::1
- 
-@@ -725,11 +761,28 @@ if ! test_tcp_forwarding_nat "$ns1" "$ns2" 1 "IP4IP6 tunnel over vlan"; then
- 	ret=1
- fi
- 
-+ip -6 -net "$nsr1" route delete default
-+ip -6 -net "$nsr1" route add default via fe01:5::2
-+ip -6 -net "$nsr2" route delete default
-+ip -6 -net "$nsr2" route add default via fe01:5::1
-+
-+if test_tcp_forwarding "$ns1" "$ns2" 1 6 "[dead:2::99]" 12345; then
-+	check_counters "flow offload for ns1/ns2 SIT tunnel over vlan"
-+else
-+	echo "FAIL: flow offload for ns1/ns2 with SIT tunnel over vlan" 1>&2
-+	ip netns exec "$nsr1" nft list ruleset
-+	ret=1
-+fi
-+
- # Restore the previous configuration
- ip -net "$nsr1" route change default via 192.168.10.2
- ip -net "$nsr2" route change default via 192.168.10.1
- ip -net "$ns2" route del default via 10.0.2.1
- ip -6 -net "$ns2" route del default via dead:2::1
-+ip -6 -net "$nsr1" route delete default
-+ip -6 -net "$nsr1" route add default via fee1:2::2
-+ip -6 -net "$nsr2" route delete default
-+ip -6 -net "$nsr2" route add default via fee1:2::1
+ 	state->offset = 0;
++	state->not_last_frag = false;
  }
+ EXPORT_SYMBOL(ip6_frag_init);
  
- # Another test:
-
+@@ -873,7 +874,7 @@ struct sk_buff *ip6_frag_next(struct sk_buff *skb, struct ip6_frag_state *state)
+ 	state->left -= len;
+ 
+ 	fh->frag_off = htons(state->offset);
+-	if (state->left > 0)
++	if (state->left > 0 || state->not_last_frag)
+ 		fh->frag_off |= htons(IP6_MF);
+ 	ipv6_hdr(frag)->payload_len = htons(frag->len - sizeof(struct ipv6hdr));
+ 
+@@ -891,10 +892,13 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 	struct rt6_info *rt = dst_rt6_info(skb_dst(skb));
+ 	struct ipv6_pinfo *np = skb->sk && !dev_recursion_level() ?
+ 				inet6_sk(skb->sk) : NULL;
++	struct frag_hdr old_fh;
+ 	u8 tstamp_type = skb->tstamp_type;
+ 	struct ip6_frag_state state;
+ 	unsigned int mtu, hlen, nexthdr_offset;
++	unsigned int old_dlen, old_off, unfrag_len;
+ 	ktime_t tstamp = skb->tstamp;
++	bool frag_source, refrag;
+ 	int hroom, err = 0;
+ 	__be32 frag_id;
+ 	u8 *prevhdr, nexthdr = 0;
+@@ -910,6 +914,40 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 	hlen = err;
+ 	nexthdr = *prevhdr;
+ 	nexthdr_offset = prevhdr - skb_network_header(skb);
++	frag_source = IP6CB(skb)->flags & IP6SKB_FRAG_SOURCE;
++	refrag = frag_source && nexthdr == NEXTHDR_FRAGMENT;
++	if (unlikely(refrag)) {
++		/* The current fragment header describes this locally built
++		 * IPv6 representation. We need to replace it with smaller
++		 * fragments rather than nesting another frag hdr around it.
++		 */
++		if (unlikely(skb->len < hlen + sizeof(old_fh) ||
++			     skb_copy_bits(skb, skb_network_offset(skb) + hlen,
++					   &old_fh, sizeof(old_fh)))) {
++			err = -EINVAL;
++			goto fail;
++		}
++
++		old_dlen = skb->len - hlen - sizeof(old_fh);
++		old_off = ntohs(old_fh.frag_off) & IP6_OFFSET;
++		unfrag_len = hlen - sizeof(struct ipv6hdr);
++
++		/* the pieces must stay within one datagram and carry data */
++		if (unlikely(!old_dlen ||
++			     old_off + unfrag_len > IPV6_MAXPLEN ||
++			     old_dlen > IPV6_MAXPLEN - old_off - unfrag_len)) {
++			err = -EINVAL;
++			goto fail;
++		}
++
++		/* a non-last fragment carries a multiple of 8 bytes */
++		if (unlikely((old_fh.frag_off & htons(IP6_MF)) &&
++			     (old_dlen & 7))) {
++			err = -EINVAL;
++			goto fail;
++		}
++		nexthdr = old_fh.nexthdr;
++	}
+ 
+ 	mtu = ip6_skb_dst_mtu(skb);
+ 
+@@ -939,8 +977,14 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 		goto fail_toobig;
+ 	mtu -= hlen + sizeof(struct frag_hdr);
+ 
+-	frag_id = ipv6_select_ident(net, &ipv6_hdr(skb)->daddr,
+-				    &ipv6_hdr(skb)->saddr);
++	/* new pieces of an existing fragment keep its identification so the
++	 * receiver reassembles them with the rest of the datagram
++	 */
++	if (unlikely(refrag))
++		frag_id = old_fh.identification;
++	else
++		frag_id = ipv6_select_ident(net, &ipv6_hdr(skb)->daddr,
++					    &ipv6_hdr(skb)->saddr);
+ 
+ 	if (skb->ip_summed == CHECKSUM_PARTIAL &&
+ 	    (err = skb_checksum_help(skb)))
+@@ -953,7 +997,9 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 		struct ip6_fraglist_iter iter;
+ 		struct sk_buff *frag2;
+ 
+-		if (first_len - hlen > mtu ||
++		/* the fast path would keep the old Fragment Header */
++		if (refrag ||
++		    first_len - hlen > mtu ||
+ 		    ((first_len - hlen) & 7) ||
+ 		    skb_cloned(skb) ||
+ 		    skb_headroom(skb) < (hroom + sizeof(struct frag_hdr)))
+@@ -1038,6 +1084,15 @@ int ip6_fragment(struct net *net, struct sock *sk, struct sk_buff *skb,
+ 	ip6_frag_init(skb, hlen, mtu, rt->dst.dev->needed_tailroom,
+ 		      LL_RESERVED_SPACE(rt->dst.dev), prevhdr, nexthdr, frag_id,
+ 		      &state);
++	if (unlikely(refrag)) {
++		/* mirror IPv4 refragmentation by starting at the old datagram
++		 * offset and retaining its MF value on the final new fragment
++		 */
++		state.left -= sizeof(old_fh);
++		state.ptr += sizeof(old_fh);
++		state.offset = old_off;
++		state.not_last_frag = old_fh.frag_off & htons(IP6_MF);
++	}
+ 
+ 	/*
+ 	 *	Keep copying data until we run out.
 -- 
 2.56.1
 
