@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636046;
-	b=1bs5CFChHeIAQpu0PynZL1cWx/m5tsJAdfWbE1Wgh6DEH4IXwJ0AacdFtT/i2jbjFZ8o
-	 PpSx4FSViQKngdCVFCQz4C+qcGMV6m9Ba7N8E3N6SkMXeT6nejPBqx+OrVY59xteSrFqF
-	 p65v+TmCTKyrn2QSVLvep0CM9AGSrY5FPW4cSOovFeqCNI2bFETCTLMbB1biaLIrHEHid
-	 2+CZ7zVXqyGKgr8VgyE3KawiLXZDet+OYcQ3S2xTLRR/XVRq+VfutVbxuM8pVQd08AXBf
-	 nCkELoJ+ujXCgghf4J7XaRyYljdXuW61E5ALBf103vXovxkofcwLgXW191sdLogPRJQ==
+	t=1796636037;
+	b=d1PKaJ6oAADu7VujkN35slklLF9Huov2K1QVH0EtuocD1zMYT8fXlV1+NRKjoJ9XubHS
+	 QlumigM5xUZF39/J8h1IWnP1UgrQdzkQOQ8CRcqvTbi8MRJTHN6qqV3vebCdYoyJeBY7T
+	 I6TYrHJNqdjBkdO6a7sxi+BIFKHRXHUOKkaUseyvg/gZMGMqGCgWfXsB1H3yvH6yr+lEs
+	 gPVfb+ya+UGu4eml9Z3wy3DfA9Rfdoys4LAG2LWYp0hhFTg4AVbsu8JyYDs3eQlgW1zP/
+	 3hKNHnh0k217N9BEJUQ9kWC9OPEpb/0XWQH5gacKBq1hdqtn1C6ALaDpVZEq9Far8+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636046;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636037;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=nALARK+9EaBewPk0gLuHZlzLX+OGkaaQW5V46kqjDgI=;
-	b=WfStLvwmz6kR55eCM7kBYXMmN75K1T1ro5EfNUDeIrUHpHjVOUyee+Qywz5RBTH+DvaL
-	 Xfz7GE6Y5gOdBjCI3Nk52iSfP7ugDX9sybJhJRJxGyx1RW+p0HuYHC0x0ypkrh3QbrSg6
-	 TVKC8s1mR/pT8WOSKKKG3RykzQaTVZphhx5G9bLq1s2EjHb12xz5xP9JYvXV1tI7a/54R
-	 arcP0APpvRfxXGFIbjmR5ZB+T94a1vZWxurdyvfBVbr84RUwmpWG9mH3AgFIoumImbSsP
-	 UXt4eIR77w5hO5iZ7QyBen9f7kfn6J6687FlQyntF05REP8zKkvSvNhFdayTJ1u5jvQ==
+	bh=BiZhCSh5zKUHDOGB+cmd6iIjS6U8OeDDImPJHyS/bRY=;
+	b=ASwhGO7sYCDd+3H9lnGx0hR8O+b1OS5MBa1r8mWhHulDam4ncXiuhQU2S325Q4JWrEpX
+	 AaGe4H5h8uMSKEKF63M29vt41xGjQTdXPQnFFd1a6My1NAmEpjVq4FYE8jZK9ZSlQW5ns
+	 LY7uDgGKDSrfGjzNfkxzckFGGNSeecWg1tZvkMuixgZ3tLnDW/FZ1BYtCIByTzUQns2Rc
+	 fViuZ60aI86LQvnFDJ0T4m4stxCqFq3iqp9vBnvZkO3u69/C6jO4LLO80lbzMWWu8Lgup
+	 hHRWkq/lk5pdSF7gtG4HATkOXdfVpGtVjgZ+OxDRrq0WU4JimsF7TQAwleautssb3Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=g1FecLgf;
-	arc=none smtp.remote-ip=195.10.208.42
-Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="Q4VE/SdK";
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761E2606A335;
-	Mon,  7 Dec 2026 09:34:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761E2606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3E2B60A3839;
+	Mon,  7 Dec 2026 09:33:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3E2B60A3839
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=g1FecLgf
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=Q4VE/SdK
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jjcP02xxPz5wlR;
-	Mon, 07 Dec 2026 10:33:56 +0100 (CET)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jjcNx1VpgzLlsv;
+	Mon, 07 Dec 2026 10:33:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796636036;
+	s=MBO0001; t=1796636033;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=nALARK+9EaBewPk0gLuHZlzLX+OGkaaQW5V46kqjDgI=;
-	b=g1FecLgfIWOYmXp1wtTEDxqCNg6E+htrxsgvjlUQ8+bWbT0TblCHDoGtuRWG65k8QvWcW6
-	EiwGBQaNXdsmkZ2vrPRfl1tf4vC0TvD/N8cvMqwFfS2Mz2pSl348mxt9/cJWgV6PbZbm9u
-	YBmwFCVDwIcGODL4jsYJcAGUGwkoPclhiZo2eC2fAYrU5n+TBtqh0BnrUbSWqjP6lYqQ11
-	eQn2mlRKU7Zolz+urtYAyYUHU5UZ6R3V/1ZyrcFhHQIPqVXATsOc5b4Nflv0x1J5vyN0No
-	yoPcmdgxk7FZG1MS2lfOW0+87W0wn2WnkdY19Vb0tdawKngqHBPvyAK2IE/CCA==
+	bh=BiZhCSh5zKUHDOGB+cmd6iIjS6U8OeDDImPJHyS/bRY=;
+	b=Q4VE/SdKNOlF6Q7s7ia4bdbSWG4vrXjHdaUhNsy3tQXB6nQZfkc/zbZ/sS9kvMXpkE6l+u
+	hwt1bx8u3N/JvD2Fg0na54XCZ6GYi+UfDm9mwN2r/ylqi+ytfn+yiCkIwf61As8JRZuOSb
+	CtrQgnSEBWAmd3gkqKlkR7EkX4LgyNsPlLZTqnEYcIMk+ABiQySCnM04fmq0uGMOM5vb4Q
+	tstxS64njSYpsy8NNnbhGnciOLBXBc5j8LaPvaCDjBIG0LziJQHAx8AmwkVLGWnFnp29Im
+	eJskDWQjlxnlIjKog2A/5rag0kJzCZgdq2togHTjXf7GZTjlEQPsGyii3baBBw==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
@@ -79,9 +79,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Alberto Leiva Popper <ydahhrk@gmail.com>,
 	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
 	ipv6@lists.monostack.org
-Subject: [RFC net-next v3 15/15] docs: networking: add ipxlat guide
-Date: Mon,  7 Dec 2026 10:33:21 +0100
-Message-ID: <023c678a7edc75fc3fbea2fb253f193e1b99e11f.1796635693.git.ralf@mandelbit.com>
+Subject: [RFC net-next v3 13/15] netfilter: nf_tables: add ipxlat object
+Date: Mon,  7 Dec 2026 10:33:19 +0100
+Message-ID: <e8cdfad122bc8c02ceda79a48c68abd8cef5eb5e.1796635693.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796635693.git.ralf@mandelbit.com>
 References: <cover.1796635693.git.ralf@mandelbit.com>
@@ -96,555 +96,988 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jjcP02xxPz5wlR
+X-Rspamd-Queue-Id: 4jjcNx1VpgzLlsv
 
-Document the nftables object, its address mappings and statistics, the
-RFC 6052 Well-Known Prefix restriction, rule placement at prerouting and
-postrouting, SIIT, CLAT and PLAT examples, the interaction with
-conntrack and NAT, translator-generated ICMP errors, packet and protocol
-handling, and the current limitations.
+Add an nf_tables object that drives the ipxlat stateless translation
+engine. Rules reference it through the generic objref expression, so a
+single object serves both directions and objref maps can select a
+translation domain per packet.
+
+The object holds an optional RFC 6052 prefix and a list of typed
+explicit mappings, currently RFC 7757 EAMs. References are restricted to
+filter chains at prerouting and postrouting. The hook selects the
+continuation: prerouting hands the translated packet to the target
+family's PRE_ROUTING, postrouting originates it with a fresh route
+lookup. When the packet leaves, the original family's conntrack entry is
+confirmed, so replies translated back find it established and NAT done
+before translation can be reversed. conntrack helpers are not supported
+on translated flows. At postrouting the translated packet is routed
+before it is taken, so a local sender sees a failure as an error from
+its send. Packets the engine does not translate continue unchanged.
+
+The object also counts the packets and bytes it translates and drops,
+per original family, as counter does. Packets it leaves untranslated
+continue to the next statement, where a counter can count them. The
+statistics can be reset, survive updates and are restored when an object
+is created with them.
+
+An object holds at most 48 mappings, so that it fits in the single
+netlink message of notifications and single-object requests. An existing
+object can be updated in place.
 
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
- Documentation/networking/index.rst  |   1 +
- Documentation/networking/ipxlat.rst | 502 ++++++++++++++++++++++++++++
- net/netfilter/Kconfig               |   2 +
- 3 files changed, 505 insertions(+)
- create mode 100644 Documentation/networking/ipxlat.rst
+ include/uapi/linux/netfilter/nf_tables.h |  87 ++-
+ net/netfilter/Kconfig                    |  12 +
+ net/netfilter/Makefile                   |   1 +
+ net/netfilter/nft_ipxlat.c               | 762 +++++++++++++++++++++++
+ net/netfilter/nft_objref.c               |  17 +
+ 5 files changed, 878 insertions(+), 1 deletion(-)
+ create mode 100644 net/netfilter/nft_ipxlat.c
 
-diff --git a/Documentation/networking/index.rst b/Documentation/networking/index.rst
-index 44a422ad3b05..5f5e2aa61d3c 100644
---- a/Documentation/networking/index.rst
-+++ b/Documentation/networking/index.rst
-@@ -66,6 +66,7 @@ Contents:
-    ipv6
-    ipvlan
-    ipvs-sysctl
-+   ipxlat
-    kcm
-    l2tp
-    lapb-module
-diff --git a/Documentation/networking/ipxlat.rst b/Documentation/networking/ipxlat.rst
-new file mode 100644
-index 000000000000..0d9c771bda6f
---- /dev/null
-+++ b/Documentation/networking/ipxlat.rst
-@@ -0,0 +1,502 @@
-+.. SPDX-License-Identifier: GPL-2.0+
-+.. Copyright (C) 2026- Mandelbit SRL
-+.. Copyright (C) 2026- Daniel Gröber <dxld@darkboxed.org>
-+.. Author: Antonio Quartulli <antonio@mandelbit.com>
-+.. Author: Daniel Gröber <dxld@darkboxed.org>
-+.. Author: Ralf Lici <ralf@mandelbit.com>
-+
-+======
-+IPXLAT
-+======
-+
-+ipxlat translates IPv4 packets into IPv6 packets and IPv6 packets into IPv4
-+packets. It replaces the IP header, maps the source and destination addresses,
-+updates transport checksums, and translates ICMP messages and quoted packets.
-+It also handles the fragment and offload details needed to preserve the packet
-+across the family change. This is a building block for establishing layer 3
-+connectivity between otherwise uncommunicative IPv6-only and/or IPv4-only
-+networks.
-+
-+The translation is stateless: the result is determined by the packet and the
-+configured address mappings while transport ports are not translated. This
-+implements the SIIT algorithm from RFC 7915, RFC 6052 address embedding, and
-+RFC 7757 Explicit Address Mappings (EAMs). Stateful services such as NAT64 or
-+the CLAT of 464XLAT are built by combining it with conntrack and NAT.
-+
-+The implementation consists of a translation engine and an nf_tables object
-+that drives it. ``CONFIG_NFT_IPXLAT`` enables the object and selects the
-+engine.
-+
-+The family before translation is referred to below as the original family and
-+the family after translation as the translated family.
-+
-+Configuration
-+=============
-+
-+An ``ipxlat`` object holds one translation domain::
-+
-+    table inet xlat {
-+        ipxlat siit {
-+            pref64 2001:db8:64::/96
-+            eam 198.51.100.0/24 : 2001:db8:200::/120
-+            eam 198.51.100.7/32 : 2001:db8:300::7/128
-+        }
-+    }
-+
-+``pref64`` sets the optional RFC 6052 prefix and each ``eam`` line adds an
-+Explicit Address Mapping; both are described in the next section. An object
-+needs a ``pref64``, at least one EAM, or both, and up to 48 EAMs may be
-+configured, so that the object fits in a single netlink message.
-+
-+Adding an object that already exists replaces its whole configuration
-+atomically, while rules keep referencing it; packets being translated finish
-+with the previous configuration. Its statistics are kept, and statistics given
-+with the update are ignored.
-+
-+Address mapping
-+===============
-+
-+Each source and destination address is translated independently. An address
-+matching an EAM in its original family uses the paired prefix of the longest
-+matching EAM; any other address is translated with ``pref64``. A packet with
-+an address that matches neither, or that no node may use as a unicast
-+endpoint, such as a multicast destination or an unspecified source, is not
-+translated and continues unchanged. Native traffic such as Neighbor Discovery
-+therefore passes through an object without being affected by it.
-+
-+The two mechanisms suit different sides of a translator. ``pref64`` maps an
-+unbounded set of IPv4 addresses, typically the whole IPv4 Internet, without
-+any per-address configuration, and every address it produces routes to
-+whoever owns the prefix. EAMs map a bounded set of addresses the operator owns
-+to arbitrary places in its own address space, such as the hosts behind a CLAT
-+or the services of an IPv6-only data center.
-+
-+RFC 6052 prefix
-+---------------
-+
-+``pref64`` embeds the 32 bits of an IPv4 address into an IPv6 prefix, the
-+prefix NAT64 deployments advertise as Pref64. With a /96 prefix the IPv4
-+address forms the last 32 bits::
-+
-+    pref64 2001:db8:64::/96
-+    192.0.2.33 <-> 2001:db8:64::c000:221
-+
-+The prefix must have length /32, /40, /48, /56, /64 or /96 and no host bits
-+set. Shorter prefixes place the IPv4 address around bits 64 to 71, the
-+reserved "u" octet, which a /96 prefix must leave zero.
-+
-+RFC 6052 restricts the Well-Known Prefix ``64:ff9b::/96`` to global IPv4
-+addresses. ipxlat drops a packet whose translation would use the Well-Known
-+Prefix for a non-global IPv4 address, such as a private or a documentation
-+address, and reports it with an administratively prohibited ICMP error.
-+Local-use deployments can use ``64:ff9b:1::/48`` or a more-specific prefix as
-+described by RFC 8215, or a network-specific prefix. The examples below use a
-+network-specific prefix since their documentation addresses are not global.
-+
-+Explicit Address Mappings
-+-------------------------
-+
-+An ``eam`` pairs an IPv4 prefix with an IPv6 prefix, neither with host bits
-+set. The host bits of an address are copied right after the prefix of the
-+other family, and any remaining IPv6 bits are zero::
-+
-+    eam 198.51.100.0/24 : 2001:db8:200::/120
-+    198.51.100.2 <-> 2001:db8:200::2
-+
-+For an IPv4 prefix length ``M`` and an IPv6 prefix length ``N``, the IPv6
-+prefix must have room for every IPv4 host bit::
-+
-+    128 - N >= 32 - M
-+
-+Equality gives both prefixes the same number of host addresses. A shorter
-+IPv6 prefix is also accepted, but the additional IPv6 host bits have no IPv4
-+representation and are discarded during 6-to-4 translation. Two EAMs may not
-+share the same IPv4 prefix or the same IPv6 prefix, but they may nest: the
-+longest matching prefix wins, as RFC 7757 requires.
-+
-+ICMP error sources
-+------------------
-+
-+ICMP errors are an exception to passing packets with an unmapped address
-+unchanged. A router can generate an ICMP or ICMPv6 error from an address no
-+mapping covers. If the error's destination is translatable, the source is
-+represented by the RFC 7600 dummy IPv4 address ``192.0.0.8``, or its
-+translation in the IPv6 direction, as described by
-+``draft-ietf-v6ops-icmpext-xlat-v6only-source``. When such an error is
-+translated at postrouting, the IPv4 route lookup replaces ``192.0.0.8`` with a
-+local source address when it can select one. The dummy address is never used
-+for an ordinary packet or for an untranslatable destination. ipxlat does not
-+add the Node Identification ICMP extension proposed by that draft.
-+
-+Rules
-+=====
-+
-+Rules apply an object through the generic ``objref`` expression::
-+
-+    ipxlat name "siit"
-+
-+An objref map can also select the object per packet, so one table can serve
-+several translation domains. The same object serves both directions, so an
-+``inet`` table typically references it from rules of both families.
-+
-+References are accepted from filter chains of the ``ip``, ``ip6`` and
-+``inet`` families at the prerouting and postrouting hooks. NAT chains are
-+refused because they only see the first packet of a connection. The hook
-+decides how much of the original family runs and how the translated packet
-+continues:
-+
-+* At prerouting the packet has not been routed yet. With a later priority than
-+  ``dstnat``, the original family's conntrack and destination NAT have run.
-+  The translated packet is received by the translated family at its
-+  ``PRE_ROUTING`` hook, routed there and forwarded or delivered locally.
-+* At postrouting the original family has already routed, forwarded and, with
-+  a later priority than ``srcnat``, NATed the packet. The translated packet
-+  originates in the translated family with a fresh route lookup and enters its
-+  ``LOCAL_OUT`` hook. Like a forwarded packet, it is never delivered to the
-+  translator itself or broadcast: a translated destination with a local,
-+  loopback or broadcast route is dropped. Traffic for the translator itself
-+  uses its native addresses or is translated at prerouting.
-+
-+Translated packets traverse the translated family's hooks like any other
-+packet, so rules must select only packets meant for translation, usually by
-+address and, where the topology allows, also by interface with ``iifname`` or
-+``oifname``. A packet crosses at most two translations, which bounds loops
-+between rules of both families. Flows offloaded to a flowtable bypass the
-+hooks and are never translated, so flows needing translation must not be added
-+to one.
-+
-+A rule may end with ``drop`` after the object: translated packets never reach
-+it, so it only drops what was selected but left untranslated. That suits
-+traffic with no other valid path, such as IPv4 towards an IPv6-only uplink,
-+but not traffic that may also be native, such as the Neighbor Discovery
-+addressed to a CLAT's IPv6 address.
-+
-+Locally originated packets are only seen at postrouting, and only once their
-+family has a route for them. Forwarded traffic translated at prerouting needs
-+no such route, but the ICMP errors about it do. The translated family
-+generates them locally (for example Packet Too Big when a translated packet
-+does not fit the path MTU or Time Exceeded when its Hop Limit runs out) and
-+sends them towards translated addresses. A route for those addresses brings
-+the errors, and any other traffic of the translator itself, to the postrouting
-+rule, where they are translated back. The route's device does not matter,
-+since the packet is routed again after translation.
-+
-+Examples
-+========
-+
-+SIIT border router
-+------------------
-+
-+This example sets up a stateless translator between the IPv4 network
-+``198.51.100.0/24`` behind ``lan0`` and an IPv6 network behind ``wan0``. The
-+IPv4 hosts appear in IPv6 as ``2001:db8:200::/120`` and the IPv6 hosts reach
-+them through IPv6 addresses embedding an IPv4 address in
-+``2001:db8:64::/96``::
-+
-+    sysctl -w net.ipv4.ip_forward=1
-+    sysctl -w net.ipv6.conf.all.forwarding=1
-+
-+    # bring the translator's own packets, notably the ICMP errors about
-+    # forwarded traffic, to the postrouting chain
-+    ip route add 192.0.2.0/24 dev wan0
-+    ip -6 route add 2001:db8:200::/120 dev lan0
-+
-+    nft -f - <<'EOF'
-+    table inet siit {
-+        ipxlat siit0 {
-+            pref64 2001:db8:64::/96
-+            eam 198.51.100.0/24 : 2001:db8:200::/120
-+        }
-+
-+        # after the original family's conntrack and destination NAT
-+        chain pre {
-+            type filter hook prerouting priority dstnat + 10; policy accept;
-+            ip daddr 192.0.2.0/24 ipxlat name "siit0"
-+            ip6 daddr 2001:db8:200::/120 ipxlat name "siit0"
-+        }
-+
-+        # without NAT any priority works, after srcnat keeps NAT rules
-+        # added later ahead of translation
-+        chain post {
-+            type filter hook postrouting priority srcnat + 10; policy accept;
-+            ip daddr 192.0.2.0/24 ipxlat name "siit0"
-+            ip6 daddr 2001:db8:200::/120 ipxlat name "siit0"
-+        }
-+    }
-+    EOF
-+
-+The prerouting chain translates forwarded traffic. The routes and the
-+postrouting chain translate what the translator generates itself, most
-+importantly the ICMP errors that Path MTU Discovery and traceroute depend on.
-+An IPv4 host ``198.51.100.2`` sending to ``192.0.2.33`` appears in IPv6 as::
-+
-+    2001:db8:200::2 -> 2001:db8:64::c000:221
-+
-+Conntrack and NAT are not required.
-+
-+CLAT
-+----
-+
-+An RFC 6877 CLAT gives IPv4 clients on ``lan0`` connectivity over the
-+IPv6-only uplink ``wan0``. The LAN is NATed to the CLAT address ``192.0.0.2``,
-+which an EAM maps to a dedicated IPv6 address, and every remote IPv4 address
-+is embedded in the PLAT's prefix ``2001:db8:64::/96``::
-+
-+    # dedicated, for example one more SLAAC address
-+    ip -6 addr add 2001:db8:1::c1a7/128 dev wan0 preferred_lft 0
-+    ip route add default dev wan0
-+    sysctl -w net.ipv4.ip_forward=1
-+
-+    nft -f - <<'EOF'
-+    table inet clat {
-+        ipxlat clat0 {
-+            pref64 2001:db8:64::/96
-+            eam 192.0.0.2/32 : 2001:db8:1::c1a7/128
-+        }
-+
-+        chain nat44 {
-+            type nat hook postrouting priority srcnat; policy accept;
-+            oifname "wan0" ip saddr 192.168.1.0/24 snat ip to 192.0.0.2
-+        }
-+
-+        chain xlat46 {
-+            type filter hook postrouting priority srcnat + 10; policy accept;
-+            oifname "wan0" meta nfproto ipv4 ipxlat name "clat0" drop
-+        }
-+
-+        chain xlat64 {
-+            type filter hook prerouting priority dstnat + 10; policy accept;
-+            ip6 daddr 2001:db8:1::c1a7 ipxlat name "clat0"
-+        }
-+    }
-+    EOF
-+
-+The IPv4 default route brings the LAN traffic to the postrouting chain, after
-+NAT44, where it is translated and routed by IPv6. Replies to the dedicated
-+address are translated at prerouting, before IPv6 would deliver them to the
-+router itself, and enter IPv4, where conntrack reverses NAT44. The NAT44 rule
-+uses ``snat`` rather than ``masquerade``, since the IPv6-only uplink has no
-+IPv4 address for ``masquerade`` to pick. The inbound rule does not match the
-+input interface, since the router's own errors about translated packets, such
-+as Packet Too Big, reach the dedicated address over the loopback interface.
-+
-+The dedicated address is assigned to ``wan0`` so that the router answers
-+Neighbor Discovery for it. Native IPv6 connections must not use it:
-+translation selects packets by destination address alone, so the replies to a
-+native connection towards a Pref64 address, such as one synthesized by DNS64,
-+would be translated into IPv4 and lost. With ``preferred_lft 0`` the address
-+is deprecated: it stays valid for receiving, but source address selection
-+never picks it.
-+
-+The CLAT's IPv4 address only matters inside the node, where routing and NAT
-+use it to tell CLAT instances apart. RFC 7335 sets ``192.0.0.0/29`` aside for
-+this purpose. Give each CLAT instance on a node a distinct address from it;
-+different nodes may reuse the same one.
-+
-+PLAT
-+----
-+
-+A PLAT is a stateful NAT64 at the provider's edge towards the IPv4 Internet,
-+and it can be built from NAPT66 and SIIT. Here ``lan0`` faces the provider's
-+IPv6 network, where subscribers and their CLATs reach the IPv4 Internet behind
-+``wan0`` through the advertised prefix ``2001:db8:64::/96``. Subscribers are
-+NATed to the IPv6 address ``2001:db8:ffff::64``, which an EAM maps to the
-+public pool address ``203.0.113.64``::
-+
-+    # IPv6 towards the prefix reaches postrouting and is translated there
-+    ip -6 route add 2001:db8:64::/96 dev wan0
-+    sysctl -w net.ipv6.conf.all.forwarding=1
-+
-+    nft -f - <<'EOF'
-+    table inet plat {
-+        ipxlat plat0 {
-+            pref64 2001:db8:64::/96
-+            eam 203.0.113.64/32 : 2001:db8:ffff::64/128
-+        }
-+
-+        chain napt66 {
-+            type nat hook postrouting priority srcnat; policy accept;
-+            ip6 daddr 2001:db8:64::/96 snat ip6 to 2001:db8:ffff::64
-+        }
-+
-+        chain xlat64 {
-+            type filter hook postrouting priority srcnat + 10; policy accept;
-+            meta nfproto ipv6 ip6 daddr 2001:db8:64::/96 \
-+                ipxlat name "plat0" drop
-+        }
-+
-+        chain xlat46 {
-+            type filter hook prerouting priority dstnat + 10; policy accept;
-+            ip daddr 203.0.113.64 ipxlat name "plat0"
-+        }
-+    }
-+    EOF
-+
-+The upstream IPv4 network routes the pool address to the PLAT, whose
-+prerouting chain translates the replies before IPv4 would route them. A pool
-+on the link of ``wan0`` is instead assigned to it, so that the PLAT answers
-+ARP for it. Translated replies enter IPv6, where conntrack reverses the
-+NAPT66. The stateful properties of this NAT64, such as how mappings are kept
-+and ports allocated, are those of the NAT configuration in front of the
-+translator.
-+
-+Putting a CLAT in front of this PLAT forms a complete 464XLAT path.
-+
-+Control plane
-+-------------
-+
-+ipxlat only performs packet translation. A network manager must discover or
-+configure Pref64, choose the CLAT addresses, and install and remove the
-+corresponding addresses, routes and nftables objects. Pref64 is commonly
-+learned from the PREF64 option in an IPv6 Router Advertisement as specified by
-+RFC 8781. RFC 7050 DNS discovery is another possible source. It is also up to
-+userspace to disable or deprioritize a CLAT when native IPv4 connectivity
-+becomes available.
-+
-+Conntrack and NAT
-+=================
-+
-+Each family keeps its own conntrack entry. When the packet leaves the original
-+family, its entry is confirmed as it would have been at the end of its hook
-+path. Replies translated back into the original family therefore find an
-+established entry, and NAT done before translation is reversed. The translated
-+packet carries no conntrack entry and is tracked again by the translated
-+family. Conntrack helpers do not run for translated packets, so they are not
-+supported on translated flows.
-+
-+Translation does not touch payload. Protocols carrying addresses in their
-+payload, such as FTP's ``PORT`` command, need an application layer gateway,
-+which ipxlat does not provide; their family-agnostic variants, such as FTP's
-+``EPSV``, work across translation.
-+
-+Untranslatable packets
-+======================
-+
-+A packet that ipxlat cannot translate, for example an IPv4 packet with an
-+active source route or an IPv6 packet with an active Routing Header, is dropped
-+with the ICMP or ICMPv6 error RFC 7915 prescribes, sent to the packet's
-+sender as seen from the device it was received on. When the packet was NATed
-+before translation, the error is addressed to its sender before NAT and the
-+quoted packet is restored, so it reaches the real sender. Locally originated
-+packets get no error; their sender sees the failed send instead.
-+
-+Only packets whose addresses are mapped are dropped this way. A packet with an
-+unmapped address continues unchanged even when ipxlat could not have
-+translated it, so native traffic selected by a broad rule is left to the
-+stack. An ICMP error from a router without a mapping, whose headers cannot be
-+parsed far enough to tell it is an error, is treated like any other packet with
-+an unmapped source.
-+
-+A mapping never produces an address no node may use as a unicast endpoint,
-+such as a loopback, unspecified, multicast or broadcast address, whether in
-+the packet's own header or in the header quoted by an ICMP error. A packet
-+whose translation would need one is dropped with an administratively
-+prohibited error, like a Well-Known Prefix violation.
-+
-+At prerouting, sending an ICMPv4 error about an IPv4 packet requires an IPv4
-+route to the packet's destination, as the stack would have used to forward it.
-+The routes of the examples below provide it.
-+
-+Statistics
-+==========
-+
-+Each object counts the packets it takes, and their bytes before translation,
-+by outcome and original family::
-+
-+    translated 4to6 packets 1342 bytes 98113
-+    translated 6to4 packets 1290 bytes 1820455
-+    dropped 4to6 packets 1 bytes 84
-+    dropped 6to4 packets 0 bytes 0
-+
-+``translated`` counts the packets handed to the translated family, and
-+``dropped`` those dropped instead, with or without an ICMP error, including
-+those without a route after translation at postrouting. Packets the object
-+leaves untranslated continue to the next statement, so a ``counter`` after it
-+in the same rule counts them. A packet evaluated by several rules is counted
-+by each of them.
-+
-+The statistics behave like those of a named counter: a GRO or GSO aggregate
-+translated whole counts as one packet, ``nft -s`` omits them,
-+``nft reset ipxlat inet xlat siit`` lists and zeroes them, and restoring a
-+listing creates objects with the listed values.
-+
-+Operational notes
-+=================
-+
-+Overhead and MTU
-+----------------
-+
-+The IPv6 header is 20 bytes larger than an IPv4 header without options, and
-+28 bytes larger when the translated packet needs a Fragment Header, so an IPv4
-+packet that fits its path may not fit after translation. A packet with DF set
-+then gets Packet Too Big feedback, which ipxlat translates into Fragmentation
-+Needed with the MTU reduced accordingly, while a packet with DF clear is
-+fragmented by IPv6 output at the translated route's MTU. RFC 7915 suggests
-+fragmenting such packets to a configurable size, 1280 bytes by default, since
-+their sender expects no feedback. ipxlat does not implement that size; an MTU
-+metric on the route, described below, is a coarser workaround, since it also
-+applies to packets with DF set and to native IPv6 traffic using the route.
-+
-+If Packet Too Big feedback is lost on a known path, configure an MTU metric on
-+the translated-family route. It acts as an administrative ceiling while still
-+allowing Path MTU Discovery to learn a smaller value::
-+
-+    ip -6 route replace 2001:db8:64::/96 via 2001:db8:1::1 dev wan0 mtu 1280
-+
-+A CLAT can also advertise a smaller IPv4 MTU to its clients, for example with
-+the DHCP interface-MTU option, and TCP MSS clamping is another workaround.
-+
-+Translation rewrites headers in place and updates checksums incrementally.
-+TCP and UDP GRO and GSO aggregates are translated once rather than per
-+segment, and checksum offload keeps working on the translated packet. Other
-+aggregates, such as tunnel or fraglist ones, are segmented and translated one
-+segment at a time.
-+
-+Hops and metadata
-+-----------------
-+
-+Translation itself does not decrement TTL or Hop Limit. A forwarded packet
-+loses one hop in the family that forwards it: the translated family after
-+prerouting translation, the original family before postrouting translation.
-+
-+Metadata tied to the original family, such as the route, the conntrack entry
-+and the owning socket, is discarded before the packet enters the translated
-+family. The packet mark is preserved and used by the translated-family route
-+lookup. Packets translated at postrouting are routed as kernel-originated
-+traffic, so socket, cgroup and per-socket XFRM identity do not cross the family
-+switch and only global XFRM policy applies.
-+
-+A packet translated at prerouting is received by the translated family on the
-+device the original packet arrived on. IPv6 must therefore stay enabled on an
-+IPv4-only input device: with ``disable_ipv6`` set there, the translated packets
-+are dropped, although the object counts them as translated.
-+
-+UDP without checksum
-+--------------------
-+
-+IPv4 permits a UDP checksum of zero while IPv6 does not. ipxlat computes the
-+missing checksum of an unfragmented datagram. A fragmented one cannot be
-+completed: its first fragment is dropped with an administratively prohibited
-+error, and the remaining fragments never reassemble. To drop all checksum-less
-+UDP instead, as RFC 7915 allows, add a rule ahead of the translation rule::
-+
-+    meta nfproto ipv4 udp checksum 0 drop
-+
-+Limitations
-+===========
-+
-+* RFC 7757 hairpinning is not implemented.
-+* There is no RFC 6791 pool. ICMPv6 errors from routers that no mapping covers
-+  keep the dummy source ``192.0.0.8`` when translated at prerouting, and some
-+  IPv4 networks filter that address as a bogon, which can lose such errors,
-+  Packet Too Big included.
-+* The IPv6 Flow Label of translated packets is zero.
-+* Packets translated at postrouting lose their socket, so TCP Small Queues,
-+  pacing and cgroup egress policy no longer apply to them.
-+* AH cannot survive translation since it authenticates header fields ipxlat
-+  rewrites. ESP in transport mode carries transport checksums over the
-+  original addresses, which translation cannot update inside the encryption;
-+  tunnel mode is unaffected.
-+* Other transport protocols pass with their payload unchanged. Those whose
-+  checksum covers an IP pseudo-header, such as DCCP, only work with a
-+  checksum-neutral mapping.
+diff --git a/include/uapi/linux/netfilter/nf_tables.h b/include/uapi/linux/netfilter/nf_tables.h
+index 0b708153469c..cd909d142ba9 100644
+--- a/include/uapi/linux/netfilter/nf_tables.h
++++ b/include/uapi/linux/netfilter/nf_tables.h
+@@ -1670,7 +1670,8 @@ enum nft_ct_expectation_attributes {
+ #define NFT_OBJECT_SECMARK	8
+ #define NFT_OBJECT_CT_EXPECT	9
+ #define NFT_OBJECT_SYNPROXY	10
+-#define __NFT_OBJECT_MAX	11
++#define NFT_OBJECT_IPXLAT	11
++#define __NFT_OBJECT_MAX	12
+ #define NFT_OBJECT_MAX		(__NFT_OBJECT_MAX - 1)
+ 
+ /**
+@@ -1786,6 +1787,90 @@ enum nft_synproxy_attributes {
+ };
+ #define NFTA_SYNPROXY_MAX (__NFTA_SYNPROXY_MAX - 1)
+ 
++/**
++ * enum nft_ipxlat_attributes - nf_tables ipxlat object netlink attributes
++ *
++ * @NFTA_IPXLAT_UNSPEC: unspecified attribute
++ * @NFTA_IPXLAT_PREF64_ADDR: RFC 6052 prefix (Pref64) address
++ *	(NLA_BINARY: struct in6_addr)
++ * @NFTA_IPXLAT_PREF64_LEN: RFC 6052 prefix (Pref64) length (NLA_U32)
++ * @NFTA_IPXLAT_MAPPINGS: address mappings
++ *	(NLA_NESTED: nft_ipxlat_mapping_attributes)
++ * @NFTA_IPXLAT_STATS_4TO6: statistics of IPv4 packets
++ *	(NLA_NESTED: nft_ipxlat_stats_attributes)
++ * @NFTA_IPXLAT_STATS_6TO4: statistics of IPv6 packets
++ *	(NLA_NESTED: nft_ipxlat_stats_attributes)
++ */
++enum nft_ipxlat_attributes {
++	NFTA_IPXLAT_UNSPEC,
++	NFTA_IPXLAT_PREF64_ADDR,
++	NFTA_IPXLAT_PREF64_LEN,
++	NFTA_IPXLAT_MAPPINGS,
++	NFTA_IPXLAT_STATS_4TO6,
++	NFTA_IPXLAT_STATS_6TO4,
++	/* private: */
++	__NFTA_IPXLAT_MAX,
++};
++#define NFTA_IPXLAT_MAX (__NFTA_IPXLAT_MAX - 1)
++
++/**
++ * enum nft_ipxlat_stats_attributes - nf_tables ipxlat statistics attributes
++ *
++ * Packets of one original family the object took, by outcome. Packets it
++ * leaves untranslated continue to the next statement.
++ *
++ * @NFTA_IPXLAT_STATS_UNSPEC: unspecified attribute
++ * @NFTA_IPXLAT_STATS_TRANSLATED_PACKETS: packets translated (NLA_U64)
++ * @NFTA_IPXLAT_STATS_TRANSLATED_BYTES: bytes of those packets (NLA_U64)
++ * @NFTA_IPXLAT_STATS_DROPPED_PACKETS: packets dropped (NLA_U64)
++ * @NFTA_IPXLAT_STATS_DROPPED_BYTES: bytes of those packets (NLA_U64)
++ * @NFTA_IPXLAT_STATS_PAD: padding for 64-bit attributes
++ */
++enum nft_ipxlat_stats_attributes {
++	NFTA_IPXLAT_STATS_UNSPEC,
++	NFTA_IPXLAT_STATS_TRANSLATED_PACKETS,
++	NFTA_IPXLAT_STATS_TRANSLATED_BYTES,
++	NFTA_IPXLAT_STATS_DROPPED_PACKETS,
++	NFTA_IPXLAT_STATS_DROPPED_BYTES,
++	NFTA_IPXLAT_STATS_PAD,
++	/* private: */
++	__NFTA_IPXLAT_STATS_MAX,
++};
++#define NFTA_IPXLAT_STATS_MAX (__NFTA_IPXLAT_STATS_MAX - 1)
++
++/**
++ * enum nft_ipxlat_mapping_types - nf_tables ipxlat explicit mapping types
++ *
++ * @NFT_IPXLAT_MAPPING_EAM: RFC 7757 explicit address mapping
++ */
++enum nft_ipxlat_mapping_types {
++	NFT_IPXLAT_MAPPING_EAM,
++};
++
++/**
++ * enum nft_ipxlat_mapping_attributes - nf_tables ipxlat mapping attributes
++ *
++ * @NFTA_IPXLAT_MAPPING_UNSPEC: unspecified attribute
++ * @NFTA_IPXLAT_MAPPING_TYPE: mapping type
++ *	(NLA_U32: enum nft_ipxlat_mapping_types)
++ * @NFTA_IPXLAT_MAPPING_ADDR4: IPv4 prefix address (NLA_U32: __be32)
++ * @NFTA_IPXLAT_MAPPING_LEN4: IPv4 prefix length (NLA_U32)
++ * @NFTA_IPXLAT_MAPPING_ADDR6: IPv6 prefix address
++ *	(NLA_BINARY: struct in6_addr)
++ * @NFTA_IPXLAT_MAPPING_LEN6: IPv6 prefix length (NLA_U32)
++ */
++enum nft_ipxlat_mapping_attributes {
++	NFTA_IPXLAT_MAPPING_UNSPEC,
++	NFTA_IPXLAT_MAPPING_TYPE,
++	NFTA_IPXLAT_MAPPING_ADDR4,
++	NFTA_IPXLAT_MAPPING_LEN4,
++	NFTA_IPXLAT_MAPPING_ADDR6,
++	NFTA_IPXLAT_MAPPING_LEN6,
++	/* private: */
++	__NFTA_IPXLAT_MAPPING_MAX,
++};
++#define NFTA_IPXLAT_MAPPING_MAX (__NFTA_IPXLAT_MAPPING_MAX - 1)
++
+ /**
+  * enum nft_devices_attributes - nf_tables device netlink attributes
+  *
 diff --git a/net/netfilter/Kconfig b/net/netfilter/Kconfig
-index f097bd28cc8e..e6c86d6ee711 100644
+index 09874c26fd13..f097bd28cc8e 100644
 --- a/net/netfilter/Kconfig
 +++ b/net/netfilter/Kconfig
-@@ -658,6 +658,8 @@ config NFT_IPXLAT
- 	  translator of 464XLAT (RFC 6877), or as an SIIT gateway between
- 	  IPv4 and IPv6-only networks.
+@@ -646,6 +646,18 @@ config NFT_TPROXY
+ 	help
+ 	  This makes transparent proxy support available in nftables.
  
-+	  See also <file:Documentation/networking/ipxlat.rst>.
++config NFT_IPXLAT
++	tristate "Netfilter nf_tables stateless IPv4/IPv6 translation support"
++	depends on IPV6
++	select NET_IPXLAT
++	help
++	  This option adds the "ipxlat" object, a stateless IPv4/IPv6
++	  translator (SIIT, RFC 7915) using RFC 6052 address embedding and
++	  explicit address mappings (RFC 7757). Combined with nftables NAT it
++	  can serve as the customer-side (CLAT) or provider-side (PLAT)
++	  translator of 464XLAT (RFC 6877), or as an SIIT gateway between
++	  IPv4 and IPv6-only networks.
 +
  config NFT_SYNPROXY
  	tristate "Netfilter nf_tables SYNPROXY expression support"
  	depends on NF_CONNTRACK && NETFILTER_ADVANCED
+diff --git a/net/netfilter/Makefile b/net/netfilter/Makefile
+index 6bf74d488a29..8af9d494d64e 100644
+--- a/net/netfilter/Makefile
++++ b/net/netfilter/Makefile
+@@ -131,6 +131,7 @@ obj-$(CONFIG_NFT_OSF)		+= nft_osf.o
+ obj-$(CONFIG_NFT_TPROXY)	+= nft_tproxy.o
+ obj-$(CONFIG_NFT_XFRM)		+= nft_xfrm.o
+ obj-$(CONFIG_NFT_SYNPROXY)	+= nft_synproxy.o
++obj-$(CONFIG_NFT_IPXLAT)	+= nft_ipxlat.o
+ 
+ obj-$(CONFIG_NFT_NAT)		+= nft_chain_nat.o
+ 
+diff --git a/net/netfilter/nft_ipxlat.c b/net/netfilter/nft_ipxlat.c
+new file mode 100644
+index 000000000000..dda7b33e6e38
+--- /dev/null
++++ b/net/netfilter/nft_ipxlat.c
+@@ -0,0 +1,762 @@
++// SPDX-License-Identifier: GPL-2.0
++/* nf_tables object driving the IPXLAT stateless IP/ICMP translator
++ *
++ * Copyright (C) 2026- Mandelbit SRL
++ * Copyright (C) 2026- Daniel Gröber <dxld@darkboxed.org>
++ *
++ * Author: Ralf Lici <ralf@mandelbit.com>
++ */
++
++#include <linux/module.h>
++#include <linux/netdevice.h>
++#include <linux/netfilter.h>
++#include <linux/netfilter/nf_tables.h>
++#include <net/gso.h>
++#include <net/ipxlat.h>
++#include <net/l3mdev.h>
++#include <net/netfilter/nf_conntrack.h>
++#include <net/netfilter/nf_tables.h>
++
++/* An ipxlat object is one translation domain. Rules reference it through the
++ * generic objref expression, so a single object serves both directions and
++ * an objref map can select a domain per packet.
++ *
++ * The rule's hook decides how much of the original family has run and how
++ * the translated packet continues:
++ *
++ * - PRE_ROUTING: the packet has not been routed yet, so the translated packet
++ *   is received by the target family at its PRE_ROUTING hook;
++ * - POST_ROUTING: the original family has routed, forwarded and NATed the
++ *   packet, so the translated packet originates in the target family with a
++ *   fresh route lookup and LOCAL_OUT.
++ *
++ * Packets the engine does not translate, such as Neighbor Discovery or
++ * packets with addresses outside the domain, continue unchanged.
++ */
++
++/* An object, mappings included, must fit in one NLMSG_GOODSIZE netlink
++ * message, which single-object requests and notifications are limited to.
++ */
++#define NFT_IPXLAT_MAX_MAPPINGS	48
++
++/* Each translation nests a full hook traversal of the other family. A packet
++ * legitimately crosses at most two, for a CLAT and a PLAT on one host.
++ */
++#define NFT_IPXLAT_MAX_DEPTH	2
++
++/* an errno travels with NF_STOLEN to the sender of a local packet */
++#define NFT_IPXLAT_STOLEN_ERR(err) \
++	(((unsigned int)-(err) << NF_VERDICT_QBITS) | NF_STOLEN)
++
++/* statistics are kept per original family and outcome */
++enum nft_ipxlat_dir {
++	NFT_IPXLAT_DIR_4TO6,
++	NFT_IPXLAT_DIR_6TO4,
++	NFT_IPXLAT_DIR_NUM,
++};
++
++/* only the packets the object takes: the others reach the next statement */
++enum nft_ipxlat_stat {
++	NFT_IPXLAT_STAT_TRANSLATED,
++	NFT_IPXLAT_STAT_DROPPED,
++	NFT_IPXLAT_STAT_NUM,
++};
++
++struct nft_ipxlat_stats {
++	u64_stats_t packets[NFT_IPXLAT_DIR_NUM][NFT_IPXLAT_STAT_NUM];
++	u64_stats_t bytes[NFT_IPXLAT_DIR_NUM][NFT_IPXLAT_STAT_NUM];
++	struct u64_stats_sync syncp;
++};
++
++struct nft_ipxlat {
++	struct ipxlat_config __rcu *config;
++	struct nft_ipxlat_stats __percpu *stats;
++	/* resets subtract what they report, so they must not overlap */
++	spinlock_t reset_lock;
++};
++
++static DEFINE_PER_CPU(u8, nft_ipxlat_depth);
++
++static const struct nla_policy nft_ipxlat_policy[NFTA_IPXLAT_MAX + 1] = {
++	[NFTA_IPXLAT_PREF64_ADDR] =
++		NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr)),
++	[NFTA_IPXLAT_PREF64_LEN] = NLA_POLICY_MAX(NLA_BE32, 128),
++	[NFTA_IPXLAT_MAPPINGS] = { .type = NLA_NESTED },
++	[NFTA_IPXLAT_STATS_4TO6] = { .type = NLA_NESTED },
++	[NFTA_IPXLAT_STATS_6TO4] = { .type = NLA_NESTED },
++};
++
++static const struct nla_policy
++nft_ipxlat_stats_policy[NFTA_IPXLAT_STATS_MAX + 1] = {
++	[NFTA_IPXLAT_STATS_TRANSLATED_PACKETS] = { .type = NLA_U64 },
++	[NFTA_IPXLAT_STATS_TRANSLATED_BYTES] = { .type = NLA_U64 },
++	[NFTA_IPXLAT_STATS_DROPPED_PACKETS] = { .type = NLA_U64 },
++	[NFTA_IPXLAT_STATS_DROPPED_BYTES] = { .type = NLA_U64 },
++};
++
++static const u16 nft_ipxlat_dir_attrs[NFT_IPXLAT_DIR_NUM] = {
++	[NFT_IPXLAT_DIR_4TO6] = NFTA_IPXLAT_STATS_4TO6,
++	[NFT_IPXLAT_DIR_6TO4] = NFTA_IPXLAT_STATS_6TO4,
++};
++
++static const struct {
++	u16 packets;
++	u16 bytes;
++} nft_ipxlat_stat_attrs[NFT_IPXLAT_STAT_NUM] = {
++	[NFT_IPXLAT_STAT_TRANSLATED] = {
++		NFTA_IPXLAT_STATS_TRANSLATED_PACKETS,
++		NFTA_IPXLAT_STATS_TRANSLATED_BYTES,
++	},
++	[NFT_IPXLAT_STAT_DROPPED] = {
++		NFTA_IPXLAT_STATS_DROPPED_PACKETS,
++		NFTA_IPXLAT_STATS_DROPPED_BYTES,
++	},
++};
++
++static void nft_ipxlat_count(const struct nft_ipxlat *priv, __be16 proto,
++			     enum nft_ipxlat_stat stat, unsigned int len)
++{
++	struct nft_ipxlat_stats *stats;
++	enum nft_ipxlat_dir dir;
++
++	/* like counter, one packet of len bytes per skb; statistics are kept
++	 * by the family a packet had before translation
++	 */
++	dir = proto == htons(ETH_P_IP) ? NFT_IPXLAT_DIR_4TO6 :
++					 NFT_IPXLAT_DIR_6TO4;
++
++	local_bh_disable();
++	stats = this_cpu_ptr(priv->stats);
++	u64_stats_update_begin(&stats->syncp);
++	u64_stats_inc(&stats->packets[dir][stat]);
++	u64_stats_add(&stats->bytes[dir][stat], len);
++	u64_stats_update_end(&stats->syncp);
++	local_bh_enable();
++}
++
++static void nft_ipxlat_stats_fold(struct nft_ipxlat_stats *totals,
++				  const struct nft_ipxlat_stats *stats)
++{
++	u64 packets, bytes;
++	unsigned int start;
++	int d, i;
++
++	for (d = 0; d < NFT_IPXLAT_DIR_NUM; d++) {
++		for (i = 0; i < NFT_IPXLAT_STAT_NUM; i++) {
++			do {
++				start = u64_stats_fetch_begin(&stats->syncp);
++				packets = u64_stats_read(&stats->packets[d][i]);
++				bytes = u64_stats_read(&stats->bytes[d][i]);
++			} while (u64_stats_fetch_retry(&stats->syncp, start));
++			u64_stats_add(&totals->packets[d][i], packets);
++			u64_stats_add(&totals->bytes[d][i], bytes);
++		}
++	}
++}
++
++static void nft_ipxlat_stats_fetch(const struct nft_ipxlat *priv,
++				   struct nft_ipxlat_stats *totals)
++{
++	int cpu;
++
++	/* the totals are private to the caller and need no syncp */
++	memset(totals, 0, sizeof(*totals));
++	for_each_possible_cpu(cpu)
++		nft_ipxlat_stats_fold(totals, per_cpu_ptr(priv->stats, cpu));
++}
++
++static void nft_ipxlat_stats_reset(const struct nft_ipxlat *priv,
++				   const struct nft_ipxlat_stats *totals)
++{
++	struct nft_ipxlat_stats *stats;
++	int d, i;
++
++	local_bh_disable();
++	stats = this_cpu_ptr(priv->stats);
++	u64_stats_update_begin(&stats->syncp);
++	/* subtract what was just reported, keeping what arrived since */
++	for (d = 0; d < NFT_IPXLAT_DIR_NUM; d++) {
++		for (i = 0; i < NFT_IPXLAT_STAT_NUM; i++) {
++			u64_stats_sub(&stats->packets[d][i],
++				      u64_stats_read(&totals->packets[d][i]));
++			u64_stats_sub(&stats->bytes[d][i],
++				      u64_stats_read(&totals->bytes[d][i]));
++		}
++	}
++	u64_stats_update_end(&stats->syncp);
++	local_bh_enable();
++}
++
++static int nft_ipxlat_stats_seed(struct nft_ipxlat_stats *stats,
++				 enum nft_ipxlat_dir dir,
++				 const struct nlattr *attr)
++{
++	struct nlattr *tb[NFTA_IPXLAT_STATS_MAX + 1];
++	int err, i;
++
++	if (!attr)
++		return 0;
++
++	err = nla_parse_nested(tb, NFTA_IPXLAT_STATS_MAX, attr,
++			       nft_ipxlat_stats_policy, NULL);
++	if (err < 0)
++		return err;
++
++	for (i = 0; i < NFT_IPXLAT_STAT_NUM; i++) {
++		attr = tb[nft_ipxlat_stat_attrs[i].packets];
++		if (attr)
++			u64_stats_set(&stats->packets[dir][i],
++				      be64_to_cpu(nla_get_be64(attr)));
++		attr = tb[nft_ipxlat_stat_attrs[i].bytes];
++		if (attr)
++			u64_stats_set(&stats->bytes[dir][i],
++				      be64_to_cpu(nla_get_be64(attr)));
++	}
++	return 0;
++}
++
++static int nft_ipxlat_stats_init(struct nft_ipxlat *priv,
++				 const struct nlattr * const tb[])
++{
++	struct nft_ipxlat_stats *stats;
++	int cpu, d, err;
++
++	priv->stats = alloc_percpu_gfp(struct nft_ipxlat_stats,
++				       GFP_KERNEL_ACCOUNT);
++	if (!priv->stats)
++		return -ENOMEM;
++	for_each_possible_cpu(cpu)
++		u64_stats_init(&per_cpu_ptr(priv->stats, cpu)->syncp);
++	spin_lock_init(&priv->reset_lock);
++
++	/* a saved ruleset restores its statistics when the object is created */
++	stats = raw_cpu_ptr(priv->stats);
++	for (d = 0; d < NFT_IPXLAT_DIR_NUM; d++) {
++		err = nft_ipxlat_stats_seed(stats, d,
++					    tb[nft_ipxlat_dir_attrs[d]]);
++		if (err) {
++			free_percpu(priv->stats);
++			return err;
++		}
++	}
++	return 0;
++}
++
++static const struct nla_policy
++nft_ipxlat_mapping_policy[NFTA_IPXLAT_MAPPING_MAX + 1] = {
++	[NFTA_IPXLAT_MAPPING_TYPE] = { .type = NLA_BE32 },
++	[NFTA_IPXLAT_MAPPING_ADDR4] = NLA_POLICY_EXACT_LEN(sizeof(__be32)),
++	[NFTA_IPXLAT_MAPPING_LEN4] = NLA_POLICY_MAX(NLA_BE32, 32),
++	[NFTA_IPXLAT_MAPPING_ADDR6] =
++		NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr)),
++	[NFTA_IPXLAT_MAPPING_LEN6] = NLA_POLICY_MAX(NLA_BE32, 128),
++};
++
++static int nft_ipxlat_parse_mapping(const struct nlattr *attr,
++				    struct ipxlat_eam *eam)
++{
++	struct nlattr *tb[NFTA_IPXLAT_MAPPING_MAX + 1];
++	int err;
++
++	err = nla_parse_nested(tb, NFTA_IPXLAT_MAPPING_MAX, attr,
++			       nft_ipxlat_mapping_policy, NULL);
++	if (err < 0)
++		return err;
++
++	if (!tb[NFTA_IPXLAT_MAPPING_TYPE])
++		return -EINVAL;
++
++	switch (ntohl(nla_get_be32(tb[NFTA_IPXLAT_MAPPING_TYPE]))) {
++	case NFT_IPXLAT_MAPPING_EAM:
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	if (!tb[NFTA_IPXLAT_MAPPING_ADDR4] || !tb[NFTA_IPXLAT_MAPPING_LEN4] ||
++	    !tb[NFTA_IPXLAT_MAPPING_ADDR6] || !tb[NFTA_IPXLAT_MAPPING_LEN6])
++		return -EINVAL;
++
++	eam->prefix4.addr = nla_get_in_addr(tb[NFTA_IPXLAT_MAPPING_ADDR4]);
++	eam->prefix4.len = ntohl(nla_get_be32(tb[NFTA_IPXLAT_MAPPING_LEN4]));
++	eam->prefix6.addr = nla_get_in6_addr(tb[NFTA_IPXLAT_MAPPING_ADDR6]);
++	eam->prefix6.len = ntohl(nla_get_be32(tb[NFTA_IPXLAT_MAPPING_LEN6]));
++	return 0;
++}
++
++static int nft_ipxlat_obj_init(const struct nft_ctx *ctx,
++			       const struct nlattr * const tb[],
++			       struct nft_object *obj)
++{
++	struct nft_ipxlat *priv = nft_obj_data(obj);
++	const struct nlattr *attr;
++	struct ipxlat_config *cfg;
++	u32 count = 0;
++	int rem, err;
++
++	if (!tb[NFTA_IPXLAT_PREF64_ADDR] != !tb[NFTA_IPXLAT_PREF64_LEN])
++		return -EINVAL;
++
++	if (tb[NFTA_IPXLAT_MAPPINGS]) {
++		nla_for_each_nested(attr, tb[NFTA_IPXLAT_MAPPINGS], rem) {
++			if (nla_type(attr) != NFTA_LIST_ELEM)
++				return -EINVAL;
++			if (++count > NFT_IPXLAT_MAX_MAPPINGS)
++				return -E2BIG;
++		}
++	}
++
++	cfg = ipxlat_config_alloc(count, GFP_KERNEL_ACCOUNT);
++	if (!cfg)
++		return -ENOMEM;
++
++	if (tb[NFTA_IPXLAT_PREF64_ADDR]) {
++		cfg->has_pref64 = true;
++		cfg->pref64.addr =
++			nla_get_in6_addr(tb[NFTA_IPXLAT_PREF64_ADDR]);
++		cfg->pref64.len =
++			ntohl(nla_get_be32(tb[NFTA_IPXLAT_PREF64_LEN]));
++	}
++
++	count = 0;
++	if (tb[NFTA_IPXLAT_MAPPINGS]) {
++		nla_for_each_nested(attr, tb[NFTA_IPXLAT_MAPPINGS], rem) {
++			err = nft_ipxlat_parse_mapping(attr,
++						       &cfg->eams[count++]);
++			if (err)
++				goto err_free;
++		}
++	}
++
++	err = ipxlat_config_validate(cfg);
++	if (err)
++		goto err_free;
++
++	err = nft_ipxlat_stats_init(priv, tb);
++	if (err)
++		goto err_free;
++
++	RCU_INIT_POINTER(priv->config, cfg);
++	return 0;
++
++err_free:
++	ipxlat_config_free(cfg);
++	return err;
++}
++
++static int nft_ipxlat_dump_eam(struct sk_buff *skb,
++			       const struct ipxlat_eam *eam)
++{
++	struct nlattr *elem;
++
++	elem = nla_nest_start_noflag(skb, NFTA_LIST_ELEM);
++	if (!elem)
++		return -1;
++
++	if (nla_put_be32(skb, NFTA_IPXLAT_MAPPING_TYPE,
++			 htonl(NFT_IPXLAT_MAPPING_EAM)) ||
++	    nla_put_in_addr(skb, NFTA_IPXLAT_MAPPING_ADDR4,
++			    eam->prefix4.addr) ||
++	    nla_put_be32(skb, NFTA_IPXLAT_MAPPING_LEN4,
++			 htonl(eam->prefix4.len)) ||
++	    nla_put_in6_addr(skb, NFTA_IPXLAT_MAPPING_ADDR6,
++			     &eam->prefix6.addr) ||
++	    nla_put_be32(skb, NFTA_IPXLAT_MAPPING_LEN6,
++			 htonl(eam->prefix6.len)))
++		return -1;
++
++	nla_nest_end(skb, elem);
++	return 0;
++}
++
++static int nft_ipxlat_dump_config(struct sk_buff *skb,
++				  const struct ipxlat_config *cfg)
++{
++	struct nlattr *list;
++	u32 i;
++
++	if (cfg->has_pref64 &&
++	    (nla_put_in6_addr(skb, NFTA_IPXLAT_PREF64_ADDR,
++			      &cfg->pref64.addr) ||
++	     nla_put_be32(skb, NFTA_IPXLAT_PREF64_LEN,
++			  htonl(cfg->pref64.len))))
++		return -1;
++
++	if (!cfg->eam_count)
++		return 0;
++
++	list = nla_nest_start_noflag(skb, NFTA_IPXLAT_MAPPINGS);
++	if (!list)
++		return -1;
++	for (i = 0; i < cfg->eam_count; i++)
++		if (nft_ipxlat_dump_eam(skb, &cfg->eams[i]))
++			return -1;
++	nla_nest_end(skb, list);
++	return 0;
++}
++
++static int nft_ipxlat_dump_dir(struct sk_buff *skb, enum nft_ipxlat_dir dir,
++			       const struct nft_ipxlat_stats *totals)
++{
++	struct nlattr *nest;
++	u64 packets, bytes;
++	int i;
++
++	nest = nla_nest_start_noflag(skb, nft_ipxlat_dir_attrs[dir]);
++	if (!nest)
++		return -1;
++
++	for (i = 0; i < NFT_IPXLAT_STAT_NUM; i++) {
++		packets = u64_stats_read(&totals->packets[dir][i]);
++		bytes = u64_stats_read(&totals->bytes[dir][i]);
++		if (nla_put_be64(skb, nft_ipxlat_stat_attrs[i].packets,
++				 cpu_to_be64(packets), NFTA_IPXLAT_STATS_PAD) ||
++		    nla_put_be64(skb, nft_ipxlat_stat_attrs[i].bytes,
++				 cpu_to_be64(bytes), NFTA_IPXLAT_STATS_PAD))
++			return -1;
++	}
++	nla_nest_end(skb, nest);
++	return 0;
++}
++
++static int nft_ipxlat_dump_stats(struct sk_buff *skb, struct nft_ipxlat *priv,
++				 bool reset)
++{
++	struct nft_ipxlat_stats totals;
++	int d, err = 0;
++
++	if (reset)
++		spin_lock(&priv->reset_lock);
++
++	nft_ipxlat_stats_fetch(priv, &totals);
++	for (d = 0; d < NFT_IPXLAT_DIR_NUM; d++) {
++		err = nft_ipxlat_dump_dir(skb, d, &totals);
++		if (err)
++			goto out;
++	}
++
++	/* Reset only once the statistics are in the message. The core may
++	 * still fail to fit NFTA_OBJ_USERDATA after them and dump the object
++	 * again in the next message, losing what was reset, as it may for
++	 * counter.
++	 */
++	if (reset)
++		nft_ipxlat_stats_reset(priv, &totals);
++out:
++	if (reset)
++		spin_unlock(&priv->reset_lock);
++	return err;
++}
++
++static int nft_ipxlat_obj_dump(struct sk_buff *skb, struct nft_object *obj,
++			       bool reset)
++{
++	struct nft_ipxlat *priv = nft_obj_data(obj);
++	int err;
++
++	/* also called for commit notifications, outside an RCU read section */
++	rcu_read_lock();
++	err = nft_ipxlat_dump_config(skb, rcu_dereference(priv->config));
++	rcu_read_unlock();
++	if (err)
++		return err;
++
++	return nft_ipxlat_dump_stats(skb, priv, reset);
++}
++
++static void nft_ipxlat_obj_destroy(const struct nft_ctx *ctx,
++				   struct nft_object *obj)
++{
++	struct nft_ipxlat *priv = nft_obj_data(obj);
++
++	ipxlat_config_free(rcu_dereference_protected(priv->config, true));
++	free_percpu(priv->stats);
++}
++
++static void nft_ipxlat_obj_update(struct nft_object *obj,
++				  struct nft_object *newobj)
++{
++	struct nft_ipxlat *newpriv = nft_obj_data(newobj);
++	struct nft_ipxlat *priv = nft_obj_data(obj);
++	struct ipxlat_config *cfg, *old;
++
++	/* the new object is destroyed right after the swap, so it must not
++	 * free the configuration it hands over
++	 */
++	cfg = rcu_dereference_protected(newpriv->config, true);
++	RCU_INIT_POINTER(newpriv->config, NULL);
++
++	old = rcu_replace_pointer(priv->config, cfg, true);
++	/* packets being translated finish with the previous configuration,
++	 * which is freed once they are done
++	 */
++	ipxlat_config_free_rcu(old);
++}
++
++static int nft_ipxlat_confirm(struct sk_buff *skb)
++{
++#if IS_ENABLED(CONFIG_NF_CONNTRACK)
++	const struct nf_ct_hook *ct_hook;
++	enum ip_conntrack_info ctinfo;
++	struct nf_conn *ct;
++
++	/* The translated packet leaves the original family here, so commit
++	 * its conntrack entry as LOCAL_IN or POST_ROUTING would have done.
++	 * Replies translated back into this family then find an established
++	 * entry, and NAT done before translation can be reversed. Conntrack
++	 * helpers are not run: they belong at the end of the original
++	 * family's path, which a translated packet never reaches, and may
++	 * rewrite or queue the packet.
++	 */
++	ct = nf_ct_get(skb, &ctinfo);
++	if (!ct || nf_ct_is_confirmed(ct))
++		return NF_ACCEPT;
++
++	ct_hook = rcu_dereference(nf_ct_hook);
++	if (ct_hook)
++		return ct_hook->confirm(skb);
++#endif
++	return NF_ACCEPT;
++}
++
++static void nft_ipxlat_emit_error(const struct nft_pktinfo *pkt,
++				  struct sk_buff *skb,
++				  const struct ipxlat_pktinfo *pi)
++{
++	struct net_device *ingress_dev;
++
++	/* The error goes back through the ingress device: skb->dev before
++	 * routing, skb_iif after it. Locally originated packets have neither
++	 * and get no error, their sender sees the drop as a failed send.
++	 */
++	if (nft_hook(pkt) == NF_INET_PRE_ROUTING)
++		ingress_dev = skb->dev;
++	else
++		ingress_dev = dev_get_by_index_rcu(nft_net(pkt), skb->skb_iif);
++	ipxlat_emit_icmp_error(ingress_dev, skb, pi);
++}
++
++/**
++ * nft_ipxlat_translate - translate a prepared packet into the other family
++ * @priv: object the packet is accounted to
++ * @pkt: packet info of the hook the rule runs at
++ * @skb: packet ipxlat_prepare accepted, possibly a segment of @pkt's
++ * @pi: packet info ipxlat_prepare filled for @skb
++ *
++ * The translated packet is received by the other family at PRE_ROUTING, or
++ * originates there with LOCAL_OUT at POST_ROUTING. @skb is always taken,
++ * whether it was handed over or dropped.
++ *
++ * Return: NF_STOLEN, carrying an errno for a local sender when the packet
++ * was dropped or the translated output failed.
++ */
++static unsigned int nft_ipxlat_translate(const struct nft_ipxlat *priv,
++					 const struct nft_pktinfo *pkt,
++					 struct sk_buff *skb,
++					 struct ipxlat_pktinfo *pi)
++{
++	enum skb_drop_reason reason = SKB_DROP_REASON_NETFILTER_DROP;
++	struct net *net = nft_net(pkt);
++	__be16 proto = skb->protocol;
++	unsigned int len = skb->len;
++	int err, l3mdev, drop_err;
++	bool trace;
++
++	/* a local sender sees a drop as NF_DROP would report it */
++	drop_err = -EPERM;
++
++	if (unlikely(nft_ipxlat_confirm(skb) != NF_ACCEPT))
++		goto drop;
++
++	if (unlikely(ipxlat_translate(net, skb, pi)))
++		goto drop;
++
++	/* keep nft tracing across the family change */
++	trace = skb->nf_trace;
++	ipxlat_scrub(skb);
++	skb->nf_trace = trace;
++
++	/* route before taking the packet, so that a local sender sees a
++	 * failure as an error from its send rather than a silent loss
++	 */
++	if (nft_hook(pkt) == NF_INET_POST_ROUTING) {
++		l3mdev = l3mdev_master_ifindex_rcu(nft_out(pkt));
++		err = ipxlat_route_output(net, skb, l3mdev);
++		if (unlikely(err)) {
++			reason = SKB_DROP_REASON_IP_OUTNOROUTES;
++			drop_err = err;
++			goto drop;
++		}
++	}
++
++	/* bound translation loops between rules of both families; the depth
++	 * only counts nested calls, which run with bottom halves disabled
++	 */
++	local_bh_disable();
++	if (unlikely(__this_cpu_read(nft_ipxlat_depth) >=
++		     NFT_IPXLAT_MAX_DEPTH)) {
++		local_bh_enable();
++		net_crit_ratelimited("%s: recursion limit reached\n", __func__);
++		goto drop;
++	}
++	__this_cpu_inc(nft_ipxlat_depth);
++	if (nft_hook(pkt) == NF_INET_PRE_ROUTING)
++		err = ipxlat_receive(skb);
++	else
++		err = ipxlat_output(net, skb);
++	__this_cpu_dec(nft_ipxlat_depth);
++	local_bh_enable();
++
++	/* the packet was handed over translated, whatever became of it */
++	nft_ipxlat_count(priv, proto, NFT_IPXLAT_STAT_TRANSLATED, len);
++
++	/* a local sender learns about a failure of the translated output */
++	if (nft_hook(pkt) == NF_INET_POST_ROUTING && err < 0)
++		return NFT_IPXLAT_STOLEN_ERR(err);
++	return NF_STOLEN;
++
++drop:
++	nft_ipxlat_count(priv, proto, NFT_IPXLAT_STAT_DROPPED, len);
++	kfree_skb_reason(skb, reason);
++	return NFT_IPXLAT_STOLEN_ERR(drop_err);
++}
++
++/**
++ * nft_ipxlat_segment - translate an aggregate one segment at a time
++ * @priv: object the segments are accounted to
++ * @cfg: configuration @skb was prepared with, used for all of its segments
++ * @pkt: packet info of the hook the rule runs at
++ * @skb: aggregate ipxlat_prepare accepted for per-segment translation
++ * @pi: packet info ipxlat_prepare filled for @skb
++ *
++ * @skb is always taken, as are its segments.
++ *
++ * Return: NF_STOLEN, carrying for a local sender the first errno met by the
++ * aggregate or one of its segments.
++ */
++static unsigned int nft_ipxlat_segment(const struct nft_ipxlat *priv,
++				       const struct ipxlat_config *cfg,
++				       const struct nft_pktinfo *pkt,
++				       struct sk_buff *skb,
++				       const struct ipxlat_pktinfo *pi)
++{
++	bool tx_path = nft_hook(pkt) == NF_INET_POST_ROUTING;
++	struct sk_buff *segs, *seg, *next;
++	struct ipxlat_pktinfo seg_pi;
++	unsigned int verdict;
++	int ret, err = 0;
++
++	/* At PRE_ROUTING the aggregate comes from the receive path, so its
++	 * ip_summed records a checksum already verified rather than one to
++	 * be completed, as on the way out.
++	 */
++	segs = __skb_gso_segment(skb, NETIF_F_SG, tx_path, 0);
++	if (IS_ERR_OR_NULL(segs)) {
++		nft_ipxlat_count(priv, skb->protocol, NFT_IPXLAT_STAT_DROPPED,
++				 skb->len);
++		kfree_skb_reason(skb, SKB_DROP_REASON_NETFILTER_DROP);
++		return NFT_IPXLAT_STOLEN_ERR(segs ? PTR_ERR(segs) : -EINVAL);
++	}
++	/* segments are a list of newly created skbs */
++	consume_skb(skb);
++
++	/* translate an aggregate one segment at a time */
++	skb_list_walk_safe(segs, seg, next) {
++		skb_mark_not_on_list(seg);
++
++		/* the segment is taken whatever the outcome */
++		ret = ipxlat_prepare(cfg, seg, &seg_pi);
++		if (unlikely(ret)) {
++			nft_ipxlat_count(priv, seg->protocol,
++					 NFT_IPXLAT_STAT_DROPPED, seg->len);
++			nft_ipxlat_emit_error(pkt, seg, &seg_pi);
++			kfree_skb_reason(seg, SKB_DROP_REASON_NETFILTER_DROP);
++			if (!err)
++				err = ret < 0 ? ret : -EINVAL;
++			continue;
++		}
++
++		verdict = nft_ipxlat_translate(priv, pkt, seg, &seg_pi);
++		if (!err)
++			err = NF_DROP_GETERR(verdict);
++	}
++	return err ? NFT_IPXLAT_STOLEN_ERR(err) : NF_STOLEN;
++}
++
++static void nft_ipxlat_obj_eval(struct nft_object *obj, struct nft_regs *regs,
++				const struct nft_pktinfo *pkt)
++{
++	const struct nft_ipxlat *priv = nft_obj_data(obj);
++	const struct ipxlat_config *cfg;
++	struct sk_buff *skb = pkt->skb;
++	struct ipxlat_pktinfo pi;
++	int ret;
++
++	/* one configuration for the packet and all of its segments */
++	cfg = rcu_dereference(priv->config);
++	ret = ipxlat_prepare(cfg, skb, &pi);
++
++	/* packets the engine does not handle continue unchanged */
++	if (ret == -ENOENT || ret == -EOPNOTSUPP)
++		return;
++
++	/* like the drops after translation, take the packet so that a local
++	 * sender learns why it was dropped
++	 */
++	if (unlikely(ret < 0)) {
++		nft_ipxlat_count(priv, skb->protocol, NFT_IPXLAT_STAT_DROPPED,
++				 skb->len);
++		nft_ipxlat_emit_error(pkt, skb, &pi);
++		kfree_skb_reason(skb, SKB_DROP_REASON_NETFILTER_DROP);
++		regs->verdict.code = NFT_IPXLAT_STOLEN_ERR(ret);
++		return;
++	}
++
++	/* An aggregate without a cross-family GSO mapping is segmented and
++	 * translated one segment at a time. Preparation just established that
++	 * the packet is ours to take, so its segments are ours too.
++	 */
++	if (unlikely(ret == IPXLAT_SEGMENT))
++		regs->verdict.code = nft_ipxlat_segment(priv, cfg, pkt, skb,
++							&pi);
++	else
++		regs->verdict.code = nft_ipxlat_translate(priv, pkt, skb, &pi);
++}
++
++static struct nft_object_type nft_ipxlat_obj_type;
++
++static const struct nft_object_ops nft_ipxlat_obj_ops = {
++	.type		= &nft_ipxlat_obj_type,
++	.size		= sizeof(struct nft_ipxlat),
++	.init		= nft_ipxlat_obj_init,
++	.destroy	= nft_ipxlat_obj_destroy,
++	.dump		= nft_ipxlat_obj_dump,
++	.update		= nft_ipxlat_obj_update,
++	.eval		= nft_ipxlat_obj_eval,
++};
++
++static struct nft_object_type nft_ipxlat_obj_type __read_mostly = {
++	.type		= NFT_OBJECT_IPXLAT,
++	.ops		= &nft_ipxlat_obj_ops,
++	.maxattr	= NFTA_IPXLAT_MAX,
++	.policy		= nft_ipxlat_policy,
++	.owner		= THIS_MODULE,
++};
++
++static int __init nft_ipxlat_module_init(void)
++{
++	return nft_register_obj(&nft_ipxlat_obj_type);
++}
++
++static void __exit nft_ipxlat_module_exit(void)
++{
++	nft_unregister_obj(&nft_ipxlat_obj_type);
++}
++
++module_init(nft_ipxlat_module_init);
++module_exit(nft_ipxlat_module_exit);
++
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Ralf Lici <ralf@mandelbit.com>");
++MODULE_ALIAS_NFT_OBJ(NFT_OBJECT_IPXLAT);
++MODULE_DESCRIPTION("nftables stateless IPv4/IPv6 translation (SIIT) support");
+diff --git a/net/netfilter/nft_objref.c b/net/netfilter/nft_objref.c
+index 249ded517446..9bf434f5f607 100644
+--- a/net/netfilter/nft_objref.c
++++ b/net/netfilter/nft_objref.c
+@@ -25,6 +25,7 @@ void nft_objref_eval(const struct nft_expr *expr,
+ static int nft_objref_validate_obj_type(const struct nft_ctx *ctx, u32 type)
+ {
+ 	unsigned int hooks;
++	int err;
+ 
+ 	switch (type) {
+ 	case NFT_OBJECT_SYNPROXY:
+@@ -35,6 +36,22 @@ static int nft_objref_validate_obj_type(const struct nft_ctx *ctx, u32 type)
+ 
+ 		hooks = (1 << NF_INET_LOCAL_IN) | (1 << NF_INET_FORWARD);
+ 
++		return nft_chain_validate_hooks(ctx->chain, hooks);
++	case NFT_OBJECT_IPXLAT:
++		if (ctx->family != NFPROTO_IPV4 &&
++		    ctx->family != NFPROTO_IPV6 &&
++		    ctx->family != NFPROTO_INET)
++			return -EOPNOTSUPP;
++
++		/* nat chains only see the first packet of a connection */
++		err = nft_chain_validate_dependency(ctx->chain,
++						    NFT_CHAIN_T_DEFAULT);
++		if (err < 0)
++			return err;
++
++		hooks = (1 << NF_INET_PRE_ROUTING) |
++			(1 << NF_INET_POST_ROUTING);
++
+ 		return nft_chain_validate_hooks(ctx->chain, hooks);
+ 	default:
+ 		break;
 -- 
 2.56.1
 
