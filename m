@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636045;
-	b=BcbNQxj2tcRFJvnS9gTsKIdvC9hZwcEUPKmDq7e0Ea3dtGYvBS6ajntOynbiaN7IA1kl
-	 aZh5r4yb3VaZVYDP6xYF40qsVVHMBE8KvTCWaUMWgSOf70noWtdsl24CGmkEtuD8I6y1D
-	 WYfGAQhrwm9xlFNg/ruQ9BHUV6oJN/Aj4tr5zIbgtf6sb5PzaJtOIAvWimEYVwXW4PJNh
-	 b6Re+VDSRX7Rm19zywyPyiQWiYe7/SiKpSRMp9Mm3Xqsg2TJNz+52GL0NQJ7uDnCYPRkS
-	 K34oxazMF+zbCWnTYDQIomOP/2viFLOHeAxMd+uP4PcOeaEA/jYc9sQw3L7st5pZjyQ==
+	t=1796636046;
+	b=1bs5CFChHeIAQpu0PynZL1cWx/m5tsJAdfWbE1Wgh6DEH4IXwJ0AacdFtT/i2jbjFZ8o
+	 PpSx4FSViQKngdCVFCQz4C+qcGMV6m9Ba7N8E3N6SkMXeT6nejPBqx+OrVY59xteSrFqF
+	 p65v+TmCTKyrn2QSVLvep0CM9AGSrY5FPW4cSOovFeqCNI2bFETCTLMbB1biaLIrHEHid
+	 2+CZ7zVXqyGKgr8VgyE3KawiLXZDet+OYcQ3S2xTLRR/XVRq+VfutVbxuM8pVQd08AXBf
+	 nCkELoJ+ujXCgghf4J7XaRyYljdXuW61E5ALBf103vXovxkofcwLgXW191sdLogPRJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636046;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=mOV6HSP1LblxhmF1b5XATCYCPLnw6oUrMyPfXxQH4Yg=;
-	b=Wi0YeXSyoHkGk3z/uYAAd2eHjWMV9RHfNot9LchhUpLOkRpqBkRGeWq2FPvper6IcwEa
-	 dCZLJ5zXGtc+BQzeegJ6M6+BwuZ82N6ghEPfoma0bTp0vN+0He/m2AyB/PLEja6jGd094
-	 CJOXksdQq99++hG3Q53fpj2EJvQIiIFV4x2B9IL3lKnkj+M7HV6L5PEFsziNU//rUDNII
-	 wzlONqtmXLOvVSy/GMRwfY1bmuPGf0PTpg85/tBzvsSaAgjJvMPq+QYhBG4m4UnF8Qvtq
-	 KgiFwZQQgtSNsPOSqQlvApamhEwrdQYivzLPH68GA2o/hcrv1BsJX6hIeGbzOIqxE4w==
+	bh=nALARK+9EaBewPk0gLuHZlzLX+OGkaaQW5V46kqjDgI=;
+	b=WfStLvwmz6kR55eCM7kBYXMmN75K1T1ro5EfNUDeIrUHpHjVOUyee+Qywz5RBTH+DvaL
+	 Xfz7GE6Y5gOdBjCI3Nk52iSfP7ugDX9sybJhJRJxGyx1RW+p0HuYHC0x0ypkrh3QbrSg6
+	 TVKC8s1mR/pT8WOSKKKG3RykzQaTVZphhx5G9bLq1s2EjHb12xz5xP9JYvXV1tI7a/54R
+	 arcP0APpvRfxXGFIbjmR5ZB+T94a1vZWxurdyvfBVbr84RUwmpWG9mH3AgFIoumImbSsP
+	 UXt4eIR77w5hO5iZ7QyBen9f7kfn6J6687FlQyntF05REP8zKkvSvNhFdayTJ1u5jvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="w/XucsTT";
-	arc=none smtp.remote-ip=195.10.208.46
-Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=g1FecLgf;
+	arc=none smtp.remote-ip=195.10.208.42
+Received: from mout-b-112.mailbox.org (mout-b-112.mailbox.org [195.10.208.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AACF1606A31D;
-	Mon,  7 Dec 2026 09:34:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AACF1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 761E2606A335;
+	Mon,  7 Dec 2026 09:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 761E2606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=w/XucsTT
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=g1FecLgf
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jjcNy5vy5zNlh2;
-	Mon, 07 Dec 2026 10:33:54 +0100 (CET)
+	by mout-b-112.mailbox.org (Postfix) with ESMTPS id 4jjcP02xxPz5wlR;
+	Mon, 07 Dec 2026 10:33:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796636034;
+	s=MBO0001; t=1796636036;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=mOV6HSP1LblxhmF1b5XATCYCPLnw6oUrMyPfXxQH4Yg=;
-	b=w/XucsTTUDkA2YXPdSJUO0cqYG6XvA1lJRynH0RwIAV9X7go/sh7pD7H08DSptshaDMRfp
-	K8jfzNuR2nwkM2Eval0TKW71JoVdFJVkZbWnbvius482HEf1p4a+8y7qKzDbtQzk6jUiWm
-	PyRP3jz12FC0ajBrfJRdJ12r/pg1p/ERbvj9NpnR416WdaIQ6JVzIVmM/4AGMce4SeAo9g
-	0fkyaVCwymEEBdhgY0Lx2gBhnkNXCEPUa1Yy1H1rPS0nWbIt/Jp22ioZ6KmgT9f+/l+0hL
-	j67rWpP/a+0R4PSgY58B6NG10J2m/hKZXbhhBstW/bJRv6adXFcZHFNYBVuXcA==
+	bh=nALARK+9EaBewPk0gLuHZlzLX+OGkaaQW5V46kqjDgI=;
+	b=g1FecLgfIWOYmXp1wtTEDxqCNg6E+htrxsgvjlUQ8+bWbT0TblCHDoGtuRWG65k8QvWcW6
+	EiwGBQaNXdsmkZ2vrPRfl1tf4vC0TvD/N8cvMqwFfS2Mz2pSl348mxt9/cJWgV6PbZbm9u
+	YBmwFCVDwIcGODL4jsYJcAGUGwkoPclhiZo2eC2fAYrU5n+TBtqh0BnrUbSWqjP6lYqQ11
+	eQn2mlRKU7Zolz+urtYAyYUHU5UZ6R3V/1ZyrcFhHQIPqVXATsOc5b4Nflv0x1J5vyN0No
+	yoPcmdgxk7FZG1MS2lfOW0+87W0wn2WnkdY19Vb0tdawKngqHBPvyAK2IE/CCA==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
@@ -79,9 +79,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	Alberto Leiva Popper <ydahhrk@gmail.com>,
 	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
 	ipv6@lists.monostack.org
-Subject: [RFC net-next v3 14/15] selftests: netfilter: add ipxlat object coverage
-Date: Mon,  7 Dec 2026 10:33:20 +0100
-Message-ID: <2011b019e8964b784fd0f997aac8e1546578f68a.1796635693.git.ralf@mandelbit.com>
+Subject: [RFC net-next v3 15/15] docs: networking: add ipxlat guide
+Date: Mon,  7 Dec 2026 10:33:21 +0100
+Message-ID: <023c678a7edc75fc3fbea2fb253f193e1b99e11f.1796635693.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796635693.git.ralf@mandelbit.com>
 References: <cover.1796635693.git.ralf@mandelbit.com>
@@ -96,1433 +96,555 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jjcNy5vy5zNlh2
+X-Rspamd-Queue-Id: 4jjcP02xxPz5wlR
 
-Cover prerouting and postrouting translation, ICMP errors, PMTU
-feedback, object listing, statistics and rule validation, and two
-complete deployments behind stateful firewalls: an RFC 6877 CLAT with
-NAT44 and a stateful NAT64 PLAT built from NAPT66 and SIIT.
+Document the nftables object, its address mappings and statistics, the
+RFC 6052 Well-Known Prefix restriction, rule placement at prerouting and
+postrouting, SIIT, CLAT and PLAT examples, the interaction with
+conntrack and NAT, translator-generated ICMP errors, packet and protocol
+handling, and the current limitations.
 
 Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
- .../testing/selftests/net/netfilter/Makefile  |    1 +
- tools/testing/selftests/net/netfilter/config  |    1 +
- .../selftests/net/netfilter/nft_ipxlat.sh     | 1382 +++++++++++++++++
- 3 files changed, 1384 insertions(+)
- create mode 100755 tools/testing/selftests/net/netfilter/nft_ipxlat.sh
+ Documentation/networking/index.rst  |   1 +
+ Documentation/networking/ipxlat.rst | 502 ++++++++++++++++++++++++++++
+ net/netfilter/Kconfig               |   2 +
+ 3 files changed, 505 insertions(+)
+ create mode 100644 Documentation/networking/ipxlat.rst
 
-diff --git a/tools/testing/selftests/net/netfilter/Makefile b/tools/testing/selftests/net/netfilter/Makefile
-index 1bc7f7a75f1e..f335ae778f2f 100644
---- a/tools/testing/selftests/net/netfilter/Makefile
-+++ b/tools/testing/selftests/net/netfilter/Makefile
-@@ -32,6 +32,7 @@ TEST_PROGS := \
- 	nft_flowtable.sh \
- 	nft_flowtable_udp.sh \
- 	nft_interface_stress.sh \
-+	nft_ipxlat.sh \
- 	nft_meta.sh \
- 	nft_nat.sh \
- 	nft_nat_zones.sh \
-diff --git a/tools/testing/selftests/net/netfilter/config b/tools/testing/selftests/net/netfilter/config
-index 629b2b29ed1a..91d9aaa24da1 100644
---- a/tools/testing/selftests/net/netfilter/config
-+++ b/tools/testing/selftests/net/netfilter/config
-@@ -90,6 +90,7 @@ CONFIG_NFT_FIB_INET=m
- CONFIG_NFT_FIB_IPV4=m
- CONFIG_NFT_FIB_IPV6=m
- CONFIG_NFT_FLOW_OFFLOAD=m
-+CONFIG_NFT_IPXLAT=m
- CONFIG_NFT_LIMIT=m
- CONFIG_NFT_LOG=m
- CONFIG_NFT_MASQ=m
-diff --git a/tools/testing/selftests/net/netfilter/nft_ipxlat.sh b/tools/testing/selftests/net/netfilter/nft_ipxlat.sh
-new file mode 100755
-index 000000000000..396629298d35
+diff --git a/Documentation/networking/index.rst b/Documentation/networking/index.rst
+index 44a422ad3b05..5f5e2aa61d3c 100644
+--- a/Documentation/networking/index.rst
++++ b/Documentation/networking/index.rst
+@@ -66,6 +66,7 @@ Contents:
+    ipv6
+    ipvlan
+    ipvs-sysctl
++   ipxlat
+    kcm
+    l2tp
+    lapb-module
+diff --git a/Documentation/networking/ipxlat.rst b/Documentation/networking/ipxlat.rst
+new file mode 100644
+index 000000000000..0d9c771bda6f
 --- /dev/null
-+++ b/tools/testing/selftests/net/netfilter/nft_ipxlat.sh
-@@ -0,0 +1,1382 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# IPXLAT nftables object selftests
-+#
-+# Copyright (C) 2026- Mandelbit SRL
-+# Copyright (C) 2026- Daniel Gröber <dxld@darkboxed.org>
-+#
-+# Author:	Ralf Lici <ralf@mandelbit.com>
-+#
-+# Three independent topologies:
-+#
-+#   SIIT
-+#                  siit_ns4          siit_nsx         siit_ns6
-+#                 +--------+     +-------------+     +--------+
-+#                 |     v4 +-----+ x4       x6 +-----+ v6     |
-+#                 +--------+     +-------------+     +--------+
-+#
-+#   siit_ns4  v4  198.51.100.2/24, default via 198.51.100.1
-+#   siit_nsx  x4  198.51.100.1/24
-+#             x6  2001:db8:100::c633:6401/64   (198.51.100.1 by pref64)
-+#             routes  192.0.2.0/24 dev x6
-+#                     2001:db8:200::/120 dev x4
-+#                     2001:db8:100::c000:222/128 dev x6 mtu 1280
-+#             siit0     pref64 2001:db8:100::/96
-+#                       eam 198.51.100.0/24 : 2001:db8:200::/120
-+#             siit_eam  eam 198.51.100.0/24 : 2001:db8:200::/120
-+#                       eam 192.0.2.0/24 : 2001:db8:400::/120
-+#                       eam 192.0.2.33/32 : 2001:db8:100::c000:221/128
-+#             pre  (dstnat + 10)  ip daddr 192.0.2.0/24        -> siit0
-+#                                 ip6 daddr 2001:db8:200::/120 -> siit0
-+#             post (srcnat + 10)  same two rules, local_out counter on IPv4
-+#   siit_ns6  v6  2001:db8:100::c000:221/64    (192.0.2.33)
-+#                 2001:db8:100::c000:222/128   (192.0.2.34, 1280-byte path)
-+#             route  2001:db8:200::/120 via 2001:db8:100::c633:6401
-+#
-+#   198.51.100.2 -> 192.0.2.33  is  2001:db8:200::2 -> 2001:db8:100::c000:221
-+#   -------------------------------------------------------------------------
-+#   CLAT (RFC 6877 with NAT44)
-+#                  clat_lan          clat_rtr         clat_net
-+#                 +--------+     +-------------+     +--------+
-+#                 |   eth0 +-----+ lan0   wan0 +-----+ eth0   |
-+#                 +--------+     +-------------+     +--------+
-+#
-+#   clat_lan  eth0  192.168.1.2/24, default via 192.168.1.1
-+#   clat_rtr  lan0  192.168.1.1/24
-+#             wan0  2001:db8:1::1/64
-+#                   2001:db8:1::c1a7/128     (CLAT address, deprecated)
-+#             routes  default dev wan0            (IPv4 to postrouting)
-+#                     2001:db8:64::/96 via 2001:db8:1::2
-+#             clat0   pref64 2001:db8:64::/96
-+#                     eam 192.0.0.2/32 : 2001:db8:1::c1a7/128
-+#             nat44  (srcnat)       LAN on wan0 -> snat to 192.0.0.2
-+#             xlat46 (srcnat + 10)  oifname wan0, IPv4 -> clat0, drop
-+#             xlat64 (dstnat + 10)  ip6 daddr 2001:db8:1::c1a7 -> clat0
-+#             forward  drop unless established/related or from lan0
-+#   clat_net  eth0  2001:db8:1::2/64
-+#                   2001:db8:64::c000:221/128   (stands in for 192.0.2.33)
-+#
-+#   192.168.1.2 -> 192.0.2.33
-+#     NAT44:  192.0.0.2 -> 192.0.2.33
-+#     CLAT:   2001:db8:1::c1a7 -> 2001:db8:64::c000:221
-+#   -------------------------------------------------------------------------
-+#   PLAT (NAPT66 + SIIT)
-+#                  plat_cli          plat_rtr         plat_srv
-+#                 +--------+     +-------------+     +--------+
-+#                 |   eth0 +-----+ lan0   wan0 +-----+ eth0   |
-+#                 +--------+     +-------------+     +--------+
-+#
-+#   plat_cli  eth0  2001:db8:2::2/64, default via 2001:db8:2::1
-+#   plat_rtr  lan0  2001:db8:2::1/64
-+#             wan0  203.0.113.1/24
-+#             route  2001:db8:64::/96 dev wan0      (IPv6 to postrouting)
-+#             plat0   pref64 2001:db8:64::/96
-+#                     eam 203.0.113.64/32 : 2001:db8:ffff::64/128
-+#             napt66 (srcnat)       to 2001:db8:64::/96 -> snat to
-+#                                   2001:db8:ffff::64
-+#             xlat64 (srcnat + 10)  IPv6 to 2001:db8:64::/96 -> plat0, drop
-+#             xlat46 (dstnat + 10)  ip daddr 203.0.113.64 -> plat0
-+#             forward  drop unless established/related or from lan0
-+#   plat_srv  eth0  203.0.113.2/24
-+#             route  203.0.113.64/32 via 203.0.113.1   (pool routed to PLAT)
-+#
-+#   2001:db8:2::2 -> 2001:db8:64::cb00:7102
-+#     NAPT66: 2001:db8:ffff::64 -> 2001:db8:64::cb00:7102
-+#     SIIT:   203.0.113.64 -> 203.0.113.2
-+
-+set -o pipefail
-+
-+TEST_DIR=$(dirname "$(readlink -e "${BASH_SOURCE[0]}")")
-+readonly TEST_DIR
-+source "$TEST_DIR/lib.sh"
-+
-+readonly IPERF_PORT=5201
-+readonly UDP_PORT=5202
-+
-+# SIIT: EAM maps 198.51.100.0/24 to 2001:db8:200::/120, everything else uses
-+# the RFC 6052 prefix 2001:db8:100::/96
-+readonly V4_XLAT=198.51.100.1
-+readonly V4_NEAR=198.51.100.2
-+readonly V4_REMOTE_PREFIX=192.0.2.0/24
-+readonly V4_REMOTE=192.0.2.33
-+readonly V4_PMTU=192.0.2.34
-+readonly V6_RFC6052_PREFIX=2001:db8:100::/96
-+readonly V6_XLAT=2001:db8:100::c633:6401
-+readonly V6_REMOTE=2001:db8:100::c000:221
-+readonly V6_PMTU=2001:db8:100::c000:222
-+readonly V6_EAM_PREFIX=2001:db8:200::/120
-+readonly V6_EAM_NEAR=2001:db8:200::2
-+
-+# CLAT (RFC 6877 with NAT44): the LAN is masqueraded to CLAT_V4, which the EAM
-+# maps to the CLAT's dedicated IPv6 address
-+readonly CLAT_LAN_HOST=192.168.1.2
-+readonly CLAT_LAN_GW=192.168.1.1
-+readonly CLAT_V4=192.0.0.2
-+readonly CLAT_V6=2001:db8:1::c1a7
-+readonly CLAT_WAN=2001:db8:1::1
-+readonly CLAT_NET=2001:db8:1::2
-+readonly PLAT_PREFIX=2001:db8:64::/96
-+readonly CLAT_DST4=192.0.2.33
-+readonly CLAT_DST6=2001:db8:64::c000:221
-+readonly CLAT_SR_HOP=192.0.2.34
-+
-+# PLAT (stateful NAT64 from NAPT66 plus SIIT): clients are NATed to
-+# PLAT_POOL6, which the EAM maps to the dedicated public PLAT_POOL4
-+readonly PLAT_CLI=2001:db8:2::2
-+readonly PLAT_LAN=2001:db8:2::1
-+readonly PLAT_WAN=203.0.113.1
-+readonly PLAT_POOL4=203.0.113.64
-+readonly PLAT_POOL6=2001:db8:ffff::64
-+readonly PLAT_SRV4=203.0.113.2
-+readonly PLAT_SRV6=2001:db8:64::cb00:7102
-+readonly PLAT_SRV6_NEXT=2001:db8:64::cb00:7103
-+readonly PLAT_LOOPBACK6=2001:db8:64::7f00:1
-+readonly PLAT_WAN6=2001:db8:64::cb00:7101
-+readonly PLAT_BCAST6=2001:db8:64::cb00:71ff
-+
-+BG_PIDS=()
-+TMP_FILES=()
-+
-+siit_ns4=
-+siit_nsx=
-+siit_ns6=
-+clat_lan=
-+clat_rtr=
-+clat_net=
-+plat_cli=
-+plat_rtr=
-+plat_srv=
-+
-+cleanup()
-+{
-+	local file pid
-+
-+	for pid in "${BG_PIDS[@]}"; do
-+		kill "$pid" 2>/dev/null || true
-+		wait "$pid" 2>/dev/null || true
-+	done
-+	for file in "${TMP_FILES[@]}"; do
-+		rm -f "$file"
-+	done
-+	cleanup_all_ns
-+}
-+
-+# print the packet count of a named counter
-+counter_packets()
-+{
-+	local ns=$1
-+	local family=$2
-+	local table=$3
-+	local counter=$4
-+
-+	ip netns exec "$ns" nft list counter "$family" "$table" "$counter" |
-+		awk '/packets/ { print $2; exit }'
-+}
-+
-+counter_is()
-+{
-+	local expected=$5
-+	local packets
-+
-+	packets=$(counter_packets "$1" "$2" "$3" "$4") || return 1
-+	((packets == expected))
-+}
-+
-+counter_nonzero()
-+{
-+	local packets
-+
-+	packets=$(counter_packets "$@") || return 1
-+	((packets > 0))
-+}
-+
-+counter_zero()
-+{
-+	local packets
-+
-+	packets=$(counter_packets "$@") || return 1
-+	((packets == 0))
-+}
-+
-+listener_ready()
-+{
-+	local ns=$1
-+	local opts=$2
-+	local port=$3
-+
-+	[[ -n $(ip netns exec "$ns" ss -H"$opts" "sport = :$port" \
-+		 2>/dev/null) ]]
-+}
-+
-+# stop a receiver expected to get nothing, so it cannot answer for the
-+# listener of a later test on the same port
-+stop_receiver()
-+{
-+	kill "$1" 2>/dev/null
-+	wait "$1" 2>/dev/null
-+}
-+
-+file_is_empty()
-+{
-+	[[ ! -s $1 ]]
-+}
-+
-+# check that nft output lists the given number of EAMs
-+eams_listed()
-+{
-+	[[ $(grep -o "eam " <<<"$1" | wc -l) -eq $2 ]]
-+}
-+
-+file_has_size()
-+{
-+	local file=$1
-+	local expected=$2
-+
-+	[[ -f $file ]] && [[ $(stat -c %s "$file") -eq $expected ]]
-+}
-+
-+tcp_retrans()
-+{
-+	ip netns exec "$1" nstat -az TcpRetransSegs |
-+		awk '/TcpRetransSegs/ { print $2 }'
-+}
-+
-+# Count the packets of a protocol longer than the 1500-byte links as they
-+# enter the translator: only GSO aggregates are, so a test can show it really
-+# exercised them. The protocol is matched past extension headers, since
-+# ip6gre adds a Destination Options header by default.
-+aggregates_watch()
-+{
-+	local proto=$1
-+
-+	ip netns exec "$siit_nsx" nft -f - <<EOF
-+table inet agg {
-+	counter agg4 { }
-+	counter agg6 { }
-+
-+	chain pre {
-+		type filter hook prerouting priority raw; policy accept;
-+		meta nfproto ipv4 meta l4proto $proto meta length > 1500 \
-+			counter name "agg4"
-+		meta nfproto ipv6 meta l4proto $proto meta length > 1500 \
-+			counter name "agg6"
-+	}
-+}
-+EOF
-+}
-+
-+aggregates_seen()
-+{
-+	counter_nonzero "$siit_nsx" inet agg agg4 &&
-+		counter_nonzero "$siit_nsx" inet agg agg6
-+}
-+
-+tcp_retrans_is()
-+{
-+	[[ $(tcp_retrans "$1") -eq $2 ]]
-+}
-+
-+tcp_csum_errors()
-+{
-+	ip netns exec "$1" nstat -az TcpInCsumErrors |
-+		awk '/TcpInCsumErrors/ { print $2 }'
-+}
-+
-+# receive a UDP datagram of the given size from siit_ns4 on siit_ns6
-+udp_46_delivered()
-+{
-+	local payload_len=$1
-+	local sender_opts=$2
-+	local receiver_pid
-+	local output
-+
-+	output=$(mktemp)
-+	TMP_FILES+=("$output")
-+
-+	timeout 4 ip netns exec "$siit_ns6" socat -u \
-+		"UDP6-RECVFROM:$UDP_PORT,reuseaddr" "CREATE:$output" \
-+		>/dev/null 2>&1 &
-+	receiver_pid=$!
-+	BG_PIDS+=("$receiver_pid")
-+	slowwait 2 listener_ready "$siit_ns6" lun "$UDP_PORT" || return 1
-+
-+	head -c "$payload_len" /dev/zero |
-+		ip netns exec "$siit_ns4" socat -u - \
-+		"UDP4-DATAGRAM:$V4_PMTU:$UDP_PORT,$sender_opts" || return 1
-+
-+	slowwait 3 file_has_size "$output" "$payload_len"
-+}
-+
-+# print "<packets> <bytes>" of a statistic of an object in siit_nsx
-+ipxlat_stat()
-+{
-+	local obj=$1
-+	local stat=$2
-+
-+	ip netns exec "$siit_nsx" nft list ipxlat inet siit "$obj" |
-+		awk -v stat="$stat packets " 'index($0, stat) {
-+			print $(NF - 2), $NF
-+		}'
-+}
-+
-+ipxlat_stat_is()
-+{
-+	[[ $(ipxlat_stat "$1" "$2") == "$3" ]]
-+}
-+
-+ipxlat_stat_nonzero()
-+{
-+	local packets
-+
-+	packets=$(ipxlat_stat "$@") || return 1
-+	((${packets% *} > 0))
-+}
-+
-+plat_dropped()
-+{
-+	ip netns exec "$plat_rtr" nft list ipxlat inet plat plat0 |
-+		grep -Eq "dropped 6to4 packets [1-9]"
-+}
-+
-+pmtu_is_1260()
-+{
-+	ip -n "$siit_ns4" route get "$V4_PMTU" |
-+		grep -Eq 'mtu[[:space:]]+1260'
-+}
-+
-+veth_pair()
-+{
-+	local ns_a=$1
-+	local dev_a=$2
-+	local ns_b=$3
-+	local dev_b=$4
-+
-+	ip link add "$dev_a" netns "$ns_a" type veth peer name "$dev_b" \
-+		netns "$ns_b"
-+	# the links come up with nothing to collide with, and DAD would
-+	# delay the first neighbor resolutions past the tests' timeouts
-+	ip netns exec "$ns_a" sysctl -qw "net.ipv6.conf.$dev_a.accept_dad=0"
-+	ip netns exec "$ns_b" sysctl -qw "net.ipv6.conf.$dev_b.accept_dad=0"
-+	ip -n "$ns_a" link set "$dev_a" up
-+	ip -n "$ns_b" link set "$dev_b" up
-+}
-+
-+setup_siit()
-+{
-+	veth_pair "$siit_ns4" v4 "$siit_nsx" x4
-+	veth_pair "$siit_ns6" v6 "$siit_nsx" x6
-+
-+	ip -n "$siit_ns4" addr add "$V4_NEAR/24" dev v4
-+	ip -n "$siit_ns4" route add default via "$V4_XLAT"
-+
-+	ip -n "$siit_nsx" addr add "$V4_XLAT/24" dev x4
-+	ip -n "$siit_nsx" -6 addr add "$V6_XLAT/64" dev x6 nodad
-+	ip netns exec "$siit_nsx" sysctl -qw net.ipv4.ip_forward=1
-+	ip netns exec "$siit_nsx" sysctl -qw net.ipv6.conf.all.forwarding=1
-+
-+	ip -n "$siit_ns6" -6 addr add "$V6_REMOTE/64" dev v6 nodad
-+	ip -n "$siit_ns6" -6 addr add "$V6_PMTU/128" dev v6 nodad
-+	ip -n "$siit_ns6" -6 route add "$V6_EAM_PREFIX" via "$V6_XLAT" \
-+		src "$V6_REMOTE"
-+
-+	# Forwarded traffic is translated at prerouting and needs no route
-+	# into the other family. Locally originated traffic is routed first,
-+	# so these routes only make it reach postrouting.
-+	ip -n "$siit_nsx" route add "$V4_REMOTE_PREFIX" dev x6
-+	ip -n "$siit_nsx" -6 route add "$V6_EAM_PREFIX" dev x4
-+	ip -n "$siit_nsx" -6 route add "$V6_PMTU/128" dev x6 mtu 1280
-+
-+	ip netns exec "$siit_nsx" nft -f - <<EOF
-+table inet siit {
-+	ipxlat siit0 {
-+		pref64 $V6_RFC6052_PREFIX
-+		eam 198.51.100.0/24 : $V6_EAM_PREFIX
-+	}
-+
-+	# EAM-only equivalent of siit0 for the remote host. The entry for its
-+	# whole prefix points nowhere useful, so traffic to V4_REMOTE only
-+	# works if the longer /32 entry wins.
-+	ipxlat siit_eam {
-+		eam 198.51.100.0/24 : $V6_EAM_PREFIX
-+		eam $V4_REMOTE_PREFIX : 2001:db8:400::/120
-+		eam $V4_REMOTE/32 : $V6_REMOTE/128
-+	}
-+
-+	counter local_out { }
-+
-+	chain pre {
-+		type filter hook prerouting priority dstnat + 10; policy accept;
-+		ip daddr $V4_REMOTE_PREFIX ipxlat name "siit0"
-+		ip6 daddr $V6_EAM_PREFIX ipxlat name "siit0"
-+	}
-+
-+	chain post {
-+		type filter hook postrouting priority srcnat + 10;
-+		policy accept;
-+		# only the translator's own IPv4 gets here, forwarded IPv4 was
-+		# translated at prerouting; test_siit_local_output checks it
-+		ip daddr $V4_REMOTE_PREFIX counter name "local_out" \
-+			ipxlat name "siit0"
-+		ip6 daddr $V6_EAM_PREFIX ipxlat name "siit0"
-+	}
-+}
-+EOF
-+
-+	ip netns exec "$siit_ns4" nft -f - <<EOF
-+table ip t {
-+	counter frag_needed { }
-+	counter port_unreachable { }
-+
-+	chain input {
-+		type filter hook input priority filter; policy accept;
-+		icmp type destination-unreachable icmp code frag-needed \
-+			counter name "frag_needed"
-+		icmp type destination-unreachable icmp code port-unreachable \
-+			counter name "port_unreachable"
-+	}
-+}
-+EOF
-+
-+	ip netns exec "$siit_ns6" nft -f - <<EOF
-+table ip6 t {
-+	counter port_unreachable { }
-+
-+	chain input {
-+		type filter hook input priority filter; policy accept;
-+		icmpv6 type destination-unreachable \
-+			icmpv6 code port-unreachable \
-+			counter name "port_unreachable"
-+	}
-+}
-+EOF
-+}
-+
-+setup_clat()
-+{
-+	veth_pair "$clat_lan" eth0 "$clat_rtr" lan0
-+	veth_pair "$clat_net" eth0 "$clat_rtr" wan0
-+
-+	ip -n "$clat_lan" addr add "$CLAT_LAN_HOST/24" dev eth0
-+	ip -n "$clat_lan" route add default via "$CLAT_LAN_GW"
-+
-+	ip -n "$clat_rtr" addr add "$CLAT_LAN_GW/24" dev lan0
-+	ip -n "$clat_rtr" -6 addr add "$CLAT_WAN/64" dev wan0 nodad
-+	# the dedicated CLAT address answers Neighbor Discovery natively, and
-+	# deprecating it keeps native IPv6 from using it as a source
-+	ip -n "$clat_rtr" -6 addr add "$CLAT_V6/128" dev wan0 nodad \
-+		preferred_lft 0
-+	ip -n "$clat_rtr" -6 route add "$PLAT_PREFIX" via "$CLAT_NET"
-+	# IPv4 reaches the IPv6-only uplink, where postrouting translates it
-+	ip -n "$clat_rtr" route add default dev wan0
-+	ip netns exec "$clat_rtr" sysctl -qw net.ipv4.ip_forward=1
-+	# let IPv4 forward a loose source route so the translator rejects it
-+	ip netns exec "$clat_rtr" sysctl -qw \
-+		net.ipv4.conf.all.accept_source_route=1
-+	ip netns exec "$clat_rtr" sysctl -qw \
-+		net.ipv4.conf.lan0.accept_source_route=1
-+
-+	ip netns exec "$clat_lan" nft -f - <<EOF
-+table ip t {
-+	counter sr_failed { }
-+	counter frag_needed { }
-+
-+	chain input {
-+		type filter hook input priority filter; policy accept;
-+		icmp type destination-unreachable icmp code 5 \
-+			counter name "sr_failed"
-+		icmp type destination-unreachable icmp code frag-needed \
-+			counter name "frag_needed"
-+	}
-+}
-+EOF
-+
-+	# the far side is a plain IPv6 host standing in for the translated
-+	# destination, so no PLAT is needed to exercise the CLAT
-+	ip -n "$clat_net" -6 addr add "$CLAT_NET/64" dev eth0 nodad
-+	ip -n "$clat_net" -6 addr add "$CLAT_DST6/128" dev eth0 nodad
-+
-+	ip netns exec "$clat_rtr" nft -f - <<EOF
-+table inet clat {
-+	ipxlat clat0 {
-+		pref64 $PLAT_PREFIX
-+		eam $CLAT_V4/32 : $CLAT_V6/128
-+	}
-+
-+	counter nat44 { }
-+	counter invalid { }
-+
-+	chain nat44 {
-+		type nat hook postrouting priority srcnat; policy accept;
-+		oifname "wan0" ip saddr 192.168.1.0/24 counter name "nat44" \
-+			snat ip to $CLAT_V4
-+	}
-+
-+	# at postrouting since we need SNAT before the translation
-+	chain xlat46 {
-+		type filter hook postrouting priority srcnat + 10;
-+		policy accept;
-+		oifname "wan0" meta nfproto ipv4 ipxlat name "clat0" drop
-+	}
-+
-+	chain xlat64 {
-+		type filter hook prerouting priority dstnat + 10; policy accept;
-+		ip6 daddr $CLAT_V6 ipxlat name "clat0"
-+	}
-+
-+	chain forward {
-+		type filter hook forward priority filter; policy drop;
-+		ct state established,related accept
-+		ct state invalid counter name "invalid" drop
-+		iifname "lan0" accept
-+	}
-+}
-+EOF
-+}
-+
-+setup_plat()
-+{
-+	veth_pair "$plat_cli" eth0 "$plat_rtr" lan0
-+	veth_pair "$plat_srv" eth0 "$plat_rtr" wan0
-+
-+	ip -n "$plat_cli" -6 addr add "$PLAT_CLI/64" dev eth0 nodad
-+	ip -n "$plat_cli" -6 route add default via "$PLAT_LAN"
-+
-+	ip -n "$plat_rtr" -6 addr add "$PLAT_LAN/64" dev lan0 nodad
-+	ip -n "$plat_rtr" addr add "$PLAT_WAN/24" dev wan0
-+	# IPv6 for the PLAT prefix reaches postrouting, where it is translated
-+	ip -n "$plat_rtr" -6 route add "$PLAT_PREFIX" dev wan0
-+	ip netns exec "$plat_rtr" sysctl -qw net.ipv6.conf.all.forwarding=1
-+
-+	ip -n "$plat_srv" addr add "$PLAT_SRV4/24" dev eth0
-+	# the pool is on this link but nobody answers ARP for it: the PLAT
-+	# translates it rather than owning it, so route it to the PLAT as an
-+	# upstream network would
-+	ip -n "$plat_srv" route add "$PLAT_POOL4/32" via "$PLAT_WAN"
-+
-+	ip netns exec "$plat_cli" nft -f - <<EOF
-+table ip6 t {
-+	counter param_problem { }
-+
-+	chain input {
-+		type filter hook input priority filter; policy accept;
-+		icmpv6 type parameter-problem counter name "param_problem"
-+	}
-+}
-+EOF
-+
-+	ip netns exec "$plat_rtr" nft -f - <<EOF
-+table inet plat {
-+	ipxlat plat0 {
-+		pref64 $PLAT_PREFIX
-+		eam $PLAT_POOL4/32 : $PLAT_POOL6/128
-+	}
-+
-+	counter napt66 { }
-+	counter invalid { }
-+
-+	chain napt66 {
-+		type nat hook postrouting priority srcnat; policy accept;
-+		ip6 daddr $PLAT_PREFIX counter name "napt66" \
-+			snat ip6 to $PLAT_POOL6
-+	}
-+
-+	chain xlat64 {
-+		type filter hook postrouting priority srcnat + 10;
-+		policy accept;
-+		meta nfproto ipv6 ip6 daddr $PLAT_PREFIX \
-+			ipxlat name "plat0" drop
-+	}
-+
-+	chain xlat46 {
-+		type filter hook prerouting priority dstnat + 10; policy accept;
-+		ip daddr $PLAT_POOL4 ipxlat name "plat0"
-+	}
-+
-+	chain forward {
-+		type filter hook forward priority filter; policy drop;
-+		ct state established,related accept
-+		ct state invalid counter name "invalid" drop
-+		iifname "lan0" accept
-+	}
-+}
-+EOF
-+}
-+
-+# run a TCP transfer from client_ns to server_ns and wait for both ends
-+tcp_transfer()
-+{
-+	local server_ns=$1
-+	local client_ns=$2
-+	local dst=$3
-+	local server_pid
-+
-+	timeout 10 ip netns exec "$server_ns" iperf3 -s -1 -p "$IPERF_PORT" \
-+		>/dev/null 2>&1 &
-+	server_pid=$!
-+	BG_PIDS+=("$server_pid")
-+	slowwait 2 listener_ready "$server_ns" ltn "$IPERF_PORT" || return 1
-+
-+	timeout 10 ip netns exec "$client_ns" iperf3 -c "$dst" \
-+		-p "$IPERF_PORT" -n 256K >/dev/null 2>&1 || return 1
-+	wait "$server_pid"
-+}
-+
-+test_siit_echo()
-+{
-+	RET=0
-+	ip netns exec "$siit_ns4" ping -c 1 -W 2 "$V4_REMOTE" >/dev/null 2>&1
-+	check_err $? "IPv4 echo was not translated at prerouting"
-+	ip netns exec "$siit_ns6" ping -6 -c 1 -W 2 "$V6_EAM_NEAR" \
-+		>/dev/null 2>&1
-+	check_err $? "IPv6 echo was not translated at prerouting"
-+	log_test "prerouting translation, both directions"
-+}
-+
-+test_siit_tcp()
-+{
-+	RET=0
-+	tcp_transfer "$siit_ns4" "$siit_ns6" "$V6_EAM_NEAR"
-+	check_err $? "TCP 6 to 4 failed"
-+	tcp_transfer "$siit_ns6" "$siit_ns4" "$V4_REMOTE"
-+	check_err $? "TCP 4 to 6 failed"
-+	log_test "TCP translation, both directions"
-+}
-+
-+test_siit_local_output()
-+{
-+	RET=0
-+	ip netns exec "$siit_nsx" ping -I "$V4_XLAT" -c 1 -W 2 \
-+		"$V4_REMOTE" >/dev/null 2>&1
-+	check_err $? "locally originated IPv4 echo failed"
-+	counter_nonzero "$siit_nsx" inet siit local_out
-+	check_err $? "local IPv4 traffic did not reach the postrouting rule"
-+	log_test "postrouting translation of local traffic"
-+}
-+
-+test_siit_icmp_errors()
-+{
-+	RET=0
-+	printf x | ip netns exec "$siit_ns4" socat -u - \
-+		"UDP4-DATAGRAM:$V4_REMOTE:$UDP_PORT" >/dev/null 2>&1
-+	slowwait 3 counter_nonzero "$siit_ns4" ip t port_unreachable
-+	check_err $? "translated ICMPv4 Port Unreachable was not received"
-+
-+	printf x | ip netns exec "$siit_ns6" socat -u - \
-+		"UDP6-DATAGRAM:[$V6_EAM_NEAR]:$UDP_PORT" >/dev/null 2>&1
-+	slowwait 3 counter_nonzero "$siit_ns6" ip6 t port_unreachable
-+	check_err $? "translated ICMPv6 Port Unreachable was not received"
-+	log_test "ICMP error translation, both directions"
-+}
-+
-+# RFC 4884 extensions survive translation in both directions
-+test_siit_icmp_extensions()
-+{
-+	RET=0
-+	# the hosts append RFC 5837 interface information to their errors
-+	ip netns exec "$siit_ns4" sysctl -qw \
-+		net.ipv4.icmp_errors_extension_mask=1
-+	ip netns exec "$siit_ns6" sysctl -qw \
-+		net.ipv6.icmp.errors_extension_mask=1
-+
-+	# a non-zero RFC 4884 length means the extension structure was kept
-+	ip netns exec "$siit_ns4" nft -f - <<EOF
-+add counter ip t unreach_ext
-+add rule ip t input icmp type destination-unreachable @th,40,8 != 0 \
-+	counter name "unreach_ext"
-+EOF
-+	ip netns exec "$siit_ns6" nft -f - <<EOF
-+add counter ip6 t unreach_ext
-+add rule ip6 t input icmpv6 type destination-unreachable @th,32,8 != 0 \
-+	counter name "unreach_ext"
-+EOF
-+
-+	printf x | ip netns exec "$siit_ns4" socat -u - \
-+		"UDP4-DATAGRAM:$V4_REMOTE:$UDP_PORT" >/dev/null 2>&1
-+	slowwait 3 counter_nonzero "$siit_ns4" ip t unreach_ext
-+	check_err $? "translated ICMPv4 error lost its extensions"
-+
-+	printf x | ip netns exec "$siit_ns6" socat -u - \
-+		"UDP6-DATAGRAM:[$V6_EAM_NEAR]:$UDP_PORT" >/dev/null 2>&1
-+	slowwait 3 counter_nonzero "$siit_ns6" ip6 t unreach_ext
-+	check_err $? "translated ICMPv6 error lost its extensions"
-+
-+	ip netns exec "$siit_ns4" sysctl -qw \
-+		net.ipv4.icmp_errors_extension_mask=0
-+	ip netns exec "$siit_ns6" sysctl -qw \
-+		net.ipv6.icmp.errors_extension_mask=0
-+	log_test "ICMP error extensions, both directions"
-+}
-+
-+test_siit_pmtu()
-+{
-+	RET=0
-+	ip netns exec "$siit_ns4" ping -M "do" -s 1300 -c 1 -W 1 \
-+		"$V4_PMTU" >/dev/null 2>&1 || true
-+	slowwait 3 counter_nonzero "$siit_ns4" ip t frag_needed
-+	check_err $? "translated Fragmentation Needed was not received"
-+	slowwait 3 pmtu_is_1260
-+	check_err $? "IPv4 PMTU was not updated to 1260"
-+	log_test "PMTU feedback from a locally generated Packet Too Big"
-+}
-+
-+# GSO aggregates segmented in software must carry correct checksums
-+test_siit_gso()
-+{
-+	local before4 before6 after4 after6
-+
-+	RET=0
-+	# Without transmit checksum offload, and therefore without TSO, the
-+	# translator's veths segment and checksum translated aggregates in
-+	# software, and the receivers verify every segment.
-+	ip netns exec "$siit_nsx" ethtool -K x4 tx off >/dev/null
-+	ip netns exec "$siit_nsx" ethtool -K x6 tx off >/dev/null
-+	aggregates_watch tcp
-+	before4=$(tcp_csum_errors "$siit_ns4")
-+	before6=$(tcp_csum_errors "$siit_ns6")
-+
-+	tcp_transfer "$siit_ns4" "$siit_ns6" "$V6_EAM_NEAR"
-+	check_err $? "TCP 6 to 4 with software segmentation failed"
-+	tcp_transfer "$siit_ns6" "$siit_ns4" "$V4_REMOTE"
-+	check_err $? "TCP 4 to 6 with software segmentation failed"
-+
-+	after4=$(tcp_csum_errors "$siit_ns4")
-+	check_err $((after4 != before4)) "IPv4 receiver saw bad TCP checksums"
-+	after6=$(tcp_csum_errors "$siit_ns6")
-+	check_err $((after6 != before6)) "IPv6 receiver saw bad TCP checksums"
-+	aggregates_seen
-+	check_err $? "the senders did not produce TCP aggregates"
-+	ip netns exec "$siit_nsx" nft delete table inet agg
-+
-+	ip netns exec "$siit_nsx" ethtool -K x4 tx on tso on >/dev/null
-+	ip netns exec "$siit_nsx" ethtool -K x6 tx on tso on >/dev/null
-+	log_test "checksums of software-segmented translated aggregates"
-+}
-+
-+# aggregates without a cross-family GSO mapping are translated per segment
-+test_siit_gso_segment()
-+{
-+	local name="translation of GRE aggregates one segment at a time"
-+	local retrans dropped4 dropped6
-+
-+	RET=0
-+	# TCP over GRE reaches the translator as GRE GSO aggregates, which
-+	# only work across the family change once segmented. GRE is not
-+	# required by the netfilter selftest config, hence this test is
-+	# optional so if the kernel lacks it, it is reported as skipped without
-+	# turning the whole run into a skip.
-+	if ! ip -n "$siit_ns4" link add gre4 type gre \
-+		local "$V4_NEAR" remote "$V4_REMOTE" 2>/dev/null ||
-+	   ! ip -n "$siit_ns6" link add gre6 type ip6gre \
-+		local "$V6_REMOTE" remote "$V6_EAM_NEAR" 2>/dev/null; then
-+		ip -n "$siit_ns4" link del gre4 2>/dev/null
-+		log_test_result "$name" "" SKIP "GRE is not available"
-+		return
-+	fi
-+	ip -n "$siit_ns4" link set gre4 mtu 1400 up
-+	ip -n "$siit_ns6" link set gre6 mtu 1400 up
-+	ip -n "$siit_ns4" addr add 10.99.0.1/30 dev gre4
-+	ip -n "$siit_ns6" addr add 10.99.0.2/30 dev gre6
-+
-+	aggregates_watch gre
-+	dropped4=$(ipxlat_stat siit0 "dropped 4to6")
-+	dropped6=$(ipxlat_stat siit0 "dropped 6to4")
-+
-+	# TCP would recover from dropped aggregates by retransmitting, so each
-+	# transfer must also complete without loss, in both directions
-+	retrans=$(tcp_retrans "$siit_ns4")
-+	tcp_transfer "$siit_ns6" "$siit_ns4" 10.99.0.2
-+	check_err $? "TCP over GRE from IPv4 through the translator failed"
-+	tcp_retrans_is "$siit_ns4" "$retrans"
-+	check_err $? "GRE aggregates from IPv4 were lost"
-+
-+	retrans=$(tcp_retrans "$siit_ns6")
-+	tcp_transfer "$siit_ns4" "$siit_ns6" 10.99.0.1
-+	check_err $? "TCP over GRE from IPv6 through the translator failed"
-+	tcp_retrans_is "$siit_ns6" "$retrans"
-+	check_err $? "GRE aggregates from IPv6 were lost"
-+
-+	ipxlat_stat_is siit0 "dropped 4to6" "$dropped4" &&
-+		ipxlat_stat_is siit0 "dropped 6to4" "$dropped6"
-+	check_err $? "the translator dropped GRE segments"
-+	aggregates_seen
-+	check_err $? "the senders did not produce GRE aggregates"
-+	ip netns exec "$siit_nsx" nft delete table inet agg
-+
-+	ip -n "$siit_ns4" link del gre4
-+	ip -n "$siit_ns6" link del gre6
-+	log_test "$name"
-+}
-+
-+# a DF-clear checksumless UDP datagram survives IPv6 fragmentation
-+test_siit_zero_checksum()
-+{
-+	RET=0
-+	# SO_NO_CHECK sends a real zero checksum and PMTUDISC_DONT leaves DF
-+	# clear, so the 1280-byte route must fragment the translated datagram
-+	udp_46_delivered 1400 "so-no-check=1,ip-mtu-discover=0"
-+	check_err $? "translated checksumless UDP datagram was not delivered"
-+	log_test "UDP zero checksum and route-PMTU fragmentation"
-+}
-+
-+# preserve fragmentation ownership across IPv6 conntrack defrag
-+test_siit_refragment()
-+{
-+	RET=0
-+	# IPv4 conntrack stays off on the translator, so the IPv4 fragments
-+	# reach the translator individually. IPv6 conntrack reassembles the
-+	# translated fragments and output must fragment again for the
-+	# 1280-byte route.
-+	ip netns exec "$siit_nsx" nft -f - <<EOF
-+table ip6 refrag {
-+	counter tracked_udp { }
-+
-+	chain postrouting {
-+		type filter hook postrouting priority filter; policy accept;
-+		ip6 daddr $V6_PMTU ct state new,established \
-+			counter name "tracked_udp"
-+	}
-+}
-+EOF
-+	ip -n "$siit_ns4" link set v4 mtu 1400
-+	udp_46_delivered 1900 "ip-mtu-discover=0"
-+	check_err $? "reassembled IPv6 datagram was not delivered"
-+	ip -n "$siit_ns4" link set v4 mtu 1500
-+
-+	counter_nonzero "$siit_nsx" ip6 refrag tracked_udp
-+	check_err $? "translated fragments did not reach IPv6 conntrack"
-+	ip netns exec "$siit_nsx" nft delete table ip6 refrag
-+	log_test "IPv6 conntrack defrag and route refragmentation"
-+}
-+
-+# the object prints back as configured and is refused where it cannot work
-+test_object_rules()
-+{
-+	local ns=$siit_nsx
-+	local out eams i
-+
-+	RET=0
-+	ip netns exec "$ns" nft list table inet siit |
-+		grep -q "pref64 2001:db8:100::/96"
-+	check_err $? "RFC 6052 prefix did not round-trip"
-+	ip netns exec "$ns" nft list table inet siit |
-+		grep -q "eam 198.51.100.0/24 : 2001:db8:200::/120"
-+	check_err $? "EAM did not round-trip"
-+
-+	ip netns exec "$ns" nft add chain inet siit forward \
-+		'{ type filter hook forward priority 0; }'
-+	check_err $? "could not add a forward chain"
-+	ip netns exec "$ns" nft add rule inet siit forward \
-+		ipxlat name '"siit0"' 2>/dev/null
-+	check_fail $? "a forward hook rule was accepted"
-+	ip netns exec "$ns" nft add rule inet siit forward \
-+		ipxlat name ip daddr map "{ $V4_REMOTE : \"siit0\" }" \
-+		2>/dev/null
-+	check_fail $? "a forward hook objref map was accepted"
-+	ip netns exec "$ns" nft delete chain inet siit forward
-+
-+	ip netns exec "$ns" nft add chain inet siit natpost \
-+		'{ type nat hook postrouting priority srcnat; }'
-+	check_err $? "could not add a nat chain"
-+	ip netns exec "$ns" nft add rule inet siit natpost \
-+		ipxlat name '"siit0"' 2>/dev/null
-+	check_fail $? "a nat chain rule was accepted"
-+	ip netns exec "$ns" nft delete chain inet siit natpost
-+
-+	ip netns exec "$ns" nft add ipxlat inet siit bad \
-+		'{ pref64 2001:db8::/97; }' 2>/dev/null
-+	check_fail $? "an invalid RFC 6052 prefix length was accepted"
-+	out=$(ip netns exec "$ns" nft -f - 2>&1 <<EOF
-+add ipxlat inet siit bad {
-+	eam 10.0.0.0/24 : 2001:db8:a::/120
-+	eam 10.0.0.0/24 : 2001:db8:b::/120
-+}
-+EOF
-+)
-+	grep -q "File exists" <<<"$out"
-+	check_err $? "duplicate EAM IPv4 prefixes were not refused"
-+	ip netns exec "$ns" nft add ipxlat inet siit bad '{ }' 2>/dev/null
-+	check_fail $? "an object without any mapping was accepted"
-+
-+	ip netns exec "$ns" nft list ipxlat inet siit siit_eam |
-+		grep -cE "^[[:space:]]+eam " | grep -qx 3
-+	check_err $? "not every EAM of an EAM-only object was listed"
-+
-+	# the largest object fits in the single netlink message of
-+	# notifications and of single-object requests
-+	eams=""
-+	for i in $(seq 0 47); do
-+		eams+="eam 10.0.$i.0/24 : 2001:db8:a:$i::/120; "
-+	done
-+	out=$(ip netns exec "$ns" nft -e add ipxlat inet siit big "{ $eams}")
-+	eams_listed "$out" 48
-+	check_err $? "the notification of a full object was incomplete"
-+	out=$(ip netns exec "$ns" nft list ipxlat inet siit big)
-+	eams_listed "$out" 48
-+	check_err $? "a full object was not listed"
-+	out=$(ip netns exec "$ns" nft reset ipxlat inet siit big)
-+	eams_listed "$out" 48
-+	check_err $? "a full object was not reset"
-+	ip netns exec "$ns" nft add ipxlat inet siit bad \
-+		"{ $eams eam 10.1.0.0/24 : 2001:db8:b::/120; }" 2>/dev/null
-+	check_fail $? "an object with too many EAMs was accepted"
-+	ip netns exec "$ns" nft delete ipxlat inet siit big
-+	ip netns exec "$ns" nft list ipxlat inet siit siit_eam |
-+		grep -q pref64
-+	check_fail $? "an EAM-only object was listed with a pref64"
-+	log_test "object listing and rule validation"
-+}
-+
-+# an existing object is updated in place while rules keep referencing it
-+test_object_update()
-+{
-+	local base="pref64 $V6_RFC6052_PREFIX"
-+	local ns=$siit_nsx
-+
-+	base+="; eam 198.51.100.0/24 : $V6_EAM_PREFIX"
-+
-+	RET=0
-+	ip netns exec "$ns" nft add ipxlat inet siit siit0 \
-+		"{ $base; eam 203.0.113.0/24 : 2001:db8:300::/120; }"
-+	check_err $? "could not update the object in place"
-+	ip netns exec "$ns" nft list ipxlat inet siit siit0 |
-+		grep -q "eam 203.0.113.0/24"
-+	check_err $? "the update was not applied"
-+
-+	ip netns exec "$siit_ns4" ping -c 1 -W 2 "$V4_REMOTE" >/dev/null 2>&1
-+	check_err $? "IPv4 echo failed with the updated object"
-+	ip netns exec "$siit_ns6" ping -6 -c 1 -W 2 "$V6_EAM_NEAR" \
-+		>/dev/null 2>&1
-+	check_err $? "IPv6 echo failed with the updated object"
-+
-+	ip netns exec "$ns" nft create ipxlat inet siit siit0 "{ $base; }" \
-+		2>/dev/null
-+	check_fail $? "an existing object was created again"
-+
-+	ip netns exec "$ns" nft add ipxlat inet siit siit0 "{ $base; }"
-+	ip netns exec "$ns" nft list ipxlat inet siit siit0 |
-+		grep -q "eam 203.0.113.0/24"
-+	check_fail $? "an update kept a mapping it no longer lists"
-+	log_test "in-place object update"
-+}
-+
-+# translate with EAMs only, relying on longest prefix match
-+test_eam_only()
-+{
-+	RET=0
-+	ip netns exec "$siit_nsx" nft -f - <<EOF
-+flush chain inet siit pre
-+add rule inet siit pre ip daddr $V4_REMOTE_PREFIX ipxlat name "siit_eam"
-+add rule inet siit pre ip6 daddr $V6_EAM_PREFIX ipxlat name "siit_eam"
-+EOF
-+	check_err $? "could not switch to the EAM-only object"
-+
-+	ip netns exec "$siit_ns4" ping -c 1 -W 2 "$V4_REMOTE" >/dev/null 2>&1
-+	check_err $? "IPv4 echo did not use the longest matching EAM"
-+	ip netns exec "$siit_ns6" ping -6 -c 1 -W 2 "$V6_EAM_NEAR" \
-+		>/dev/null 2>&1
-+	check_err $? "IPv6 echo did not use the longest matching EAM"
-+
-+	ip netns exec "$siit_nsx" nft -f - <<EOF
-+flush chain inet siit pre
-+add rule inet siit pre ip daddr $V4_REMOTE_PREFIX ipxlat name "siit0"
-+add rule inet siit pre ip6 daddr $V6_EAM_PREFIX ipxlat name "siit0"
-+EOF
-+	log_test "EAM-only translation with longest prefix match"
-+}
-+
-+# an objref map selects the object per packet
-+test_objref_map()
-+{
-+	RET=0
-+	# only V4_REMOTE and its translation select an object, other addresses
-+	# of the same prefixes are left untranslated; the postrouting chain,
-+	# which would translate them after forwarding, is emptied meanwhile
-+	ip netns exec "$siit_nsx" nft -f - <<EOF
-+flush chain inet siit pre
-+flush chain inet siit post
-+add rule inet siit pre ipxlat name ip daddr map { $V4_REMOTE : "siit_eam" }
-+add rule inet siit pre ipxlat name ip6 daddr map { $V6_EAM_PREFIX : "siit_eam" }
-+EOF
-+	check_err $? "could not select objects through objref maps"
-+
-+	ip netns exec "$siit_ns4" ping -c 1 -W 2 "$V4_REMOTE" >/dev/null 2>&1
-+	check_err $? "IPv4 echo to a mapped address was not translated"
-+	ip netns exec "$siit_ns4" ping -c 1 -W 1 "$V4_PMTU" >/dev/null 2>&1
-+	check_fail $? "IPv4 echo to an unmapped address was translated"
-+
-+	ip netns exec "$siit_nsx" nft -f - <<EOF
-+flush chain inet siit pre
-+add rule inet siit pre ip daddr $V4_REMOTE_PREFIX ipxlat name "siit0"
-+add rule inet siit pre ip6 daddr $V6_EAM_PREFIX ipxlat name "siit0"
-+add rule inet siit post ip daddr $V4_REMOTE_PREFIX counter name "local_out" \
-+	ipxlat name "siit0"
-+add rule inet siit post ip6 daddr $V6_EAM_PREFIX ipxlat name "siit0"
-+EOF
-+	log_test "objref map selection of the translation object"
-+}
-+
-+# per-object statistics count the packets the object takes and survive updates
-+test_object_stats()
-+{
-+	local base="pref64 $V6_RFC6052_PREFIX"
-+	local ns=$siit_nsx
-+	local translated dropped
-+
-+	base+="; eam 198.51.100.0/24 : $V6_EAM_PREFIX"
-+
-+	RET=0
-+	ip netns exec "$ns" nft reset ipxlat inet siit siit0 >/dev/null
-+	check_err $? "could not reset the statistics"
-+	ipxlat_stat_is siit0 "translated 4to6" "0 0"
-+	check_err $? "the reset did not zero the statistics"
-+
-+	# a default echo is 84 bytes in IPv4 and 104 in IPv6
-+	ip netns exec "$siit_ns4" ping -c 1 -W 2 "$V4_REMOTE" >/dev/null 2>&1
-+	ipxlat_stat_is siit0 "translated 4to6" "1 84"
-+	check_err $? "4to6 statistics did not count the echo request"
-+	ipxlat_stat_is siit0 "translated 6to4" "1 104"
-+	check_err $? "6to4 statistics did not count the echo reply"
-+
-+	# Partial has no mapping for the source and strict may not translate
-+	# non-global addresses with the Well-Known Prefix. A counter after
-+	# each object counts what it leaves untranslated.
-+	ip netns exec "$ns" nft -f - <<EOF
-+add ipxlat inet siit partial { eam $V4_PMTU/32 : $V6_PMTU/128; }
-+add ipxlat inet siit strict { pref64 64:ff9b::/96; }
-+add counter inet siit partial_pass
-+add counter inet siit strict_pass
-+insert rule inet siit pre ip daddr $V4_PMTU ipxlat name "partial" \
-+	counter name "partial_pass"
-+insert rule inet siit pre ip daddr 192.0.2.35 ipxlat name "strict" \
-+	counter name "strict_pass"
-+EOF
-+	check_err $? "could not add the partial and strict objects"
-+
-+	ip netns exec "$siit_ns4" ping -c 1 -W 2 "$V4_PMTU" >/dev/null 2>&1
-+	check_err $? "an unmapped packet did not continue to the next rule"
-+	counter_is "$ns" inet siit partial_pass 1
-+	check_err $? "an unmapped packet was not left untranslated"
-+	ipxlat_stat_is partial "translated 4to6" "0 0"
-+	check_err $? "an unmapped packet was counted as translated"
-+
-+	# A source route only makes packets of the domain untranslatable:
-+	# partial leaves the probe to siit0, which drops it.
-+	ip netns exec "$siit_ns4" traceroute -n -q 1 -w 1 -f 64 -m 64 \
-+		-g "$V4_PMTU" "$V4_REMOTE" >/dev/null 2>&1
-+	counter_is "$ns" inet siit partial_pass 2
-+	check_err $? "an unmapped source-routed packet was not handed back"
-+	ipxlat_stat_is partial "dropped 4to6" "0 0"
-+	check_err $? "an unmapped source-routed packet was dropped"
-+	ipxlat_stat_nonzero siit0 "dropped 4to6"
-+	check_err $? "a mapped source-routed packet was not dropped"
-+
-+	ip netns exec "$siit_ns4" ping -c 1 -W 1 192.0.2.35 >/dev/null 2>&1
-+	check_fail $? "a forbidden translation was not dropped"
-+	ipxlat_stat_nonzero strict "dropped 4to6"
-+	check_err $? "dropped statistics did not count the echo request"
-+
-+	# a source RFC 6052 forbids does not make a packet ours when its
-+	# destination has no mapping
-+	ip -n "$siit_ns6" addr add 64:ff9b::a00:1/128 dev v6 nodad
-+	ip netns exec "$ns" nft insert rule inet siit pre \
-+		ip6 daddr "$V6_EAM_NEAR" ipxlat name '"strict"' \
-+		counter name '"strict_pass"'
-+	ip netns exec "$siit_ns6" ping -6 -c 1 -W 1 -I 64:ff9b::a00:1 \
-+		"$V6_EAM_NEAR" >/dev/null 2>&1
-+	counter_is "$ns" inet siit strict_pass 1
-+	check_err $? "a packet without a mapped destination was not handed back"
-+	ipxlat_stat_is strict "dropped 6to4" "0 0"
-+	check_err $? "a packet without a mapped destination was dropped"
-+	ip -n "$siit_ns6" addr del 64:ff9b::a00:1/128 dev v6
-+
-+	# ICMP Timestamp has no ICMPv6 counterpart and is left untranslated
-+	translated=$(ipxlat_stat siit0 "translated 4to6")
-+	dropped=$(ipxlat_stat siit0 "dropped 4to6")
-+	{ printf '\x0d'; head -c 19 /dev/zero; } |
-+		ip netns exec "$siit_ns4" socat -u - \
-+		"IP4-SENDTO:$V4_REMOTE:1" >/dev/null 2>&1
-+	ipxlat_stat_is siit0 "translated 4to6" "$translated" &&
-+		ipxlat_stat_is siit0 "dropped 4to6" "$dropped"
-+	check_err $? "an untranslatable ICMP message was counted"
-+
-+	ip netns exec "$ns" nft -s list ipxlat inet siit siit0 |
-+		grep -q packets
-+	check_fail $? "stateless listing printed statistics"
-+
-+	translated=$(ipxlat_stat siit0 "translated 4to6")
-+	ip netns exec "$ns" nft add ipxlat inet siit siit0 "{ $base; }"
-+	ipxlat_stat_is siit0 "translated 4to6" "$translated"
-+	check_err $? "an update did not keep the statistics"
-+
-+	ip netns exec "$ns" nft add ipxlat inet siit seeded \
-+		"{ $base; translated 6to4 packets 7 bytes 700; }"
-+	ipxlat_stat_is seeded "translated 6to4" "7 700"
-+	check_err $? "creating an object did not seed its statistics"
-+
-+	ip netns exec "$ns" nft -f - <<EOF
-+flush chain inet siit pre
-+add rule inet siit pre ip daddr $V4_REMOTE_PREFIX ipxlat name "siit0"
-+add rule inet siit pre ip6 daddr $V6_EAM_PREFIX ipxlat name "siit0"
-+delete ipxlat inet siit partial
-+delete ipxlat inet siit strict
-+delete ipxlat inet siit seeded
-+delete counter inet siit partial_pass
-+delete counter inet siit strict_pass
-+EOF
-+	log_test "object statistics"
-+}
-+
-+test_clat()
-+{
-+	RET=0
-+	ip netns exec "$clat_lan" ping -c 1 -W 2 "$CLAT_DST4" >/dev/null 2>&1
-+	check_err $? "LAN echo through NAT44 and CLAT failed"
-+	tcp_transfer "$clat_net" "$clat_lan" "$CLAT_DST4"
-+	check_err $? "LAN TCP through NAT44 and CLAT failed"
-+	counter_nonzero "$clat_rtr" inet clat nat44
-+	check_err $? "LAN traffic was not masqueraded before translation"
-+	counter_zero "$clat_rtr" inet clat invalid
-+	check_err $? "translated replies were not tracked as established"
-+	log_test "RFC 6877 CLAT with NAT44 behind a stateful firewall"
-+}
-+
-+# a translator-generated error for a NATed packet reaches the real sender
-+test_clat_error()
-+{
-+	RET=0
-+	# IPv4 routes to the first hop of a loose source route, leaving one
-+	# address in the option, which the translator cannot represent
-+	ip netns exec "$clat_lan" traceroute -n -q 1 -w 1 -f 64 -m 64 \
-+		-g "$CLAT_SR_HOP" "$CLAT_DST4" >/dev/null 2>&1
-+	check_err $? "could not send a source-routed probe"
-+	slowwait 3 counter_nonzero "$clat_lan" ip t sr_failed
-+	check_err $? "Source Route Failed did not reach the LAN host"
-+	log_test "CLAT error for a NAT44 packet reaches the LAN host"
-+}
-+
-+test_plat_error()
-+{
-+	local name="PLAT error for a NAPT66 packet reaches the client"
-+
-+	RET=0
-+	# A Routing Header with Segments Left cannot be translated. An SRv6
-+	# encap route adds an outer header with one, addressed to its first
-+	# segment; the inner packet stays intact, so conntrack on the way has
-+	# no upper-layer checksum to verify against the outer destination.
-+	# SRv6 is not required by the netfilter selftest config, so the test
-+	# is optional: where the kernel lacks it, it is reported as skipped
-+	# without turning the whole run into a skip.
-+	if ! ip -n "$plat_cli" -6 route add "$PLAT_SRV6/128" dev eth0 \
-+		encap seg6 mode encap segs "$PLAT_SRV6_NEXT,$PLAT_SRV6" \
-+		2>/dev/null; then
-+		log_test_result "$name" "" SKIP "SRv6 is not available"
-+		return
-+	fi
-+	ip netns exec "$plat_cli" ping -6 -c 1 -W 1 "$PLAT_SRV6" \
-+		>/dev/null 2>&1
-+	slowwait 3 counter_nonzero "$plat_cli" ip6 t param_problem
-+	check_err $? "Parameter Problem did not reach the client"
-+	ip -n "$plat_cli" -6 route del "$PLAT_SRV6/128"
-+	log_test "$name"
-+}
-+
-+# the CLAT's own Packet Too Big comes back over lo and reaches the LAN host
-+test_clat_pmtu()
-+{
-+	RET=0
-+	# a full-sized IPv4 packet no longer fits the uplink once translated
-+	ip netns exec "$clat_lan" ping -M "do" -s 1472 -c 1 -W 1 \
-+		"$CLAT_DST4" >/dev/null 2>&1 || true
-+	slowwait 3 counter_nonzero "$clat_lan" ip t frag_needed
-+	check_err $? "Fragmentation Needed did not reach the LAN host"
-+	ip -n "$clat_lan" route get "$CLAT_DST4" |
-+		grep -Eq 'mtu[[:space:]]+1480'
-+	check_err $? "LAN host did not learn the translated PMTU of 1480"
-+	log_test "CLAT PMTU feedback from its own Packet Too Big"
-+}
-+
-+# IPv6 fragments reassembled by conntrack may be fragmented again in IPv4
-+test_plat_fragments()
-+{
-+	local output
-+
-+	RET=0
-+	output=$(mktemp)
-+	TMP_FILES+=("$output")
-+	timeout 4 ip netns exec "$plat_srv" socat -u \
-+		"UDP4-RECVFROM:$UDP_PORT,reuseaddr" "CREATE:$output" \
-+		>/dev/null 2>&1 &
-+	BG_PIDS+=($!)
-+	slowwait 2 listener_ready "$plat_srv" lun "$UDP_PORT"
-+	check_err $? "UDP receiver did not start"
-+
-+	head -c 3000 /dev/zero | ip netns exec "$plat_cli" socat -u - \
-+		"UDP6-DATAGRAM:[$PLAT_SRV6]:$UDP_PORT"
-+	slowwait 3 file_has_size "$output" 3000
-+	check_err $? "fragmented datagram was not delivered through the PLAT"
-+	log_test "PLAT translation of reassembled IPv6 fragments"
-+}
-+
-+# a mapping never yields a loopback address, which would reach the translator's
-+# own loopback services
-+test_plat_loopback()
-+{
-+	local output pid
-+
-+	RET=0
-+	# earlier tests left drops behind
-+	ip netns exec "$plat_rtr" nft reset ipxlat inet plat plat0 >/dev/null
-+	output=$(mktemp)
-+	TMP_FILES+=("$output")
-+	timeout 4 ip netns exec "$plat_rtr" socat -u \
-+		"UDP4-RECVFROM:$UDP_PORT,bind=127.0.0.1,reuseaddr" \
-+		"CREATE:$output" >/dev/null 2>&1 &
-+	pid=$!
-+	BG_PIDS+=("$pid")
-+	slowwait 2 listener_ready "$plat_rtr" lun "$UDP_PORT"
-+	check_err $? "UDP receiver did not start"
-+
-+	printf x | ip netns exec "$plat_cli" socat -u - \
-+		"UDP6-DATAGRAM:[$PLAT_LOOPBACK6]:$UDP_PORT"
-+	slowwait 3 plat_dropped
-+	check_err $? "a translation to a loopback address was not dropped"
-+	file_is_empty "$output"
-+	check_err $? "a remote packet reached a loopback service"
-+	stop_receiver "$pid"
-+	log_test "PLAT refuses to translate into a loopback address"
-+}
-+
-+# Translated packets for the translator itself or a broadcast are refused.
-+# Output routing would deliver the first over lo, past an input filter
-+# that trusts lo, and send the second to the whole link.
-+test_plat_local_routes()
-+{
-+	local output pid
-+
-+	RET=0
-+	ip netns exec "$plat_rtr" nft reset ipxlat inet plat plat0 >/dev/null
-+	ip netns exec "$plat_rtr" nft -f - <<EOF
-+table ip guard {
-+	chain input {
-+		type filter hook input priority filter; policy drop;
-+		iif "lo" accept
-+	}
-+}
-+EOF
-+	output=$(mktemp)
-+	TMP_FILES+=("$output")
-+	timeout 4 ip netns exec "$plat_rtr" socat -u \
-+		"UDP4-RECVFROM:$UDP_PORT,bind=$PLAT_WAN,reuseaddr" \
-+		"CREATE:$output" >/dev/null 2>&1 &
-+	pid=$!
-+	BG_PIDS+=("$pid")
-+	slowwait 2 listener_ready "$plat_rtr" lun "$UDP_PORT"
-+	check_err $? "UDP receiver on the PLAT did not start"
-+
-+	printf x | ip netns exec "$plat_cli" socat -u - \
-+		"UDP6-DATAGRAM:[$PLAT_WAN6]:$UDP_PORT"
-+	slowwait 3 plat_dropped
-+	check_err $? "a translation to a local address was not dropped"
-+	file_is_empty "$output"
-+	check_err $? "a remote packet bypassed the input filter over lo"
-+	stop_receiver "$pid"
-+	ip netns exec "$plat_rtr" nft delete table ip guard
-+
-+	ip netns exec "$plat_rtr" nft reset ipxlat inet plat plat0 >/dev/null
-+	output=$(mktemp)
-+	TMP_FILES+=("$output")
-+	timeout 4 ip netns exec "$plat_srv" socat -u \
-+		"UDP4-RECVFROM:$UDP_PORT,reuseaddr" "CREATE:$output" \
-+		>/dev/null 2>&1 &
-+	pid=$!
-+	BG_PIDS+=("$pid")
-+	slowwait 2 listener_ready "$plat_srv" lun "$UDP_PORT"
-+	check_err $? "UDP receiver on the server did not start"
-+
-+	printf x | ip netns exec "$plat_cli" socat -u - \
-+		"UDP6-DATAGRAM:[$PLAT_BCAST6]:$UDP_PORT"
-+	slowwait 3 plat_dropped
-+	check_err $? "a translation to a broadcast address was not dropped"
-+	file_is_empty "$output"
-+	check_err $? "a remote packet was broadcast on the IPv4 link"
-+	stop_receiver "$pid"
-+	log_test "PLAT refuses local and broadcast translated destinations"
-+}
-+
-+test_plat()
-+{
-+	RET=0
-+	ip netns exec "$plat_cli" ping -6 -c 1 -W 2 "$PLAT_SRV6" \
-+		>/dev/null 2>&1
-+	check_err $? "client echo through NAPT66 and PLAT failed"
-+	tcp_transfer "$plat_srv" "$plat_cli" "$PLAT_SRV6"
-+	check_err $? "client TCP through NAPT66 and PLAT failed"
-+	counter_nonzero "$plat_rtr" inet plat napt66
-+	check_err $? "client traffic was not NATed before translation"
-+	counter_zero "$plat_rtr" inet plat invalid
-+	check_err $? "translated replies were not tracked as established"
-+	log_test "stateful NAT64 PLAT behind a stateful firewall"
-+}
-+
-+if [[ $(id -u) -ne 0 ]]; then
-+	echo "SKIP: this test needs root privileges"
-+	exit "$ksft_skip"
-+fi
-+
-+require_command iperf3
-+require_command nft
-+require_command ping
-+require_command socat
-+require_command ss
-+require_command ethtool
-+require_command nstat
-+require_command traceroute
-+require_command timeout
-+
-+trap cleanup EXIT
-+
-+setup_ns siit_ns4 siit_nsx siit_ns6 \
-+	clat_lan clat_rtr clat_net \
-+	plat_cli plat_rtr plat_srv
-+
-+if ! ip netns exec "$siit_nsx" nft add table inet probe 2>/dev/null ||
-+   ! ip netns exec "$siit_nsx" nft add ipxlat inet probe p \
-+	'{ pref64 2001:db8::/96; }' 2>/dev/null; then
-+	echo "SKIP: nft or the kernel lacks ipxlat object support"
-+	exit "$ksft_skip"
-+fi
-+ip netns exec "$siit_nsx" nft delete table inet probe
-+
-+set -e
-+setup_siit
-+setup_clat
-+setup_plat
-+set +e
-+
-+test_siit_echo
-+test_siit_tcp
-+test_siit_local_output
-+test_siit_icmp_errors
-+test_siit_icmp_extensions
-+test_siit_gso
-+test_siit_gso_segment
-+# before test_siit_pmtu, whose learned PMTU would make the sender fragment
-+test_siit_zero_checksum
-+test_siit_refragment
-+test_siit_pmtu
-+test_object_rules
-+test_object_update
-+test_eam_only
-+test_objref_map
-+test_object_stats
-+test_clat
-+test_clat_error
-+test_clat_pmtu
-+test_plat
-+test_plat_error
-+test_plat_fragments
-+test_plat_loopback
-+test_plat_local_routes
-+
-+exit "$EXIT_STATUS"
++++ b/Documentation/networking/ipxlat.rst
+@@ -0,0 +1,502 @@
++.. SPDX-License-Identifier: GPL-2.0+
++.. Copyright (C) 2026- Mandelbit SRL
++.. Copyright (C) 2026- Daniel Gröber <dxld@darkboxed.org>
++.. Author: Antonio Quartulli <antonio@mandelbit.com>
++.. Author: Daniel Gröber <dxld@darkboxed.org>
++.. Author: Ralf Lici <ralf@mandelbit.com>
++
++======
++IPXLAT
++======
++
++ipxlat translates IPv4 packets into IPv6 packets and IPv6 packets into IPv4
++packets. It replaces the IP header, maps the source and destination addresses,
++updates transport checksums, and translates ICMP messages and quoted packets.
++It also handles the fragment and offload details needed to preserve the packet
++across the family change. This is a building block for establishing layer 3
++connectivity between otherwise uncommunicative IPv6-only and/or IPv4-only
++networks.
++
++The translation is stateless: the result is determined by the packet and the
++configured address mappings while transport ports are not translated. This
++implements the SIIT algorithm from RFC 7915, RFC 6052 address embedding, and
++RFC 7757 Explicit Address Mappings (EAMs). Stateful services such as NAT64 or
++the CLAT of 464XLAT are built by combining it with conntrack and NAT.
++
++The implementation consists of a translation engine and an nf_tables object
++that drives it. ``CONFIG_NFT_IPXLAT`` enables the object and selects the
++engine.
++
++The family before translation is referred to below as the original family and
++the family after translation as the translated family.
++
++Configuration
++=============
++
++An ``ipxlat`` object holds one translation domain::
++
++    table inet xlat {
++        ipxlat siit {
++            pref64 2001:db8:64::/96
++            eam 198.51.100.0/24 : 2001:db8:200::/120
++            eam 198.51.100.7/32 : 2001:db8:300::7/128
++        }
++    }
++
++``pref64`` sets the optional RFC 6052 prefix and each ``eam`` line adds an
++Explicit Address Mapping; both are described in the next section. An object
++needs a ``pref64``, at least one EAM, or both, and up to 48 EAMs may be
++configured, so that the object fits in a single netlink message.
++
++Adding an object that already exists replaces its whole configuration
++atomically, while rules keep referencing it; packets being translated finish
++with the previous configuration. Its statistics are kept, and statistics given
++with the update are ignored.
++
++Address mapping
++===============
++
++Each source and destination address is translated independently. An address
++matching an EAM in its original family uses the paired prefix of the longest
++matching EAM; any other address is translated with ``pref64``. A packet with
++an address that matches neither, or that no node may use as a unicast
++endpoint, such as a multicast destination or an unspecified source, is not
++translated and continues unchanged. Native traffic such as Neighbor Discovery
++therefore passes through an object without being affected by it.
++
++The two mechanisms suit different sides of a translator. ``pref64`` maps an
++unbounded set of IPv4 addresses, typically the whole IPv4 Internet, without
++any per-address configuration, and every address it produces routes to
++whoever owns the prefix. EAMs map a bounded set of addresses the operator owns
++to arbitrary places in its own address space, such as the hosts behind a CLAT
++or the services of an IPv6-only data center.
++
++RFC 6052 prefix
++---------------
++
++``pref64`` embeds the 32 bits of an IPv4 address into an IPv6 prefix, the
++prefix NAT64 deployments advertise as Pref64. With a /96 prefix the IPv4
++address forms the last 32 bits::
++
++    pref64 2001:db8:64::/96
++    192.0.2.33 <-> 2001:db8:64::c000:221
++
++The prefix must have length /32, /40, /48, /56, /64 or /96 and no host bits
++set. Shorter prefixes place the IPv4 address around bits 64 to 71, the
++reserved "u" octet, which a /96 prefix must leave zero.
++
++RFC 6052 restricts the Well-Known Prefix ``64:ff9b::/96`` to global IPv4
++addresses. ipxlat drops a packet whose translation would use the Well-Known
++Prefix for a non-global IPv4 address, such as a private or a documentation
++address, and reports it with an administratively prohibited ICMP error.
++Local-use deployments can use ``64:ff9b:1::/48`` or a more-specific prefix as
++described by RFC 8215, or a network-specific prefix. The examples below use a
++network-specific prefix since their documentation addresses are not global.
++
++Explicit Address Mappings
++-------------------------
++
++An ``eam`` pairs an IPv4 prefix with an IPv6 prefix, neither with host bits
++set. The host bits of an address are copied right after the prefix of the
++other family, and any remaining IPv6 bits are zero::
++
++    eam 198.51.100.0/24 : 2001:db8:200::/120
++    198.51.100.2 <-> 2001:db8:200::2
++
++For an IPv4 prefix length ``M`` and an IPv6 prefix length ``N``, the IPv6
++prefix must have room for every IPv4 host bit::
++
++    128 - N >= 32 - M
++
++Equality gives both prefixes the same number of host addresses. A shorter
++IPv6 prefix is also accepted, but the additional IPv6 host bits have no IPv4
++representation and are discarded during 6-to-4 translation. Two EAMs may not
++share the same IPv4 prefix or the same IPv6 prefix, but they may nest: the
++longest matching prefix wins, as RFC 7757 requires.
++
++ICMP error sources
++------------------
++
++ICMP errors are an exception to passing packets with an unmapped address
++unchanged. A router can generate an ICMP or ICMPv6 error from an address no
++mapping covers. If the error's destination is translatable, the source is
++represented by the RFC 7600 dummy IPv4 address ``192.0.0.8``, or its
++translation in the IPv6 direction, as described by
++``draft-ietf-v6ops-icmpext-xlat-v6only-source``. When such an error is
++translated at postrouting, the IPv4 route lookup replaces ``192.0.0.8`` with a
++local source address when it can select one. The dummy address is never used
++for an ordinary packet or for an untranslatable destination. ipxlat does not
++add the Node Identification ICMP extension proposed by that draft.
++
++Rules
++=====
++
++Rules apply an object through the generic ``objref`` expression::
++
++    ipxlat name "siit"
++
++An objref map can also select the object per packet, so one table can serve
++several translation domains. The same object serves both directions, so an
++``inet`` table typically references it from rules of both families.
++
++References are accepted from filter chains of the ``ip``, ``ip6`` and
++``inet`` families at the prerouting and postrouting hooks. NAT chains are
++refused because they only see the first packet of a connection. The hook
++decides how much of the original family runs and how the translated packet
++continues:
++
++* At prerouting the packet has not been routed yet. With a later priority than
++  ``dstnat``, the original family's conntrack and destination NAT have run.
++  The translated packet is received by the translated family at its
++  ``PRE_ROUTING`` hook, routed there and forwarded or delivered locally.
++* At postrouting the original family has already routed, forwarded and, with
++  a later priority than ``srcnat``, NATed the packet. The translated packet
++  originates in the translated family with a fresh route lookup and enters its
++  ``LOCAL_OUT`` hook. Like a forwarded packet, it is never delivered to the
++  translator itself or broadcast: a translated destination with a local,
++  loopback or broadcast route is dropped. Traffic for the translator itself
++  uses its native addresses or is translated at prerouting.
++
++Translated packets traverse the translated family's hooks like any other
++packet, so rules must select only packets meant for translation, usually by
++address and, where the topology allows, also by interface with ``iifname`` or
++``oifname``. A packet crosses at most two translations, which bounds loops
++between rules of both families. Flows offloaded to a flowtable bypass the
++hooks and are never translated, so flows needing translation must not be added
++to one.
++
++A rule may end with ``drop`` after the object: translated packets never reach
++it, so it only drops what was selected but left untranslated. That suits
++traffic with no other valid path, such as IPv4 towards an IPv6-only uplink,
++but not traffic that may also be native, such as the Neighbor Discovery
++addressed to a CLAT's IPv6 address.
++
++Locally originated packets are only seen at postrouting, and only once their
++family has a route for them. Forwarded traffic translated at prerouting needs
++no such route, but the ICMP errors about it do. The translated family
++generates them locally (for example Packet Too Big when a translated packet
++does not fit the path MTU or Time Exceeded when its Hop Limit runs out) and
++sends them towards translated addresses. A route for those addresses brings
++the errors, and any other traffic of the translator itself, to the postrouting
++rule, where they are translated back. The route's device does not matter,
++since the packet is routed again after translation.
++
++Examples
++========
++
++SIIT border router
++------------------
++
++This example sets up a stateless translator between the IPv4 network
++``198.51.100.0/24`` behind ``lan0`` and an IPv6 network behind ``wan0``. The
++IPv4 hosts appear in IPv6 as ``2001:db8:200::/120`` and the IPv6 hosts reach
++them through IPv6 addresses embedding an IPv4 address in
++``2001:db8:64::/96``::
++
++    sysctl -w net.ipv4.ip_forward=1
++    sysctl -w net.ipv6.conf.all.forwarding=1
++
++    # bring the translator's own packets, notably the ICMP errors about
++    # forwarded traffic, to the postrouting chain
++    ip route add 192.0.2.0/24 dev wan0
++    ip -6 route add 2001:db8:200::/120 dev lan0
++
++    nft -f - <<'EOF'
++    table inet siit {
++        ipxlat siit0 {
++            pref64 2001:db8:64::/96
++            eam 198.51.100.0/24 : 2001:db8:200::/120
++        }
++
++        # after the original family's conntrack and destination NAT
++        chain pre {
++            type filter hook prerouting priority dstnat + 10; policy accept;
++            ip daddr 192.0.2.0/24 ipxlat name "siit0"
++            ip6 daddr 2001:db8:200::/120 ipxlat name "siit0"
++        }
++
++        # without NAT any priority works, after srcnat keeps NAT rules
++        # added later ahead of translation
++        chain post {
++            type filter hook postrouting priority srcnat + 10; policy accept;
++            ip daddr 192.0.2.0/24 ipxlat name "siit0"
++            ip6 daddr 2001:db8:200::/120 ipxlat name "siit0"
++        }
++    }
++    EOF
++
++The prerouting chain translates forwarded traffic. The routes and the
++postrouting chain translate what the translator generates itself, most
++importantly the ICMP errors that Path MTU Discovery and traceroute depend on.
++An IPv4 host ``198.51.100.2`` sending to ``192.0.2.33`` appears in IPv6 as::
++
++    2001:db8:200::2 -> 2001:db8:64::c000:221
++
++Conntrack and NAT are not required.
++
++CLAT
++----
++
++An RFC 6877 CLAT gives IPv4 clients on ``lan0`` connectivity over the
++IPv6-only uplink ``wan0``. The LAN is NATed to the CLAT address ``192.0.0.2``,
++which an EAM maps to a dedicated IPv6 address, and every remote IPv4 address
++is embedded in the PLAT's prefix ``2001:db8:64::/96``::
++
++    # dedicated, for example one more SLAAC address
++    ip -6 addr add 2001:db8:1::c1a7/128 dev wan0 preferred_lft 0
++    ip route add default dev wan0
++    sysctl -w net.ipv4.ip_forward=1
++
++    nft -f - <<'EOF'
++    table inet clat {
++        ipxlat clat0 {
++            pref64 2001:db8:64::/96
++            eam 192.0.0.2/32 : 2001:db8:1::c1a7/128
++        }
++
++        chain nat44 {
++            type nat hook postrouting priority srcnat; policy accept;
++            oifname "wan0" ip saddr 192.168.1.0/24 snat ip to 192.0.0.2
++        }
++
++        chain xlat46 {
++            type filter hook postrouting priority srcnat + 10; policy accept;
++            oifname "wan0" meta nfproto ipv4 ipxlat name "clat0" drop
++        }
++
++        chain xlat64 {
++            type filter hook prerouting priority dstnat + 10; policy accept;
++            ip6 daddr 2001:db8:1::c1a7 ipxlat name "clat0"
++        }
++    }
++    EOF
++
++The IPv4 default route brings the LAN traffic to the postrouting chain, after
++NAT44, where it is translated and routed by IPv6. Replies to the dedicated
++address are translated at prerouting, before IPv6 would deliver them to the
++router itself, and enter IPv4, where conntrack reverses NAT44. The NAT44 rule
++uses ``snat`` rather than ``masquerade``, since the IPv6-only uplink has no
++IPv4 address for ``masquerade`` to pick. The inbound rule does not match the
++input interface, since the router's own errors about translated packets, such
++as Packet Too Big, reach the dedicated address over the loopback interface.
++
++The dedicated address is assigned to ``wan0`` so that the router answers
++Neighbor Discovery for it. Native IPv6 connections must not use it:
++translation selects packets by destination address alone, so the replies to a
++native connection towards a Pref64 address, such as one synthesized by DNS64,
++would be translated into IPv4 and lost. With ``preferred_lft 0`` the address
++is deprecated: it stays valid for receiving, but source address selection
++never picks it.
++
++The CLAT's IPv4 address only matters inside the node, where routing and NAT
++use it to tell CLAT instances apart. RFC 7335 sets ``192.0.0.0/29`` aside for
++this purpose. Give each CLAT instance on a node a distinct address from it;
++different nodes may reuse the same one.
++
++PLAT
++----
++
++A PLAT is a stateful NAT64 at the provider's edge towards the IPv4 Internet,
++and it can be built from NAPT66 and SIIT. Here ``lan0`` faces the provider's
++IPv6 network, where subscribers and their CLATs reach the IPv4 Internet behind
++``wan0`` through the advertised prefix ``2001:db8:64::/96``. Subscribers are
++NATed to the IPv6 address ``2001:db8:ffff::64``, which an EAM maps to the
++public pool address ``203.0.113.64``::
++
++    # IPv6 towards the prefix reaches postrouting and is translated there
++    ip -6 route add 2001:db8:64::/96 dev wan0
++    sysctl -w net.ipv6.conf.all.forwarding=1
++
++    nft -f - <<'EOF'
++    table inet plat {
++        ipxlat plat0 {
++            pref64 2001:db8:64::/96
++            eam 203.0.113.64/32 : 2001:db8:ffff::64/128
++        }
++
++        chain napt66 {
++            type nat hook postrouting priority srcnat; policy accept;
++            ip6 daddr 2001:db8:64::/96 snat ip6 to 2001:db8:ffff::64
++        }
++
++        chain xlat64 {
++            type filter hook postrouting priority srcnat + 10; policy accept;
++            meta nfproto ipv6 ip6 daddr 2001:db8:64::/96 \
++                ipxlat name "plat0" drop
++        }
++
++        chain xlat46 {
++            type filter hook prerouting priority dstnat + 10; policy accept;
++            ip daddr 203.0.113.64 ipxlat name "plat0"
++        }
++    }
++    EOF
++
++The upstream IPv4 network routes the pool address to the PLAT, whose
++prerouting chain translates the replies before IPv4 would route them. A pool
++on the link of ``wan0`` is instead assigned to it, so that the PLAT answers
++ARP for it. Translated replies enter IPv6, where conntrack reverses the
++NAPT66. The stateful properties of this NAT64, such as how mappings are kept
++and ports allocated, are those of the NAT configuration in front of the
++translator.
++
++Putting a CLAT in front of this PLAT forms a complete 464XLAT path.
++
++Control plane
++-------------
++
++ipxlat only performs packet translation. A network manager must discover or
++configure Pref64, choose the CLAT addresses, and install and remove the
++corresponding addresses, routes and nftables objects. Pref64 is commonly
++learned from the PREF64 option in an IPv6 Router Advertisement as specified by
++RFC 8781. RFC 7050 DNS discovery is another possible source. It is also up to
++userspace to disable or deprioritize a CLAT when native IPv4 connectivity
++becomes available.
++
++Conntrack and NAT
++=================
++
++Each family keeps its own conntrack entry. When the packet leaves the original
++family, its entry is confirmed as it would have been at the end of its hook
++path. Replies translated back into the original family therefore find an
++established entry, and NAT done before translation is reversed. The translated
++packet carries no conntrack entry and is tracked again by the translated
++family. Conntrack helpers do not run for translated packets, so they are not
++supported on translated flows.
++
++Translation does not touch payload. Protocols carrying addresses in their
++payload, such as FTP's ``PORT`` command, need an application layer gateway,
++which ipxlat does not provide; their family-agnostic variants, such as FTP's
++``EPSV``, work across translation.
++
++Untranslatable packets
++======================
++
++A packet that ipxlat cannot translate, for example an IPv4 packet with an
++active source route or an IPv6 packet with an active Routing Header, is dropped
++with the ICMP or ICMPv6 error RFC 7915 prescribes, sent to the packet's
++sender as seen from the device it was received on. When the packet was NATed
++before translation, the error is addressed to its sender before NAT and the
++quoted packet is restored, so it reaches the real sender. Locally originated
++packets get no error; their sender sees the failed send instead.
++
++Only packets whose addresses are mapped are dropped this way. A packet with an
++unmapped address continues unchanged even when ipxlat could not have
++translated it, so native traffic selected by a broad rule is left to the
++stack. An ICMP error from a router without a mapping, whose headers cannot be
++parsed far enough to tell it is an error, is treated like any other packet with
++an unmapped source.
++
++A mapping never produces an address no node may use as a unicast endpoint,
++such as a loopback, unspecified, multicast or broadcast address, whether in
++the packet's own header or in the header quoted by an ICMP error. A packet
++whose translation would need one is dropped with an administratively
++prohibited error, like a Well-Known Prefix violation.
++
++At prerouting, sending an ICMPv4 error about an IPv4 packet requires an IPv4
++route to the packet's destination, as the stack would have used to forward it.
++The routes of the examples below provide it.
++
++Statistics
++==========
++
++Each object counts the packets it takes, and their bytes before translation,
++by outcome and original family::
++
++    translated 4to6 packets 1342 bytes 98113
++    translated 6to4 packets 1290 bytes 1820455
++    dropped 4to6 packets 1 bytes 84
++    dropped 6to4 packets 0 bytes 0
++
++``translated`` counts the packets handed to the translated family, and
++``dropped`` those dropped instead, with or without an ICMP error, including
++those without a route after translation at postrouting. Packets the object
++leaves untranslated continue to the next statement, so a ``counter`` after it
++in the same rule counts them. A packet evaluated by several rules is counted
++by each of them.
++
++The statistics behave like those of a named counter: a GRO or GSO aggregate
++translated whole counts as one packet, ``nft -s`` omits them,
++``nft reset ipxlat inet xlat siit`` lists and zeroes them, and restoring a
++listing creates objects with the listed values.
++
++Operational notes
++=================
++
++Overhead and MTU
++----------------
++
++The IPv6 header is 20 bytes larger than an IPv4 header without options, and
++28 bytes larger when the translated packet needs a Fragment Header, so an IPv4
++packet that fits its path may not fit after translation. A packet with DF set
++then gets Packet Too Big feedback, which ipxlat translates into Fragmentation
++Needed with the MTU reduced accordingly, while a packet with DF clear is
++fragmented by IPv6 output at the translated route's MTU. RFC 7915 suggests
++fragmenting such packets to a configurable size, 1280 bytes by default, since
++their sender expects no feedback. ipxlat does not implement that size; an MTU
++metric on the route, described below, is a coarser workaround, since it also
++applies to packets with DF set and to native IPv6 traffic using the route.
++
++If Packet Too Big feedback is lost on a known path, configure an MTU metric on
++the translated-family route. It acts as an administrative ceiling while still
++allowing Path MTU Discovery to learn a smaller value::
++
++    ip -6 route replace 2001:db8:64::/96 via 2001:db8:1::1 dev wan0 mtu 1280
++
++A CLAT can also advertise a smaller IPv4 MTU to its clients, for example with
++the DHCP interface-MTU option, and TCP MSS clamping is another workaround.
++
++Translation rewrites headers in place and updates checksums incrementally.
++TCP and UDP GRO and GSO aggregates are translated once rather than per
++segment, and checksum offload keeps working on the translated packet. Other
++aggregates, such as tunnel or fraglist ones, are segmented and translated one
++segment at a time.
++
++Hops and metadata
++-----------------
++
++Translation itself does not decrement TTL or Hop Limit. A forwarded packet
++loses one hop in the family that forwards it: the translated family after
++prerouting translation, the original family before postrouting translation.
++
++Metadata tied to the original family, such as the route, the conntrack entry
++and the owning socket, is discarded before the packet enters the translated
++family. The packet mark is preserved and used by the translated-family route
++lookup. Packets translated at postrouting are routed as kernel-originated
++traffic, so socket, cgroup and per-socket XFRM identity do not cross the family
++switch and only global XFRM policy applies.
++
++A packet translated at prerouting is received by the translated family on the
++device the original packet arrived on. IPv6 must therefore stay enabled on an
++IPv4-only input device: with ``disable_ipv6`` set there, the translated packets
++are dropped, although the object counts them as translated.
++
++UDP without checksum
++--------------------
++
++IPv4 permits a UDP checksum of zero while IPv6 does not. ipxlat computes the
++missing checksum of an unfragmented datagram. A fragmented one cannot be
++completed: its first fragment is dropped with an administratively prohibited
++error, and the remaining fragments never reassemble. To drop all checksum-less
++UDP instead, as RFC 7915 allows, add a rule ahead of the translation rule::
++
++    meta nfproto ipv4 udp checksum 0 drop
++
++Limitations
++===========
++
++* RFC 7757 hairpinning is not implemented.
++* There is no RFC 6791 pool. ICMPv6 errors from routers that no mapping covers
++  keep the dummy source ``192.0.0.8`` when translated at prerouting, and some
++  IPv4 networks filter that address as a bogon, which can lose such errors,
++  Packet Too Big included.
++* The IPv6 Flow Label of translated packets is zero.
++* Packets translated at postrouting lose their socket, so TCP Small Queues,
++  pacing and cgroup egress policy no longer apply to them.
++* AH cannot survive translation since it authenticates header fields ipxlat
++  rewrites. ESP in transport mode carries transport checksums over the
++  original addresses, which translation cannot update inside the encryption;
++  tunnel mode is unaffected.
++* Other transport protocols pass with their payload unchanged. Those whose
++  checksum covers an IP pseudo-header, such as DCCP, only work with a
++  checksum-neutral mapping.
+diff --git a/net/netfilter/Kconfig b/net/netfilter/Kconfig
+index f097bd28cc8e..e6c86d6ee711 100644
+--- a/net/netfilter/Kconfig
++++ b/net/netfilter/Kconfig
+@@ -658,6 +658,8 @@ config NFT_IPXLAT
+ 	  translator of 464XLAT (RFC 6877), or as an SIIT gateway between
+ 	  IPv4 and IPv6-only networks.
+ 
++	  See also <file:Documentation/networking/ipxlat.rst>.
++
+ config NFT_SYNPROXY
+ 	tristate "Netfilter nf_tables SYNPROXY expression support"
+ 	depends on NF_CONNTRACK && NETFILTER_ADVANCED
 -- 
 2.56.1
 
