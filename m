@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796600767;
-	b=jC+dTAwAkwjBBUF9mEWr1f5KZDhTVrVd/ew2axR5IXTNyRm3Z4rzgDdn+wcsvF2jJ7n6
-	 7TJYt+tH/CjpE0dTlPQSaSn64Jrrs1Pe7y7Yi0EmwBZW6SYZ7dEXbOobE6SXL6aV7PZ2H
-	 MlEhgL8So/AWgyF+lPBUYWwcY0io0shQxSlTFo7QipNAbGBljUTZP/4xENQiJej2FOhi7
-	 wZ5nhTjpPfqppGeXqI7LnEOTp/pDvt1wlFd3Yc3+JkPFdX6oRIHyUJR6RWMy75Bx4ON+b
-	 kajJLOKwSGF4Khce7HnACe6v6i6Fxv/JUl19mGK+wv/wMGKGCGNw00J6x0LLi9iLL3g==
+	t=1796614957;
+	b=493oHFVPBvxhJNYo7l9nhMJYtw7thouVluQrR0PqLH44SJv6O4Nzbrn+tXthxF6PdTBF
+	 crSed6VeiHbxtE/XWBvv5EI3L4B4MxWwVTJKKnST3KOx39GZEGxfLhloL90ma5ISIWfvW
+	 Y+ZTSftQqrdwRwy1dG38aQpaesQZCbwouPshGVyVeBLpYow90G5AGQ4m8nHYa50Rx2ltg
+	 2XKgvYzqUbJ36kYghzw1xvY2tutxFGhONQkVOi9Jg/gpvrvP9lBPuWH9D12QnORGvLALJ
+	 WocNXmp1aW0RnNCtcQY76F99g0LiFyLG1aZMrVg6M855qc/boWBV2X9VaR9v2Y3H9Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796600767;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=d8vB4RkOnUdyH3efI/RatGZo6lR+R4tEF03IBhGsa1A=;
-	b=nRrdSR6WsXS46CwnU4KAq76wpe6r2hURZgis/gxKi17rpbMYV8k+rVsh0v19ka6tihsa
-	 pzk5hR9JnDNo/9LTOl6U0QXL/2nMPbpbciT1oNCN6ye9XqYuHsoggrNllDQ0fovdF8Yiy
-	 ixxVPDLuHT0IgeOaXLK4M2QUrkly+kccMiLRx8xuHWn2wRGRIqlDMpaGT8q/qw7xM0HmB
-	 mHTam5ydaOxzg+wrtVM4yxj6vjvJVwLPdEXJ9zexlahD2n1qfk0x8/1V0knOx53Zrh/8E
-	 a90NqDtck+LH2UWlEXQ1QVXp2gAZ+xsW6TWUjtYr9gjoGb4ukbneEHW8aQrQvWuSh1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796614957;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=P4x1D06fuwIyHv+ahZNR+KLCIgkjBPqDS4DBCvB4iLU=;
+	b=Fty4ugEeekRg/jO2vtwl0ZChUnk0FX77kFPLDIxcdbGd9vY312Vwcj8nvP4b3IgsNTBk
+	 smOI4IBwmp3g/Q/QnASt47OEszuKfzIS9R9Wx5JIaBHRhhcpB47p902mAFqOMWYAk968Z
+	 CqE3QjMWnSQfZx0rWrbeR6wYamAVLtJDNJdcLIEqzmPeu9RGoEILauMtovNoRj6egND/X
+	 iW+lyHJI0NUkpCnPSBift3dHTTbtg/hlTciCjWuv+BeFxfQCossYIf5J2YGBZYtxEbzOg
+	 KJGRFPeWS93fzic8gc35OZgGc8E/l3+hTjo3cWo88SmUZFl1r04dxCGu+zk34DxvS0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=LJiejICr;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CVo5n64v;
+	arc=none smtp.remote-ip=192.198.163.4
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131B6606A321
-	for <netfilter-devel@vger.kernel.org>; Sun,  6 Dec 2026 23:46:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 131B6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B477606A31D;
+	Mon,  7 Dec 2026 03:42:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B477606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=LJiejICr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796600764;
-	bh=d8vB4RkOnUdyH3efI/RatGZo6lR+R4tEF03IBhGsa1A=;
-	h=From:To:Subject:Date:From;
-	b=LJiejICrUB7JDKFiF5j/AviHurE5xYmeAPehraJay04AADR6tXrGUzyduotp7KfuP
-	 KWB0kHMmCWlwLrsqdtoRKYJUbtpgxKdZAhPst6q19/OGox4h/GXVhENUuNuW1ep0+2
-	 u8nExVpck3Q+xwPPNAWEHv2EIH7i66tkKzjye/ggIF6HmiROfICsDrRuZyQm7hiaR2
-	 D41LXgnv9i9w4madtqQWewF+Tsa9j4dI3PqkwcGMHvtHdf3VJBkgNX1Ka2Ux1ALPCB
-	 HY1O0XhzyeEVNC0Xln9bwk9Xrn2Yckg6lR9k/BohMGdU4Xc4jF1pTEJSAeNf0hlgnl
-	 haUEM+W5Tj8Cw==
-Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id A71C26005D
-	for <netfilter-devel@vger.kernel.org>; Mon,  7 Dec 2026 00:46:04 +0100 (CET)
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: netfilter-devel@vger.kernel.org
-Subject: [PATCH nf,v2] netfilter: nf_conntrack_reasm: Implement limits on extension header parsing
-Date: Mon,  7 Dec 2026 00:46:01 +0100
-Message-ID: <20261206234601.1924578-1-pablo@netfilter.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CVo5n64v
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796614956; x=1828150956;
+  h=date:from:to:cc:subject:message-id:mime-version:
+   in-reply-to;
+  bh=s7MjnS0mdVJZXsYEmEocuWD/cTF5ZKYbVKN+HTgDXGU=;
+  b=CVo5n64vBBJkYE2xXYMuBidNYB9yXlBX22ekG6x2bUJjvEQHPeLZDZa/
+   0zOxCKGtQA/CWZE9ZESGzaeMKhSA3dQWtSC42nX1t+cb10bRzk8Cj88Ii
+   Fcfw2Af+CHeL2BAFPtqdnZpy+S+vDJcgPQIIeY8IgS7a7JD9gWof0wR9E
+   dz09bvCsC9UN1t3fXK/D0W6fPtMpGiEK65dbsgVWvQOB8XNT3lm29WotM
+   2GECq6oNV4dQM9IPmUXl8ipqp0dzQ/VxKgJFxbkuu5CagrGGWByuLqqbG
+   edqcoTUV+bVgMPCfUTJ7FmTGa8bggRx3VqmOMpojq2KJnVl6bkkOVv+e4
+   w==;
+X-CSE-ConnectionGUID: Xw3KsRbIRUabGkicAXq5xA==
+X-CSE-MsgGUID: lCMd2tIrRj2yLRYcOGnI+g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="265470"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="265470"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 19:42:36 -0800
+X-CSE-ConnectionGUID: JLGZLKPKQ+WM/ubab35ZwA==
+X-CSE-MsgGUID: 7YYEahZFSvKg2uU1XR0b3g==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14886289"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 19:42:30 -0800
+Date: Mon, 7 Dec 2026 11:42:27 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Henry Martin <bsdhenrymartin@gmail.com>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+	David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	Peter Oskolkov <posk@google.com>,
+	Henry Martin <bsdhenrymartin@gmail.com>, stable@vger.kernel.org,
+	yi1.lai@intel.com
+Subject: Re: [PATCH net] netfilter: ipv6: fix out-of-bounds write in fragment
+ reassembly
+Message-ID: <202612070942.3b3ac372-lkp@intel.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -61,47 +89,236 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261128144437.819730-1-bsdhenrymartin@gmail.com>
 
-find_prev_fhdr() is modeled after ipv6_skip_exthdr(), implement limit
-checks here too. This patch is an extension of commit 3744b0964d52
-("ipv6: Implement limits on extension header parsing") that says:
 
-"The loops have no iteration counter, relying solely on the packet length
-to bound them. For a crafted packet with 8-byte extension headers
-filling a 64KB jumbogram, this means a worst case of up to ~8k
-iterations with a skb_header_pointer call each."
+Hello,
 
-Fixes: 3744b0964d52 ("ipv6: Implement limits on extension header parsing")
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
----
-v2: use ++exthdr_cnt to stay in 12, not 13.
+kernel test robot noticed "kselftests-bpf.drivers/net.ping.py.ping.test_xdp_generic_cpumap_mb.fail" on:
 
- net/ipv6/netfilter/nf_conntrack_reasm.c | 4 ++++
- 1 file changed, 4 insertions(+)
+commit: 888d6146993ddc2a4e9467907e55206e304168f4 ("[PATCH net] netfilter: ipv6: fix out-of-bounds write in fragment reassembly")
+url: https://github.com/intel-lab-lkp/linux/commits/Henry-Martin/netfilter-ipv6-fix-out-of-bounds-write-in-fragment-reassembly/20261128-224437
+base: https://git.kernel.org/cgit/linux/kernel/git/davem/net.git 28a371228d4eb4857cc31eeb1a0d7d01e9c3ea2f
+patch link: https://lore.kernel.org/all/20261128144437.819730-1-bsdhenrymartin@gmail.com/
+patch subject: [PATCH net] netfilter: ipv6: fix out-of-bounds write in fragment reassembly
 
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index 599c49bf0a0a..d54e5a97ce0d 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -402,6 +402,7 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
- 	int start = netoff + sizeof(struct ipv6hdr);
- 	int len = skb->len - start;
- 	u8 prevhdr = NEXTHDR_IPV6;
-+	int exthdr_cnt = 0;
- 
- 	while (nexthdr != NEXTHDR_FRAGMENT) {
- 		struct ipv6_opt_hdr hdr;
-@@ -414,6 +415,9 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
- 			pr_debug("next header is none\n");
- 			return -1;
- 		}
-+		if (unlikely(++exthdr_cnt >= IP6_MAX_EXT_HDRS_CNT))
-+			return -1;
-+
- 		if (len < (int)sizeof(struct ipv6_opt_hdr)) {
- 			pr_debug("too short\n");
- 			return -1;
+in testcase: kselftests-bpf
+with following parameters:
+
+	group: drivers/net
+
+
+config: x86_64-rhel-9.4-bpf
+compiler: gcc-14
+test machine: 8 threads 1 sockets Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz (Kaby Lake) with 32G memory
+
+(please refer to attached dmesg/kmsg for entire log/backtrace)
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/202612070942.3b3ac372-lkp@intel.com
+
+
+# selftests: drivers/net: ping.py
+# # Interface: eth1, driver: netdevsim
+# TAP version 13
+# 1..8
+# ok 1 ping.test_default_v4
+# # Exception| Traceback (most recent call last):
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/ksft.py", line 420, in ksft_run
+# # Exception|     func(*args)
+# # Exception|     ~~~~^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 172, in test_default_v6
+# # Exception|     _test_v6(cfg)
+# # Exception|     ~~~~~~~~^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 29, in _test_v6
+# # Exception|     cmd("ping -s 65000 -c 1 -W0.5 " + cfg.remote_addr_v["6"])
+# # Exception|     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 101, in __init__
+# # Exception|     self.process(terminate=False, fail=fail, expect_fail=expect_fail,
+# # Exception|     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|                  timeout=timeout)
+# # Exception|                  ^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 134, in process
+# # Exception|     raise CmdExitFailure("Command failed", self)
+# # Exception| net.lib.py.utils.CmdExitFailure: Command failed
+# # Exception| CMD: ping -s 65000 -c 1 -W0.5 2001:db8::2
+# # Exception|   EXIT: 1
+# # Exception|   STDOUT: PING 2001:db8::2 (2001:db8::2) 65000 data bytes
+# # Exception|           
+# # Exception|           --- 2001:db8::2 ping statistics ---
+# # Exception|           1 packets transmitted, 0 received, 100% packet loss, time 0ms
+# # Exception| 
+# not ok 2 ping.test_default_v6
+# # Exception| Traceback (most recent call last):
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/ksft.py", line 420, in ksft_run
+# # Exception|     func(*args)
+# # Exception|     ~~~~^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 183, in test_xdp_generic_sb
+# # Exception|     _test_v6(cfg)
+# # Exception|     ~~~~~~~~^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 29, in _test_v6
+# # Exception|     cmd("ping -s 65000 -c 1 -W0.5 " + cfg.remote_addr_v["6"])
+# # Exception|     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 101, in __init__
+# # Exception|     self.process(terminate=False, fail=fail, expect_fail=expect_fail,
+# # Exception|     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|                  timeout=timeout)
+# # Exception|                  ^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 134, in process
+# # Exception|     raise CmdExitFailure("Command failed", self)
+# # Exception| net.lib.py.utils.CmdExitFailure: Command failed
+# # Exception| CMD: ping -s 65000 -c 1 -W0.5 2001:db8::2
+# # Exception|   EXIT: 1
+# # Exception|   STDOUT: PING 2001:db8::2 (2001:db8::2) 65000 data bytes
+# # Exception|           
+# # Exception|           --- 2001:db8::2 ping statistics ---
+# # Exception|           1 packets transmitted, 0 received, 100% packet loss, time 0ms
+# # Exception| 
+# not ok 3 ping.test_xdp_generic_sb
+# # Exception| Traceback (most recent call last):
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/ksft.py", line 420, in ksft_run
+# # Exception|     func(*args)
+# # Exception|     ~~~~^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 195, in test_xdp_generic_mb
+# # Exception|     _test_v6(cfg)
+# # Exception|     ~~~~~~~~^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 29, in _test_v6
+# # Exception|     cmd("ping -s 65000 -c 1 -W0.5 " + cfg.remote_addr_v["6"])
+# # Exception|     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 101, in __init__
+# # Exception|     self.process(terminate=False, fail=fail, expect_fail=expect_fail,
+# # Exception|     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|                  timeout=timeout)
+# # Exception|                  ^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 134, in process
+# # Exception|     raise CmdExitFailure("Command failed", self)
+# # Exception| net.lib.py.utils.CmdExitFailure: Command failed
+# # Exception| CMD: ping -s 65000 -c 1 -W0.5 2001:db8::2
+# # Exception|   EXIT: 1
+# # Exception|   STDOUT: PING 2001:db8::2 (2001:db8::2) 65000 data bytes
+# # Exception|           
+# # Exception|           --- 2001:db8::2 ping statistics ---
+# # Exception|           1 packets transmitted, 0 received, 100% packet loss, time 0ms
+# # Exception| 
+# not ok 4 ping.test_xdp_generic_mb
+# # Exception| Traceback (most recent call last):
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/ksft.py", line 420, in ksft_run
+# # Exception|     func(*args)
+# # Exception|     ~~~~^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 208, in test_xdp_generic_cpumap_mb
+# # Exception|     _test_v6(cfg)
+# # Exception|     ~~~~~~~~^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 29, in _test_v6
+# # Exception|     cmd("ping -s 65000 -c 1 -W0.5 " + cfg.remote_addr_v["6"])
+# # Exception|     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 101, in __init__
+# # Exception|     self.process(terminate=False, fail=fail, expect_fail=expect_fail,
+# # Exception|     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|                  timeout=timeout)
+# # Exception|                  ^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 134, in process
+# # Exception|     raise CmdExitFailure("Command failed", self)
+# # Exception| net.lib.py.utils.CmdExitFailure: Command failed
+# # Exception| CMD: ping -s 65000 -c 1 -W0.5 2001:db8::2
+# # Exception|   EXIT: 1
+# # Exception|   STDOUT: PING 2001:db8::2 (2001:db8::2) 65000 data bytes
+# # Exception|           
+# # Exception|           --- 2001:db8::2 ping statistics ---
+# # Exception|           1 packets transmitted, 0 received, 100% packet loss, time 0ms
+# # Exception| 
+# not ok 5 ping.test_xdp_generic_cpumap_mb
+# # Exception| Traceback (most recent call last):
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/ksft.py", line 420, in ksft_run
+# # Exception|     func(*args)
+# # Exception|     ~~~~^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 220, in test_xdp_native_sb
+# # Exception|     _test_v6(cfg)
+# # Exception|     ~~~~~~~~^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 29, in _test_v6
+# # Exception|     cmd("ping -s 65000 -c 1 -W0.5 " + cfg.remote_addr_v["6"])
+# # Exception|     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 101, in __init__
+# # Exception|     self.process(terminate=False, fail=fail, expect_fail=expect_fail,
+# # Exception|     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|                  timeout=timeout)
+# # Exception|                  ^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 134, in process
+# # Exception|     raise CmdExitFailure("Command failed", self)
+# # Exception| net.lib.py.utils.CmdExitFailure: Command failed
+# # Exception| CMD: ping -s 65000 -c 1 -W0.5 2001:db8::2
+# # Exception|   EXIT: 1
+# # Exception|   STDOUT: PING 2001:db8::2 (2001:db8::2) 65000 data bytes
+# # Exception|           
+# # Exception|           --- 2001:db8::2 ping statistics ---
+# # Exception|           1 packets transmitted, 0 received, 100% packet loss, time 0ms
+# # Exception| 
+# not ok 6 ping.test_xdp_native_sb
+# # Exception| Traceback (most recent call last):
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/ksft.py", line 420, in ksft_run
+# # Exception|     func(*args)
+# # Exception|     ~~~~^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 232, in test_xdp_native_mb
+# # Exception|     _test_v6(cfg)
+# # Exception|     ~~~~~~~~^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 29, in _test_v6
+# # Exception|     cmd("ping -s 65000 -c 1 -W0.5 " + cfg.remote_addr_v["6"])
+# # Exception|     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 101, in __init__
+# # Exception|     self.process(terminate=False, fail=fail, expect_fail=expect_fail,
+# # Exception|     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|                  timeout=timeout)
+# # Exception|                  ^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 134, in process
+# # Exception|     raise CmdExitFailure("Command failed", self)
+# # Exception| net.lib.py.utils.CmdExitFailure: Command failed
+# # Exception| CMD: ping -s 65000 -c 1 -W0.5 2001:db8::2
+# # Exception|   EXIT: 1
+# # Exception|   STDOUT: PING 2001:db8::2 (2001:db8::2) 65000 data bytes
+# # Exception|           
+# # Exception|           --- 2001:db8::2 ping statistics ---
+# # Exception|           1 packets transmitted, 0 received, 100% packet loss, time 0ms
+# # Exception| 
+# not ok 7 ping.test_xdp_native_mb
+# # Exception| Traceback (most recent call last):
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/ksft.py", line 420, in ksft_run
+# # Exception|     func(*args)
+# # Exception|     ~~~~^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 242, in test_xdp_offload
+# # Exception|     _test_v6(cfg)
+# # Exception|     ~~~~~~~~^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/drivers/net/./ping.py", line 29, in _test_v6
+# # Exception|     cmd("ping -s 65000 -c 1 -W0.5 " + cfg.remote_addr_v["6"])
+# # Exception|     ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 101, in __init__
+# # Exception|     self.process(terminate=False, fail=fail, expect_fail=expect_fail,
+# # Exception|     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+# # Exception|                  timeout=timeout)
+# # Exception|                  ^^^^^^^^^^^^^^^^
+# # Exception|   File "/usr/src/perf_selftests-x86_64-rhel-9.4-bpf-888d6146993ddc2a4e9467907e55206e304168f4/tools/testing/selftests/net/lib/py/utils.py", line 134, in process
+# # Exception|     raise CmdExitFailure("Command failed", self)
+# # Exception| net.lib.py.utils.CmdExitFailure: Command failed
+# # Exception| CMD: ping -s 65000 -c 1 -W0.5 2001:db8::2
+# # Exception|   EXIT: 1
+# # Exception|   STDOUT: PING 2001:db8::2 (2001:db8::2) 65000 data bytes
+# # Exception|           
+# # Exception|           --- 2001:db8::2 ping statistics ---
+# # Exception|           1 packets transmitted, 0 received, 100% packet loss, time 0ms
+# # Exception| 
+# not ok 8 ping.test_xdp_offload
+# # Totals: pass:1 fail:7 xfail:0 xpass:0 skip:0 error:0
+not ok 9 selftests: drivers/net: ping.py # exit=1
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261207/202612070942.3b3ac372-lkp@intel.com
+
+
 -- 
-2.47.3
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
