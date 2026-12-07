@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796636024;
-	b=dPRMCh1afyvC5hy7w+Sb45qnSaCkQwlCvGLpzykEMn5pf5Tw0R/I/uvI8PCBfRd0iOqE
-	 08HKc9xVrugkCrvzRRyyKD0PEzk8PxJNqOMZEtE6RuFFTRtuWGZCNFqKO08NSUv0FoALb
-	 if1yp70TUTu+tquj6Xc0KF58cPJf1BG+DHL0RD3ilHKl+GCXVZ3HTJnjnRQsQAnHS2O/r
-	 nISlTDbn0skKXeRaY3OquJCEOY7k3lNBR619AC6GotOlqZgPZVUgQ5XGSeuEc9I71QgjX
-	 IwukBfizAA5vty+8nrza9gSRH9X0a8FAi0pJYK5tJbvzC4cWHTck/SaHldUfQikJIDg==
+	t=1796636026;
+	b=X/D9hL6KzWqD/0NlQn18TLkSPPgvZABUO2nnSU7HgiQbzAIocRSd6hrTGcN20a8t0HYY
+	 1mMeEG4+mk36AP9PNgfCIw9SdqrOmsBGliuw8dy7Dedi6yMrtZFng0AeTE6NqqBspKJID
+	 I5qQao9OGA51qo6R2ZZ/ivo8VHSgT9fSOGBLqW/W2IhWOeP1W5CxQrYskZuzdVQTL7kQE
+	 Mc9hZpLlTsyZ2AMUhS50L5Dqj3bIsx2WlDnGV4Xe3VT90JNf1rCiCjAI+6Of8EakJH/jw
+	 IbkSFR336dzSF47DN8nUs1vALqDxR4c5tyksVXDRQqXb4XUeEI6zEKD3qZTBXnbPSRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796636024;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796636026;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=XHmaY6frO6Yop6wqt5goUFj6uAXyUPn1pgagGNG4t78=;
-	b=bxcDkZjGOZc29bZ2MkDpbeR8sT24ua1g9e+kx0EdPFZkh6m9SHRLTEUg1oXEB9EAzhsh
-	 g3kKeGw1NslYYLu8Sno5r/cvAuenAz+Xv2rm8bH4+Nc7ML9WP4kHwo2SzaC7naSTAajll
-	 NTxPWvukLI7vxGVsYXolVZdeNfOEHosWI+cQ0OfJlL1Phg103oDgqgl1aP7ATXaj078UZ
-	 o8PSvX7CHswLzRQo6QNCzOve+ir2Rc8cQ0Qhl8YEqlJHeTdnbnEi5yIdXFsLmf1+o6m54
-	 AtqIWX5YMQz7XmTYFTAmPp/RCEaUg17dDOiUoWNU8xdLtyLA0JNkxMt3QUNAji5k2mw==
+	bh=Zfoyfv0yJqNAw5sC/41hiEfMVYu/zTixBdTYnE9ES4g=;
+	b=Zmib5fXqwvvFAsty+NB8yvgamGJGuIRrkdKvxeGwWLeUGw5/UVpeGuaedr+Q7csJnewg
+	 tOM9ezakQe5qQxuLOmj7/tf3PE3TaBDBIxAVn7NHhNVRJ1znU94lrKRCdZ/yJclciCyY1
+	 Vkyx2ax6mdzdIxkXAh9PExr5ukOYcEXWDFeg6keC938HJKHX3UrxDwKu8QXEK4e0oNK+B
+	 metAwZFzBR8fQiBZPk1e01bss9JIJ4RO0xB/MASgw1AVmcG17JEogXE2kq1NqMQ3jVrVR
+	 W50H1ZuE5EzJSa4YZuSWjepjkspy8j1z12F3ckSWsf8w9Mr2MH3L3fkBxgVmGF4Oq4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=XufljrNj;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=X1PGhYRE;
 	arc=none smtp.remote-ip=195.10.208.50
 Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB0E5606A31D;
-	Mon,  7 Dec 2026 09:33:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB0E5606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB5AB60A2601;
+	Mon,  7 Dec 2026 09:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB5AB60A2601
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=XufljrNj
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=X1PGhYRE
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jjcNX0z8lz9sSv;
-	Mon, 07 Dec 2026 10:33:32 +0100 (CET)
+	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jjcNk0Br8z9sKd;
+	Mon, 07 Dec 2026 10:33:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796636012;
+	s=MBO0001; t=1796636022;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=XHmaY6frO6Yop6wqt5goUFj6uAXyUPn1pgagGNG4t78=;
-	b=XufljrNjdM1A0ZB3KUbEshV85C85SZSbLJjP9lDwl7pj4dgm0wA0ZzWvzQxN/2LITVOkls
-	Pa5FUXCpsdvWhX/nRCIIxHUPkbpNSawyhRL3Ec1F27pNQqeANsRH6mikKKrIIvHl6f5LOE
-	auRJ3CxQU0WY4ilvUbkl0c0uQ2vqL276oh73CCetoHczGiE8q7Y7fX5v0BI6UBKkiXZFe4
-	orezYDvIJO1X03PaFn221dyUqha/YgV8JWzWh3fnnC4W6VcRKIakcdx1LDSoakxcITCQqr
-	dMcfv9Lq1EK7p7XfD4n/OB7mCALFsmU0Bd3hxR3pKj8cSKh0CHudbuxtNFMdkQ==
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Zfoyfv0yJqNAw5sC/41hiEfMVYu/zTixBdTYnE9ES4g=;
+	b=X1PGhYRE4gmUZB5FZxyx0VL0g/Wepa67WM/5nYOeWqdqSkzwqIDmQadKGf4Bx6kSZ2K1Sc
+	BZcW3jcZqj8/xOnSEQsZasbKhnj0oc2euafyfIqcoQHJRMKYQmNC9hHU0jBSQ3ukV28oLs
+	WrvnnIykUriYFoMxT5jpymHlrwyIkZb5dz6gSxTzTrXRZGALQ4S7MpuHZoiWnW+/cFqfPj
+	2hB7A95t0KzLwsBS2+9UxDYVygM8j5OAk7/NosPdrOyyN6vJ+FNNzNkd+0GClZ27dP0Age
+	oOO90oint2zdLStmQXg8+0n0aTO1bT8wWBqyrWS6Lv/vgUsDz0MDwuJiuOmeSw==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
@@ -77,13 +78,13 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	=?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>,
 	Alberto Leiva Popper <ydahhrk@gmail.com>,
 	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
-	ipv6@lists.monostack.org,
-	jool-list@nic.mx,
-	Lorenzo Colitti <lorenzo@google.com>
-Subject: [RFC net-next v3 00/15] net: introduce ipxlat stateless IPv4/IPv6 translation
-Date: Mon,  7 Dec 2026 10:33:06 +0100
-Message-ID: <cover.1796635693.git.ralf@mandelbit.com>
+	ipv6@lists.monostack.org
+Subject: [RFC net-next v3 06/15] net: ipxlat: add IPv4 packet validation
+Date: Mon,  7 Dec 2026 10:33:12 +0100
+Message-ID: <0a9797e976976841dca5d23c0a805cd0d27df12e.1796635693.git.ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1796635693.git.ralf@mandelbit.com>
+References: <cover.1796635693.git.ralf@mandelbit.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -95,268 +96,440 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jjcNX0z8lz9sSv
+X-Rspamd-Queue-Id: 4jjcNk0Br8z9sKd
 
-Hi all!
+Validate IPv4 headers, options, transport headers, checksums and
+bounded ICMP quotes while caching the offsets needed by later
+translation stages.
 
-This RFC continues ipxlat, an in-kernel engine for stateless IPv4/IPv6
-and ICMP translation. v3 keeps the engine from v2 but replaces its
-lightweight-tunnel attachment with an nf_tables object.
-
-ipxlat implements the SIIT algorithm from RFC 7915, RFC 6052 address
-embedding, RFC 7757 Explicit Address Mappings, transport checksum and
-GSO handling, and ICMP translation including quoted packets and RFC 4884
-extensions. It is intended as a common building block for CLAT,
-stateful NAT64, 464XLAT and SIIT border translators, which today rely on
-out-of-tree modules such as Jool, userspace translators such as TAYGA,
-or BPF programs.
-
-NetworkManager currently provides CLAT with BPF [1], and
-systemd-networkd is developing a similar implementation [2]. Those
-implementations cannot cover some paths which need facilities outside
-the BPF program, including fragmentation, fragmented ICMP, and complete
-checksum generation for zero-checksum UDPv4. A reusable native
-translator lets network managers share those mechanisms rather than each
-maintaining another partial implementation.
-
-The series has 15 patches now:
-- 1-3 are networking-core prerequisites: receive-injection helpers for
-  translated packets, and reuse of an existing IPv6 Fragment Header by
-  output fragmentation and across conntrack reassembly;
-- 4-12 build the engine under net/ipxlat bottom up, so its first user
-  is the nf_tables object in patch 13;
-- 14 and 15 add selftests and documentation.
-
-See Documentation/networking/ipxlat.rst for the full configuration and
-operational model. The selftest in
-tools/testing/selftests/net/netfilter/nft_ipxlat.sh covers the engine
-through the object as well as complete SIIT, CLAT and PLAT deployments.
-
-The code is also available at [3], and the libnftnl and nftables changes
-needed to use it at [4] and [5] respectively, on their default ipxlat
-branch (build and install libnftnl first). Those will be posted once the
-kernel side leaves RFC.
-
-
-== Why the attachment changed ==
-
-In v2 an ipxlat route terminated original-family processing but review
-(thanks Xavier) showed an intrinsic cost with this approach. The
-original family's conntrack entries were created but never confirmed, so
-a conventional stateful firewall dropped the replies, and no NAT could
-run in the original family before translation. That rules out NAT44 in
-front of a CLAT and building a stateful NAT64 from NAPT66 plus SIIT.
-
-I considered two ways to fix this within LWT, though neither was
-entirely satisfactory. The nf_hooks_lwtunnel sysctl runs the original
-family's exit hook for LWT routes, but it is global, off by default and
-cannot be switched off again, so the default configuration would keep
-the problem. Moving translation to the LWT xmit stage lets the original
-family complete POST_ROUTING and its NAT first, but a forwarded packet
-is then forwarded once in each family, so the extra TTL or Hop Limit
-decrement has to be undone. Additionally the configuration still lives
-on selecting routes which a bidirectional setup must repeat and keep in
-sync.
-
-An nf_tables object avoids both aforementioned issues. One object serves
-both directions, rules decide which traffic it translates and where in
-each family, and translation composes with conntrack, NAT and filtering
-like any other nftables statement. nftables is also where someone
-building NAT46 or NAT64 already looks, as Toke suggested in v1's review.
-
-
-== Implementation ==
-
-An ipxlat object holds one translation domain, an optional RFC 6052
-prefix and up to 48 EAMs, and is applied through objref from filter
-chains at prerouting or postrouting. The hook decides how much of the
-original family runs: at prerouting the translated packet is received by
-the other family, while at postrouting the original family has already
-routed and NATed it and the translated packet originates in the other
-family with a fresh route lookup. Either way the original family's
-conntrack entry is confirmed as the packet leaves. The documentation
-describes both placements in detail.
-
-Only packets whose source and destination are both mapped are
-translated. Anything else, such as Neighbor Discovery, continues
-unchanged, while packets of the domain that cannot be translated are
-dropped with the ICMP error RFC 7915 prescribes. Each object counts the
-packets it translates and drops.
-
-
-== Known limits ==
-
-- RFC 7915 suggests fragmenting DF-clear IPv4 packets to 1280 bytes by
-  default. That ceiling is not implemented so the translated route's MTU
-  applies, and an MTU metric on it is the documented workaround (which
-  also clamps DF-set traffic).
-
-- There is no RFC 6791 pool. ICMPv6 errors from routers without a
-  mapping use the dummy source 192.0.0.8 when no local IPv4 source is
-  selected (at prerouting, or when output routing cannot pick one),
-  which some IPv4 networks filter as a bogon.
-
-- RFC 7757 hairpinning is not implemented.
-
-- Packets translated at postrouting lose their socket, so TCP Small
-  Queues, pacing and cgroup egress policy no longer apply to them.
-
-- Conntrack helpers do not run for translated flows, and flows offloaded
-  to a flowtable bypass translation.
-
-
-== Points for discussion ==
-
-- Is an nf_tables object the right first harness for cross-family
-  translation, with the translated packet stolen from the hook and
-  continued in the other family as described above?
-
-- EAMs are stored inline in the object and capped at 48, so that an
-  object fits in the single netlink message that object notifications
-  and single-object requests use. Should larger tables grow the object
-  (which needs those messages sized to the object) or live in sets?
-
-- The statistics follow counter semantics, one packet per skb. Would
-  counting the segments of an aggregate be preferred for a translator?
-
-- Is reusing an existing IPv6 Fragment Header in output fragmentation
-  and across conntrack reassembly a suitable general mechanism?
-
-
-== Acknowledgements ==
-
-The ipxlat translation engine is derived from Jool so it can benefit
-from the project's accumulated implementation experience and
-golden-packet tests. Thanks to Jool's principal author, Alberto Leiva
-Popper, for maintaining that work and for writing the original joolif
-prototype from which ipxlat started.
-
-Thanks to Xavier Hsinyuan for the v2 review that led to this
-attachment, to David Härdeman for reporting and fixing the missing
-receive state of injected IPv6 packets, and to Toke Høiland-Jørgensen,
-Beniamino Galvani and Jonathan Corbet for their earlier review and
-deployment input.
-
-Thanks to NLnet's NGI0 Core Fund for supporting ipxlat development.
-
-
-Thanks for your review,
-
-Ralf Lici
-Mandelbit SRL
-
-[1] https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/1.57.2-dev/src/core/bpf/clat.bpf.c
-[2] https://github.com/systemd/systemd/pull/41412
-[3] https://codeberg.org/IPv6-Monostack/ipxlat-net-next/src/branch/ipxlat
-[4] https://codeberg.org/IPv6-Monostack/libnftnl/src/branch/ipxlat
-[5] https://codeberg.org/IPv6-Monostack/nftables/src/branch/ipxlat
-
+Signed-off-by: Ralf Lici <ralf@mandelbit.com>
 ---
-Changes since RFC v2 https://lore.kernel.org/netdev/20261024092532.172005-1-ralf@mandelbit.com/
-- Replace the LWT attachment with an nf_tables ipxlat object applied
-  through objref at prerouting or postrouting. The original family's
-  conntrack entry is confirmed and its NAT can run before translation.
-  (Xavier)
-- Drop the lwtunnel dispatch patch. The receive-injection helpers now
-  also set the IPv6 next-header offset and apply ip6_rcv_core's RFC 4291
-  address checks. (David)
-- Allow up to 48 EAMs per object with longest-prefix match, and in-place
-  object updates under RCU.
-- Packets with an unmapped address now continue unchanged even when they
-  are untranslatable. Translated addresses are never loopback,
-  unspecified, multicast or broadcast. Postrouting refuses local and
-  non-unicast routes.
-- Add in-hook segmentation of GSO aggregates without a cross-family GSO
-  mapping, and per-object statistics.
-- Move the selftests to the netfilter directory and extend them with
-  CLAT and PLAT deployments behind stateful firewalls.
-- Merge helper-only patches into their users: 18 patches down to 15.
-
-Changes since RFC v1 https://lore.kernel.org/netdev/20260319151230.655687-1-ralf@mandelbit.com/
-- See the RFC v2 cover letter.
-
-Ralf Lici (15):
-  ipv4/ipv6: add helpers to inject packets into receive processing
-  ipv6: allow output fragmentation to reuse a Fragment Header
-  netfilter: preserve IPv6 refragmentation state across reassembly
-  net: ipxlat: add configuration model and address translation
-  net: ipxlat: add packet metadata and header helpers
-  net: ipxlat: add IPv4 packet validation
-  net: ipxlat: add IPv6 packet validation
-  net: ipxlat: add IPv4/IPv6 header and transport translation
-  net: ipxlat: add translation preparation and dispatch
-  net: ipxlat: add ICMP informational translation
-  net: ipxlat: add ICMP error and quoted-packet translation
-  net: ipxlat: add translated-packet continuations
-  netfilter: nf_tables: add ipxlat object
-  selftests: netfilter: add ipxlat object coverage
-  docs: networking: add ipxlat guide
-
- Documentation/networking/index.rst            |    1 +
- Documentation/networking/ipxlat.rst           |  502 ++++++
- include/linux/ipv6.h                          |    1 +
- include/net/ip.h                              |    1 +
- include/net/ipv6.h                            |    2 +
- include/net/ipv6_frag.h                       |    2 +
- include/net/ipxlat.h                          |  265 ++++
- include/uapi/linux/netfilter/nf_tables.h      |   87 +-
- net/Kconfig                                   |    1 +
- net/Makefile                                  |    1 +
- net/ipv4/ip_input.c                           |   37 +
- net/ipv6/ip6_input.c                          |  150 +-
- net/ipv6/ip6_output.c                         |   63 +-
- net/ipv6/netfilter/nf_conntrack_reasm.c       |   12 +-
- net/ipxlat/Kconfig                            |   12 +
- net/ipxlat/Makefile                           |   16 +
- net/ipxlat/address.c                          |  335 ++++
- net/ipxlat/address.h                          |   98 ++
- net/ipxlat/config.c                           |  145 ++
- net/ipxlat/core.c                             |  461 ++++++
- net/ipxlat/icmp.h                             |   76 +
- net/ipxlat/icmp_46.c                          |  590 +++++++
- net/ipxlat/icmp_64.c                          |  601 +++++++
- net/ipxlat/packet.h                           |  198 +++
- net/ipxlat/packet4.c                          |  406 +++++
- net/ipxlat/packet6.c                          |  466 ++++++
- net/ipxlat/translate_46.c                     |  214 +++
- net/ipxlat/translate_46.h                     |   76 +
- net/ipxlat/translate_64.c                     |  232 +++
- net/ipxlat/translate_64.h                     |  103 ++
- net/ipxlat/transport.c                        |  195 +++
- net/ipxlat/transport.h                        |  165 ++
- net/netfilter/Kconfig                         |   14 +
- net/netfilter/Makefile                        |    1 +
- net/netfilter/nft_ipxlat.c                    |  762 +++++++++
- net/netfilter/nft_objref.c                    |   17 +
- .../testing/selftests/net/netfilter/Makefile  |    1 +
- tools/testing/selftests/net/netfilter/config  |    1 +
- .../selftests/net/netfilter/nft_ipxlat.sh     | 1382 +++++++++++++++++
- 39 files changed, 7646 insertions(+), 46 deletions(-)
- create mode 100644 Documentation/networking/ipxlat.rst
- create mode 100644 include/net/ipxlat.h
- create mode 100644 net/ipxlat/Kconfig
- create mode 100644 net/ipxlat/Makefile
- create mode 100644 net/ipxlat/address.c
- create mode 100644 net/ipxlat/address.h
- create mode 100644 net/ipxlat/config.c
- create mode 100644 net/ipxlat/core.c
- create mode 100644 net/ipxlat/icmp.h
- create mode 100644 net/ipxlat/icmp_46.c
- create mode 100644 net/ipxlat/icmp_64.c
- create mode 100644 net/ipxlat/packet.h
+ net/ipxlat/Makefile  |   1 +
+ net/ipxlat/packet4.c | 406 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 407 insertions(+)
  create mode 100644 net/ipxlat/packet4.c
- create mode 100644 net/ipxlat/packet6.c
- create mode 100644 net/ipxlat/translate_46.c
- create mode 100644 net/ipxlat/translate_46.h
- create mode 100644 net/ipxlat/translate_64.c
- create mode 100644 net/ipxlat/translate_64.h
- create mode 100644 net/ipxlat/transport.c
- create mode 100644 net/ipxlat/transport.h
- create mode 100644 net/netfilter/nft_ipxlat.c
- create mode 100755 tools/testing/selftests/net/netfilter/nft_ipxlat.sh
 
-
-base-commit: a16891a6c2f7d76bc491eacfe35e9e6408d7e4b5
+diff --git a/net/ipxlat/Makefile b/net/ipxlat/Makefile
+index 013c338a2576..f517eaa75423 100644
+--- a/net/ipxlat/Makefile
++++ b/net/ipxlat/Makefile
+@@ -7,3 +7,4 @@ obj-$(CONFIG_NET_IPXLAT) += ipxlat.o
+ ipxlat-objs += config.o
+ ipxlat-objs += core.o
+ ipxlat-objs += address.o
++ipxlat-objs += packet4.o
+diff --git a/net/ipxlat/packet4.c b/net/ipxlat/packet4.c
+new file mode 100644
+index 000000000000..36babd50c0d8
+--- /dev/null
++++ b/net/ipxlat/packet4.c
+@@ -0,0 +1,406 @@
++// SPDX-License-Identifier: GPL-2.0
++/*  IPXLAT - Stateless IP/ICMP Translation (SIIT) engine
++ *
++ *  Copyright (C) 2024- Alberto Leiva Popper <ydahhrk@gmail.com>
++ *  Copyright (C) 2026- Mandelbit SRL
++ *  Copyright (C) 2026- Daniel Gröber <dxld@darkboxed.org>
++ *
++ *  Author:	Alberto Leiva Popper <ydahhrk@gmail.com>
++ *		Antonio Quartulli <antonio@mandelbit.com>
++ *		Daniel Gröber <dxld@darkboxed.org>
++ *		Ralf Lici <ralf@mandelbit.com>
++ */
++
++#include <linux/icmp.h>
++
++#include <net/ipxlat.h>
++
++#include "address.h"
++#include "packet.h"
++
++/* RFC 7915 Section 4.1 requires ignoring IPv4 options unless an unexpired
++ * LSRR/SSRR is present, in which case we must send ICMPv4 SR_FAILED.
++ * We intentionally treat malformed option encoding as invalid input and
++ * drop early instead of continuing translation.
++ */
++static int ipxlat_v4_srr_check(struct ipxlat_pktinfo *pi,
++			       const struct iphdr *hdr)
++{
++	const u8 *opt, *end;
++	u8 type, len, ptr;
++
++	if (likely(hdr->ihl <= 5))
++		return 0;
++
++	opt = (const u8 *)(hdr + 1);
++	end = (const u8 *)hdr + (hdr->ihl << 2);
++
++	while (opt < end) {
++		type = opt[0];
++		if (type == IPOPT_END)
++			return 0;
++		if (type == IPOPT_NOOP) {
++			opt++;
++			continue;
++		}
++
++		if (unlikely(end - opt < 2))
++			return -EINVAL;
++
++		len = opt[1];
++		if (unlikely(len < 2 || opt + len > end))
++			return -EINVAL;
++
++		if (type == IPOPT_LSRR || type == IPOPT_SSRR) {
++			if (unlikely(len < 3))
++				return -EINVAL;
++
++			/* points to the beginning of the next IP addr */
++			ptr = opt[2];
++			if (unlikely(ptr < 4))
++				return -EINVAL;
++			if (unlikely(ptr > len))
++				return 0;
++			if (unlikely(ptr > len - 3))
++				return -EINVAL;
++
++			ipxlat_mark_icmp_drop(pi, ICMP_DEST_UNREACH,
++					      ICMP_SR_FAILED, 0);
++			return -EINVAL;
++		}
++
++		opt += len;
++	}
++
++	return 0;
++}
++
++static int ipxlat_v4_pull_l3(struct sk_buff *skb, unsigned int l3_offset,
++			     unsigned int packet_end)
++{
++	const struct iphdr *iph;
++	unsigned int tot_len;
++	int l3_len;
++
++	if (unlikely(l3_offset > packet_end ||
++		     sizeof(*iph) > packet_end - l3_offset ||
++		     !pskb_may_pull(skb, l3_offset + sizeof(*iph))))
++		return -EINVAL;
++
++	iph = (const struct iphdr *)(skb->data + l3_offset);
++	if (unlikely(iph->version != 4 || iph->ihl < 5))
++		return -EINVAL;
++
++	l3_len = iph->ihl << 2;
++	if (unlikely(l3_len > packet_end - l3_offset))
++		return -EINVAL;
++
++	/* an ICMP skb has no GSO representation, so iph_totlen also works
++	 * for quoted inner headers without using unrelated GSO metadata
++	 */
++	tot_len = iph_totlen(skb, iph);
++	if (unlikely(tot_len < l3_len))
++		return -EINVAL;
++
++	if (unlikely(!pskb_may_pull(skb, l3_offset + l3_len)))
++		return -EINVAL;
++
++	return l3_len;
++}
++
++static int ipxlat_v4_pull_l4(struct sk_buff *skb, unsigned int l4_offset,
++			     u8 l4_proto, bool *is_icmp_err)
++{
++	unsigned int tcp_hdr_len;
++	struct icmphdr *icmp;
++	struct udphdr *udp;
++	struct tcphdr *tcp;
++
++	*is_icmp_err = false;
++
++	switch (l4_proto) {
++	case IPPROTO_TCP:
++		if (unlikely(!pskb_may_pull(skb, l4_offset + sizeof(*tcp))))
++			return -EINVAL;
++
++		tcp = (struct tcphdr *)(skb->data + l4_offset);
++		if (unlikely(tcp->doff < 5))
++			return -EINVAL;
++
++		tcp_hdr_len = __tcp_hdrlen(tcp);
++		if (unlikely(!pskb_may_pull(skb, l4_offset + tcp_hdr_len)))
++			return -EINVAL;
++
++		return tcp_hdr_len;
++	case IPPROTO_UDP:
++		if (unlikely(!pskb_may_pull(skb, l4_offset + sizeof(*udp))))
++			return -EINVAL;
++
++		udp = (struct udphdr *)(skb->data + l4_offset);
++		if (unlikely(ntohs(udp->len) < sizeof(*udp)))
++			return -EINVAL;
++
++		return sizeof(struct udphdr);
++	case IPPROTO_ICMP:
++		if (unlikely(!pskb_may_pull(skb, l4_offset + sizeof(*icmp))))
++			return -EINVAL;
++
++		icmp = (struct icmphdr *)(skb->data + l4_offset);
++		*is_icmp_err = icmp_is_err(icmp->type);
++		return sizeof(struct icmphdr);
++	default:
++		return 0;
++	}
++}
++
++/* ICMP errors are only required to quote the first eight transport bytes.
++ * That is enough for UDP and ICMP, but not for a TCP data offset/checksum.
++ * We leave a quoted TCP header unchanged when the quote does not contain the
++ * complete header.
++ */
++static int ipxlat_v4_pull_icmp_l4(struct sk_buff *skb, unsigned int l4_offset,
++				  unsigned int quote_end, u8 l4_proto)
++{
++	struct icmphdr *icmp;
++	unsigned int need;
++
++	switch (l4_proto) {
++	case IPPROTO_ICMP:
++		need = sizeof(*icmp);
++		break;
++	case IPPROTO_UDP:
++		need = sizeof(struct udphdr);
++		break;
++	default:
++		return 0;
++	}
++
++	if (unlikely(l4_offset > quote_end || need > quote_end - l4_offset ||
++		     !pskb_may_pull(skb, l4_offset + need)))
++		return -EINVAL;
++
++	if (l4_proto == IPPROTO_ICMP) {
++		icmp = (struct icmphdr *)(skb->data + l4_offset);
++		if (unlikely(icmp_is_err(icmp->type)))
++			return -EINVAL;
++	}
++
++	return 0;
++}
++
++static int ipxlat_v4_icmp_quote_end(const struct sk_buff *skb,
++				    unsigned int payload_off,
++				    unsigned int *quote_end)
++{
++	const struct icmphdr *icmp =
++		(const struct icmphdr *)(skb->data + payload_off -
++					 sizeof(*icmp));
++	unsigned int quote_len = icmp->un.reserved[1] << 2;
++
++	if (!quote_len) {
++		*quote_end = skb->len;
++		return 0;
++	}
++
++	/* a nonzero RFC 4884 delimiter describes at least 128 quoted bytes */
++	if (unlikely(quote_len < ICMP_EXT_ORIG_DGRAM_MIN_LEN ||
++		     payload_off > skb->len ||
++		     quote_len > skb->len - payload_off))
++		return -EINVAL;
++
++	*quote_end = payload_off + quote_len;
++	return 0;
++}
++
++static int ipxlat_v4_pull_icmp_inner(struct sk_buff *skb,
++				     struct ipxlat_pktinfo *pi,
++				     unsigned int inner_l3_off,
++				     unsigned int quote_end)
++{
++	unsigned int datagram_end, inner_l4_off;
++	const struct iphdr *inner_l3_hdr;
++	int inner_l3_len;
++
++	inner_l3_len = ipxlat_v4_pull_l3(skb, inner_l3_off, quote_end);
++	if (unlikely(inner_l3_len < 0))
++		return inner_l3_len;
++
++	inner_l3_hdr = (const struct iphdr *)(skb->data + inner_l3_off);
++	datagram_end = inner_l3_off + ntohs(inner_l3_hdr->tot_len);
++
++	/* accept non-first quoted fragments: only inner L3 is translatable */
++	inner_l4_off = inner_l3_off + inner_l3_len;
++	if (unlikely(inner_l3_off > U16_MAX || inner_l4_off > U16_MAX))
++		return -E2BIG;
++	pi->inner_l3_off = inner_l3_off;
++	pi->inner_l4_off = inner_l4_off;
++	pi->inner_l4_proto = inner_l3_hdr->protocol;
++
++	if (unlikely(!ipxlat_is_first_frag4(inner_l3_hdr)))
++		return 0;
++
++	return ipxlat_v4_pull_icmp_l4(skb, inner_l4_off,
++				      min(quote_end, datagram_end),
++				      inner_l3_hdr->protocol);
++}
++
++static int ipxlat_v4_pull_hdrs(struct sk_buff *skb, struct ipxlat_pktinfo *pi)
++{
++	const unsigned int l3_off = skb_network_offset(skb);
++	unsigned int payload_off, quote_end;
++	const struct iphdr *l3_hdr;
++	int err, l3_len, l4_len;
++
++	/* parse IPv4 header and get its full length including options; a
++	 * header that cannot be parsed does not identify a packet of the
++	 * translation domain
++	 */
++	l3_len = ipxlat_v4_pull_l3(skb, l3_off, skb->len);
++	if (unlikely(l3_len < 0))
++		return -EOPNOTSUPP;
++	l3_hdr = ip_hdr(skb);
++
++	/* addresses no node may use are not translated, whatever the mapping */
++	if (unlikely(!ipxlat_v4_validate_addr(l3_hdr->saddr) ||
++		     !ipxlat_v4_validate_addr(l3_hdr->daddr)))
++		return -EOPNOTSUPP;
++
++	/* the header must describe the whole packet, as IPv6 checks too */
++	if (unlikely(iph_totlen(skb, l3_hdr) != skb->len - l3_off))
++		return -EINVAL;
++
++	/* RFC 7915 Section 4.1 */
++	if (unlikely(ipxlat_v4_srr_check(pi, l3_hdr)))
++		return -EINVAL;
++	/* fragmented ICMPs cannot be translated by a stateless translator */
++	if (unlikely(l3_hdr->protocol == IPPROTO_ICMP &&
++		     ip_is_fragment(l3_hdr)))
++		return -EINVAL;
++
++	if (unlikely(l3_off + l3_len > U16_MAX))
++		return -E2BIG;
++
++	pi->l3_hdr_len = l3_len;
++	pi->l4_proto = l3_hdr->protocol;
++	pi->l4_off = l3_off + l3_len;
++	pi->payload_off = pi->l4_off;
++	pi->is_icmp_err = false;
++
++	/* only non fragmented packets or first fragments have transport hdrs */
++	if (unlikely(!ipxlat_is_first_frag4(l3_hdr)))
++		return 0;
++
++	/* parse transport header and get its full length */
++	l4_len = ipxlat_v4_pull_l4(skb, pi->l4_off, l3_hdr->protocol,
++				   &pi->is_icmp_err);
++	if (unlikely(l4_len < 0))
++		return l4_len;
++	/* pulling may have moved the header */
++	l3_hdr = ip_hdr(skb);
++
++	payload_off = pi->l4_off + l4_len;
++	if (unlikely(payload_off > U16_MAX))
++		return -E2BIG;
++	pi->payload_off = payload_off;
++
++	/* validate the quoted packet if it's an ICMP error */
++	if (unlikely(pi->is_icmp_err)) {
++		DEBUG_NET_WARN_ON_ONCE(pi->l4_proto != IPPROTO_ICMP);
++
++		err = ipxlat_v4_icmp_quote_end(skb, pi->payload_off,
++					       &quote_end);
++		if (unlikely(err))
++			return err;
++
++		err = ipxlat_v4_pull_icmp_inner(skb, pi, pi->payload_off,
++						quote_end);
++		if (unlikely(err))
++			return err;
++	}
++
++	return 0;
++}
++
++static int ipxlat_v4_validate_icmp_csum(const struct sk_buff *skb,
++					unsigned int l4_off)
++{
++	__sum16 csum;
++
++	switch (skb->ip_summed) {
++	case CHECKSUM_UNNECESSARY:
++	case CHECKSUM_PARTIAL:
++		return 0;
++	case CHECKSUM_COMPLETE:
++		/* skb->csum also covers the IPv4 header, but a valid header
++		 * sums to 0xffff, which does not change the fold
++		 */
++		return csum_fold(skb->csum) ? -EINVAL : 0;
++	case CHECKSUM_NONE:
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	/* compute checksum over ICMP header and payload, then fold to 16-bit
++	 * Internet checksum to validate it
++	 */
++	csum = csum_fold(skb_checksum(skb, l4_off, skb->len - l4_off, 0));
++	return unlikely(csum) ? -EINVAL : 0;
++}
++
++int ipxlat_v4_validate_skb(struct sk_buff *skb, struct ipxlat_pktinfo *pi)
++{
++	unsigned int udp_len;
++	struct iphdr *l3_hdr;
++	struct udphdr *udph;
++	int err;
++
++	err = ipxlat_v4_pull_hdrs(skb, pi);
++	if (unlikely(err))
++		return err;
++
++	if (unlikely(pi->is_icmp_err)) {
++		/* Translation path recomputes ICMPv6 checksum from scratch.
++		 * Validate here so a corrupted ICMPv4 error is not converted
++		 * into a translated packet with a valid checksum.
++		 */
++		return ipxlat_v4_validate_icmp_csum(skb, pi->l4_off);
++	}
++
++	l3_hdr = ip_hdr(skb);
++	if (unlikely(!ipxlat_is_first_frag4(l3_hdr)))
++		return 0;
++
++	if (pi->l4_proto != IPPROTO_UDP)
++		return 0;
++
++	udph = (struct udphdr *)(skb->data + pi->l4_off);
++	/* CHECKSUM_PARTIAL is authoritative even when the checksum field is
++	 * zero, translation will simply reseed it for the IPv6 pseudo-header
++	 */
++	if (skb->ip_summed == CHECKSUM_PARTIAL)
++		return 0;
++
++	if (likely(udph->check != 0))
++		return 0;
++
++	/* We are in the path where the UDP header is present (unfragmented
++	 * packets or first fragments) and its checksum is zero. Fragmented
++	 * checksum-less IPv4 UDP is rejected because 4->6 cannot reliably
++	 * translate it.
++	 * We record an administrative-prohibited error so the harness can
++	 * tell the sender why it was dropped.
++	 */
++	if (unlikely(ip_is_fragment(l3_hdr))) {
++		ipxlat_mark_icmp_drop(pi, ICMP_DEST_UNREACH, ICMP_PKT_FILTERED,
++				      0);
++		return -EINVAL;
++	}
++
++	/* udph->len bounds the span used to compute replacement checksum */
++	udp_len = ntohs(udph->len);
++	if (unlikely(udp_len > skb->len - pi->l4_off))
++		return -EINVAL;
++
++	return 0;
++}
 -- 
 2.56.1
 
