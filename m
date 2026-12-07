@@ -1,67 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796638477;
-	b=cehQ2kL5zBfLXJDj+2OlJ+PymFfJkm3PWE5OeLECTkrEiAgmnseGIpePlYIyFB9HNvJj
-	 yZyR3P1/lLIdmlzEIOPLHAthQEpuvOubRT7TgvGwW0BiaSg53UohBpK3fvnPET6nJAJRy
-	 8vdBDUhvI691T+WwnWth1k774V7Z7p3IpoEiRylK1MybToC7dJAuh2dNfmk4C+zlzeL8k
-	 HHy6wQnap/LHHxvadtqrpsoJTY1EuH9baTVdbl9t6eZV885e5c6fslqe4Q9zNORyUYmpu
-	 c7GExVtXQla7dH8B4u+OvaIM1JccdQzecXbQCJ13h7hFnRk7qIUYsAp0AsBrhxEdfhA==
+	t=1796642131;
+	b=sLd0xkzOUGw28hylCqdZV8T4FAwt7GwHJ9IWo8/621QIZqkbtgD8kAuxTpULltzHqXgX
+	 zL/7IxmTAPhbrvivpbzFLZqin1wOKGA8Xse3NBpXD5PUKg7lWy/nYTsiaajG/LldnkhN7
+	 LYL5Ll2+GGI33lC2bdFQjnBfJVU8/bP5KOt51IKSNT9cmvfyB7Qn+B0NOPlQmBwinsdeH
+	 OFDjbkDBDvhqMJ0W9nV4pvkU6NPbZ+mpa+cujwxQ29i3KQ0/qXDNj0+gCROex5fLtSVm4
+	 Ls4UhTwINARIkVWHwfxQrKa2tiiPRX32/CN7z6lc5xE8A5laTISMdC8z//mjnVKGatg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796638477;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0H1r1stLxpnh917QOWb4NSyyHpgJ3An3NP87Mio30a8=;
-	b=XFLjP81LKWZgzsb8JJOLG43oRmUeKodFdT+99/FluRFAWC392LukNTfTuxvbazTTUdu+
-	 HYLJWrymb2r53KINKKLcznYXEat9le05+g8IzvwPVgiKzDaiuY3UfLfoAKfgvXit7M4ET
-	 Uy6I/ydAKVxYyA2O8uwFDl8DdO0mDfwXhnxHeYEx6sXCWdYh6uzeWifNccO592tQIDJyC
-	 bkakwkYPhOIQIm+/697cXqJNn6u6y0ygR/J1g9WKT99sG8lRQikHuAp6+iaupqcC5zpJW
-	 TC8X2zL3SJbOPhpiCpCRD6Z+u1R4iVkqdeCuC3LrKCwv0FsIAsKVdsaLd9HI6SRp0KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642131;
+	h=Received:Received:X-Originating-IP:Date:X-CM-HeaderCharset:From:To:
+	 Cc:Subject:X-Priority:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 MIME-Version:Message-ID:X-Coremail-Locale:X-CM-TRANSID:
+	 X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=s9OT1G1ZM4niuePZgTrKXihGLUaFcOGiym8VkPFTk4w=;
+	b=KWv05DeZwzcun5BjhDZT2N2XnrFmuo6VivkoofPtVQJhoJpdm80j0CvuGSPhm0NryLzo
+	 PhajRF2XSbOtTant5plQ59fiKPD3WDIPzGzaDSjzr79VShSejybxefFJksqxHF9SA7uRR
+	 C6/I00vuK5+D7+s1YqVmA7x7OsJNSGn/iEMhoCUA9lQFsQ6VNgwGQcS5BlDxk8biDUntD
+	 3liqBViOZJrhVanV0C8oDQQo8Knn5043LrIFQyDnbnn+5cLktfw2vjhCWLShLmTwVxNRj
+	 RjKBP4ikPCLioTPh8kEOPDHpgnoMmIByykR5APrUIOnZUrVe+IdMbnNzMZPYQRc8OJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Fuc7Ih0q;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6C3AA606A324;
-	Mon,  7 Dec 2026 10:14:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C3AA606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=Fuc7Ih0q
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=Fuc7Ih0qfLACuhCRZojDX8u5AvZPL62xqSoiLi9ogy973k6x8qCaDVgQcujsQEjh6/Ilihr+j7t0v
-	 6g2pHvmIkqFR5UMBveyUC/NrFRvw6a9cLriWJVMBhzkpo6vv0rhXwL+47k0BgSAOTHvdb+tzr6G4J3
-	 BvYXw3yRT8UczFQ4=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b1687048f6-88499;
-	Mon, 07 Dec 2026 18:14:33 +0800 (CST)
-X-RM-TRANSID:2ee36b1687048f6-88499
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from localhost.localdomain (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr03-12003 (RichMail) with SMTP id 2ee36b168705775-facbf;
-	Mon, 07 Dec 2026 18:14:33 +0800 (CST)
-X-RM-TRANSID:2ee36b168705775-facbf
-From: lvjunyu <lvjunyu@cmss.chinamobile.com>
-To: pablo@netfilter.org
-Cc: fw@strlen.de,
-	phil@nwl.cc,
-	netfilter-devel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	coreteam@netfilter.org,
-	lvjunyu <lvjunyu@cmss.chinamobile.com>
-Subject: [PATCH] netfilter: nf_flow_table: fix hw stats timeout update on jiffies wrap
-Date: Mon,  7 Dec 2026 18:15:58 +0800
-Message-ID: <20261207101558.342980-1-lvjunyu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
+	dmarc=permerror header.from=mail.nwpu.edu.cn;
+	spf=pass smtp.mailfrom=mail.nwpu.edu.cn;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 94759606A31F;
+	Mon,  7 Dec 2026 11:15:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=mail.nwpu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.nwpu.edu.cn
+Received: from nwpu.edu.cn (unknown [10.68.172.156])
+	by mtasvr (Coremail) with SMTP id _____wA3xl5ElRZru6AOAA--.6360S3;
+	Mon, 07 Dec 2026 19:15:16 +0800 (CST)
+Received: from dengzhouyan$mail.nwpu.edu.cn ( [10.68.172.156] ) by
+ ajax-webmail-app (Coremail) ; Mon, 7 Dec 2026 19:15:15 +0800 (GMT+08:00)
+Date: Mon, 7 Dec 2026 19:15:15 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: dengzhouyan@mail.nwpu.edu.cn
+To: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc
+Cc: netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
+	netdev@vger.kernel.org
+Subject: netfilter: conntrack: swin in tcp_in_window() can wrap signed
+ window checks
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2024.3-cmXT5 build
+ 20250122(df744233) Copyright (c) 2002-2026 www.mailtech.cn nwpu.edu.cn
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -71,69 +54,78 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <db889fe.45166.1a250370de6.Coremail.dengzhouyan@mail.nwpu.edu.cn>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:AQGowAA3noxDlRZrp3qDAg--.5196W
+X-CM-SenderInfo: pghqw65krx5t3q6ptxnooq41vxohv3gofq/1tbiAQMOAmsWKeQLog
+	AAsX
+X-Coremail-Antispam: 1Uk129KBj93XoWxGw1rWry5uw1rAr48Ww15trc_yoW5Ar13p3
+	93GrnYyw4DWr4Fyw40vr1UJFyFyrs3CayUWwnrGry8Cws8K3yjyFy5tFyjkas2kan7G3ya
+	9rs8u3y8ZFs8uagCm3ZEXasCq-sJn29KB7ZKAUJUUUU5529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ36c02F40EFcxC0VAKzVAqx4xG6I80ewCY02Avz4vE-sDv73VFW2AGmfu7
+	bjvjm3AaLaJ3UjIYCTnIWjp_UUUYE7kC6x804xWl14x267AKxVWUJVW8JwAFc2x0x2IEx4
+	CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUXVWUAwA2ocxC64kIII0Yj41l84x0
+	c7CEw4AK67xGY2AK021l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2
+	IY6xkF7I0E14v26r4j6F4UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I
+	8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj
+	6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFc
+	xC0VAYjxAxZF0Ew4CEw7xC0wACY4xI67k04243AVC20s07M4kE6xkIj40Ew7xC0wCY02Av
+	z4vE-syl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67
+	AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIF
+	0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0x
+	vE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv
+	6xkF7I0E14v26r1j6r4UMVCEFcxC0VAYjxAxZFUvcSsGvfC2KfnxnUUI43ZEXa7IU8Szut
+	UUUUU==
 
-flow_offload_work_stats() guards the flow timeout update with
-
-	offload->flow->timeout = max_t(u64, offload->flow->timeout,
-				       lastused + flow_offload_get_timeout(offload->flow));
-
-but flow->timeout is a u32 in the (u32)jiffies domain, while lastused is
-a u64 timestamp reported by the driver.  Before the 2^32 jiffies boundary
-the comparison happens to work: the zero-extended u32 is in the same
-range as lastused.  Once jiffies_64 passes 2^32 (49.7 days at HZ=1000),
-the zero-extended u32 is always smaller than lastused + timeout, so
-max_t() unconditionally picks the hardware-derived expiry.  A stale
-hardware lastused -- for example after the hardware rule has been
-evicted from the device table while the software fastpath keeps
-refreshing the flow -- then pulls the expiry backwards on every stats
-run, and nf_flow_has_expired() tears down a live flow.  The flow is
-re-created and re-evicted in a loop instead of staying offloaded.
-
-Compare the two expiry values with nf_flow_timeout_delta(), the signed
-(u32)jiffies-domain delta already used by nf_flow_has_expired() and
-nf_flow_offload_stats().  A hardware-derived expiry is then applied only
-when it actually extends the lifetime of the flow; never shortening it
-from a stale hardware timestamp is deliberate.
-
-The truncation of lastused + timeout to u32 is intentional: both operands
-are expiry stamps in the (u32)jiffies domain, which is the domain
-nf_flow_timeout_delta() and nf_flow_has_expired() operate in.
-
-Found by code inspection during review of the flowtable timeout
-handling; no runtime trigger has been observed yet.
-
-Fixes: c29f74e0df7a ("netfilter: nf_flow_table: hardware offload support")
-Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
----
- net/netfilter/nf_flow_table_offload.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
-index 4365859..a203d54 100644
---- a/net/netfilter/nf_flow_table_offload.c
-+++ b/net/netfilter/nf_flow_table_offload.c
-@@ -1011,6 +1011,7 @@ static void flow_offload_tuple_stats(struct flow_offload_work *offload,
- static void flow_offload_work_stats(struct flow_offload_work *offload)
- {
- 	struct flow_stats stats[FLOW_OFFLOAD_DIR_MAX] = {};
-+	u32 timeout;
- 	u64 lastused;
- 
- 	flow_offload_tuple_stats(offload, FLOW_OFFLOAD_DIR_ORIGINAL, &stats[0]);
-@@ -1019,8 +1020,11 @@ static void flow_offload_work_stats(struct flow_offload_work *offload)
- 					 &stats[1]);
- 
- 	lastused = max_t(u64, stats[0].lastused, stats[1].lastused);
--	offload->flow->timeout = max_t(u64, offload->flow->timeout,
--				       lastused + flow_offload_get_timeout(offload->flow));
-+	timeout = (u32)(lastused + flow_offload_get_timeout(offload->flow));
-+
-+	if (nf_flow_timeout_delta(timeout) >
-+	    nf_flow_timeout_delta(offload->flow->timeout))
-+		offload->flow->timeout = timeout;
- 
- 	if (offload->flowtable->flags & NF_FLOWTABLE_COUNTER) {
- 		if (stats[0].pkts)
-
+SGksCgpJbiBuZXQvbmV0ZmlsdGVyL25mX2Nvbm50cmFja19wcm90b190Y3AuYyAocmVwcm9kdWNl
+ZCBvbiB2Ny4zLjY7IHVuY2hhbmdlZCBpbiB2Ny40LXJjNCksIHRjcF9pbl93aW5kb3coKSB1cGRh
+dGVzIHNlbmRlci0+dGRfbWF4d2luIGZyb20gYSBwYWNrZXQncyBTQUNLIG9wdGlvbiB3aXRob3V0
+IGJvdW5kaW5nIGFjayBvciBjYXBwaW5nIHRoZSByZXN1bHRpbmcgd2luZG93IHNpemUuIEEgc2lu
+Z2xlIEFDSyB3aXRoIGEgdmFsaWQgU0FDSyBibG9jayBhbmQgYSB2ZXJ5IG9sZCBhY2tfc2VxIGNh
+biBwdXNoIHRkX21heHdpbiB0byA+PSAweDgwMDAwMDAwICgyIEdpQiksIHdyYXBwaW5nIHRoZSBz
+aWduZWQgMzItYml0IGFmdGVyKCkgd2luZG93IGNoZWNrcy4gQmVjYXVzZSB0ZF9tYXh3aW4gbmV2
+ZXIgZGVjcmVhc2VzLCBjb25udHJhY2sgcGVybWFuZW50bHkgZnJlZXplcyB3aW5kb3cgdHJhY2tp
+bmcgYW5kIG1hcmtzIHN1YnNlcXVlbnQgdmFsaWQgcGFja2V0cyBhcyBJTlZBTElELCBicmVha2lu
+ZyBzdGF0ZWZ1bCBmaXJld2FsbGluZyBhbmQgTkFULgoKU3BlY2lmaWNhbGx5LCB0Y3BfaW5fd2lu
+ZG93KCkgdmFsaWRhdGVzIG9ubHkgdGhlIGhpZ2hlc3QgU0FDSyByaWdodCBlZGdlIChzYWNrKSBh
+Z2FpbnN0IHJlY2VpdmVyLT50ZF9lbmQgYW5kIE1BWEFDS1dJTkRPVyhzZW5kZXIpLCBhbmQgdGhl
+biBydW5zOgoKICAgIHN3aW4gPSB3aW4gKyAoc2FjayAtIGFjayk7CiAgICBpZiAoc2VuZGVyLT50
+ZF9tYXh3aW4gPCBzd2luKQogICAgICAgIHNlbmRlci0+dGRfbWF4d2luID0gc3dpbjsKCkJlY2F1
+c2UgYWNrIGl0c2VsZiBpcyBub3QgY2hlY2tlZCBhZ2FpbnN0IHRoZSB3aW5kb3cgYm91bmRzLCBh
+biBBQ0sgb24gYSBTQUNLLXBlcm1pdHRlZCBmbG93IHdpdGggYSB2YWxpZCBzYWNrIChlLmcuLCBy
+ZWNlaXZlci0+dGRfZW5kKSwgd2luID49IDEsIGFuZCBhY2sgPSBzYWNrIC0gMHg3ZmZmZmZmZiBw
+YXNzZXMgdGhlIGNoZWNrcyBhbmQgc3RvcmVzIHN3aW4gPj0gMHg4MDAwMDAwMCBpbnRvIHNlbmRl
+ci0+dGRfbWF4d2luLgoKT25jZSB0ZF9tYXh3aW4gPj0gMHg4MDAwMDAwMCwgdGhlIHNpZ25lZCAz
+Mi1iaXQgYWZ0ZXIoKSBsb3dlci1ib3VuZCBjaGVja3Mgd3JhcCBhbmQgZmFpbCBpbiBib3RoIGRp
+cmVjdGlvbnM6IGFmdGVyKHNhY2ssIHJlY2VpdmVyLT50ZF9lbmQgLSBNQVhBQ0tXSU5ET1coc2Vu
+ZGVyKSAtIDEpIGluIHRoZSBzYW1lIGRpcmVjdGlvbiwgYW5kIGFmdGVyKGVuZCwgc2VuZGVyLT50
+ZF9lbmQgLSByZWNlaXZlci0+dGRfbWF4d2luIC0gMSkgaW4gdGhlIG9wcG9zaXRlIGRpcmVjdGlv
+bi4gVmFsaWQgcGFja2V0cyB0aGVuIGhpdCBORkNUX1RDUF9JR05PUkUgd2l0aG91dCBhZHZhbmNp
+bmcgdGRfZW5kOyBvbmNlIG5ldyBkYXRhIGlzIGFja25vd2xlZGdlZCwgbm9ybWFsIEFDS3MgZXhj
+ZWVkIHRoZSBmcm96ZW4gcmVjZWl2ZXItPnRkX2VuZCBhbmQgcmV0dXJuIE5GQ1RfVENQX0lOVkFM
+SUQuCgpFaXRoZXIgZW5kcG9pbnQgKG9yIGFuIG9uLXBhdGggc2VuZGVyKSBjYW4gdHJpZ2dlciB0
+aGlzIHdpdGggb25lIHBhY2tldCB0aGF0IHRoZSBwZWVyIGRyb3BzIGFzIFRDUF9UT09fT0xEX0FD
+SyAocmVwbHlpbmcgd2l0aCBhIGNoYWxsZW5nZSBBQ0spLCBsZWF2aW5nIGJvdGggZW5kcG9pbnRz
+IEVTVEFCTElTSEVEIHdoaWxlIGNvbm50cmFjayBpcyBzdHVjay4gT24gYSBOQVQgZ2F0ZXdheSAo
+ZXZlbiB3aXRoIEZPUldBUkQgRFJPUCBJTlZBTElEKSwgaW5ib3VuZCBJTlZBTElEIHBhY2tldHMg
+c2tpcCByZXZlcnNlIEROQVQgaW50byBMT0NBTF9JTiBhbmQgdHJpZ2dlciBhIGxvY2FsIFJTVCB0
+byB0aGUgc2VydmVyLCB3aGlsZSB1bmJsb2NrZWQgb3V0Ym91bmQgcGFja2V0cyBza2lwIFNOQVQu
+CgpXZSByZXByb2R1Y2VkIHRoaXMgb24gYSBMaW51eCB2Ny4zLjYgTkFUIGdhdGV3YXkgKGRlZmF1
+bHQgbmV0Lm5ldGZpbHRlci5uZl9jb25udHJhY2tfdGNwX2JlX2xpYmVyYWw9MCwgU0FDSyBuZWdv
+dGlhdGVkIGJ5IGVuZHBvaW50cyk6IG9uZSB0cmlnZ2VyIEFDSyBsZWZ0IGJvdGggZW5kcG9pbnRz
+IEVTVEFCTElTSEVEIHdoaWxlIHRoZSBuZXh0IEhUVFAgZXhjaGFuZ2Ugd2FzIG1hcmtlZCBJTlZB
+TElEIGFuZCByZXNldCBieSB0aGUgZ2F0ZXdheTsgd2l0aG91dCBvdXRib3VuZCBJTlZBTElEIGRy
+b3BzLCBzdWJzZXF1ZW50IGNsaWVudCBBQ0tzIHNraXBwZWQgU05BVCB3aXRoIHRoZSBwcml2YXRl
+IExBTiBzb3VyY2UgSVAuIENvbnRyb2xzIHdpdGggbm9ybWFsIGFjaywgd2l0aG91dCBTQUNLLCBv
+ciB3aXRoIGFjayA9IHNhY2sgLSAweDdmZmYwMDAwICh3aW4gPSAwKSBhbGwgcGFzc2VkIG5vcm1h
+bGx5LgoKVG8gZml4IHRoaXMsIHRjcF9pbl93aW5kb3coKSBzaG91bGQgdmFsaWRhdGUgYWNrIGFn
+YWluc3QgYm90aCByZWNlaXZlci0+dGRfZW5kICsgMSBhbmQgcmVjZWl2ZXItPnRkX2VuZCAtIE1B
+WEFDS1dJTkRPVyhzZW5kZXIpIC0gMSAoaW4gYWRkaXRpb24gdG8gc2FjayksIGFuZCBjYXAgc3dp
+biAvIHRkX21heHdpbiBiZWxvdyAyXjMwIChSRkMgNzMyMyBtYXggd2luZG93KSBzbyB0aGUgc2ln
+bmVkIDMyLWJpdCBhZnRlcigpIGNoZWNrcyBjYW5ub3Qgd3JhcC4gQSBtaW5pbWFsIHJlcHJvZHVj
+ZXIgaXMgYXZhaWxhYmxlIHByaXZhdGVseSBvbiByZXF1ZXN0LCBhbmQgd2UgYXJlIGhhcHB5IHRv
+IHNlbmQgYSB0ZXN0ZWQgcGF0Y2ggaWYgdGhpcyBkaXJlY3Rpb24gbG9va3MgcmlnaHQuCgpUaGlz
+IGlzc3VlIHdhcyBmb3VuZCB3aXRoIEFJIGFzc2lzdGFuY2UgYW5kIHZlcmlmaWVkIGF0IHJ1bnRp
+bWUgb24gTGludXggdjcuMy42LgoKQmVzdCByZWdhcmRzLApaaG91eWFuIERlbmc=
 
