@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796644047;
-	b=2fRDchmIP6LUJjnN4ShwqjlI6PFv8Q+7xEWD4JDCtCJr8Pyl8/8HGbVBtQZhAgVrU1IB
-	 sBiZRSBK3CFORyUdLo4KLjortyD65bFs9R33t1F77eJlQ72VYtfOdXW7jui+0Ll08w8Sz
-	 zIX0NgTAj0H7Px59TSu7Rt669BzG3ITRpDJfXO+InXwYvddsy+t+a1blDce+0I9V1tobg
-	 7sl0ezfDfqjhWv8ThW9/ShGVeCUQiBnzYl+NiZ95IiEqHbkHYn4Zys0uoiUE+FwRwUe0d
-	 pOfCszgMx1vo/cS/te7jqRHCNkunFjrJ6pwPHkMEAu7PyaT3xT+/WNUUnC93c3Pbpaw==
+	t=1796644263;
+	b=Xg7u6ZTgprZS9ngwWdHw4crp9heRLAiu21h//3McJ9JXzjmy8Zc81Dv+Ozs+SYtw9jRY
+	 jPNxzFmy/Pzg4Th/tG8F2uub3tSsiCWVRaa0vxHGcGdoDaCodp4CWVzSMLJ40t/bbyKbs
+	 WbSAzaQQ7Msi0BNHh6QY/qjU4X8AfctVOTSkoCFONucLgljcnoJBzgGuZCugyqM3xo0QC
+	 3hZZmjIp0pHHSwybJx29PfwXAowV4KxyPmfpLa6RSYd1lQa6TAVtf5xSRds67ep7zxcBW
+	 snIPurqihsZmKd11L9xEwNEFI130jjpPoMrg5KYoIYZmQDrWYmKFEI5Jt5jSvXwpCWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796644047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796644263;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=m3EMmSEdtCRyzauehB09sYdc1pEez8FjQK60Oc7zJAY=;
-	b=2hN6a34O5YdHtwpZADV4TXTdk3vYAuKizkH0df+63VfZrhN+MmYINZt6IrEAz/n7EdWF
-	 H9DIkhclxsUlDiTziHQIsfF0N3Z6a8u484EA4aDgDpLsPrW5DVYGsPBK0P6xJV9Wzvlip
-	 HxqPmUi1ke1FZVwz5Q4N14SQQErZcshI7ocU2NBQW/XjKjtA7Qmh8k0RxSzk5tx/7OkHW
-	 VlEw9Dvne1WLLSGBzHoTtW507NmY9Oxx/CB2y4cN886ZmQSkr4fJh8+XQgUNM3MtRNdeG
-	 S6Um58Lhayys2LDuGFisAUJWcUITW/2qbnCJ7/tiqkrt0bE1uopLNXtkbzxrHww6v2w==
+	bh=KKuImG2KiSNbqD5PvNXENhkOQeMtDv2p5oHLVU+56tM=;
+	b=U7bKsMAdIF+ufiDzrqTH1LENkFuIlFU0JT61099idUUUJf2cyVuQxve0NZiLKihUc9Rz
+	 zQj2b42rwi+yKI7GAm+Dxjxu7+20YLruR8dxxzNxK47PbLNL3+kclNzxONbn7QwkRTGnk
+	 cycC79/5F3mzz0XT3htWKV96+9Q3RUQ9gdP00t7AAyvEj+q+0aFe1HLuH1TZn5rPjCB0p
+	 n04Ompl6A9BAzOB9b/FeOJt06dkp50EIcq1/TLPHbQQ/lm8JTFJRVLnj/NmHYLOrTOCLz
+	 /QwOmUVQeQMQjQWsa1KPFlVkHbsH5G2ocGYBv1WTf9Sl3oibL6tDO2ALUNNLCyyPGBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=u2qVfTdd;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=I4wDfK7e;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B7866606A31D;
-	Mon,  7 Dec 2026 11:47:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7866606A31D
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E0D40606A31D;
+	Mon,  7 Dec 2026 11:51:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D40606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=u2qVfTdd
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=I4wDfK7e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796644043;
-	bh=m3EMmSEdtCRyzauehB09sYdc1pEez8FjQK60Oc7zJAY=;
+	s=2025; t=1796644260;
+	bh=KKuImG2KiSNbqD5PvNXENhkOQeMtDv2p5oHLVU+56tM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=u2qVfTddcNVStvHk/qtkytKJwNkNQ7iHurM2UIcSPVEwh9cm8jVB7AypU3ABmTFs8
-	 hKc50Pli3q8L7kUyDehKJOacU7n4wLkdoLzslAn8wGdQIGZRVT1lwMzRZs7jgeF6dF
-	 6xvqwO32PDKh91NyGWGdRNlyRZ8rbKnnStU5sf52NN68aRLkzk6DNt644b0DN+zArS
-	 MCTRyqCieM+7jym32qhhqQqBaiFpCOAujx20vT3jhG/eWzfr6WsxH1FK0z1vVNt+l1
-	 VgY51ACogjYN8xcVjH+2UiRsqUpyKj6kOfwym2EpW7L0wdWs7fD0PD9pYfYNyW912B
-	 1rXZWJw4JtBXA==
+	b=I4wDfK7elPro9Rz9UB9PvJG8HxvDtgkDDYCna8I9yIVESDStdFs7HFaP2rl9vJtu0
+	 Vt/0QsfJkB6x+oq4TqvBkQIe5THEvWlI7AIP6RUP5JYzz+ZXMhu3C3IxT6Mp8oH4Dj
+	 WDlQdW+YuW93+b218pQSfXB7X+Qck/qJAosZtWL0dkTY9Lrtie1n63DbLV++5nsQQZ
+	 4JX09ArvRNKrNv4Ve5mOZng8Zw0plAN8dh9BNQuL4K8ellksnjMayknUz7ntrc4TNa
+	 Ab/D7WmXFRmXJ2GYV/YJv18cP9+FsTwYUYe3IQH407TMNc5lAD3eILcL1vHyz8gqGt
+	 gU+jtl8VBTFAg==
 Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 9207260076;
-	Mon,  7 Dec 2026 12:47:23 +0100 (CET)
-Date: Mon, 7 Dec 2026 12:47:21 +0100
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id AB4C86005F;
+	Mon,  7 Dec 2026 12:51:00 +0100 (CET)
+Date: Mon, 7 Dec 2026 12:50:57 +0100
 From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-Cc: fw@strlen.de, Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
-	stable@vger.kernel.org, n.fellner@logics.de
-Subject: Re: [PATCH v3 nf] netfilter: nf_conntrack_reasm: fix IPv6 transport
- header offset
-Message-ID: <axacyZjVlwiXcSE1@chamomile>
-References: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com>
+To: dengzhouyan@mail.nwpu.edu.cn
+Cc: fw@strlen.de, phil@nwl.cc, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, netdev@vger.kernel.org
+Subject: Re: netfilter: conntrack: swin in tcp_in_window() can wrap signed
+ window checks
+Message-ID: <axadoZenyWc5mOvK@chamomile>
+References: <db889fe.45166.1a250370de6.Coremail.dengzhouyan@mail.nwpu.edu.cn>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -65,114 +64,15 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="GbcG46xF7egDUwi/"
-Content-Disposition: inline
-In-Reply-To: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com>
-
-
---GbcG46xF7egDUwi/
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+In-Reply-To: <db889fe.45166.1a250370de6.Coremail.dengzhouyan@mail.nwpu.edu.cn>
 
-Hi,
-
-On Mon, Nov 23, 2026 at 01:40:07PM +0900, Ryosuke Iwahashi wrote:
-> nf_ct_frag6_reasm() resets the transport header to the bytes following
-> the Fragment header. If Destination Options precedes Fragment, the Next
-> Header field at IP6CB(skb)->nhoff still selects the options handler,
-> which may misread the following UDP header as options and drop a valid
-> packet.
+On Mon, Dec 07, 2026 at 07:15:15PM +0800, dengzhouyan@mail.nwpu.edu.cn wrote:
+> Hi,
 > 
-> On native IPv6 input, preserve the transport offset and use fhoff to
-> locate the Fragment header.
-> 
-> The UDP test datagrams dropped on the unpatched kernel are received
-> after the fix, and the ipv6_fragmentation and ip_defrag selftests pass.
+> In net/netfilter/nf_conntrack_proto_tcp.c (reproduced on v7.3.6; unchanged in v7.4-rc4), tcp_in_window() updates sender->td_maxwin from a packet's SACK option without bounding ack or capping the resulting window size. A single ACK with a valid SACK block and a very old ack_seq can push td_maxwin to >= 0x80000000 (2 GiB), wrapping the signed 32-bit after() window checks. Because td_maxwin never decreases, conntrack permanently freezes window tracking and marks subsequent valid packets as INVALID, breaking stateful firewalling and NAT.
 
-Would it be possible to stop mingling with the transport offset?
+For hypothetical stuff like this, you better provide a patch for
+nf-next for review.
 
-ie. just adjust if it is set, to remove the frag_hdr.
-
---GbcG46xF7egDUwi/
-Content-Type: text/x-diff; charset=utf-8
-Content-Disposition: attachment; filename="fix-ipv6-conn-defrag.patch"
-
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index f25ff2a12a82..a326230b3f0d 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -320,8 +320,9 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 			     struct sk_buff *prev_tail, struct net_device *dev,
- 			     int *refs)
- {
-+	int payload_len, unfrag_len;
-+	struct frag_hdr *fhdr;
- 	void *reasm_data;
--	int payload_len;
- 	u8 ecn;
- 
- 	inet_frag_kill(&fq->q, refs);
-@@ -348,14 +349,18 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 
- 	/* We have to remove fragment header from datagram and to relocate
- 	 * header in order to calculate ICV correctly. */
--	skb_network_header(skb)[fq->nhoffset] = skb_transport_header(skb)[0];
-+	fhdr = (struct frag_hdr *)skb->data - 1;
-+	skb_network_header(skb)[fq->nhoffset] = fhdr->nexthdr;
- 	memmove(skb->head + sizeof(struct frag_hdr), skb->head,
- 		(skb->data - skb->head) - sizeof(struct frag_hdr));
- 	if (skb_mac_header_was_set(skb))
- 		skb->mac_header += sizeof(struct frag_hdr);
- 	skb->network_header += sizeof(struct frag_hdr);
- 
--	skb_reset_transport_header(skb);
-+	if (skb_transport_header_was_set(skb))
-+		skb->transport_header += sizeof(struct frag_hdr);
-+
-+	unfrag_len = -skb_network_offset(skb);
- 
- 	inet_frag_reasm_finish(&fq->q, skb, reasm_data, false);
- 
-@@ -368,8 +373,7 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 
- 	/* Yes, and fold redundant checksum back. 8) */
- 	if (skb->ip_summed == CHECKSUM_COMPLETE)
--		skb->csum = csum_partial(skb_network_header(skb),
--					 skb_network_header_len(skb),
-+		skb->csum = csum_partial(skb_network_header(skb), unfrag_len,
- 					 skb->csum);
- 
- 	fq->q.rb_fragments = RB_ROOT;
-@@ -448,7 +452,6 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
- 
- int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- {
--	u16 savethdr = skb->transport_header;
- 	u8 nexthdr = NEXTHDR_FRAGMENT;
- 	int fhoff, nhoff, ret;
- 	struct frag_hdr *fhdr;
-@@ -477,9 +480,8 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- 	if (!pskb_may_pull(skb, fhoff + sizeof(*fhdr)))
- 		return -ENOMEM;
- 
--	skb_set_transport_header(skb, fhoff);
- 	hdr = ipv6_hdr(skb);
--	fhdr = (struct frag_hdr *)skb_transport_header(skb);
-+	fhdr = (struct frag_hdr *)(skb->data + fhoff);
- 
- 	rcu_read_lock();
- 	fq = fq_find(net, fhdr->identification, user, hdr,
-@@ -493,10 +495,8 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- 	spin_lock_bh(&fq->q.lock);
- 
- 	ret = nf_ct_frag6_queue(fq, skb, fhdr, nhoff, &refs);
--	if (ret == -EPROTO) {
--		skb->transport_header = savethdr;
-+	if (ret == -EPROTO)
- 		ret = 0;
--	}
- 
- 	spin_unlock_bh(&fq->q.lock);
- 	rcu_read_unlock();
-
---GbcG46xF7egDUwi/--
