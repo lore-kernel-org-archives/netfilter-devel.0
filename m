@@ -1,91 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796671256;
-	b=Dq6lek7lMYz6kZH9ZK/sj4jfU7Ua1s7/4U+rNw4e7EH00EqDTI7YtJIK1cnOJ1ZdNkgu
-	 Hgb1LMUjqGCbBpfbP0DRl5AlClrpwDvfe2kV58sHuqLQ3AJMOdNCKrv15sLK+vz51RFt0
-	 IBMIbOMo2ZiTu/hBYbt6DrfWFC/ESpEH361bSXj+HfTXO9VpB4RICvybFMWMMLgVT5mHW
-	 66q+ud/fJ5R3G0e21xw7SHdD//LN774k7asZVpD0bnDib6et71EpVqS4v9YhIX0KVZFqz
-	 FYSDocgsop0OobfDbjlx9wuGM1Tp65ojgNaMPrHW5AWryQ1H/JLtdG5XFZRlpO9t+Vg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796671256;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796672029;
+	b=Mt5S7pFvsS1RcGpjKGsY2CI7lh5H11S7alINKy5T50YGg4eEEWjrcoFDfGfj1Ku/bmMK
+	 OVX1XYVLgW5L5tUlYSx8ayC0KEoTGQrSaqAE2M/TZJulMapylh318cK7vPTJ4wheAGpV0
+	 gq4E4xLSaew2Ywll3o7MfyjyJ7GY0aEWE0BHOHQqQyrv7tMvt5tlT1cc/VWIGFez2oMcK
+	 LKzNamseIPyp0VzkCttaoRxxJ/9vq3Iiztc6BnEPdk8ph9Vli6MthXq+gM14DIbQmCtXk
+	 Ap+BZQMezd/fIvaJCsR6h8l8kgq34srFSfkCjP1i0WEwrFZtH9G6hXU+wGPnA8B6Tew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796672029;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=fCyGNwIi6hfoo48anNDCrfojCcck3vCNFTR6z37QoEY=;
-	b=x0rXRBQs2iECCVfWbrV5cXMtpuyZlBaXDwA43w9tlHRrYnwJbsm/tAq9Sukz5YlGsYss
-	 g9aXQ3mU1WptCglZit19A8b0ppwHxUwXsTUBb4SIipb9c16yTFjSzTyHF2TSJdkhbRSv/
-	 T19kPvc/3SsjkxQTLCkeLryvdCb63uWui8vnLHWnTE8JitXIcIj0Bzy09cnhUVlFbVGB8
-	 W4x+MloxAhZDz2iiO/9PXSjek0eI5lMRRBINtf0HQdOMYZrcOVnRRwH+BW4BmV/xj1xHK
-	 Eie8uFrAEWYpLmA8RMHN970pk1DiSeuKN4asCveralV+xtcyriiRIyhDcd1RCggOLqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D1bMdL4t;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	 Received:MIME-Version:Received:From:In-Reply-To:References:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
+	b=3NtZhu6KfLsNsaEzQdsToVPdRrWfFSzGqZ1C+fgG1gdRhynJydMnN+gZf1o3Sw7HcnOv
+	 ZI/gAoydXwGwEINH3Kqi0zQvNobfvTkFVXhaqfF0OjUgf5p/hyJSYj2plnLbK1PX+tRP2
+	 3guGAiwyzsRB82tydY2gFWDFQHHsi7UWU4TgmhlhzJQn5p4aFN69M8XMo4Rlk+6yf+oEf
+	 g6Kbq8hh9UDyUfQ2w2jeoGSP6OX++fJNMLCKvfjga6hszityCgewlBd8hYUbAP6PYyXi3
+	 hALuFOovr1OnbOdKKVCv2YTz1dqMbeNJC/C/unfQQcWBSPmcdCK9rJsZNuhYrMyVk3A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ikotaslabs.com;
+	spf=pass smtp.mailfrom=ikotaslabs.com;
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=EJr72IvF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.181
+Received: from mail-oi1-f181.google.com (mail-oi1-f181.google.com [209.85.167.181])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39452606A31D
-	for <netfilter-devel@vger.kernel.org>; Mon,  7 Dec 2026 19:20:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39452606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CF4606A31D
+	for <netfilter-devel@vger.kernel.org>; Mon,  7 Dec 2026 19:33:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80CF4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D1bMdL4t
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so29187985e9.3
-        for <netfilter-devel@vger.kernel.org>; Mon, 07 Dec 2026 11:20:55 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=EJr72IvF
+Received: by mail-oi1-f181.google.com with SMTP id 5614622812f47-57309bd40b1so1657510b6e.3
+        for <netfilter-devel@vger.kernel.org>; Mon, 07 Dec 2026 11:33:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796672028; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Wk6QKj9q+nQl2trmoVf9mF98atpUHnIrlHxw3n5w1UO03ATj1r0fWKo3G1z30OGCz5
+         Qvrw550u3pdifIR0K08WW7omoZpGyXUwNeeA+YIxKteWuxwNoyi2p24sZiL5AbLfNcj9
+         3U/z5TiINUeUN0bikfEDf69zTPUXTGvyazFgnT5wHRNuW1GFWGCZPYicT2mOHTsx5A8p
+         oRGsr2q5VEw/BgC92Ml3W4Xtpd1bviyhaEUSV9PA0SVNoc+YjQDZWxsPlFqznn2Iv7oq
+         8v1d9z9hSY1ETY8IvXWk/LHRdlGyGaPHyH5mlAZMZf5iX6WHYV0Jm/gWAhhIIP4UyOvJ
+         6Baw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:references:in-reply-to:from
+         :mime-version:dkim-signature;
+        bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
+        fh=dJa48G2FhYWD9dJ6yA+nJsAXqHCpX6wZEdreVQhuS00=;
+        b=Xu+KIQUPhlixFyUTRtnPVkwr7CNWIJSnvmNEZ/PwsB9ygU54fw4lPU0FP4f2Wfo5Jj
+         sXL9uQNCTEiUjX9inFmnUbbgX6MPCmxRxzvu0KG+FitfUNTMpoYcgNTqtyLyVTZWKU9J
+         LateE7UFZ4LOw6NG5vfKh7aPGWjSpV4OWrLIbsllCj6jIEe2ZXOT2ZRpISFGclfH/B0G
+         dxCyGmHf9WIzkjII2clAS0pQuyArt4AAE59LzGLuin5uE3KFe94o0XPdFYzNvQxDKSHB
+         zeIMIZ+N+l0jKPfzEZeW6fTuyZJQkHuiQX8GxB9Aovt9aGgDmY2N7+OLIMO0NDMYrek0
+         Y0xg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796671254; x=1797276054; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+        d=ikotaslabs.com; s=google; t=1796672028; x=1797276828; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=fCyGNwIi6hfoo48anNDCrfojCcck3vCNFTR6z37QoEY=;
-        b=D1bMdL4t4uoy7lJ8gC+5yAwiVUpwktMFa6G7cJMfdUGJVaQ+3ObU7EqIHapLSF8E/9
-         1DyTHj6Fx6M8CJXnTtqpEJuyCwXti1IXVRTbU6rdZUH4uSUdTNkKUbqhcvKlC31hKW8Q
-         5Z0SbXzKnOasI4OdZKLN1EUMN1O4kR/IzEqtqHDBF6DBqglf+ZHjNaB8nx1ac7dB+IAU
-         b5cwCTDt4s129VOU1p9zMW8asF/fG28KoR649UOIEbWoJutPe9A+GuwEvcmNUUxQzjsj
-         BEQmsD99eRgbZdRBDVoCLbzgCsU0BLrk6KwDHc/9Ta1RACu2ToKSJ1WTj9KPMKPLbhaP
-         mH3g==
+        bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
+        b=EJr72IvF0/QGYibjy7CT5lW2iUVW33CX9V6jBzZ3H0JOT7CEws8bflnwn0fW953hcz
+         36c+0Gt3Q8X2rQAk8VpLi7wihDKvWGOxMMA5ZVzOUOuZCBoeHq6l9bUmYBZLQJCArCKk
+         TeSUC2n1JawlU7vKiQNvCeMl50LIzQsXjsOfHRvFdpcBdBvCf6pmEPBNIdUjfKb2RR4X
+         bBWgTuWRZfleAVlTMEN7SdHSGYrvHLNAB4X6qwd3tqfgG5h+1kdR68of/tXL00wjnQSC
+         4YNiXTwnOv8ZHq33dGrlFrg1kwWqTKw/dzRSORNPIlr35qwp315KrD+N8b36R7k8MXZJ
+         P44g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796671254; x=1797276054;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=1e100.net; s=20260707; t=1796672028; x=1797276828;
+        h=content-type:cc:to:subject:message-id:date:references:in-reply-to
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=fCyGNwIi6hfoo48anNDCrfojCcck3vCNFTR6z37QoEY=;
-        b=Izh4NMtV0p1YNQKMLCwfXza54nyuhN8uV1rl76aCvR+4YZhFx7LYAKGuMe93Pp8i2s
-         YkXAlqMGgaI8oEXmrDGhGX1sXNvDVPvr72XmIkWiz2CWwfK54n3ereCMzylPJcnMPVj9
-         dEjLTyJTS0TpHnSlyHTTq8eqnufE+NidABs8vD7rH34AC9ign7WmXrNjt9H5f6SXKlRH
-         xzijPIK/2whaCh9SGSXvFui/VbZ/h/hKGxVD2LD4T+4QxkkIJDM7iJqUHJz3/WFOeCD/
-         07u731Gg0XnhW/Fe3oexnyQPp7YtjT64bxgxdlG/Alx4RV3XmowS2pN13+CEmTSiVo81
-         6ATg==
-X-Forwarded-Encrypted: i=1; AL+hErHDTQG7nTM/KRq6CzdHTHeHHBnBj461YPJ/6KF6qP8gVP1Jlh5ZKYi1LmHkzzWo0nzV75eG8HkablSmN8C+o8o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8M5Lf2RlfIac5dSq/rnoGkZIk3MI1iWSixmmJLhIHo0FIrWuJX
-	DQflrnMTLzOQXzHp9Puntxm/1ubwKi9phtH+YxQxXQuZjFl1Nrt6Z9sU8Frfc85Ji1o=
-X-Gm-Gg: AZFdTZc4mQQYRvNncLMoJ7gPi6i7M6ZQZNAVEttL3kJzbmhUxl1nBIirpCAyr0Bnj5p
-	JTBfb3QadEKZua6eQOkmU/BYW/alCUniwXTyX81H9ieLDLcY2GLruYjUA3oDTHwXvJNVrtVfd1k
-	ydR/yqxN0f0OrlfsqfH7vQzU8ynP1yxfm7HM2AFBx7WZ6cnM+eJYyg8urD3Iih7ZkRPn1jydFu8
-	Vc5KOFq9QfnmUADPCW5ILWqk9KTD10zBBKTbbRdVuFftfJ8RWGK0tTDSTgZyFsw7W1r9thqBVqT
-	BkpjrXl754zEfLbXkt5wEjBA/CTlZLU1/dICxe5HqfPxfoCxSM3FDrVHib1xF9STXG0H6/F/MYv
-	k6hFEOcOtZywGG2kEb4uzAsriC1FMIyoa/ECkVA1YcacoGpQFOT+ZHzn0e8DEgFegSgoSlZlUgJ
-	PcgmiIRbPZ8Xuzvhgevq4dRm2dgM2SauHwXVo2XSBidazrZJUUOMvoWFq+4mpmrFz1AMnCv+qUO
-	5nCj523wodSQk26c/alXcPvWGmr9akfbmJTcIYNHpV1lwSBbHthz7pOuu3xQHex6Jobhx8XbQZR
-	P56ygHG+EpWv5yl+FpqkYFlw6TVUUGO5ZNKWbeo9GZkgutgfujs=
-X-Received: by 2002:a05:600c:8b67:b0:4bb:db77:2a61 with SMTP id 5b1f17b1804b1-4bbeb8d3704mr247489445e9.22.1796671254331;
-        Mon, 07 Dec 2026 11:20:54 -0800 (PST)
-Received: from EVA.localdomain ([88.247.131.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc074551d8sm3203925e9.4.2026.12.07.11.20.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 11:20:53 -0800 (PST)
-From: Sergey Pavlov <spavlov@gmail.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>, netfilter-devel@vger.kernel.org, coreteam@netfilter.org, stable@vger.kernel.org
-Subject: [PATCH nf] netfilter: nf_conntrack: set IP6CB->nhoff after IPv6 reassembly
-Date: Mon, 07 Dec 2026 22:20:49 +0300
-Message-ID: <179666957685.1368136.9488083205276593049.nf-ctfrag6-nhoff-patch@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+        bh=UpK+ZWDE2p1c+tHgbw+pf1VzOXaGO0D+HDmIyPzTlTA=;
+        b=JQBb88ibhOqwzADzdZjL35IsQrMAD6u4Pa1jEdRx48aGdk8EqxGS2rpk846zZJwMx2
+         zG370pCxoRK3yiMFkp20zGU43jydElD2CN5qpr+z21E8+pyLoJa+fSkQ1jqBMQunmZD1
+         kBxxj2dnqSx+0xlrGJ0p5ZpGFYnzIfzLTrPmvKJjmBCyXsrGcM/7YTqud43wD3lyUrOF
+         Neo9UN0RPEEipF9tsAYynRTalZ8fGW8mIKNpVsnvJXjb/r75IuLW6xYq9kPfBeVq9vmM
+         1Cl1V4Enm2Lcn6lrjF6J2+S41xOlzlImKGE8bmsLokvcLtBtFkmjRI/87dTwA65NPzSZ
+         Hv5A==
+X-Forwarded-Encrypted: i=1; AL+hErHAtyH7qzxMl4xVQLkM9I+wA3RUbh/vAW+Y/sbZQLRBVMo2XXN9GYWIf+/AMgrAQw6WJg/cCdVYDnkLWtjkQRY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9JSTVHCo9kU8sXVG/UUOqJ2R7UJ+nVck4A/kzsREQVqASAMxDb
+	uClr7Z5CbukcwTnlRcj/V4Z7iiEPZzxAh8ONWaHtXW3P3XBPdx5hlcSeoyo04HEQO/X+I9UAp9J
+	LtsC9xvvk0EtzLDc1V2I6E1lUvwojgYkMMKuQYTMSpdc=
+X-Gm-Gg: AZFdTZc7ILNEwVtpjsdfgLaF4ivfqYzPH/cttCQVSwR/kdULOoeOD/RbZJCTOqTPsxA
+	eqg8vGt87TVqR000fN971Gtl0W91APyKTdvV27trWT+5839rAcHaf94ixz+NBIEsnVnIlVxmxRb
+	jw+jZpLwcLzFZUeO6/jxFOwnxZnuzdRqyBKy4Q9yGU+L4jeqgR7LkuDsXjw5fvzsLSjCnNUn6rM
+	ybAPDXeRNu3VoNPeaYTGELgrtWdW5bDEJrYv8d9+Itv6qpsw1j3yD9kSQORTzaElefa3U8qOaMx
+	iulKY08gXg5DoJ7CJ6b89PeXxs4W2QUQwDqA8y2GzRWC9tff2NmRI9PgLyaCk5saiR/z/4e8DMf
+	BlFvuUYSvAoLP5W1p2fmj3BcIcEvGbHdEEROvKhV/gxzD3oW4xU8vz0jip96XAvSBoWI0S1Imkh
+	Be+ZvWTTQBw0N5iOxSDFIqgbfZRJiPoAoVoMG3PqnXtLjkK62W+7Ob
+X-Received: by 2002:a05:6808:1811:b0:567:c9d6:b2b2 with SMTP id
+ 5614622812f47-57f20806496mr9520324b6e.47.1796672028384; Mon, 07 Dec 2026
+ 11:33:48 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 7 Dec 2026 13:33:47 -0600
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Mon, 7 Dec 2026 13:33:42 -0600
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -95,54 +108,66 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Mon, 7 Dec 2026 13:33:28 -0600
+From: ryosuke@ikotaslabs.com
+In-Reply-To: <axacyZjVlwiXcSE1@chamomile>
+References: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com> <axacyZjVlwiXcSE1@chamomile>
+Date: Mon, 7 Dec 2026 13:33:47 -0600
+X-Gm-Features: Aa3M54oemB05c46U3dzBH_0iegSO-ebSKmKpoAZYW4J_iO6E3CBxkaGWa8RHeRA
+Message-ID: <CAN2NGG71p+tjvaRpO30RrduiUTAn1-H14y-ufrWDgAyrjHJrtg@mail.gmail.com>
+Subject: Re: [PATCH v3 nf] netfilter: nf_conntrack_reasm: fix IPv6 transport
+ header offset
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: fw@strlen.de, Phil Sutter <phil@nwl.cc>, netfilter-devel@vger.kernel.org, 
+	coreteam@netfilter.org, stable@vger.kernel.org, n.fellner@logics.de, 
+	yudai@ikotaslabs.com, satoki@ikotaslabs.com
+Content-Type: text/plain; charset="UTF-8"
 
-Since commit 951dbc8ac714b04c ("[IPV6]: Move nextheader offset to the
-IP6CB") IPv6 local delivery takes the type of the next header from
-skb_network_header(skb)[IP6CB(skb)->nhoff], and ip6_frag_reasm() stores
-the offset of the byte it patches for a reassembled datagram.
-nf_ct_frag6_reasm() was not updated: it removes the Fragment header and
-leaves the offset at the nexthdr field of the IPv6 header.
+Hi Pablo,
 
-Delivery then takes the header type from the first header of the
-unfragmentable part while it parses from the place the Fragment header
-occupied, so a reassembled datagram that carries an extension header
-before its Fragment header is parsed with the wrong header type, and
-conntrack and the netfilter hooks have looked at a different transport
-header.  A legitimate [Destination Options][Fragment][UDP] datagram is
-dropped by delivery instead of being delivered.
+On Mon, 7 Dec 2026 12:47:21 +0100, Pablo Neira Ayuso wrote:
+> Would it be possible to stop mingling with the transport offset?
+>
+> ie. just adjust if it is set, to remove the frag_hdr.
 
-Use the offset conntrack recorded for the first fragment, as
-ip6_frag_reasm() does.
+Not touching skb->transport_header would definitely be cleaner, so I
+tried two local variants along those lines, but both ran into issues.
 
-Found by running fragmented datagrams that carry an extension header
-before the Fragment header through a conntrack ruleset, and by comparing
-nf_ct_frag6_reasm() with ip6_frag_reasm().  Tested in qemu/KVM guests on
-v6.18.65 and on a 5.15.193-based tree, with and without this line: with
-it such a datagram is delivered with the header chain that was sent.
-The function is the same in mainline v7.4-rc6, where this line was not
-built or run.
+> if (skb_transport_header_was_set(skb))
+>         skb->transport_header += sizeof(struct frag_hdr);
 
-Fixes: 951dbc8ac714b04c ("[IPV6]: Move nextheader offset to the IP6CB")
-Cc: stable@vger.kernel.org
-Assisted-by: OpenCode:GLM-5.4
-Signed-off-by: Sergey Pavlov <spavlov@gmail.com>
+Always adding sizeof(struct frag_hdr) when skb_transport_header_was_set()
+is true left transport_header at 48 instead of 40 for IPv6 -> Fragment ->
+UDP on OVS, since memmove() only shifts bytes before the Fragment header.
+OVS re-parses the packet so delivery still works, but the offset is off.
 
----
- net/ipv6/netfilter/nf_conntrack_reasm.c | 1 +
- 1 file changed, 1 insertion(+)
+    if (!skb_transport_header_was_set(skb) ||
+        skb_transport_header(skb) < (u8 *)(ipv6_hdr(skb) + 1))
+            skb_reset_transport_header(skb);
+    else if (skb_transport_header(skb) <= (u8 *)fhdr)
+            skb->transport_header += sizeof(*fhdr);
 
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index f25ff2a..708dbec 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -363,6 +363,7 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 	skb->dev = dev;
- 	ipv6_hdr(skb)->payload_len = htons(payload_len);
- 	ipv6_change_dsfield(ipv6_hdr(skb), 0xff, ecn);
-+	IP6CB(skb)->nhoff = fq->nhoffset;
- 	IP6CB(skb)->frag_max_size = sizeof(struct ipv6hdr) + fq->q.max_size;
- 	IP6CB(skb)->flags |= IP6SKB_FRAGMENTED;
- 
--- 
-2.25.1
+Limiting the shift to when transport_header is at or before the Fragment
+header, with a reset fallback, fixed that OVS case, but caused port-match
+misses on egress tc (act_ct) for IPv6 -> Destination Options -> Fragment
+-> UDP, where transport_header stayed on Destination Options instead of
+UDP. I also saw port-match misses on a Linux bridge when Destination
+Options or Hop-by-Hop preceded Fragment.
 
+For the same IPv6 -> Destination Options -> Fragment -> UDP packet,
+native IPv6 input needs transport_header to stay on Destination Options
+after reassembly, whereas egress tc (act_ct) expects it on UDP.
+
+Would it make sense to keep the caller distinction from v3 and
+simplify the offset handling, or do you have another approach in mind?
+
+In the v4 changelog, I'll also credit Artemii Mashanov for reporting the
+v2 Destination Options regression, as his name was missing in v3.
+
+Niko, thanks for testing v3. Since v4 will have code changes, I'll drop
+your Tested-by for now, and I'd be glad to add it back if you get a
+chance to test v4.
+
+Thanks,
+Ryosuke
