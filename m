@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796688195;
-	b=1aVAXW0mUo+zsUnCGcsa88rSVpJJ+86HXQKT7VD66VpTMo+aSEgbo3oSZHklICRuFjjL
-	 zV/yzHSBbDQQS0LP8f0Uph1r7Fsjzq9nDKZqfX6CkjG9d3GMSTVWeBbJmQyZdN8HdGW9V
-	 0tLRuj6mvjmPqxjXW4zhzJTJAyuTJqs+Qmj0b1btsTWKuvHk4Ao99P7hgtetzf4+RiiO8
-	 Bbct5++nRUna7oEtL26ijgLJPDa9r7/7U+XopnuRtIT1XvFYWJpdIVpIZM/CkdeDfVirv
-	 CpZC7jZITAZ/PECatLFq+UlfwyY+7p0dS49f91Y3qv1mn4kDKXfLRYXEZgVQoxTAh3Q==
+	t=1796688197;
+	b=eKVtYvMW/7wc11KLDE8xOzUqHxDS/cGhR4/N3P4M8g7pshW+clq1ueNNO1eSDpPMqEc1
+	 Uio3Q8ktX/ypQFBWN5/MN5Uo9AX8pEUQ79mnPTrbBffvw9opXL/gNc4SkSiqjs3JgwjiW
+	 U8fS4xI3ye382BEWvzCc4JwWQRwDEZoBoErSg2UdM9kim1o7ItsWMfNyP/hhAkYN42/bo
+	 pMeg1fEtyaJS6iMKY24w8bvgoRlK3dW6k9AYbEu+p1GMG7wMmTSltVtjcKgwXnmMRDayf
+	 vb4jzpCXvSWqssRLfh8E3sTAXNBgbmrtT4gwgToKtSoQ6Wbt848gouJwwn0jJ05/Gsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796688195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688197;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=8dlYMV2yptP7Mshkx2bxUS/QEvyjff36YcGrY124DK0=;
-	b=tDQF3aIupYTPtKFC3co5eFGaMMcYlCBxA2Ddl3lDXV8yGYM7Vsce6hWKnjZf8CJaI9cC
-	 R6HzV+EE9t4eIjw9Xr5bQaC1OKlUM6YsfgvdHK/wiwKN/s31Zfi1K2G4t1zPpXYjtkBsW
-	 AsksXfCb9t0rvQPHd2hmYhATdvJPese2Hg4XHR5YEq0fuQ/FHuk8Tp3uWA/dXuQiInSDh
-	 JyovKfJivi1UMHsVBX3qOCPqVJahQt0xAyplv6l88sblHkj5gMYBzkKceE8/0iptwBkAQ
-	 cgGIbaY0/ntK9UHOs4OAxAcV4U+WEoBwUjX5zWNmA3qgANuCo27xRVNRQnQnTU39N0A==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=Ik6ATFuGUhf3vEdlfonT1Vf+0KDv5ApxdK7TeVxeGcI=;
+	b=NkFy80wCtRZQS38zaKiGAiURwO0OK5fku51rCusrqZi3S7VpdDmiVw4p0G8vNo1ANwxy
+	 6IOcGfYMtEZ2qzH0+vCKj6iLVOoM0DxHJmANY+x3TQvzZ552OTQ+flAYJKfTKVzKk6odl
+	 m20C3i5VsIZ1KH6hdjILqbE4/WkYMIIb5dqLnWKEC0PDt5HLCHigk0ge3fECxkT5aYXk4
+	 IeS1Jdb6xXHLgpwg4R2FjUtvFHsH/QAg85oMDeHoJQ29ZIqUy/VgIr0Db5zULRS4AKVpi
+	 uwIO7aPQNnZ3rBc9eZR0OYlwP+DMcJbjdqzgtxuM5AuQkktSHOSFxSDYpiAlBN3uLWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=BL45LRNT;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=lGYHPl9H;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE6D606A31D
-	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 00:03:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE6D606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DFD7606A31D
+	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 00:03:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DFD7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=BL45LRNT
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=lGYHPl9H
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796688193;
-	bh=8dlYMV2yptP7Mshkx2bxUS/QEvyjff36YcGrY124DK0=;
-	h=From:To:Subject:Date:From;
-	b=BL45LRNTeLLynVeIR1GAq5hncGPV/z4RiZbh51S3yF6+OpkBeTRDX0ggbwz/lHErQ
-	 ecGU5F7HJDWL+rofWpE2qtOQ2Jitoy6Soo6EMRJaoj2oPGeOqyDg6TAOYHkXFRoGlw
-	 J5SQFGxBu21ftCgyRulkWEbaTuyvlXRNMYabaN7/qiuwmMnnu8V4/n2aB/XZsoOibn
-	 2dOQUk8AcE8X6DHdQGgvtMsqKunaBxSvzvWh7pifn2XpU9TpF0Nryq8EAkgdN2R0OF
-	 0jNkmYk03FJ7i7ITh00g8MxeWWnt7vOKb8cVIhDfIbqr37c08VUvCj9yiFCtbUoa9f
-	 +Uu1ZmJnTlR+w==
+	s=2025; t=1796688195;
+	bh=Ik6ATFuGUhf3vEdlfonT1Vf+0KDv5ApxdK7TeVxeGcI=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=lGYHPl9HwDzwnj+V/eQr1OXqTSZH2EE77BrDyjjcU8GJfTKbCkuAPH78wNLct1OuV
+	 h8snMevSpzVHC5nIOMV14ZxR1krpgVylIJwBMnROl2UX6vKAJCH0YYvfxZ+57fLX5B
+	 fnLlOGcJRrfbBKaX4tLGsDpHNyjyz3C2GwOuLZxXiy+WGxDqlBTKUtwTJxgn5N8hOt
+	 WHClj4bl7aSpg8DNO+PEdnsGBdQBsJeSEFx3zHqUGB8fyPEJbxSgooivxwBOxpYTLA
+	 03//zDi9CaHnUaTnv6GQ4oW4nVEGCLzL0HHSLhxjsuEa5z+sdGt7UvALuvxWTKsd+q
+	 ujumcJoDdutPA==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id DD12F60076
-	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 01:03:12 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id CF6AD60078
+	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 01:03:14 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
-Subject: [PATCH nf-next,v10 1/3] netfilter: flowtable: remove redundant ifidx field in tuple output union
-Date: Tue,  8 Dec 2026 01:03:06 +0100
-Message-ID: <20261208000308.2146430-1-pablo@netfilter.org>
+Subject: [PATCH nf-next,v10 2/3] netfilter: flowtable: cache destination hw address for XMIT_NEIGH type
+Date: Tue,  8 Dec 2026 01:03:07 +0100
+Message-ID: <20261208000308.2146430-2-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208000308.2146430-1-pablo@netfilter.org>
+References: <20261208000308.2146430-1-pablo@netfilter.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -63,71 +65,425 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The XMIT_NEIGH and XMIT_DIRECT types use an output ifidx field to
-determine the destination netdevice. Remove the redundant ifidx field in
-the flow_offload_tuple union that represents the output path, use the
-existing struct.
+Since commit b5964aac51e0 ("netfilter: flowtable: consolidate xmit
+path"), a flow offloaded with FLOW_OFFLOAD_XMIT_NEIGH keeps being
+forwarded with destination MAC 00:00:00:00:00:00 after the next hop's
+neighbour entry has been removed. Nothing resolves the next hop again,
+so the flow stays black-holed for as long as it keeps sending.
 
-No functional change, this is just a preparation patch.
+Cache the destination hw address in the flow entry, just like
+XMIT_DIRECT does. Use the flowtable GC to validate that there is a
+neighbour entry that is still valid. Otherwise, if the neighbour entry
+is stale, trigger a probe.
 
+To detect non-Ethernet devices check for all-zero destination hw
+address, then:
+
+ - Skip check the stale neighbour check for such as WireGuard.
+ - Do not set xmit.dest in the flowtable transmit path.
+
+When setting up the fastpath, reject all-zero destination hw address for
+Ethernet devices.
+
+Fixes: b5964aac51e0 ("netfilter: flowtable: consolidate xmit path")
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
-v10: no changes
+v10: - fix dst leak on error path
+     - fix incorrect check for NUD_VALID in ip6ip6
 
- include/net/netfilter/nf_flow_table.h | 3 ---
- net/netfilter/nf_flow_table_core.c    | 2 +-
- net/netfilter/nf_flow_table_ip.c      | 4 ++--
- 3 files changed, 3 insertions(+), 6 deletions(-)
+ net/ipv4/ipip.c                    | 20 +++++++++
+ net/ipv6/ip6_tunnel.c              | 43 ++++++++++++++-----
+ net/netfilter/nf_flow_table_core.c | 67 ++++++++++++++++++++++++++++--
+ net/netfilter/nf_flow_table_ip.c   | 45 ++++++--------------
+ net/netfilter/nf_flow_table_path.c | 17 +++++++-
+ 5 files changed, 144 insertions(+), 48 deletions(-)
 
-diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-index 55ce6a32be7d..6f721daa12cd 100644
---- a/include/net/netfilter/nf_flow_table.h
-+++ b/include/net/netfilter/nf_flow_table.h
-@@ -160,9 +160,6 @@ struct flow_offload_tuple {
- 	struct dst_entry		*dst_cache;
+diff --git a/net/ipv4/ipip.c b/net/ipv4/ipip.c
+index 15189e1fa068..c43d3eab3aca 100644
+--- a/net/ipv4/ipip.c
++++ b/net/ipv4/ipip.c
+@@ -358,6 +358,8 @@ static int ipip_fill_forward_path(struct net_device_path_ctx *ctx,
+ {
+ 	struct ip_tunnel *tunnel = netdev_priv(ctx->dev);
+ 	const struct iphdr *tiph = &tunnel->parms.iph;
++	unsigned char ha[ETH_ALEN];
++	struct neighbour *n;
+ 	struct rtable *rt;
  
- 	union {
--		struct {
--			u32		ifidx;
--		};
- 		struct {
- 			u32		ifidx;
- 			u8		h_source[ETH_ALEN];
+ 	if (ctx->ether_type != cpu_to_be16(ETH_P_IP))
+@@ -375,6 +377,24 @@ static int ipip_fill_forward_path(struct net_device_path_ctx *ctx,
+ 	if (IS_ERR(rt))
+ 		return PTR_ERR(rt);
+ 
++	n = dst_neigh_lookup(&rt->dst, &tiph->daddr);
++	if (!n) {
++		ip_rt_put(rt);
++		return -ENOENT;
++	}
++
++	if (!(READ_ONCE(n->nud_state) & NUD_VALID)) {
++		neigh_release(n);
++		ip_rt_put(rt);
++		return -ENOENT;
++	}
++
++	if (n->dev->addr_len == ETH_ALEN) {
++		neigh_ha_snapshot(ha, n, n->dev);
++		memcpy(ctx->daddr, ha, ETH_ALEN);
++	}
++	neigh_release(n);
++
+ 	path->type = DEV_PATH_TUN;
+ 	path->tun.src_v4.s_addr = tiph->saddr;
+ 	path->tun.dst_v4.s_addr = tiph->daddr;
+diff --git a/net/ipv6/ip6_tunnel.c b/net/ipv6/ip6_tunnel.c
+index 64a184bca467..5105971cc944 100644
+--- a/net/ipv6/ip6_tunnel.c
++++ b/net/ipv6/ip6_tunnel.c
+@@ -1840,7 +1840,9 @@ static int ip6_tnl_fill_forward_path(struct net_device_path_ctx *ctx,
+ 				     struct net_device_path *path)
+ {
+ 	struct ip6_tnl *t = netdev_priv(ctx->dev);
++	unsigned char ha[ETH_ALEN];
+ 	struct dst_entry *dst;
++	struct neighbour *n;
+ 	struct flowi6 fl6;
+ 	int err;
+ 
+@@ -1863,20 +1865,39 @@ static int ip6_tnl_fill_forward_path(struct net_device_path_ctx *ctx,
+ 	fl6.flowi6_proto = 0;
+ 
+ 	dst = ip6_route_output(dev_net(ctx->dev), NULL, &fl6);
+-	if (!dst->error) {
+-		path->type = DEV_PATH_TUN;
+-		path->tun.src_v6 = fl6.saddr;
+-		path->tun.dst_v6 = fl6.daddr;
+-		path->tun.inner_proto = IPPROTO_IPV6;
+-		path->tun.encap_proto = AF_INET6;
+-		path->tun.dst = dst;
+-		path->dev = ctx->dev;
+-		ctx->dev = dst->dev;
++	err = dst->error;
++	if (err) {
++		dst_release(dst);
++		return err;
+ 	}
+ 
+-	err = dst->error;
+-	if (err)
++	n = dst_neigh_lookup(dst, &fl6.daddr);
++	if (!n) {
+ 		dst_release(dst);
++		return -ENOENT;
++	}
++
++	if (!(READ_ONCE(n->nud_state) & NUD_VALID)) {
++		neigh_release(n);
++		dst_release(dst);
++		return -ENOENT;
++	}
++
++	if (n->dev->addr_len == ETH_ALEN) {
++		neigh_ha_snapshot(ha, n, n->dev);
++		memcpy(ctx->daddr, ha, ETH_ALEN);
++	}
++	neigh_release(n);
++
++	path->type = DEV_PATH_TUN;
++	path->tun.src_v6 = fl6.saddr;
++	path->tun.dst_v6 = fl6.daddr;
++	path->tun.inner_proto = IPPROTO_IPV6;
++	path->tun.encap_proto = AF_INET6;
++	path->tun.dst = dst;
++	path->dev = ctx->dev;
++
++	ctx->dev = dst->dev;
+ 
+ 	return err;
+ }
 diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index 658a95558a4e..cf51729dadd4 100644
+index cf51729dadd4..378c849141a4 100644
 --- a/net/netfilter/nf_flow_table_core.c
 +++ b/net/netfilter/nf_flow_table_core.c
-@@ -142,7 +142,7 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+@@ -5,6 +5,7 @@
+ #include <linux/netfilter.h>
+ #include <linux/rhashtable.h>
+ #include <linux/netdevice.h>
++#include <linux/etherdevice.h>
+ #include <net/ip.h>
+ #include <net/ip6_route.h>
+ #include <net/netfilter/nf_tables.h>
+@@ -140,8 +141,11 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+ 		       ETH_ALEN);
+ 		flow_tuple->out.ifidx = route->tuple[dir].out.ifindex;
  		break;
- 	case FLOW_OFFLOAD_XMIT_XFRM:
+-	case FLOW_OFFLOAD_XMIT_XFRM:
  	case FLOW_OFFLOAD_XMIT_NEIGH:
--		flow_tuple->ifidx = route->tuple[dir].out.ifindex;
-+		flow_tuple->out.ifidx = route->tuple[dir].out.ifindex;
++		memcpy(flow_tuple->out.h_dest, route->tuple[dir].out.h_dest,
++		       ETH_ALEN);
++		fallthrough;
++	case FLOW_OFFLOAD_XMIT_XFRM:
+ 		flow_tuple->out.ifidx = route->tuple[dir].out.ifindex;
  		flow_tuple->dst_cache = dst;
  		flow_tuple->dst_cookie = flow_offload_dst_cookie(flow_tuple);
- 		break;
+@@ -575,6 +579,63 @@ static void nf_flow_table_extend_ct_timeout(struct nf_conn *ct)
+ 	nf_ct_put(ct);
+ }
+ 
++static inline bool nf_flow_dst_check_gc(struct flow_offload *flow, int dir)
++{
++	struct flow_offload_tuple *tuple = &flow->tuplehash[dir].tuple;
++	struct flow_offload_tuple *other_tuple;
++	unsigned char ha[ETH_ALEN];
++	struct neighbour *n;
++	const void *daddr;
++	u8 state;
++	bool ret;
++
++	if (!tuple->dst_cache)
++		return true;
++
++	if (!dst_check(tuple->dst_cache, tuple->dst_cookie))
++		return false;
++
++	if (tuple->xmit_type != FLOW_OFFLOAD_XMIT_NEIGH)
++		return true;
++
++	/* non-Ethernet device, skip check. */
++	if (is_zero_ether_addr(tuple->out.h_dest))
++		return true;
++
++	other_tuple = &flow->tuplehash[!dir].tuple;
++	if (other_tuple->tun_num)
++		daddr = &other_tuple->tun.src_v6;
++	else
++		daddr = &other_tuple->src_v6;
++
++	n = dst_neigh_lookup(tuple->dst_cache, daddr);
++	if (!n)
++		return false;
++
++	if (n->dev->addr_len != ETH_ALEN) {
++		neigh_release(n);
++		return false;
++	}
++	neigh_ha_snapshot(ha, n, n->dev);
++
++	state = READ_ONCE(n->nud_state);
++	if (state & NUD_VALID) {
++		if (ether_addr_equal(ha, tuple->out.h_dest))
++			ret = true;
++		else
++			ret = false;
++
++		if (state & NUD_STALE)
++			neigh_event_send(n, NULL);
++	} else {
++		ret = false;
++	}
++
++	neigh_release(n);
++
++	return ret;
++}
++
+ static void nf_flow_offload_gc_step(struct nf_flowtable *flow_table,
+ 				    struct flow_offload *flow, void *data)
+ {
+@@ -587,8 +648,8 @@ static void nf_flow_offload_gc_step(struct nf_flowtable *flow_table,
+ 
+ 	if (nf_flow_has_expired(flow) ||
+ 	    nf_ct_is_dying(flow->ct) ||
+-	    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_ORIGINAL].tuple) ||
+-	    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_REPLY].tuple) ||
++	    !nf_flow_dst_check_gc(flow, FLOW_OFFLOAD_DIR_ORIGINAL) ||
++	    !nf_flow_dst_check_gc(flow, FLOW_OFFLOAD_DIR_REPLY) ||
+ 	    nf_flow_custom_gc(flow_table, flow)) {
+ 		flow_offload_teardown(flow);
+ 		teardown = true;
 diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
-index 78bba416dd5b..b265b5bd356b 100644
+index b265b5bd356b..5f0772b7b63c 100644
 --- a/net/netfilter/nf_flow_table_ip.c
 +++ b/net/netfilter/nf_flow_table_ip.c
-@@ -867,7 +867,7 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
+@@ -590,8 +590,7 @@ static int nf_flow_pppoe_push(struct sk_buff *skb, u16 id,
+ 
+ static int nf_flow_tunnel_ip_push(struct net *net, struct sk_buff *skb,
+ 				  struct flow_offload_tuple *tuple,
+-				  struct dst_entry *dst,
+-				  union nf_inet_addr **ip_addr)
++				  struct dst_entry *dst)
+ {
+ 	__be16 frag_off = 0;
+ 	struct iphdr *iph;
+@@ -651,15 +650,12 @@ static int nf_flow_tunnel_ip_push(struct net *net, struct sk_buff *skb,
+ 	__ip_select_ident(net, iph, skb_shinfo(skb)->gso_segs ?: 1);
+ 	ip_send_check(iph);
+ 
+-	*ip_addr = (union nf_inet_addr *)&tuple->tun.src_v4;
+-
+ 	return 0;
+ }
+ 
+ static int nf_flow_tunnel_ip6_push(struct net *net, struct sk_buff *skb,
+ 				   struct flow_offload_tuple *tuple,
+-				   struct dst_entry *dst,
+-				   union nf_inet_addr **ip_addr)
++				   struct dst_entry *dst)
+ {
+ 	struct flowi6 fl6 = {
+ 		.daddr = tuple->tun.src_v6,
+@@ -718,21 +714,18 @@ static int nf_flow_tunnel_ip6_push(struct net *net, struct sk_buff *skb,
+ 	ipv6_hdr(skb)->payload_len = htons(skb->len - sizeof(*ip6h));
+ 	IP6CB(skb)->nhoff = offsetof(struct ipv6hdr, nexthdr);
+ 
+-	*ip_addr = (union nf_inet_addr *)&tuple->tun.src_v6;
+-
+ 	return 0;
+ }
+ 
+ static int nf_flow_tunnel_push(struct net *net, struct sk_buff *skb,
+ 			       struct flow_offload_tuple *tuple,
+-			       struct dst_entry *dst,
+-			       union nf_inet_addr **ip_addr)
++			       struct dst_entry *dst)
+ {
+ 	switch (tuple->tun.encap_proto) {
+ 	case AF_INET:
+-		return nf_flow_tunnel_ip_push(net, skb, tuple, dst, ip_addr);
++		return nf_flow_tunnel_ip_push(net, skb, tuple, dst);
+ 	case AF_INET6:
+-		return nf_flow_tunnel_ip6_push(net, skb, tuple, dst, ip_addr);
++		return nf_flow_tunnel_ip6_push(net, skb, tuple, dst);
+ 	default:
+ 		return 0;
+ 	}
+@@ -842,9 +835,7 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
+ 	struct flow_offload_tuple *other_tuple;
+ 	enum flow_offload_tuple_dir dir;
+ 	struct nf_flow_xmit xmit = {};
+-	union nf_inet_addr *ip_addr;
+ 	struct flow_offload *flow;
+-	struct neighbour *neigh;
+ 	struct rtable *rt;
+ 
+ 	if (unlikely(tuplehash->tuple.xmit_type == FLOW_OFFLOAD_XMIT_XFRM)) {
+@@ -858,10 +849,9 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
+ 	dir = tuplehash->tuple.dir;
+ 	flow = container_of(tuplehash, struct flow_offload, tuplehash[dir]);
+ 	other_tuple = &flow->tuplehash[!dir].tuple;
+-	ip_addr = (union nf_inet_addr *)&other_tuple->src_v4;
+ 
+ 	if (nf_flow_tunnel_push(state->net, skb, other_tuple,
+-				tuplehash->tuple.dst_cache, &ip_addr) < 0)
++				tuplehash->tuple.dst_cache) < 0)
+ 		return NF_DROP;
+ 
  	switch (tuplehash->tuple.xmit_type) {
- 	case FLOW_OFFLOAD_XMIT_NEIGH:
- 		rt = dst_rtable(tuplehash->tuple.dst_cache);
--		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.ifidx);
-+		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
- 		if (!xmit.outdev) {
+@@ -872,12 +862,9 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
  			flow_offload_teardown(flow);
  			return NF_DROP;
-@@ -1196,7 +1196,7 @@ static int nf_flow_queue_xmit6(struct sk_buff *skb,
+ 		}
+-		neigh = ip_neigh_gw4(rt->dst.dev, rt_nexthop(rt, ip_addr->ip));
+-		if (IS_ERR(neigh)) {
+-			flow_offload_teardown(flow);
+-			return NF_DROP;
+-		}
+-		xmit.dest = neigh->ha;
++		if (!is_zero_ether_addr(tuplehash->tuple.out.h_dest))
++			xmit.dest = tuplehash->tuple.out.h_dest;
++
+ 		skb_dst_drop(skb);
+ 		skb_dst_set_noref(skb, &rt->dst);
+ 		break;
+@@ -1171,9 +1158,7 @@ static int nf_flow_queue_xmit6(struct sk_buff *skb,
+ 	struct flow_offload_tuple *other_tuple;
+ 	enum flow_offload_tuple_dir dir;
+ 	struct nf_flow_xmit xmit = {};
+-	union nf_inet_addr *ip_addr;
+ 	struct flow_offload *flow;
+-	struct neighbour *neigh;
+ 	struct rt6_info *rt;
+ 
+ 	if (unlikely(tuplehash->tuple.xmit_type == FLOW_OFFLOAD_XMIT_XFRM)) {
+@@ -1187,10 +1172,9 @@ static int nf_flow_queue_xmit6(struct sk_buff *skb,
+ 	dir = tuplehash->tuple.dir;
+ 	flow = container_of(tuplehash, struct flow_offload, tuplehash[dir]);
+ 	other_tuple = &flow->tuplehash[!dir].tuple;
+-	ip_addr = (union nf_inet_addr *)&other_tuple->src_v6;
+ 
+ 	if (nf_flow_tunnel_push(state->net, skb, other_tuple,
+-				tuplehash->tuple.dst_cache, &ip_addr) < 0)
++				tuplehash->tuple.dst_cache) < 0)
+ 		return NF_DROP;
+ 
  	switch (tuplehash->tuple.xmit_type) {
- 	case FLOW_OFFLOAD_XMIT_NEIGH:
- 		rt = dst_rt6_info(tuplehash->tuple.dst_cache);
--		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.ifidx);
-+		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
- 		if (!xmit.outdev) {
+@@ -1201,12 +1185,9 @@ static int nf_flow_queue_xmit6(struct sk_buff *skb,
  			flow_offload_teardown(flow);
  			return NF_DROP;
+ 		}
+-		neigh = ip_neigh_gw6(rt->dst.dev, rt6_nexthop(rt, &ip_addr->in6));
+-		if (IS_ERR(neigh)) {
+-			flow_offload_teardown(flow);
+-			return NF_DROP;
+-		}
+-		xmit.dest = neigh->ha;
++		if (!is_zero_ether_addr(tuplehash->tuple.out.h_dest))
++			xmit.dest = tuplehash->tuple.out.h_dest;
++
+ 		skb_dst_drop(skb);
+ 		skb_dst_set_noref(skb, &rt->dst);
+ 		break;
+diff --git a/net/netfilter/nf_flow_table_path.c b/net/netfilter/nf_flow_table_path.c
+index 4ca6e09c7f8e..0fe22c2df4eb 100644
+--- a/net/netfilter/nf_flow_table_path.c
++++ b/net/netfilter/nf_flow_table_path.c
+@@ -57,6 +57,7 @@ static int nft_dev_fill_forward_path(const struct dst_entry *dst_cache,
+ 	};
+ 	struct neighbour *n;
+ 	u8 nud_state;
++	int ret;
+ 
+ 	if (!nft_is_valid_ether_device(dev)) {
+ 		eth_zero_addr(ha);
+@@ -79,7 +80,14 @@ static int nft_dev_fill_forward_path(const struct dst_entry *dst_cache,
+ out:
+ 	ether_addr_copy(ctx.daddr, ha);
+ 
+-	return dev_fill_forward_path(&ctx, stack);
++	ret = dev_fill_forward_path(&ctx, stack);
++	if (ret < 0)
++		return -1;
++
++	if (memcmp(ctx.daddr, ha, ETH_ALEN))
++		ether_addr_copy(ha, ctx.daddr);
++
++	return ret;
+ }
+ 
+ struct nft_forward_info {
+@@ -203,6 +211,10 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
+ 	if (!nft_flowtable_find_dev(info->dev, ft))
+ 		goto err_out;
+ 
++	if (info->dev->addr_len == ETH_ALEN &&
++	    is_zero_ether_addr(info->h_dest))
++		goto err_out;
++
+ 	return 0;
+ err_out:
+ 	dev_fill_forward_path_release(stack);
+@@ -264,9 +276,10 @@ static int nft_dev_forward_path(const struct nft_pktinfo *pkt,
+ 	route->tuple[!dir].in.num_encaps = info.num_encaps;
+ 	route->tuple[!dir].in.ingress_vlans = info.ingress_vlans;
+ 
++	memcpy(route->tuple[dir].out.h_dest, info.h_dest, ETH_ALEN);
++
+ 	if (info.xmit_type == FLOW_OFFLOAD_XMIT_DIRECT) {
+ 		memcpy(route->tuple[dir].out.h_source, info.h_source, ETH_ALEN);
+-		memcpy(route->tuple[dir].out.h_dest, info.h_dest, ETH_ALEN);
+ 		route->tuple[dir].xmit_type = info.xmit_type;
+ 	}
+ 	route->tuple[dir].out.needs_gso_segment = info.needs_gso_segment;
 -- 
 2.47.3
 
