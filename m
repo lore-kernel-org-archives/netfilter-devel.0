@@ -1,67 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796762890;
-	b=MnFp2iF9cHrnfx6vJBh7Dr1HP2CxuVosLMv8/StP2fHAkuEGpUQVMemocVpFCtMLMd3h
-	 yMmWt7j055OZdiQIzrtqOrP57b5PDdynDcox9pStjhnE6xGSHDbArH5EXCl9VSAfxRAOA
-	 3YwXEWclDbEmZbaWfLvKv0D0nkxPVf3lv8sHzSPfb9OgFgkpFlo0by8AiKr+3+nLA2SFu
-	 839IZeRPnfPyBC2J5ilRSRSo32BCzzRGAilMscFs9qMFs8sl4gRJA7pwq2DcygaQOcpt8
-	 NrANXY2hsh6nM0lOO1ddqRhNlNfPgN4MGVlwcg5EkXm6ISxVVdxcQCObuRbXWntNxhw==
+	t=1796768657;
+	b=t4it7dYbjmMwfIL0Abm3DddsZQc8+oLa9Wpco/jbP4EzLQhz6s7jVvW190oLTG/vYff1
+	 maGbiCQqD+aP4mTPlAWs8lVeV7ojLrQmmUZWavziimOuuZNlXfg5tEWQhzlL9NjBUTavB
+	 GevKMwmin+Hy9P/+Nexm2plJeOvDeRHq/613raYyjppnjmHekMSQw95pycNlcj0J1vXHg
+	 AntlyJJT4T3zEFPQneFer645S2QMaFIjRAH/GwKA+yU65TVuyKO0VKTIBwKVugsPmkjl5
+	 zfA/0v2G8Cjup4ZewyjVOoz804PT76+V9KZxnwiqSVXY9602wMTev3SdTsWLXS1ciog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796762890;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=LztOALz/6DCkSKatr84ZiEZ6eXtI5Hcyy82pm15FMjY=;
-	b=qWaRjvSw5pbSzArizz6lpXRjQdEeSjS/KhchF/OwttUp+pkvkFbFwOtM49x/ohZnMveZ
-	 ugtJ4UXFviKczAh+DFi5ErtHNrsYqMPG4ghgBWCih0XF7j/2ZHWR2Lztl98MsfGz88fDG
-	 6PPkKy4AopQ9y/lBvBo/VPCA3el0c9jV1TNM5n0e7TgCgCjf/EeOJrgOHCgvnbfOz9ASX
-	 o9NtCxRf5npEC/2abemiGlZQJQ0Jekn3JDxOKRkkBZfXHBjl0gRxmHNuyjeY+rkvrJS6L
-	 aGvwN4TJvXISNyDv79zsnGvpFw1ZE84S1xXrEtDN5p+EjU7pxgOqgwGdKfywVoDno/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796768657;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=u3UYr5ahEARqO2LEQFn0RkcP2qDjImPNw4UqfJpaLEc=;
+	b=i5OM1vR4Z0MfCHOxlXLA4W14H8Rz4u8228dU6JTkx2EGFBzMKcgTDNXQOW2c6YShNdes
+	 4soCX2JkBHVArYltXvfbOYU4GNHk1HQQnx5S4k2nqjMkqKLgps0XxvXdfPAn2sUh2CPP9
+	 TtQqRAyWCEQ398h1WDLhBkxVV5rOwYG8Vxzz0+60u5esGuSHm/h6uUIJhjzElRy3g9Kv8
+	 TjmC79xbEmpm5S4adTlmbmFDwY+KFIhd87H+vFHRyqGmjf/cpYY4pYVVtdQrW7GXjg6p1
+	 U13DHLNm904C5bfgPlZdiVhHDNkG534jhpQqeSmTcLmMujmvslWf/dCMzGHoUpQ9zjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=PCYONK+x;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsyXiFT1;
+	arc=none smtp.remote-ip=95.215.58.5
+Received: from mta1.migadu.com (out-5.mta1.migadu.com [95.215.58.5])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736B2606A693;
-	Tue,  8 Dec 2026 20:48:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 736B2606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97277606A68C
+	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 22:24:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97277606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=PCYONK+x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796762888;
-	bh=LztOALz/6DCkSKatr84ZiEZ6eXtI5Hcyy82pm15FMjY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=PCYONK+xf97C+GDxqXCqI5IEVZ5993RNXpJh3pPqzqoqtZYi/eISKx3JJinABlvbP
-	 1mx4hIRG9aCAAATCTRplNwIYP16ugcpZguBxdMZwJBh0qki4ifJMQPTckF8Wd9ETpX
-	 mPGcPx2GL/6Gap3c4Ov4ONonjAsjKZLhB8mVbMuBg1fqxnq02QJP37k5XxQ2u2uBSc
-	 +OmdR8Loawm9dgdwxJNjxkB3nv5r3zzi06kVHr3iit5Wk0KdbR15q/+T6sG2XmciFo
-	 V4XTkx7N/UJeXBCT60Yohu25atdr/GdllD4xfXRWFeOheVhNrpSl7g4CXgdz6WaUnM
-	 IabDWe6hqDAfQ==
-Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 2352D6005A;
-	Tue,  8 Dec 2026 21:48:08 +0100 (CET)
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: netfilter-devel@vger.kernel.org
-Cc: davem@davemloft.net,
-	netdev@vger.kernel.org,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=fsyXiFT1
+X-Envelope-To: netfilter-devel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5L7Tpjw81GakFLUog/haqtD0+mYUloz5FpC4iFqWODo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796768654; v=1; x=1797373454;
+ b=fsyXiFT1qRIXfHxQDlB5jnrdPXmglbctgWJOy0lJkFvYgfYw+epGi5pwj8AVkFLYT1RILkDY
+ ZdvL+xaJoITGZYzqF6gfAGktE25yddRc9A/Fxyq9FQIY8c8epVllOkyxOBD1G7dlnYHcfFApBjW
+ RBJgACy7iSVYOBHiqIaGjb5c=
+X-Envelope-To: netfilter-devel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 012fb0d8c5435cb8;
+	Tue, 08 Dec 2026 22:24:14 +0000
+X-Mizu-Trace-ID: 012fb0d8c5435cb8
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Al Viro <viro@zeniv.linux.org.uk>,
+	brauner@kernel.org,
+	jack@suse.cz,
+	gregkh@linuxfoundation.org,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	davem@davemloft.net,
+	edumazet@kernel.org,
 	kuba@kernel.org,
 	pabeni@redhat.com,
-	edumazet@kernel.org,
+	willemb@google.com,
 	horms@kernel.org,
-	fw@strlen.de,
-	ja@ssi.bg
-Subject: [PATCH net 3/3] netfilter: nf_conntrack_reasm: do not set transport header to fragment header
-Date: Tue,  8 Dec 2026 21:47:59 +0100
-Message-ID: <20261208204759.2493808-4-pablo@netfilter.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261208204759.2493808-1-pablo@netfilter.org>
-References: <20261208204759.2493808-1-pablo@netfilter.org>
+	hawk@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	kas@kernel.org,
+	harry@kernel.org
+Cc: Usama Arif <usama.arif@linux.dev>
+Subject: [PATCH 1/3] netfilter: xt_hashlimit: don't fail reads of large hash buckets
+Date: Tue,  8 Dec 2026 14:23:32 -0800
+Message-ID: <20261208222408.67218-2-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261208222408.67218-1-usama.arif@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -73,103 +94,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nf_ct_frag6_reasm() resets the transport header to the fragment header,
-this is confusing the stack in case an IPv6 extension header precedes
-the fragment header.
+dl_seq_show() and its v1/v2 variants print one hash bucket per record
+and return -1 once the seq_file buffer is full.  seq_read_iter() treats
+a negative return as an error, not as a request for a bigger buffer, so
+reading /proc/net/ip{,6}t_hashlimit/<name> fails with EPERM as soon as
+one bucket prints more than the first buffer, 4K with 4K pages.  With
+--hashlimit-htable-size 1 and a larger --hashlimit-htable-max, that
+takes about 60 IPv4 entries.
 
-Do not use the transport header when dealing with fragments, simply
-adjust the transport header after the frag_hdr is removed on reassembly
-if it was set.
+Return 0 instead.  seq_file then sees the overflow and retries the
+bucket with a larger buffer.
 
-Heavily based on patch by Ryosuke Iwahashi.
-
-Reported-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
-Link: https://patch.msgid.link/d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com/
-Fixes: 6aafeef03b9d ("netfilter: push reasm skb through instead of original frag skbs")
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Fixes: 683a04cebc63 ("netfilter: xt_hashlimit does a wrong SEQ_SKIP")
+Signed-off-by: Usama Arif <usama.arif@linux.dev>
 ---
- net/ipv6/netfilter/nf_conntrack_reasm.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ net/netfilter/xt_hashlimit.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
-index b129cb4b385f..e8830a5d6bb8 100644
---- a/net/ipv6/netfilter/nf_conntrack_reasm.c
-+++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
-@@ -320,8 +320,9 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 			     struct sk_buff *prev_tail, struct net_device *dev,
- 			     int *refs)
- {
-+	int payload_len, unfrag_len;
-+	struct frag_hdr *fhdr;
- 	void *reasm_data;
--	int payload_len;
- 	u8 ecn;
- 
- 	inet_frag_kill(&fq->q, refs);
-@@ -348,14 +349,20 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 
- 	/* We have to remove fragment header from datagram and to relocate
- 	 * header in order to calculate ICV correctly. */
--	skb_network_header(skb)[fq->nhoffset] = skb_transport_header(skb)[0];
-+	fhdr = (struct frag_hdr *)skb->data - 1;
-+	skb_network_header(skb)[fq->nhoffset] = fhdr->nexthdr;
- 	memmove(skb->head + sizeof(struct frag_hdr), skb->head,
- 		(skb->data - skb->head) - sizeof(struct frag_hdr));
- 	if (skb_mac_header_was_set(skb))
- 		skb->mac_header += sizeof(struct frag_hdr);
- 	skb->network_header += sizeof(struct frag_hdr);
- 
--	skb_reset_transport_header(skb);
-+	/* Adjust transport_header if it points to the memmove'd area. */
-+	if (skb_transport_header_was_set(skb) &&
-+	    skb_transport_header(skb) < skb->data)
-+		skb->transport_header += sizeof(struct frag_hdr);
-+
-+	unfrag_len = -skb_network_offset(skb);
- 
- 	inet_frag_reasm_finish(&fq->q, skb, reasm_data, false);
- 
-@@ -368,8 +375,7 @@ static int nf_ct_frag6_reasm(struct frag_queue *fq, struct sk_buff *skb,
- 
- 	/* Yes, and fold redundant checksum back. 8) */
- 	if (skb->ip_summed == CHECKSUM_COMPLETE)
--		skb->csum = csum_partial(skb_network_header(skb),
--					 skb_network_header_len(skb),
-+		skb->csum = csum_partial(skb_network_header(skb), unfrag_len,
- 					 skb->csum);
- 
- 	fq->q.rb_fragments = RB_ROOT;
-@@ -452,7 +458,6 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
- 
- int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- {
--	u16 savethdr = skb->transport_header;
- 	u8 nexthdr = NEXTHDR_FRAGMENT;
- 	int fhoff, nhoff, ret;
- 	struct frag_hdr *fhdr;
-@@ -481,9 +486,8 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- 	if (!pskb_may_pull(skb, fhoff + sizeof(*fhdr)))
- 		return -ENOMEM;
- 
--	skb_set_transport_header(skb, fhoff);
- 	hdr = ipv6_hdr(skb);
--	fhdr = (struct frag_hdr *)skb_transport_header(skb);
-+	fhdr = (struct frag_hdr *)(skb->data + fhoff);
- 
- 	rcu_read_lock();
- 	fq = fq_find(net, fhdr->identification, user, hdr,
-@@ -497,10 +501,8 @@ int nf_ct_frag6_gather(struct net *net, struct sk_buff *skb, u32 user)
- 	spin_lock_bh(&fq->q.lock);
- 
- 	ret = nf_ct_frag6_queue(fq, skb, fhdr, nhoff, &refs);
--	if (ret == -EPROTO) {
--		skb->transport_header = savethdr;
-+	if (ret == -EPROTO)
- 		ret = 0;
--	}
- 
- 	spin_unlock_bh(&fq->q.lock);
- 	rcu_read_unlock();
+diff --git a/net/netfilter/xt_hashlimit.c b/net/netfilter/xt_hashlimit.c
+index f4b443ed42ba83..d23be405ad8956 100644
+--- a/net/netfilter/xt_hashlimit.c
++++ b/net/netfilter/xt_hashlimit.c
+@@ -1194,7 +1194,7 @@ static int dl_seq_show_v2(struct seq_file *s, void *v)
+ 	if (!hlist_empty(&htable->hash[*bucket])) {
+ 		hlist_for_each_entry(ent, &htable->hash[*bucket], node)
+ 			if (dl_seq_real_show_v2(ent, htable->family, s))
+-				return -1;
++				return 0;
+ 	}
+ 	return 0;
+ }
+@@ -1208,7 +1208,7 @@ static int dl_seq_show_v1(struct seq_file *s, void *v)
+ 	if (!hlist_empty(&htable->hash[*bucket])) {
+ 		hlist_for_each_entry(ent, &htable->hash[*bucket], node)
+ 			if (dl_seq_real_show_v1(ent, htable->family, s))
+-				return -1;
++				return 0;
+ 	}
+ 	return 0;
+ }
+@@ -1222,7 +1222,7 @@ static int dl_seq_show(struct seq_file *s, void *v)
+ 	if (!hlist_empty(&htable->hash[*bucket])) {
+ 		hlist_for_each_entry(ent, &htable->hash[*bucket], node)
+ 			if (dl_seq_real_show(ent, htable->family, s))
+-				return -1;
++				return 0;
+ 	}
+ 	return 0;
+ }
 -- 
-2.47.3
+2.53.1-Meta
 
