@@ -1,70 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721951;
-	b=YsVo58MWJttVIKgOFx8JtBw9mAN4TQGNBzvm2JkDmxE/KcKMY1g3U40YWpfTl1j/b9Cy
-	 W6gGOqETynwML4kc2OuBz8PG3bXx9UbsPwr3kfH/9HATP11o5cHwBlgQ4cMZjl2XMJlTd
-	 bF81nnY4yJlDYErxre5jfGsqfYqz6y3grIWlpJgO+e1D7C9TgZp/8TSARWAnThfnQ/TSN
-	 TDXweJZShpNTeyIuAPPKGvTC/bO95eIETkq6FJOAxG/yJMTQPy3vrKgbvNJqyqrE0/0AR
-	 HM/7eqTZTW/1jXauK3ds4/1v9FqJWdv+tAz1UvAVdonCRC264aM4fPYSUDFIR+fC7iQ==
+	t=1796726273;
+	b=gY1+F0SqkDw+iOYkuw8R6V1vLScHpf4oOEXWxFvxGnTOJK/BT9AttZgP/L3g8IbgE4mH
+	 vc9schA/Jp0VjlHak5b2zld4RR+m1NCv2QyALnw1QqsOfwdhKZQD23fTXJxOiQQRHwhtb
+	 eU8MJzUe0VIxysD/Qd1S3Htk8AlDr+UAMF1vkAQVubuqw7PKlPZco9MjWckzqRij2wHHI
+	 UUBBmxuHwtZZM/ma2mvs5t6nGWJJ3BlxHIyR1AOo22XlDeQlRIOaVKmAlBDTrnCJznoPK
+	 uk4ln5XDXlIHzAzoCcfduC3XPkGQdl9NYwwAfJOF49ts323PG+WHs9USwoVFEzaRJfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721951;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=A5WqLUhjU+sArPx5bOc03GE59A+tc/uUx8Ju3pAsdRU=;
-	b=weP9ffreOGISTiRZcK4cZeS6iLX4B9rFA1STUU6JZtiwV3ntgnEAR4O+TyQ5zsvHW3R6
-	 IGSSVzaO2Cg1hhpfy/2UyeFIhrp4A3s/92s++n7FMjlu+mHy3x68psZTEtqD6p0FfRnY2
-	 aGjak9cuzpnd2LoYarJP+qdkqGDSfTL8Mpwz+yuHU7gMMWhw50OHndygf9NCwJFRBjYNm
-	 pJYwXAyhqbc1kM/KDkRgNET3WlswhaSa3c2AJxlcOKmIVLYsMr441JRLsU8Xl2fBML9/t
-	 QiQbRbmlaAXiamwtqV7IXB9H6vwjziCpWVw/YQvD8NUNsfhnbzy4qrxjNM1wVdf0qFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726273;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=QRC2Y41eV50YwpdBlpNyXaRobONUeAiB5NoOWbTPUGk=;
+	b=vkD7JZMUmMDHDZsXajCTgC5Ycxoq6kAE2rFiZjQLlCy1PMSCZZRg+UvxqfTqgafJJV7b
+	 g0Vl3zIl2QNTV92CRd6GDuTu528/MGrkUmkXt4t0KO0nK2NXOhSvWtChkL3y49zGXSWzW
+	 yNveOckSzLLC2M5BO+YWT9J/VYrTzJORErd8+exY7wgiWmq4gC06WY3Or0E89hbUO68Zj
+	 wpDdkfoZWOMTc8mKKRSsICUZHXDFbsCTB+A20CAiG7pt8YbaSjsXWcfPdBZae3Run65M2
+	 jeBPES5J1ZYvZYFwh3Ta35OHK/4MGAn+0fHS+xq/XETSgYc9A/+QL80lDcSc8g2eQ3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RmjHIrmt;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dmarc=none header.from=strlen.de;
+	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
+	arc=none smtp.remote-ip=91.216.245.30
+Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 69F87606A32D;
-	Tue,  8 Dec 2026 09:25:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69F87606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RmjHIrmt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796721949;
-	bh=A5WqLUhjU+sArPx5bOc03GE59A+tc/uUx8Ju3pAsdRU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=RmjHIrmt7MzZj9Bj0yU8KJd8DFHw/Ox1mre53nRR/79ATcZsVxU8LZbd7+AJ38Xzj
-	 TRFC9Wqt83WikV/In+bpHqsrJmbA05LYLJPZANtW0Lpxbixxjl3ZUqw4uqd3SfGlc8
-	 pJ8P2SjQqro+NMe4JyUWTT2TB8GPIcc/H1cQRMh7Lpnzg2kBr+AVA//nLaBq0U0HTn
-	 gD4wk4COh/RhTnlBdYMQE5xoAzSdeA567lpKO8ur/9oN+nfYHRGTq3SKJcTJuzkVd9
-	 h7bAogRrIsii9zR6Q+a/PNhfPIWMHURKe25bcPrwn2huyDF58E3Ex599k6INfkezuc
-	 Eke39Eth/3FOQ==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 3CA4460056;
-	Tue,  8 Dec 2026 10:25:49 +0100 (CET)
-Date: Tue, 8 Dec 2026 10:25:46 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: Thorsten Leemhuis <regressions@leemhuis.info>
-Cc: Paul-Louis =?utf-8?Q?Charri=C3=A8re?= <plcharriere@gmail.com>,
-	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
-	netdev@vger.kernel.org, Jalen <jalen.lin@gmail.com>,
-	Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
-	Saeed Mahameed <saeedm@nvidia.com>,
-	Leon Romanovsky <leon@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
-	Mark Bloch <mbloch@nvidia.com>, regressions@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH nf] netfilter: flowtable: remove hardware flows before
- unbinding
-Message-ID: <axfNGhqpyMk-5lYr@chamomile>
-References: <CAHqkChbVoGHrWtaFyGFaLQDiAunWw1qOpW-vKSgkKxWEfQ_tCg@mail.gmail.com>
- <20261026035651.40052-1-plcharriere@gmail.com>
- <a41e4ebb-cee7-49f8-a4e6-85bb94492b17@leemhuis.info>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7B4606A31D
+	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 10:37:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE7B4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
+Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
+	id 034FA60322; Tue, 08 Dec 2026 11:37:44 +0100 (CET)
+From: Florian Westphal <fw@strlen.de>
+To: <netfilter-devel@vger.kernel.org>
+Cc: Florian Westphal <fw@strlen.de>
+Subject: [PATCH nf-next 0/2] netfilter: nf_tables: validate hook for ct
+Date: Tue,  8 Dec 2026 11:37:29 +0100
+Message-ID: <20261208103731.15259-1-fw@strlen.de>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -74,30 +47,35 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <a41e4ebb-cee7-49f8-a4e6-85bb94492b17@leemhuis.info>
 
-On Tue, Dec 08, 2026 at 10:21:44AM +0100, Thorsten Leemhuis wrote:
-> On 10/26/26 04:56, Paul-Louis Charrière wrote:
-> > Since commit 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable
-> > binding"), FLOW_BLOCK_UNBIND is called when the flowtable hooks are
-> > unregistered, in the commit phase, and nf_flow_table_free() only tears
-> > the flows down later.  Their FLOW_CLS_DESTROY requests then find no
-> > block callback, so the rules stay in hardware: the flows keep being
-> > forwarded, and drivers such as mtk_eth_soc and mlx5 keep their entries
-> > and reject a later flow with the same cookie with -EEXIST.
-> > Commit 5acab91458ce ("netfilter: nf_tables: unbind callbacks from
-> > flowtable destroy path") had placed the unbind after nf_flow_table_free()
-> > for this reason.
-> 
-> Did this change and the report from Jalen (linked below in the quote)
-> fall through the cracks, or will this be addressed by one of the various
-> patches from Pablo that are trying to address problems 13210fc63f35 caused?
-> 
-> https://lore.kernel.org/all/?q=13210fc63*
+Decided to split this from the 'ct helper hardening' series to reduce
+its size.  This change is not new, previosly this was just a single
+patch in that series.  I did split it so that the 'first' patch can
+carry a dedicated Fixes tag.
 
-This is on my radar, I'm testing different approaches on real hardware.
+1) Account for chain priority in the nf_tables validation cache by tracking
+min/max validated priorities. Skip re-validation only when the calling
+base chain's priority falls within that range, fixing bypassed
+priority-dependent checks (e.g., NF_IP_PRI_RAW).
 
-Thanks
+2) Add a validate callback for nft_ct zone set, restricting it to
+PREROUTING/OUTPUT hooks with priority before conntrack, non-NAT chains,
+and supported families. Reject unsupported hook/family combinations
+(netdev, inet ingress, bridge OUTPUT) to prevent silently ineffective
+rules.
+
+Florian Westphal (2):
+  netfilter: nf_tables: take chain priority into account for validation
+    cache
+  netfilter: nft_ct: validate hook and priority for ct zone set
+
+ include/net/netfilter/nf_tables.h |  4 +++
+ net/netfilter/nf_tables_api.c     | 51 ++++++++++++++++++++++++++++---
+ net/netfilter/nft_ct.c            | 42 +++++++++++++++++++++++++
+ 3 files changed, 93 insertions(+), 4 deletions(-)
+
+-- 
+2.56.1
+
+
