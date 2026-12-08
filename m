@@ -1,75 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.61.107
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721719;
-	b=bnvud79jH2060i38xPlKmTKKvH7xEPGYG69xuYaI03wFGTem0lGDeUQwcCQcoqjqMxEc
-	 /ncmgfyAtzl1zNFmLH+nZR+irfNlLkazQzbA6b9DMSnBh3wVBBkzqal+JkxS9whW2MP8Q
-	 2gU2WVhrgLSt0FCHNZc8sV7wGN1+kez3C/tB5CM1H3lfCyI7gPViPDFZhNGt1KTsIOqDv
-	 bmQhzfuTpLbHQCjPg1S0Pir+GB9yFp7yq5Gm9/z708d1dCeeUTQnIKyaYanF/UiXTwEF1
-	 YF3E9nZ+PUWfo9fyY6TJ2KBoCMF7uAQc7045hnFWli8VZlAOLfJ6lTIlcDbcxeEjSIg==
+	t=1796721845;
+	b=ARxW3vuyA5+7duYmq01f90UYoNrdXj99a/eZZ/NtNm2DsoRAU2EBH6cUxQaMIgmx/zs6
+	 eR0RMOFszQvR9tbEcYxSgex2ELjYWsuEqEF1jUVLadUNPMhDI5Rogm3HkbVpYV2mCbkpO
+	 32fMoE6pzscNDN5j/7xmWRvkPfbYpUxqGEi+OPIiUyTykhLsrPaJUbod+yJH4pA43xWyP
+	 2uXxSfNIimj/kyePXRWgD3OXtZ8ZWYBj10kQ8tqWiNDJJ19NzxGaybWfd1TiRRZ77K9Su
+	 z03V2/ErwdEAkbDRemDHOamCH8wrMXp5GUlNjLBfdhwjVcagETLscaxrRtV8sZ51Ebw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721719;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=EweMQgRS80kajWIYy7V4Riuxrkge5iTx17iPgc88xpU=;
-	b=452NmKxfSTza1RbN7lgd4Ck1AoKS87yOGYbGEhc3LFDTxr+AHQbSAbNJX2tIS8QDMaok
-	 XmLNoTzCEZSXS9efLGMvpe3cItjiLFXPySuTWerQoXxNG4V7lJS7+K9Z08E6FZniOXtQh
-	 4rWB4EgWlMU6weZKQRTRAqD/FrntgeQ6ILdE6MuJJl+DQKgnOvtX24bkC47UQS0g5lIi5
-	 +fC3jqqiviRLDTQsBi7BEW6XSjrCGetwrqEVgsCAgvnGt9Sz1e+yyjUhd7gsCDVCRcY/S
-	 VoUdZj1W3/g9w80evrOJUuU0U03FUuKrQN0VvyzxuhCg5uvFCjupNzwgajKPAANwcug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721845;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=5rgfmbtafUIHRFLkWlz1giJe37FxUVQx9zeG+1spohk=;
+	b=YXXBeskA0dgw9GeF7uEP43sRBvaQ1bhvvvCGU+/Vkv+lLCFcwGizibIl+Vrd1BXEsD/X
+	 KDN3gO1tKVgpWDMCZXY+0d+yXrGGgKrtof4RW+HcDVDePdCFbuoXTVNCTrxaKLs+xYOtd
+	 VHhFrdcxduiATe37oMoS7WV9bsZuQhvuxGqE5A2xvccyWebFY6YKJvO/EkjmhvQsdfY1F
+	 wRya/GPJPAGJIPz3V6qRg6q744YT99uNGIByws7nj2CbzymyC87j9Ic+2hPiUHBLU+OPZ
+	 DRbERKiUNPr4eRSc7M4eKM5eZnoVl85WpDiEdHvfxjY0v3rOQNg9HAvnFyWHczigdQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ldrwd86H;
-	arc=none smtp.remote-ip=188.68.61.107
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.61.107])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=JA02zxbP;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7A8F606A31D;
-	Tue,  8 Dec 2026 09:21:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7A8F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 256E8606A31D;
+	Tue,  8 Dec 2026 09:24:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256E8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=ldrwd86H
-Received: from mors-relay-8405.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8405.netcup.net (Postfix) with ESMTPS id 4jkD4h5KMFz77lp;
-	Tue,  8 Dec 2026 10:21:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796721716;
-	bh=OXYB62ADMlXVGC0SiiAuclnx1ClOuMVfiu2A8icM0po=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ldrwd86HVV0Tq9VZlZdoKl4Bkhs3LqX55/C8RTqnPsBOdgMyWU1VwDDqbdWO/spSw
-	 gLiR7b3yY60PzgPIRjWagC/Sxlqeydnu5bWhDUxLFfN4ESP6YjwDeWXAJKvoYIxHMn
-	 JXnhhAdggUtDoYSNG8Ycmca2qMepRmqBKxteKIxyjuiIHkWutDVke/lq0VS656AYNv
-	 eRMFvmzB415xdaJHzCfa4DGMRTA6uD4bavsOrVvPCaUH8wb5t7Xmb0cLu4EEqtaufK
-	 5n5QMgGMLI7ChYT0exdJZukSAVlJmSOwXKOTPWgOSAK38+n2oHeXA6ivKuh+Qtt/mW
-	 ZaSu9Snhsu5LA==
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8405.netcup.net (Postfix) with ESMTPS id 4jkD4h4ZwZz77fd;
-	Tue,  8 Dec 2026 10:21:56 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.899
-X-Spam-Level: 
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jkD4f62Lqz8v3k;
-	Tue,  8 Dec 2026 10:21:54 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 82F205FBC0;
-	Tue,  8 Dec 2026 10:21:45 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <a41e4ebb-cee7-49f8-a4e6-85bb94492b17@leemhuis.info>
-Date: Tue, 8 Dec 2026 10:21:44 +0100
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=JA02zxbP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1796721841;
+	bh=5rgfmbtafUIHRFLkWlz1giJe37FxUVQx9zeG+1spohk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=JA02zxbPOQ59lpVz22r8epssf+dgsxe1D51z4ANuHZE5oKuhU/f5MMhGmUwnFqwkh
+	 Me9I3JluGSbJ2w08wqA7yjvhLuuBQlHQ/YJiNOGWbLjlDnylHNQan2pj2c8vWs5E0E
+	 /fBPzNrrS/mNj9yYlHLCGdHhBs+N85wqJcV4N2fu3/CAWhPkWAvvp1pqG9PT8EerSk
+	 udtsf32obFcM0Fz1gKyKWO5+j8j9gtivATx6nz+ZoDTdVJWZEDTekxhmmpn6hgC5y8
+	 zrJYyUXgwB3pW+5iz5OAoEppqZOwn7V59IKUd8izBTLWGBNEC8P21hbQvuG9PVCszh
+	 u9K1I9VZdIJbw==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 5C64D6033E;
+	Tue,  8 Dec 2026 10:24:01 +0100 (CET)
+Date: Tue, 8 Dec 2026 10:23:58 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: Guicai Ma <maguicai@kylinos.cn>
+Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH nf] netfilter: nft_set_rbtree: do not cross interval
+ start during GC
+Message-ID: <axfMrrevKq-65Cou@chamomile>
+References: <20261208031232.1638568-1-maguicai@kylinos.cn>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -79,103 +65,85 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH nf] netfilter: flowtable: remove hardware flows before
- unbinding
-To: =?UTF-8?Q?Paul-Louis_Charri=C3=A8re?= <plcharriere@gmail.com>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, netdev@vger.kernel.org, Jalen <jalen.lin@gmail.com>,
- Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Saeed Mahameed <saeedm@nvidia.com>, Leon Romanovsky <leon@kernel.org>,
- Tariq Toukan <tariqt@nvidia.com>, Mark Bloch <mbloch@nvidia.com>,
- regressions@lists.linux.dev, stable@vger.kernel.org
-References: 
- <CAHqkChbVoGHrWtaFyGFaLQDiAunWw1qOpW-vKSgkKxWEfQ_tCg@mail.gmail.com>
- <20261026035651.40052-1-plcharriere@gmail.com>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <20261026035651.40052-1-plcharriere@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-PPP-Message-ID: 
- <179672170618.1760960.15122253684028174884@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 82F205FBC0
-X-NC-CID: o4NFAJB9FkaOekqvg1RDtPsp9pvCmVfXhGJLCsCjsDRhGvW3PPs=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261208031232.1638568-1-maguicai@kylinos.cn>
 
-On 10/26/26 04:56, Paul-Louis Charrière wrote:
-> Since commit 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable
-> binding"), FLOW_BLOCK_UNBIND is called when the flowtable hooks are
-> unregistered, in the commit phase, and nf_flow_table_free() only tears
-> the flows down later.  Their FLOW_CLS_DESTROY requests then find no
-> block callback, so the rules stay in hardware: the flows keep being
-> forwarded, and drivers such as mtk_eth_soc and mlx5 keep their entries
-> and reject a later flow with the same cookie with -EEXIST.
-> Commit 5acab91458ce ("netfilter: nf_tables: unbind callbacks from
-> flowtable destroy path") had placed the unbind after nf_flow_table_free()
-> for this reason.
+Hi,
 
-Did this change and the report from Jalen (linked below in the quote)
-fall through the cracks, or will this be addressed by one of the various
-patches from Pablo that are trying to address problems 13210fc63f35 caused?
-
-https://lore.kernel.org/all/?q=13210fc63*
-
-Ciao, Thorsten
-
-> Remove the flows of the device from the hardware in
-> nf_flow_table_offload_setup() before unbinding it, as
-> nf_flow_table_indr_cleanup() does for indirect blocks.  The GC run that
-> nf_flow_table_gc_cleanup() waits for may skip flows with pending offload
-> work, or have started before the teardown, so queue the GC work once
-> more, wait for it and flush the delete work again.  A direct
-> nf_flow_table_gc_run() would race with the GC worker.  No BIND or
-> UNBIND call is added.
+On Tue, Dec 08, 2026 at 11:12:32AM +0800, Guicai Ma wrote:
+> Both nft_rbtree_gc_elem() and nft_rbtree_gc_scan() pair an expired start
+> element with its preceding end element, relying on priv->root storing
+> nodes from highest to lowest key.
 > 
-> Found on a router with mtk_eth_soc flow offloading, where each firewall
-> reload left the flows of the old flowtable bound in the PPE.  Jalen
-> reproduced it on mainline with mtk_eth_soc and mlx5 and tested this
-> change on both, see the report.  Build-tested with W=1 and sparse on
-> arm64 and x86_64.  In an arm64 guest with lockdep and KASAN, with TCP
-> flows through an offload flowtable on netdevsim ports, the delete work
-> of a deleted flowtable now runs before FLOW_BLOCK_UNBIND returns instead
-> of after it, and nft_offload.sh passes.
+> Neither stops when crossing an unrelated start element in between.
+> nft_rbtree_gc_elem() keeps walking backward with rb_prev() past inactive
+> end nodes and intervening start nodes until it reaches and deletes the
+> active end node of a higher live interval. Likewise, nft_rbtree_gc_scan()
+> leaves rbe_end set when skipping an inactive or non-expired start node,
+> so a later expired start node without its own active end steals that
+> earlier end node. Once the live interval loses its end element,
+> nft_rbtree_commit() rebuilds priv->array with an open-ended [start, +inf)
+> range or overwrites it with the next higher interval.
 > 
-> Fixes: 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable binding")
-> Reported-by: Jalen <jalen.lin@gmail.com>
-> Closes: https://lore.kernel.org/netfilter-devel/CAHqkChbVoGHrWtaFyGFaLQDiAunWw1qOpW-vKSgkKxWEfQ_tCg@mail.gmail.com/
+> Stop the rb_prev() search in nft_rbtree_gc_elem() when an interval start
+> element is encountered, and reset rbe_end in nft_rbtree_gc_scan() on any
+> inactive or non-expired start element.
+
+We keep receiving patches like this. We already mentioned this is not
+fixing anything real.
+
+Maybe post it for nf-next.
+
+> Fixes: 8d8540c4f5e0 ("netfilter: nft_set_rbtree: add timeout support")
+> Fixes: f718863aca46 ("netfilter: nft_set_rbtree: fix overlap expiration walk")
 > Cc: stable@vger.kernel.org
-> Assisted-by: Claude:claude-opus-5-5
-> Signed-off-by: Paul-Louis Charrière <plcharriere@gmail.com>
+> Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
 > ---
->  net/netfilter/nf_flow_table_offload.c | 13 +++++++++++++
->  1 file changed, 13 insertions(+)
+>  net/netfilter/nft_set_rbtree.c | 15 ++++++++++-----
+>  1 file changed, 10 insertions(+), 5 deletions(-)
 > 
-> diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
-> index 4365859220e..3844a23af5b 100644
-> --- a/net/netfilter/nf_flow_table_offload.c
-> +++ b/net/netfilter/nf_flow_table_offload.c
-> @@ -1279,6 +1279,19 @@ int nf_flow_table_offload_setup(struct nf_flowtable *flowtable,
->  	if (!nf_flowtable_hw_offload(flowtable))
->  		return nf_flow_offload_xdp_setup(flowtable, dev, cmd);
+> diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
+> index 9d685899da701..ffa632be94175 100644
+> --- a/net/netfilter/nft_set_rbtree.c
+> +++ b/net/netfilter/nft_set_rbtree.c
+> @@ -223,6 +223,10 @@ nft_rbtree_gc_elem(const struct nft_set *__set, struct nft_rbtree *priv,
+>  	 */
+>  	while (prev) {
+>  		rbe_prev = rb_entry(prev, struct nft_rbtree_elem, node);
+> +		if (nft_rbtree_interval_start(rbe_prev)) {
+> +			prev = NULL;
+> +			break;
+> +		}
+>  		if (nft_rbtree_interval_end(rbe_prev) &&
+>  		    nft_set_elem_active(&rbe_prev->ext, NFT_GENMASK_ANY))
+>  			break;
+> @@ -900,19 +904,20 @@ static void nft_rbtree_gc_scan(struct nft_set *set)
+>  		next = rb_next(node);
 >  
-> +	/* Hardware rules are deleted through the block callbacks, so delete
-> +	 * the rules of this device's flows before unbinding it.  Run the GC
-> +	 * twice: the first run may skip flows with pending offload work, or
-> +	 * have started before the teardown.
-> +	 */
-> +	if (cmd == FLOW_BLOCK_UNBIND) {
-> +		nf_flow_table_gc_cleanup(flowtable, dev);
-> +		mod_delayed_work(system_power_efficient_wq,
-> +				 &flowtable->gc_work, 0);
-> +		flush_delayed_work(&flowtable->gc_work);
-> +		flush_workqueue(nf_flow_offload_del_wq);
-> +	}
-> +
->  	if (dev->netdev_ops->ndo_setup_tc)
->  		err = nf_flow_table_offload_cmd(&bo, flowtable, dev, cmd,
->  						&extack);
+>  		rbe = rb_entry(node, struct nft_rbtree_elem, node);
+> -		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
+> -			continue;
+> -
+>  		/* elements are reversed in the rbtree for historical reasons,
+>  		 * from highest to lowest value, that is why end element is
+>  		 * always visited before the start element.
+>  		 */
+>  		if (nft_rbtree_interval_end(rbe)) {
+> -			rbe_end = rbe;
+> +			if (nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
+> +				rbe_end = rbe;
+>  			continue;
+>  		}
+> -		if (!__nft_set_elem_expired(&rbe->ext, tstamp))
+> +		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY) ||
+> +		    !__nft_set_elem_expired(&rbe->ext, tstamp)) {
+> +			rbe_end = NULL;
+>  			continue;
+> +		}
+>  
+>  		/* end element needs to be removed first, it has
+>  		 * no timeout extension.
+> -- 
+> 2.47.3
 > 
-> base-commit: 734bef548a96e8774d6eef5dfa2026c6edc4e80b
-
