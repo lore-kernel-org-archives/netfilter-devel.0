@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796687599;
-	b=J8DKotp5530LQ8lq7J8siIAoxGhu2uYr0LXv5EI+iBUU/mjNvhdnPBD4JKH8ZSiYH7sG
-	 AQaw59AOxnZb8maqEc4sZGJLWsX8AmACsokR/bPctr0FWjtxgy4L6JITfjNSLA4Jw7iRX
-	 sflhe2c21pynw4WoXyl++Dp8fjdS8sqWy0HU+h1Y6O7pHlEhWiarcthJTcF0soU4JJjrq
-	 Ye+kD8qsDp5x+AFj5cU6xVhcsZvyCY1u6cFy2d9WQRZ5umRfUB4dBu1KEZ/GmOQ1WQ3xT
-	 6r+Np4ksC2E6RgEoWmTDgSgUn3oZHqEHq5fmiOqGQwaq44nEix9BBFYSXFkMGol1VyA==
+	t=1796688195;
+	b=1aVAXW0mUo+zsUnCGcsa88rSVpJJ+86HXQKT7VD66VpTMo+aSEgbo3oSZHklICRuFjjL
+	 zV/yzHSBbDQQS0LP8f0Uph1r7Fsjzq9nDKZqfX6CkjG9d3GMSTVWeBbJmQyZdN8HdGW9V
+	 0tLRuj6mvjmPqxjXW4zhzJTJAyuTJqs+Qmj0b1btsTWKuvHk4Ao99P7hgtetzf4+RiiO8
+	 Bbct5++nRUna7oEtL26ijgLJPDa9r7/7U+XopnuRtIT1XvFYWJpdIVpIZM/CkdeDfVirv
+	 CpZC7jZITAZ/PECatLFq+UlfwyY+7p0dS49f91Y3qv1mn4kDKXfLRYXEZgVQoxTAh3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796687599;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796688195;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=LC0tPmljgAgPS0zpC8JwOhkOHi4cfayTtii5j1vceNg=;
-	b=QvFBTvUmS3v9boO622HgmZH7A5/d3wxRPJUbfD1tAYEVtgMCxus6z3nqPDfkGf8IVdjg
-	 UdYYjM0o7/F9JuVWfniP48UcnYTOLr+3gCwKhrKNaBZZXT8IEb7sltxFHB6otBtxL8E5R
-	 aUd3UJUbxbuMxVJ6GosOmJjrPWZopmvOeNQQNUGsqF7FCgAXO1Hk8pOZi2UqmjtP1az7e
-	 SfL/IUeH4vSlWoOkiNdojHWaYuTVcKGZo3v/WRGbHqNDsijLuUicjbbrW/QQQvF2SLYat
-	 wanmK+FE9Zcwt2RIu9qbMe5i/3sPeNmzUS/GAYRgBz7EFTJIbGXhb/jfVJWF1y6tGhA==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=8dlYMV2yptP7Mshkx2bxUS/QEvyjff36YcGrY124DK0=;
+	b=tDQF3aIupYTPtKFC3co5eFGaMMcYlCBxA2Ddl3lDXV8yGYM7Vsce6hWKnjZf8CJaI9cC
+	 R6HzV+EE9t4eIjw9Xr5bQaC1OKlUM6YsfgvdHK/wiwKN/s31Zfi1K2G4t1zPpXYjtkBsW
+	 AsksXfCb9t0rvQPHd2hmYhATdvJPese2Hg4XHR5YEq0fuQ/FHuk8Tp3uWA/dXuQiInSDh
+	 JyovKfJivi1UMHsVBX3qOCPqVJahQt0xAyplv6l88sblHkj5gMYBzkKceE8/0iptwBkAQ
+	 cgGIbaY0/ntK9UHOs4OAxAcV4U+WEoBwUjX5zWNmA3qgANuCo27xRVNRQnQnTU39N0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=dhxaMUCf;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=BL45LRNT;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42CD9606A684
-	for <netfilter-devel@vger.kernel.org>; Mon,  7 Dec 2026 23:53:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42CD9606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE6D606A31D
+	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 00:03:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE6D606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=dhxaMUCf
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=BL45LRNT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796687597;
-	bh=LC0tPmljgAgPS0zpC8JwOhkOHi4cfayTtii5j1vceNg=;
-	h=From:To:Subject:Date:In-Reply-To:References:From;
-	b=dhxaMUCfxjHJ5Y4sr+/efQXeNJABLoWgZvz7+k08usCGXveIein+Xy6/GPqniGYNl
-	 p+oZCIm63w/DFl+a98vfycx+LAwH0jvRUOL6QS93Po96mq5Fht4wCmBFTqaTJjdUt1
-	 T0I3ml9rSbxSEiyOw5cpMI8hYssh7dlbErW8b7RTnLczWpUfrCRUgGgNnH1eRFXpfx
-	 BSBxHZwc2RDvdSTsOnhtEI0joOCvfDMbLhx059FSG32RSQgNjtXYO5okDITllBW0RF
-	 SEB4/3kWeNs9ZKexD8NV3shXC4YhjOu8itCN3gK0ODo4IKF+wcnVcOzUxfqGAzHiKZ
-	 H6foEq7qt3+9A==
+	s=2025; t=1796688193;
+	bh=8dlYMV2yptP7Mshkx2bxUS/QEvyjff36YcGrY124DK0=;
+	h=From:To:Subject:Date:From;
+	b=BL45LRNTeLLynVeIR1GAq5hncGPV/z4RiZbh51S3yF6+OpkBeTRDX0ggbwz/lHErQ
+	 ecGU5F7HJDWL+rofWpE2qtOQ2Jitoy6Soo6EMRJaoj2oPGeOqyDg6TAOYHkXFRoGlw
+	 J5SQFGxBu21ftCgyRulkWEbaTuyvlXRNMYabaN7/qiuwmMnnu8V4/n2aB/XZsoOibn
+	 2dOQUk8AcE8X6DHdQGgvtMsqKunaBxSvzvWh7pifn2XpU9TpF0Nryq8EAkgdN2R0OF
+	 0jNkmYk03FJ7i7ITh00g8MxeWWnt7vOKb8cVIhDfIbqr37c08VUvCj9yiFCtbUoa9f
+	 +Uu1ZmJnTlR+w==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 688CE6007D
-	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 00:53:17 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id DD12F60076
+	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 01:03:12 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
-Subject: [PATCH nf 2/2] netfilter: nft_exthdr: skip truncated IP headers
-Date: Tue,  8 Dec 2026 00:53:12 +0100
-Message-ID: <20261207235312.2135875-2-pablo@netfilter.org>
+Subject: [PATCH nf-next,v10 1/3] netfilter: flowtable: remove redundant ifidx field in tuple output union
+Date: Tue,  8 Dec 2026 01:03:06 +0100
+Message-ID: <20261208000308.2146430-1-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261207235312.2135875-1-pablo@netfilter.org>
-References: <20261207235312.2135875-1-pablo@netfilter.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -65,42 +63,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Update nft_exthdr to use pkt->ethertype, because it is possible to
-observe a skb->protocol set to ETH_P_IP or ETH_P_IPV6 while payload
-contains a truncated IP header. Skip in case nhoff is set, meaning this
-skb comes with layer 2 encapsulation, nft_exthdr does not support
-parsing these skbuffs yet.
+The XMIT_NEIGH and XMIT_DIRECT types use an output ifidx field to
+determine the destination netdevice. Remove the redundant ifidx field in
+the flow_offload_tuple union that represents the output path, use the
+existing struct.
 
-Fixes: ddc8b6027ad0 ("netfilter: introduce nft_set_pktinfo_{ipv4, ipv6}_validate()")
-Reported-by: Xiang Mei <xmei5@asu.edu>
-Link: https://patch.msgid.link/20261126001151.13793-1-xmei5@asu.edu/
+No functional change, this is just a preparation patch.
+
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/netfilter/nft_exthdr.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+v10: no changes
 
-diff --git a/net/netfilter/nft_exthdr.c b/net/netfilter/nft_exthdr.c
-index 861bab93f435..0ac7afcdb3ce 100644
---- a/net/netfilter/nft_exthdr.c
-+++ b/net/netfilter/nft_exthdr.c
-@@ -52,7 +52,7 @@ static void nft_exthdr_ipv6_eval(const struct nft_expr *expr,
- 	unsigned int offset = 0;
- 	int err;
+ include/net/netfilter/nf_flow_table.h | 3 ---
+ net/netfilter/nf_flow_table_core.c    | 2 +-
+ net/netfilter/nf_flow_table_ip.c      | 4 ++--
+ 3 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
+index 55ce6a32be7d..6f721daa12cd 100644
+--- a/include/net/netfilter/nf_flow_table.h
++++ b/include/net/netfilter/nf_flow_table.h
+@@ -160,9 +160,6 @@ struct flow_offload_tuple {
+ 	struct dst_entry		*dst_cache;
  
--	if (pkt->skb->protocol != htons(ETH_P_IPV6))
-+	if (pkt->ethertype != htons(ETH_P_IPV6) || pkt->nhoff)
- 		goto err;
- 
- 	err = ipv6_find_hdr(pkt->skb, &offset, priv->type, NULL, NULL);
-@@ -146,7 +146,7 @@ static void nft_exthdr_ipv4_eval(const struct nft_expr *expr,
- 	unsigned int offset;
- 	int err;
- 
--	if (skb->protocol != htons(ETH_P_IP))
-+	if (pkt->ethertype != htons(ETH_P_IP) || pkt->nhoff)
- 		goto err;
- 
- 	err = ipv4_find_option(nft_net(pkt), skb, &offset, priv->type);
+ 	union {
+-		struct {
+-			u32		ifidx;
+-		};
+ 		struct {
+ 			u32		ifidx;
+ 			u8		h_source[ETH_ALEN];
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index 658a95558a4e..cf51729dadd4 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -142,7 +142,7 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+ 		break;
+ 	case FLOW_OFFLOAD_XMIT_XFRM:
+ 	case FLOW_OFFLOAD_XMIT_NEIGH:
+-		flow_tuple->ifidx = route->tuple[dir].out.ifindex;
++		flow_tuple->out.ifidx = route->tuple[dir].out.ifindex;
+ 		flow_tuple->dst_cache = dst;
+ 		flow_tuple->dst_cookie = flow_offload_dst_cookie(flow_tuple);
+ 		break;
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index 78bba416dd5b..b265b5bd356b 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -867,7 +867,7 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
+ 	switch (tuplehash->tuple.xmit_type) {
+ 	case FLOW_OFFLOAD_XMIT_NEIGH:
+ 		rt = dst_rtable(tuplehash->tuple.dst_cache);
+-		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.ifidx);
++		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
+ 		if (!xmit.outdev) {
+ 			flow_offload_teardown(flow);
+ 			return NF_DROP;
+@@ -1196,7 +1196,7 @@ static int nf_flow_queue_xmit6(struct sk_buff *skb,
+ 	switch (tuplehash->tuple.xmit_type) {
+ 	case FLOW_OFFLOAD_XMIT_NEIGH:
+ 		rt = dst_rt6_info(tuplehash->tuple.dst_cache);
+-		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.ifidx);
++		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
+ 		if (!xmit.outdev) {
+ 			flow_offload_teardown(flow);
+ 			return NF_DROP;
 -- 
 2.47.3
 
