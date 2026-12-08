@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796721622;
-	b=xvEoW4ZPXdljoZAdQnmgmJFD6Fd6d0O9bFvS/ubNwMy33JP69AvwAIL2v0QOC0EBnQoL
-	 wXZRDjijKr99YtsajevHtH9APbQ2odCZ6dnpczoBAkTmiWQHwnODr63ViD0Rv7f/sIl1P
-	 5TEWq7fwaiWq6gSsnB6qlLH+Zcv4G07fRSBOByuZpXfVDHDXHf8mqtEx3vJsIuREqyIvk
-	 i7sI8fV1ef0QvUt5p8cF/wnPQLRIYJi+TSlxNukqDV5diIVYwenAdA/pYWs0crLCUAGI3
-	 fuqjm/jKB3iEwILT8yS32Z7zs72t1H8yW6ZgkpHyhuNvgu57DFyU+7wPPERwVCJg2Ng==
+	t=1796721626;
+	b=cBknkHTstxr8KieUCTlmJf2UgjuA4MNVVjZnvVq17IHM8WKO1bg6fEzksFagh/xCVirr
+	 uwRfO/xfVZUjT+bJlndCL12roeK5vkJ8SXk1smYoAmCb/7pCMo0FSxqviVX4oFA1atl9Z
+	 ecOqAatY51/4z4oyDWKziA9R7QSBQh1fUw5W4Sd/GESu88wsXuDSam8nHNG4c9Wn9wrOC
+	 zULUixHin8UOI2Uf4nDJb+ZAQFNFM3ND4Zx1flUjQpKJEsqFy/gNU8Ib8IGs1xnxSH1tN
+	 roKZmzMAZjLHlm2bGIua4tZs9L6E0BiURDGWB+9Tt/RG6x9yruPn1h+i9EHiiWhji4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796721622;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796721626;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=bayci9El6WGsoiU+mKqUtUVhpMldHJ8RdDZlfC9T6MI=;
-	b=wV6mDaT29daxK3U6Px8W9Ly/rQWK4YdWs+b9jYi32Owxb+beJD5ANFrmVdZNfSZFCVnG
-	 d2D8pewOT+LNmeBbrTthtTdhJ7RCMTnkuiWS6GaNZV+1BoMfQuNUWQMmHlSBJzXG75YEC
-	 qqANCia1exqQ5IRpgRFM8uMHtsJPiWtjFCHLjvlaWxr6hSRIecixEbJSPt1IQ4FXoz0NX
-	 L4dFaF4MTFn8Utjbk3dqMGEhHoeI7DXvGQy//LRdvINwAclfXYB3Q7qj/6Xx2citX/O4A
-	 nOm393qs6+cD57rgXcALwq6eFyy4WoYg8jnb4Ce41w1zs2tbxVvszStABj2idcqXHtw==
+	bh=eQDgWKquLiQkFvJ6lJmmjdP7BreeRoun6KbDtY+H8+g=;
+	b=1xxWupinQiFSP6cMl0sY5E2GEn2r4Q+ruqN3waIMfupruJSELU7tQtlmBTbhzKzI1Q0C
+	 SPQlpoQHzMhFudUG09m8siDPFd3++ybJX3DH9DSn+ukRy1mKYgoY9br62yQeBwVSvePLf
+	 tWdrAujVBwfYrKXOFrjWYhM1Y8t2Y4s6v1S6NQdDzLHn3VXye8xX2udqO5m+mDRbLryLe
+	 eKrGcE7wC/YU1jFW0sBGM10L2uhRi4/2z9ipiYxlyVmZl4Pw2UZwAdqFIJCBYNbmQpLrm
+	 LqeJFt66WjXyzTI5fJqUmbpHwgbcMBcE1aujTN4asyPoREXfwch/anrTFi7etRcQtrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31439606A32D
-	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 09:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31439606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50001606A330
+	for <netfilter-devel@vger.kernel.org>; Tue,  8 Dec 2026 09:20:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50001606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 57B326008A; Tue, 08 Dec 2026 10:20:20 +0100 (CET)
+	id A1D6460324; Tue, 08 Dec 2026 10:20:24 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next 1/2] netfilter: nat: fix payload offsets when network header is not at skb->data
-Date: Tue,  8 Dec 2026 10:20:08 +0100
-Message-ID: <20261208092009.27088-2-fw@strlen.de>
+Subject: [PATCH nf-next 2/2] netfilter: nat: reject mangling outside of the packet
+Date: Tue,  8 Dec 2026 10:20:09 +0100
+Message-ID: <20261208092009.27088-3-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261208092009.27088-1-fw@strlen.de>
 References: <20261208092009.27088-1-fw@strlen.de>
@@ -51,75 +51,86 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-protoff and dataoff passed to conntrack helpers are relative to skb->data
-and include the network header offset (skb_network_offset()).  This offset
-can be non-zero in the bridge conntrack hooks.  For inet case, this
-is always 0 which is likely why this was never noticed before.
-This is an LLM finding, no actual bug report exists.
+mangle_contents() computes the memmove() length as the difference of two
+pointers, from match_offset and match_len provided by the helper.  If the
+range lies beyond the end of the packet the length wraps to a huge value.
 
-mangle_contents() and the h323 NAT helper compute pointers relative to
-skb_network_header() and ip_hdrlen(), so they count/omit the offset:
-mangle_contents() would operate on data at the wrong location and compute
-a wrong memmove() length.
+Helpers parse the payload and do not normally pass such values, but a
+parsing bug would turn into a heap overflow.  Check the range before
+touching the packet and let the callers fail the mangle.
 
-Use skb->data together with protoff/dataoff, like all other users.  No
-change when the network header is at skb->data.
+LLM finding, no bug report exists and I did not find a single helper
+that can pass such incorrect offsets.
 
-LLM finding, no bug report exists.
-
-Fixes: 3c171f496ef5 ("netfilter: bridge: add connection tracking system")
+Fixes: 5b1158e909ec ("[NETFILTER]: Add NAT support for nf_conntrack")
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- net/ipv4/netfilter/nf_nat_h323.c | 6 +++---
- net/netfilter/nf_nat_helper.c    | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ net/netfilter/nf_nat_helper.c | 24 ++++++++++++++++++------
+ 1 file changed, 18 insertions(+), 6 deletions(-)
 
-diff --git a/net/ipv4/netfilter/nf_nat_h323.c b/net/ipv4/netfilter/nf_nat_h323.c
-index 6bcd6734769b..58d366c1f634 100644
---- a/net/ipv4/netfilter/nf_nat_h323.c
-+++ b/net/ipv4/netfilter/nf_nat_h323.c
-@@ -46,11 +46,11 @@ static int set_addr(struct sk_buff *skb, unsigned int protoff,
- 		}
- 
- 		/* Relocate data pointer */
--		th = skb_header_pointer(skb, ip_hdrlen(skb),
-+		th = skb_header_pointer(skb, protoff,
- 					sizeof(_tcph), &_tcph);
- 		if (th == NULL)
- 			return -1;
--		*data = skb->data + ip_hdrlen(skb) + th->doff * 4 + dataoff;
-+		*data = skb->data + protoff + th->doff * 4 + dataoff;
- 	} else {
- 		if (!nf_nat_mangle_udp_packet(skb, ct, ctinfo,
- 					      protoff, addroff, sizeof(buf),
-@@ -61,7 +61,7 @@ static int set_addr(struct sk_buff *skb, unsigned int protoff,
- 		/* nf_nat_mangle_udp_packet uses skb_ensure_writable() to copy
- 		 * or pull everything in a linear buffer, so we can safely
- 		 * use the skb pointers now */
--		*data = skb->data + ip_hdrlen(skb) + sizeof(struct udphdr);
-+		*data = skb->data + protoff + sizeof(struct udphdr);
- 	}
- 
- 	return 0;
 diff --git a/net/netfilter/nf_nat_helper.c b/net/netfilter/nf_nat_helper.c
-index 3853f41db499..c6f275672713 100644
+index c6f275672713..5db5b92734f9 100644
 --- a/net/netfilter/nf_nat_helper.c
 +++ b/net/netfilter/nf_nat_helper.c
-@@ -32,12 +32,12 @@ static void mangle_contents(struct sk_buff *skb,
+@@ -21,8 +21,10 @@
+ #include <net/netfilter/nf_nat.h>
+ #include <net/netfilter/nf_nat_helper.h>
+ 
+-/* Frobs data inside this packet, which is linear. */
+-static void mangle_contents(struct sk_buff *skb,
++/* Frobs data inside this packet, which is linear.
++ * Returns false if the range to replace is not inside the packet.
++ */
++static bool mangle_contents(struct sk_buff *skb,
+ 			    unsigned int dataoff,
+ 			    unsigned int match_offset,
+ 			    unsigned int match_len,
+@@ -32,6 +34,12 @@ static void mangle_contents(struct sk_buff *skb,
  	unsigned char *data;
  
  	SKB_LINEAR_ASSERT(skb);
--	data = skb_network_header(skb) + dataoff;
-+	data = skb->data + dataoff;
++
++	if (dataoff > skb->len ||
++	    match_offset > skb->len - dataoff ||
++	    match_len > skb->len - dataoff - match_offset)
++		return false;
++
+ 	data = skb->data + dataoff;
  
  	/* move post-replacement */
- 	memmove(data + match_offset + rep_len,
- 		data + match_offset + match_len,
--		skb_tail_pointer(skb) - (skb_network_header(skb) + dataoff +
-+		skb_tail_pointer(skb) - (skb->data + dataoff +
- 			     match_offset + match_len));
+@@ -61,6 +69,8 @@ static void mangle_contents(struct sk_buff *skb,
+ 	} else
+ 		ipv6_hdr(skb)->payload_len =
+ 			htons(skb->len - sizeof(struct ipv6hdr));
++
++	return true;
+ }
  
- 	/* insert data from buffer */
+ /* Unusual, but possible case. */
+@@ -106,8 +116,9 @@ bool __nf_nat_mangle_tcp_packet(struct sk_buff *skb,
+ 	tcph = (void *)skb->data + protoff;
+ 
+ 	oldlen = skb->len - protoff;
+-	mangle_contents(skb, protoff + tcph->doff*4,
+-			match_offset, match_len, rep_buffer, rep_len);
++	if (!mangle_contents(skb, protoff + tcph->doff*4,
++			     match_offset, match_len, rep_buffer, rep_len))
++		return false;
+ 
+ 	datalen = skb->len - protoff;
+ 
+@@ -156,8 +167,9 @@ nf_nat_mangle_udp_packet(struct sk_buff *skb,
+ 	udph = (void *)skb->data + protoff;
+ 
+ 	oldlen = skb->len - protoff;
+-	mangle_contents(skb, protoff + sizeof(*udph),
+-			match_offset, match_len, rep_buffer, rep_len);
++	if (!mangle_contents(skb, protoff + sizeof(*udph),
++			     match_offset, match_len, rep_buffer, rep_len))
++		return false;
+ 
+ 	/* update the length of the UDP packet */
+ 	datalen = skb->len - protoff;
 -- 
 2.56.1
 
