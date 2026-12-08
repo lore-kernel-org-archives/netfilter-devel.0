@@ -1,81 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796699566;
-	b=hEMuenG9n1zCwetDezUgh3rSZ+MeSW1zy86dEbsbDjBEKkEBM8ffQP2JJrer7y8633uF
-	 oBFYmppO9WNDo6gUssjAXzgx5FNyY3LGaTFiAa4pGnANiPODJ3lQRhxV7LM24adN77YGZ
-	 dOk5XjjHjYnUg+1z9Rh/yhcjN0ZSPMONhDwBTN7Sm0/Tv5znmyQo6Gx9drNPrDbuJBiQ4
-	 xlIsP+3icjXydCuYlebolqbY8pJL/GB7ODO3v3THoXNwrPEeWjNZQKkqTkwccQ6Camb7I
-	 ZmjldSlNWYJdsE3wdgFl74apbGd3keEodgQgMqs/h9QZrbZwi44WZamuJaF/e3txv/g==
+	t=1796707811;
+	b=Z++2+JdDtTYJpDTo5Eoz5HoX7X1kqndEnwaiG8zmi/jUIycn3borFTKm7ooaxzuK1yfF
+	 SZv8olI93xeuFcoNljBJAUj95JnBIZ/lLLCkkkvCnb4r+ijhsjLO8rhHaTyZp9g7oqDwk
+	 /LIZwxhIrv7hvtcuysDAQ7Z37SpOWBRHBgyjgOhwPvWOW7jKsuENHWAdh7Yhjjk/7eFc8
+	 +COblmwdHAUnABSoGBDYxDBhfTDRYZ8sCbfkKAbyhD3qzhCfP9AreFd69qSNENyRLM2oG
+	 NWF9DZ11Io0++Bzq9L2jq3Y2dJL4PnpMybemPvZ+x63wz0lUkQLKzQyGFSSaxbXVdtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796699566;
-	h=DMARC-Filter:X-UUID:X-CTIC-Tags:X-CID-P-RULE:X-CID-O-INFO:X-CID-INFO:
-	 X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xhLrFE4GUTsDQv3BHUXf+RRIf6oGE/N5MD1WpiMlMA8=;
-	b=tHhE85Rb+uQytr4Y1Fw+mlNq6wvp+bvKS1BGbsw5UKvFIwJSBfF3/BvbQJBoBn8LSrlm
-	 Sc8R3glPgffXJcSQQHMfivteeLJF6/6c2b3BKQ2x32Gt66T/xpRkV6yOkzGdQfsBgT3VM
-	 JAbhjVg0JFMuoq8pMQbewQeCiCa05Owvc/R6mazNoUq1O2oGZvdbJNNnBaxPSyYhR1wGf
-	 Pkf+nVVuMRdtTJUHJEE+Vx4mDa1XYgjixQ4uibfmvpLvGeYu7jTdEe/HAREI0p44sgDsR
-	 KOAjvwy9OCxb/WtZ7pPwkqs5HP6SYEgsnktLeTCQAhop9dbRSNIAF8YWa4Hj5VKXmzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796707811;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:DKIM-Signature;
+	bh=YCfOx1gO3SPE0DO1L1nXFGQukOgzEEL/lW4O5AD+g2o=;
+	b=NIVpaAdA0+uwS1OVEr60J/D9nO+8NNltTP3osm6UQCRi5VbG8QYM2FBPIPhThfxaOlHa
+	 11pTmczvDEVu5gqNjYNQDkjPCVJzXOgwL7lztyVq1xRsP7BP4TyiXQn3pwpf90fiiOB2A
+	 FffBIEOadOoVE2YOi0oCk4LWv0YalhKCqORgFicvf+lo6LKmHOmdH9H2iMdncCVX5ebwZ
+	 p1lbPkJuEW8hSWozX1sQfuRBAG11ROVBxlCatANtCI+oMLddzoHsCq+EztPTPXtET0Pd5
+	 +0y6ZTRBJj7wZ2Bv3DbkFrS2UK3yNSEt7vEZiITCVcoNo79I9YayfKkN0IIjlGAKz5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F098606A31D;
-	Tue,  8 Dec 2026 03:12:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F098606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 3722ee80f2b511f19a56ed5b684f684d-20261208
-X-CTIC-Tags:
-	HR_CC_COUNT, HR_CC_DOMAIN_COUNT, HR_CC_NAME, HR_CC_NO_NAME, HR_CTE_8B
-	HR_CTT_MISS, HR_DATE_H, HR_DATE_WKD, HR_DATE_ZONE, HR_FROM_NAME
-	HR_SJ_LANG, HR_SJ_LEN, HR_SJ_LETTER, HR_SJ_NOR_SYM, HR_SJ_PHRASE
-	HR_SJ_PHRASE_LEN, HR_SJ_WS, HR_TO_COUNT, HR_TO_DOMAIN_COUNT, HR_TO_NAME
-	IP_UNTRUSTED, SRC_UNTRUSTED, IP_UNFAMILIAR, SRC_UNFAMILIAR, SA_TRUSTED
-	SA_EXISTED, SN_TRUSTED, SN_EXISTED, SPF_NOPASS, DKIM_NOPASS
-	DMARC_NOPASS, CIE_BAD, CIE_GOOD, CIE_GOOD_SPF, GTI_FG_BS
-	GTI_RG_INFO, GTI_C_BU, AMN_GOOD, ABX_MISS_RDNS
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:a496cb06-1bfe-45fd-b14a-c07e3978ea1a,IP:10,
-	URL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:10
-X-CID-INFO: VERSION:1.3.19,REQID:a496cb06-1bfe-45fd-b14a-c07e3978ea1a,IP:10,UR
-	L:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:r
-	elease,TS:10
-X-CID-META: VersionHash:7db8b62,CLOUDID:04211f0465eba0bd46827edd762279f0,BulkI
-	D:261208111238BL0W4EN5,BulkQuantity:0,SF:17|19|38|66|78|102|127|153|850|86
-	5|898,TC:nil,Content:0|15|50|99,EDM:-3,IP:-2,URL:0,File:nil,RT:nil,Bulk:ni
-	l,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE
-	:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FAS,TF_CID_SPAM_FSD
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3722ee80f2b511f19a56ed5b684f684d-20261208
-X-User: maguicai@kylinos.cn
-Received: from localhost.localdomain [(106.47.122.176)] by mailgw.kylinos.cn
-	(envelope-from <maguicai@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1955157621; Tue, 08 Dec 2026 11:12:35 +0800
-From: Guicai Ma <maguicai@kylinos.cn>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Guicai Ma <maguicai@kylinos.cn>
-Subject: [PATCH nf] netfilter: nft_set_rbtree: do not cross interval start during GC
-Date: Tue,  8 Dec 2026 11:12:32 +0800
-Message-ID: <20261208031232.1638568-1-maguicai@kylinos.cn>
-X-Mailer: git-send-email 2.47.3
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=JAVV4FTV;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id 49F77606A333;
+	Tue,  8 Dec 2026 05:30:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F77606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=JAVV4FTV
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.50.47
+From: lirongqing <lirongqing@baidu.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
+	<horms@kernel.org>, <netfilter-devel@vger.kernel.org>,
+	<coreteam@netfilter.org>, <netdev@vger.kernel.org>
+CC: Li RongQing <lirongqing@baidu.com>
+Subject: [PATCH nf-next] netfilter: conntrack: run the gc worker on a dedicated workqueue
+Date: Tue, 8 Dec 2026 13:29:54 +0800
+Message-ID: <20261208052954.2282-1-lirongqing@baidu.com>
+X-Mailer: git-send-email 2.17.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -85,75 +53,121 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: bjkjy-exc4.internal.baidu.com (172.31.50.48) To
+ bjkjy-exc3.internal.baidu.com (172.31.50.47)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1796707806;
+	bh=YCfOx1gO3SPE0DO1L1nXFGQukOgzEEL/lW4O5AD+g2o=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=JAVV4FTVh4IAHQMZSakViEY1VlvvRoZDFe+WNTFMP5vV+EYB1nH6x37RQbegc0OZA
+	 wC4HrREB15O5rskn4emoNmy4L96zTCzgzO9+EILPtZXkaiNkDfSWI08ab9Q//xQAXR
+	 RfNNxZLcan1AD2HPkQjdpihiHfJ7HjDIS03i9mGw5JF5Q/LxdG80PKgl/Td15+fSWr
+	 oPV1bkdcMZn30UIyApI6BXpfiAnhXaRgxxeibHxUcweVsHk5GbqFYzE3ZZz+kTWJi+
+	 0DoLyVoCnbQ2bzrzsDf50XXOysO26GkRTlAwp+MJg+jMqAs8ZMHLqzyVlrFIla37it
+	 sM+FOAFXspMcQ==
 
-Both nft_rbtree_gc_elem() and nft_rbtree_gc_scan() pair an expired start
-element with its preceding end element, relying on priv->root storing
-nodes from highest to lowest key.
+From: Li RongQing <lirongqing@baidu.com>
 
-Neither stops when crossing an unrelated start element in between.
-nft_rbtree_gc_elem() keeps walking backward with rb_prev() past inactive
-end nodes and intervening start nodes until it reaches and deletes the
-active end node of a higher live interval. Likewise, nft_rbtree_gc_scan()
-leaves rbe_end set when skipping an inactive or non-expired start node,
-so a later expired start node without its own active end steals that
-earlier end node. Once the live interval loses its end element,
-nft_rbtree_commit() rebuilds priv->array with an open-ended [start, +inf)
-range or overwrites it with the next higher interval.
+The conntrack GC scan runs on system_power_efficient_wq and shares that
+workqueue with all of its other users, so neither the dispatch latency
+nor the priority of its workers can be tuned independently.  This matters
+once the table is large: a pass is limited to GC_SCAN_MAX_DURATION, but
+the worker immediately re-queues itself until the whole scan is done, and
+the early-drop scans keep running while the table is full.
 
-Stop the rb_prev() search in nft_rbtree_gc_elem() when an interval start
-element is encountered, and reset rbe_end in nft_rbtree_gc_scan() on any
-inactive or non-expired start element.
+Give the scan its own unbound workqueue and expose it through sysfs, so
+that nice, cpumask, affinity_scope and max_active can be adjusted at
+runtime via /sys/bus/workqueue/devices/nf_conntrack_gc/.
 
-Fixes: 8d8540c4f5e0 ("netfilter: nft_set_rbtree: add timeout support")
-Fixes: f718863aca46 ("netfilter: nft_set_rbtree: fix overlap expiration walk")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guicai Ma <maguicai@kylinos.cn>
+With CONFIG_WQ_POWER_EFFICIENT_DEFAULT=y the shared workqueue is unbound
+with the default attributes as well, so the scan keeps running on the
+same generic unbound worker pool; only the per-workqueue max_active and
+the sysfs knobs differ.  With that option disabled the scan used to run
+on the per-CPU system_power_efficient_wq and now runs unbound; the scan
+does not depend on CPU affinity.
+
+The workqueue is allocated in nf_conntrack_init_start(), so failing to
+allocate it now fails nf_conntrack initialisation.  It is destroyed after
+the gc work has been cancelled, both in nf_conntrack_cleanup_end() and on
+the initialisation error path, and before the conntrack hash is freed.
+
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
 ---
- net/netfilter/nft_set_rbtree.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ net/netfilter/nf_conntrack_core.c | 25 +++++++++++++++++++++----
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
-diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
-index 9d685899da701..ffa632be94175 100644
---- a/net/netfilter/nft_set_rbtree.c
-+++ b/net/netfilter/nft_set_rbtree.c
-@@ -223,6 +223,10 @@ nft_rbtree_gc_elem(const struct nft_set *__set, struct nft_rbtree *priv,
- 	 */
- 	while (prev) {
- 		rbe_prev = rb_entry(prev, struct nft_rbtree_elem, node);
-+		if (nft_rbtree_interval_start(rbe_prev)) {
-+			prev = NULL;
-+			break;
-+		}
- 		if (nft_rbtree_interval_end(rbe_prev) &&
- 		    nft_set_elem_active(&rbe_prev->ext, NFT_GENMASK_ANY))
- 			break;
-@@ -900,19 +904,20 @@ static void nft_rbtree_gc_scan(struct nft_set *set)
- 		next = rb_next(node);
+diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
+index 931b76a..739e7c0 100644
+--- a/net/netfilter/nf_conntrack_core.c
++++ b/net/netfilter/nf_conntrack_core.c
+@@ -100,6 +100,7 @@ static DEFINE_MUTEX(nf_conntrack_mutex);
+ #define MAX_CHAINLEN	(80u - MIN_CHAINLEN)
  
- 		rbe = rb_entry(node, struct nft_rbtree_elem, node);
--		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
--			continue;
--
- 		/* elements are reversed in the rbtree for historical reasons,
- 		 * from highest to lowest value, that is why end element is
- 		 * always visited before the start element.
- 		 */
- 		if (nft_rbtree_interval_end(rbe)) {
--			rbe_end = rbe;
-+			if (nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY))
-+				rbe_end = rbe;
- 			continue;
- 		}
--		if (!__nft_set_elem_expired(&rbe->ext, tstamp))
-+		if (!nft_set_elem_active(&rbe->ext, NFT_GENMASK_ANY) ||
-+		    !__nft_set_elem_expired(&rbe->ext, tstamp)) {
-+			rbe_end = NULL;
- 			continue;
-+		}
+ static struct conntrack_gc_work conntrack_gc_work;
++static struct workqueue_struct *conntrack_gc_wq;
  
- 		/* end element needs to be removed first, it has
- 		 * no timeout extension.
+ void nf_conntrack_lock(spinlock_t *lock) __acquires(lock)
+ {
+@@ -1635,7 +1636,7 @@ static void gc_worker(struct work_struct *work)
+ 	if (next_run)
+ 		gc_work->early_drop = false;
+ 
+-	queue_delayed_work(system_power_efficient_wq, &gc_work->dwork, next_run);
++	queue_delayed_work(conntrack_gc_wq, &gc_work->dwork, next_run);
+ }
+ 
+ static void conntrack_gc_work_init(struct conntrack_gc_work *gc_work)
+@@ -1644,6 +1645,15 @@ static void conntrack_gc_work_init(struct conntrack_gc_work *gc_work)
+ 	gc_work->exiting = false;
+ }
+ 
++static void conntrack_gc_work_fini(void)
++{
++	conntrack_gc_work.exiting = true;
++	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
++	if (conntrack_gc_wq)
++		destroy_workqueue(conntrack_gc_wq);
++	conntrack_gc_wq = NULL;
++}
++
+ static struct nf_conn *
+ __nf_conntrack_alloc(struct net *net,
+ 		     const struct nf_conntrack_zone *zone,
+@@ -2454,7 +2464,7 @@ void nf_conntrack_cleanup_start(void)
+ void nf_conntrack_cleanup_end(void)
+ {
+ 	RCU_INIT_POINTER(nf_ct_hook, NULL);
+-	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
++	conntrack_gc_work_fini();
+ 	kvfree(nf_conntrack_hash);
+ 
+ 	nf_conntrack_proto_fini();
+@@ -2686,7 +2696,14 @@ int nf_conntrack_init_start(void)
+ 		goto err_proto;
+ 
+ 	conntrack_gc_work_init(&conntrack_gc_work);
+-	queue_delayed_work(system_power_efficient_wq, &conntrack_gc_work.dwork, HZ);
++	conntrack_gc_wq = alloc_workqueue("nf_conntrack_gc",
++					  WQ_UNBOUND | WQ_SYSFS, 0);
++	if (!conntrack_gc_wq) {
++		ret = -ENOMEM;
++		goto err_proto;
++	}
++
++	queue_delayed_work(conntrack_gc_wq, &conntrack_gc_work.dwork, HZ);
+ 
+ 	ret = register_nf_conntrack_bpf();
+ 	if (ret < 0)
+@@ -2695,7 +2712,7 @@ int nf_conntrack_init_start(void)
+ 	return 0;
+ 
+ err_kfunc:
+-	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
++	conntrack_gc_work_fini();
+ 	nf_conntrack_proto_fini();
+ err_proto:
+ 	nf_conntrack_helper_fini();
 -- 
-2.47.3
+2.9.4
 
