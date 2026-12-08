@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796762889;
-	b=yYi3nBzetG/NT0pqRDu+RXwTmWjVzz9F/bkvi70SiA4rraVYLRpNsPV4eBvlrnm/6QpA
-	 CSJepxTZad3mTTUFQNTqcFOsYAj4MzPFnwaTy5MvMvZZWHTZfNF2FYQFGExtuR2NUCqkI
-	 d0jp1jyNKXWWtANS1tHdlEQKZV2rxMzekDlIJq4rTWOeWr5Adxcg/bA9fQ08RUgkYd1RL
-	 vImBBw3mmxxBciWdbN2sICX7mCp+oILEtploBSg58/my2ejSbzyQC/sHW5MqAPaaBdPJY
-	 9b/rSJaoFKK2sGJQv+K9gPn1tB/LDZAi5tjsFXDV4udaQOPqtVS9tXtGF2aio6gR7lQ==
+	b=vcLLLakxmIDpBCvj9lkpZY+L6tlyQkG0zkFqsXh5ygsghAGmkECY/Ui6GTrDGOWkKsDG
+	 HtOwxN1XdAFQ11B+eQORWzD7N3N3BiQZUtxv5vglMd5RMY66fkb1AtZUfHrYUJgdrjKc9
+	 4QolpTSH6zb3j1rhcBEU9LZ4LY/LeadxZnkZMD/xLE/UazkQabermrv1Ksj4YSMebji4n
+	 vn7C/WCOiCdIUJs/DXk5l6JzU5DoAYIu9J2PV78YG9OUX8v6wIhD2RsZ8rGcnu+W4D4WH
+	 /VpA2ML9VdJPGi3roHOatRboLnw48u2Cp3XQvviBnIndUOp7f52b8RPYUqE0pw5qK6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796762889;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=I7GTDS6FRqm6bvffMOleLsusRx24Ncxp1kNLzzy8hOw=;
-	b=wumPbbCiw95jCDe4C/HqCBNZwUC5hP/V4t9YkptKuxtnjyLTTuPVokB/11uQHKm03JKD
-	 gjJLANi9lTNC8o30uQM+PEPgLtxI/hQMSid23mMr+gtlQ2dv/hKyXi5nOovCapHB9E5KE
-	 bYWNDYbLnObaTAljQJuheqomyloF8hOSxpJRF0aEgk/PC4HB9zdgf3Cohy11GGEjZAVWa
-	 2+F/+TvRsl++5EHkq3ZKaWrghDOp41cdzwTuHFTf4pkn13mXtcmIiaJ12jROzUa1aBS+d
-	 TNp/66QncJOwNCMmuPDZtNUc5Bx4m7AfPMKheboqtjwzVmZDi4v1W/J3wVRsQ5HYyZw==
+	bh=4gvu7U+Iq4LZkqZFqRHZSbVJt7IF4VW5y4gNHOBhx3c=;
+	b=bIgjLnqNRSbdtdQIZb1gaS+bsc42NApR41sCRVU8fxLQrqcQ9sOwDPwbcQVRRtUFFQ5C
+	 WV4xDqG1pxctMPhmCW9Kg4o0w5C/z7syb/syc0x6lWaYp1d1wLCVRJyVkgw+UKwGBEuTj
+	 16GauhlWqn4o3PG7whVLmMhA+4lx2cDouTpUc4d6yRfssNzeZIAfL72dUzTMMpAuM3NCw
+	 r2MT3TU/gFMPO1qQ8KvpU4TDWp4K76vPARVfKbcFup+EzyTsH9R8j7dpe73kpkvTbw/QD
+	 d5fmTJEIdmtqSiCwpjXYdqTcYcT94OsiwSmobcH8BDDZ8AhHKKw6Wn/ZxIasWQOmYaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="nB8/jkhJ";
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=XlvE19FQ;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F363A606A334;
-	Tue,  8 Dec 2026 20:48:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F363A606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 328CE606A335;
+	Tue,  8 Dec 2026 20:48:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 328CE606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=nB8/jkhJ
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=XlvE19FQ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796762885;
-	bh=I7GTDS6FRqm6bvffMOleLsusRx24Ncxp1kNLzzy8hOw=;
+	s=2025; t=1796762887;
+	bh=4gvu7U+Iq4LZkqZFqRHZSbVJt7IF4VW5y4gNHOBhx3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=nB8/jkhJRmefeN9KLt216LeB8udqORdvjOWi4PWNCMyk5CG1wi3jKnE3s3RVjvs44
-	 f+1mjkrdJ5QHovI8mFOVH7oFsJIVfu2n4gEaFdW16WAd1mtBVWrVUq/MyQTVK8yok0
-	 4avkGzJnnfA7UpgDmHM11/6cNI+OGV5VNEnCDErK1AnP3BKoMbq3XoXOKn5oq385hw
-	 nk30wBYf6mzSp6t3n5v9mK7WFhWemitjlC30pAIGMRTNnHWOneOq7LQWevv0119CzG
-	 nKVQl5e/19cYhfkeyH875MFaot4fuToAKrmHyPbregsYXJYLKZebNmpvjxb76KY9fP
-	 UdzwDbeHsjJHA==
+	b=XlvE19FQB/fGWSlBjuk1J30X9hLeUpE0Xg0EuMq5+acM4+Ccl1iBEH8veGhi1MZgX
+	 TRLxvZ2SZ75IAKJrahIoY1cLo5wsrO81bFH1yY2cTolvH2VkomhzQ+dgdaLuHauXXz
+	 CoWVX/WvEJSdLdGXcyPFWi9XuMB98g8EUTOTyjK5RGFyL59+XU7fVCmtiABuuwOAHd
+	 z76M3GBPPEqhzPoS2iILf2bEZx2a2xVM2A7uS9jcNq25j4xYpFKKVGG3qTUdQF5yLj
+	 c68IKBSg9IVRxshiiufXPA2SkwE4dcGXQuLkMiS42MdpDuXGo/mGQaj7xI0a9LfaEu
+	 tqtu2LGNZapCA==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 4F8B560096;
-	Tue,  8 Dec 2026 21:48:05 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id D8FFD6018A;
+	Tue,  8 Dec 2026 21:48:06 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net 1/3] netfilter: nfnetlink_queue: drain cleanup work on netns exit
-Date: Tue,  8 Dec 2026 21:47:57 +0100
-Message-ID: <20261208204759.2493808-2-pablo@netfilter.org>
+Subject: [PATCH net 2/3] netfilter: nf_conntrack_reasm: Implement limits on extension header parsing
+Date: Tue,  8 Dec 2026 21:47:58 +0100
+Message-ID: <20261208204759.2493808-3-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208204759.2493808-1-pablo@netfilter.org>
 References: <20261208204759.2493808-1-pablo@netfilter.org>
@@ -73,67 +73,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Junyoung Jang <graypanda.inzag@gmail.com>
+find_prev_fhdr() is modeled after ipv6_skip_exthdr(), implement limit
+checks here too. This patch is an extension of commit 3744b0964d52
+("ipv6: Implement limits on extension header parsing") that says:
 
-NETLINK_URELEASE unlinks an NFQUEUE instance and schedules its
-destruction through queue_rcu_work(). The RCU callback queues
-instance_destroy_work() on nfq_cleanup_wq. Queued entries retain
-entry->state.net, but nf_queue_entry_get_refs() pins only their
-sockets and network devices.
+"The loops have no iteration counter, relying solely on the packet length
+to bound them. For a crafted packet with 8-byte extension headers
+filling a 64KB jumbogram, this means a worst case of up to ~8k
+iterations with a skb_header_pointer call each."
 
-A migratable device can return to init_net as the old namespace exits.
-cleanup_net() waits for the RCU callback but not the work it queued.
-It can free the namespace before instance_destroy_work() calls
-nfqnl_reinject(entry, NF_DROP), which dereferences the old state.net
-in nf_hook_entries_head().
+This bug has been found by code inspection.
 
-A reproducer on unmodified mainline with KASAN and lockdep enabled
-reported:
-
-  BUG: KASAN: slab-use-after-free in nfqnl_reinject
-  Workqueue: nfq_workqueue instance_destroy_work
-
-The free stack included cleanup_net(). The trigger used
-initial-namespace CAP_NET_ADMIN and a migratable virtio-net device;
-it required no kernel modification or fault injection.
-
-Drain NFQUEUE cleanup in the pernet exit batch. rcu_barrier() waits
-for pending RCU callbacks to enqueue their work; flush_workqueue()
-then completes that work before cleanup_net() frees the namespace.
-The batch hook avoids a barrier for each exiting namespace.
-
-Fixes: 936206e3f6ff ("netfilter: nfnetlink_queue: make hash table per queue")
-Co-developed-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Gwanhyun Lee <gwanhyunlee@gmail.com>
-Signed-off-by: Junyoung Jang <graypanda.inzag@gmail.com>
-Reviewed-by: Florian Westphal <fw@strlen.de>
+Fixes: 3744b0964d52 ("ipv6: Implement limits on extension header parsing")
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/netfilter/nfnetlink_queue.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ net/ipv6/netfilter/nf_conntrack_reasm.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/net/netfilter/nfnetlink_queue.c b/net/netfilter/nfnetlink_queue.c
-index a8aa7ad832c3..5eaa314ed59f 100644
---- a/net/netfilter/nfnetlink_queue.c
-+++ b/net/netfilter/nfnetlink_queue.c
-@@ -2201,9 +2201,17 @@ static void __net_exit nfnl_queue_net_exit(struct net *net)
- 		WARN_ON_ONCE(!hlist_empty(&q->instance_table[i]));
- }
+diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
+index f25ff2a12a82..b129cb4b385f 100644
+--- a/net/ipv6/netfilter/nf_conntrack_reasm.c
++++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
+@@ -405,6 +405,7 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
+ 	int start = netoff + sizeof(struct ipv6hdr);
+ 	int len = skb->len - start;
+ 	u8 prevhdr = NEXTHDR_IPV6;
++	int exthdr_cnt = 0;
  
-+static void __net_exit nfnl_queue_net_exit_batch(struct list_head *net_exit_list)
-+{
-+	/* Wait for RCU callbacks to queue instance cleanup work. */
-+	rcu_barrier();
-+	flush_workqueue(nfq_cleanup_wq);
-+}
+ 	while (nexthdr != NEXTHDR_FRAGMENT) {
+ 		struct ipv6_opt_hdr hdr;
+@@ -417,6 +418,9 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
+ 			pr_debug("next header is none\n");
+ 			return -1;
+ 		}
++		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
++			return -1;
 +
- static struct pernet_operations nfnl_queue_net_ops = {
- 	.init		= nfnl_queue_net_init,
- 	.exit		= nfnl_queue_net_exit,
-+	.exit_batch	= nfnl_queue_net_exit_batch,
- 	.id		= &nfnl_queue_net_id,
- 	.size		= sizeof(struct nfnl_queue_net),
- };
+ 		if (len < (int)sizeof(struct ipv6_opt_hdr)) {
+ 			pr_debug("too short\n");
+ 			return -1;
 -- 
 2.47.3
 
