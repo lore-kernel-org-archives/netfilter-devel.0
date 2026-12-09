@@ -1,99 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810843;
-	b=DtdxDDB0c8K5hNYQdGfxTY0mzp0ykr7TMSRC7tULQETyqovdzH2tK0AQ32Vt8CXV5uor
-	 lFA/5jP/fOj8kDSfX6/3R0d1IB9qlaLXRJAjXa8+Yv1kwt9bXD6O5HD+FGKU7WyDECPEt
-	 Gin0atuoqkb8w1Sotqrf86Nyd7xPxBjOzmgmiPpCh5WwLIOX8MG6MwXyVoYZaFchEWU+d
-	 CP/NHqjE/uPHSNyS+EiGEVhGjgbRCyU/BzGNdUL2H4VYHbe6W3lyRsjdcSk8dRBejmDeS
-	 Swc5+VIG2g2JOHpovIIegIyWAubJppp9wLbBwQPcevOfopedBK/Lxp6TzdzAfa+C7Zw==
+	t=1796811098;
+	b=iMvbsv1tGju4b5fieWRzYT3Sctg8K6P29PfFWxbjvuXJQp+pQN4uw49jokz5zQQLlq16
+	 1DYcFjgTOi8bRX8jl1Iknxmtlt6zB7a1UWPqFNf4AVrlZgvQH4J8JYPSO6bIrBWEfLnpC
+	 imAwnlp+CCW2szuZyAXwRio5X0HqAOBNeUqXZevD+rjnbypRAxrlTbeNlv4aEMAQjTVCa
+	 XPkjR4yboMRRl0od9rg8maySOT9YaVdPFXAFFlnaBXld1qOMnShBrjEmQk3m6tnH13XgB
+	 ezumc4fcL9y9O2yhbHUZxj1IbgbwMCizU8Ta0Cmep2uIanlUBqMOelLawEixNJa/l/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810843;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811098;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=cJWBUUDSwPgY6pQwjQzxuEPQakZL5tiqgFxg1xiqofM=;
-	b=w/r/cfOcKuyWMwlY+q3D6C2sFBMyZphd7RlxNLfE3IbmlT7KwbckLqebGAvCT73rf3HJ
-	 ySU4nTQ+nklRSWCQ1n8jgF3ttjyMnZ/wOREyo4kYW2B7IJLPY9BvojxkVbA3Y7AP+cSJH
-	 88HJVk/8JrPDVQcGZ8IJkxPP/GOPMF8a8wgKuwAWY23YwtJOKuGGOZ9oLA50jBXqzaia/
-	 yHd2niA8Wt9PqhjXiEIhd9fv2CYcGaMNcL15stiSfjw2Q2fE7itXC5pPrzyx1W1JcsA9w
-	 lRgqjHyOm7Akej/W8QS90X1lAV/JM7x7kDdA/Hi23aD6vk1QKEAl4/EDHTDY+Es/h6g==
+	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=c5zr1zOs/YZTD9lXOnH2lqZeIi0eP8c9lEOkkv8wO1g=;
+	b=ntmEJjfPRiMyxLevGgI58TbzlV6lce30aQYwHejdrg/xr48bz7WUnBBj9kCUr3f3hVY8
+	 R/RrkZbTJaeg6/71TUrrEFkRrT5eY1204d1V3Tmjw4ZFZskuALZ9KieW+VOa91SEwlWGW
+	 yWJwExWqC+v0ZEGtnsYXXayaCYAPIqxMVtVZdqLoUuIiazSPlV5WE4mWojJx0YA7McTDB
+	 amPnXD9MohE8qArn/UJ4MdWqeJx72vzXXjyMWEQ5YtFmacPdIcRwAs51ig6ADlH3bzJ7O
+	 ZXlAqz3LPmNZd28YiJHWfyrC+s4P+A+nL4Gy74Tyar0W0Vh6KivoMWS2kjPz8P2yLdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TDs9DETX;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qMXJ1YK7;
+	arc=none smtp.remote-ip=209.85.214.172
+Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B057A606A32F
-	for <netfilter-devel@vger.kernel.org>; Wed,  9 Dec 2026 10:07:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B057A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC44606A330
+	for <netfilter-devel@vger.kernel.org>; Wed,  9 Dec 2026 10:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EC44606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TDs9DETX
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cd69954c755so426531a12.3
-        for <netfilter-devel@vger.kernel.org>; Wed, 09 Dec 2026 02:07:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qMXJ1YK7
+Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04e3bf46dso6770885ad.2
+        for <netfilter-devel@vger.kernel.org>; Wed, 09 Dec 2026 02:11:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796810842; x=1797415642; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cJWBUUDSwPgY6pQwjQzxuEPQakZL5tiqgFxg1xiqofM=;
-        b=TDs9DETXlrxzKE3EaU2z3iXICEFwyIegHbq9K5fJwOEKVp7OzevAwIiKPNsxXoFjUw
-         R/LqX+T2Y1+ZmidTEbtwLHIy/Rc+zhV7TSZ8lAv6QtATmtVIdhX9DQRB2/LTTxZstb3K
-         le62DJSQvH3qf+tjn42Aft7xxpAwoYyo8gskYp/SsUuJYkAwztTwepim3mceI6fEwSy5
-         sNHHObdZSVTBIAhgKqdeb2e7R7HtHxypenPzAjMn6jc0z5fmOj0WbJCDyUTTl/z+mS9l
-         SXFJthaXq/GE0pA0WeG49UqFBb+tgyoZ7EHEXlbui3yxDghDRbsflBL98va1ZY2NbEns
-         EVWg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796810842; x=1797415642;
-        h=mime-version:content-transfer-encoding:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796811097; x=1797415897; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cJWBUUDSwPgY6pQwjQzxuEPQakZL5tiqgFxg1xiqofM=;
-        b=Ze2/jX3hFgmSf9MK6UWPfEyymvdMt+X0CB5d7rvfjlqnjRhOFPGsKepedN6ILh0k41
-         a4OKDUU9VkaZYu5MnDnLtC89+bayuKAqCu3hSqnBxDPzHjiIs92opMeMRXE2vMC+j3iG
-         le0jweNzK9nheg1BLtx43fVuGZGAjQTTSaoVHYaQcHxtbB+MWUoKxIJdkyvkpZoSH66G
-         gJFVwELaK+NIYOUBIZFqyiGaX9IORZQOYXmKcHZZhh6JfbA/cO330d8ur/Ef0vkC4fY2
-         8KQ/8TOWS1BPWrwChAXqqtqeh29j8VL8uxfCCYAOLC5OQAj47YHQsdWfsP0xHmtDI1EA
-         61pg==
-X-Forwarded-Encrypted: i=1; AL+hErEghcLl5ZUIDjEqLVM+4TsoVizWbrz093yMJwAxKWKapHWXtDuiwE0M8NwrIRX+1Z3kGTZp7jZ+ovMmWW+OYMg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxkP1zrADK+4keoYHyDQmO7JqVHxOewMBGetuv7dXpra0fBtxv
-	1ANHy58C9wGsaU96zrhBFF94gQXd5vbqHpN2PjI2/4fRugvLHGe+DhZZ
-X-Gm-Gg: AZFdTZcS3Sy48o8Mkf2UM5abMAIxb/sHmklGFs0j9BpndA75/NPQBfY5MDyvIhwrk2a
-	p7mO2znQPaMH88OzxK8BRJdtg+XIFmgknphVbh/X83n+lKPcCvxHlTIh4UUtK5gIzOpyZKLkxlJ
-	hBqcPgRCSlhtSkmW2gKhAW8d5wVTy2S5N7gGP2MgmMFjER+fPKa/ZFyFP0w3LysLlNQbYBBcSB/
-	NnuN7WtGhRmTa5SSEdF/VQ5CNC4TUlMOjwu40ifXeCR7EhuF/VTpuj9ncx7nwipjF49yhJInPgF
-	Sb6QXebxpL/7or64DG++0NG3+8hd6Zxr8VUb817jM2dRyEUqoUbatBA8K07XW1ZlV2XF1Z3tR8+
-	ychMfiqnwjZrt0QNWAXyKfYdhHM7wI8Eosm6i9EQSJQdD4qfNcB90U05w+1VAnbRZHCZEPk+u0X
-	Ki1SC3Qme/ICbF52xfp7/bMUUZ0K+iugPb7VxEVM+bDi8gpvt09tD4oiG9wEwBb+VhK3ql4Y7U0
-	qMZtCTWuaFPKaprfRXPYArRLhcozdHdHBHuRbZElszzGo7c8wb3vdAdRkn6OBPUO/dbe4uhijIf
-	noRl8hiq8hPkFOguDDXxlIJXsxkeq0JFU1dZf/umxJJneK7DVPFs08c=
-X-Received: by 2002:a17:90b:3dd0:b0:3b5:2cc8:23a0 with SMTP id 98e67ed59e1d1-3b86f3be8f9mr2954762a91.41.1796810841788;
-        Wed, 09 Dec 2026 02:07:21 -0800 (PST)
+        bh=c5zr1zOs/YZTD9lXOnH2lqZeIi0eP8c9lEOkkv8wO1g=;
+        b=qMXJ1YK7iBfb5mQ4A5yObqZ3NQ/SuK98FGHBVsuQYsgbgVgUUvBanrrjqnf/0LZxgS
+         RwpzfpRK/m+eLRNr4ctPaz/AxYB22FGNbGnQogiI29l36zEQj61mAQcS0SRLcLpn48iH
+         3RvCRQtSRVm1klQZ2xkbPDq/z35tCUD3uSGZ+trH81WzCYrlmUPxTLgnDzZkG6r4KiLe
+         /Y64dXhMMVOGM56J/tXgpVpXMeS0yyeiuZy1zc24XCWGmXPgwOHNUaUqzw16UeFlz81p
+         4vu8hio17BPbXMm9vF4kwHiLPj5VOnVc1RcpcJf54YsoJXHfETO8z8tJyHcCbrMzWu7m
+         7x7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796811097; x=1797415897;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=c5zr1zOs/YZTD9lXOnH2lqZeIi0eP8c9lEOkkv8wO1g=;
+        b=PktFGX+dcr4ExHXhBFN6W3pqEL6OXbZC0UFYiWh1SSDOLdvNEuevkBJVkWMxoBCc/6
+         xz4YgQkRMGMtNnbrBDaKd8ThKw42KR7MBhu/CQMVXA0qDkAmcGYlnkANI8gNPr9t/O82
+         HM9YaYK+lBPCnvRsbdMSMSn8VoKoGtuiDupkO5wYNuc+EUvzTzu+uXZPRFdvyC/D6768
+         iZEXEv9BOVSdHRRETsw13sutLlwCuWlMyA1pKURbg0g7e6V5zTZDBFIjZCccxnySHAxF
+         h+dRgB+of2QoD6TA5H0OH3QUqJJDCv7OdUNZyZVJ0ZsliN1rbm5Y9WY2TJdC3ahiksSp
+         UCiw==
+X-Forwarded-Encrypted: i=1; AL+hErHmHwSJp0nfAU3IBzLJB79Au/ZMUmLbkVQgqyUcv2fQmBoBRbvT/He5CTjvIv2WUCFPX/VHo8v6moMN8v9AKQQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFELlyicKUnveu5fK0k2W0mu82CHrLuTQvSJMbb41BZKEdYVdld
+	PsODzC423WNSPjPQieEKPZqtnvtKU/ae5BODBb2ILJfjAhqOb06V/TjL
+X-Gm-Gg: AZFdTZcCevD78Z/cRYUhETHLyXBrgdShNs+a7zLHX9y6jmuntMMXCTzOv23P9gGvTX9
+	8DojNj1KKlpte3uX4M275NtESgKdZus8Gaz/8KiYPs2u8Yo/8JMjWzhq9wyn2OIQ31HNPjRG0xc
+	zoRxpIrDr+YUiqBRoX8zWe78MD1eHYKdK4yRPdcKaVpQbgGsj9s6y9p+NRAMQn+imMBURBBCRcy
+	asihuSx6j363yYByKxdO2LGxaXVEue+Kd+6US1A3Msaq17tETaMwiZ3SMwfgmwnxG7KMnpvMQup
+	M2h69O8NXwe5BwPPJu7BqFmSIFYJm6sSrr+0XTQz9l1W4fNFpaUumepw19croeDgsjDgAb3Eekc
+	T8YzuCvjy6P27hdB3PHSv0Is5MqScLIQofoEHrBAjFJfcC3a0rIQzOkGULuOScorOWB+adiWouT
+	AGOYK1O7dswZgBA5M1qGe+UFQqasJPc+JeWe+DDlKKRBbpy/toWXjABJWHALbqe0VACkyMdPXj8
+	w4LQlisODFBwvUDhqN5JjVolHR4tFkXFRBVz2eWzSQxMeVlouXpo2Plz6WxaWpKMVMeUJ2mfI9u
+	A4GyDI+3OXzJ74PopULV8M2HualCGuwgLBrlGQKNE53sFxz017jYYeU=
+X-Received: by 2002:a17:902:e884:b0:2ed:2856:6442 with SMTP id d9443c01a7336-2f42c41c40emr24809775ad.28.1796811096664;
+        Wed, 09 Dec 2026 02:11:36 -0800 (PST)
 Received: from [127.0.0.1] ([219.152.236.32])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e4fec1ab9dsm1326227b3a.27.2026.12.09.02.07.16
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f42c3b587dsm12965155ad.26.2026.12.09.02.11.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 02:07:21 -0800 (PST)
+        Wed, 09 Dec 2026 02:11:36 -0800 (PST)
 From: zhuorao yang <alex000young@gmail.com>
 To: ja@ssi.bg
 Cc: pablo@netfilter.org, fw@strlen.de, davem@davemloft.net,
  edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
  netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
  netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Subject:
- Re: [PATCH net] ipvs: adjust non-SYNC hashing after late destination binding
-Date: Wed, 09 Dec 2026 10:07:04 +0000
-Message-ID: <334818c18490409784e5c4e378260c4e@kernelpatch.local>
-In-Reply-To: <2bc0a9cc-4662-3819-f94e-bd60f768d1ce@ssi.bg>
-References: <20261201110012.77694-1-alex000young@gmail.com>
- <baf2312f-21c2-1eff-f940-fd37a3969081@ssi.bg>
- <f9d2087e95994e3fb7bfbf4bac31ed90@kernelpatch.local>
- <2bc0a9cc-4662-3819-f94e-bd60f768d1ce@ssi.bg>
+Subject: [PATCH net v2] ipvs: inherit forwarding fields when binding hashed
+ connections
+Date: Wed, 09 Dec 2026 10:11:23 +0000
+Message-ID: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netfilter-devel@vger.kernel.org
@@ -106,18 +100,81 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Hello Julian,
+v2 now follows Julian's suggestion and treats hashed connections like synchro=
+nized connections when inheriting forwarding fields from the destination.
 
-You are right. A HASHED non-SYNC connection can already have a forwarding met=
-hod such as BYPASS, and merely ORing the destination flags does not replace i=
-t.
+From dd441a3be7713fa67a9d450b70b5890cca3aafb8 Mon Sep 17 00:00:00 2001
+From: zhuorao yang <alex000young@gmail.com>
+Date: Wed, 9 Dec 2026 18:02:54 +0800
+Subject: [PATCH v2] ipvs: inherit forwarding fields when binding hashed
+ connections
 
-v2 now enters the destination-inheritance path for both SYNC and HASHED conne=
-ctions. It inherits the forwarding method and NOOUTPUT from dest, preserves O=
-NE_PACKET and INACTIVE in cp->flags, and updates the hash through ip_vs_conn_=
-change_fwd_mask().
+ip_vs_try_bind_dest() can late-bind an existing connection that is
+already hashed but does not carry IP_VS_CONN_F_SYNC. The current
+non-SYNC path only ORs the destination flags, so an old forwarding
+method such as BYPASS is not replaced by the destination forwarding
+method.
 
-I will post the updated patch as a new v2 thread.
+Treat hashed and synchronized connections alike when inheriting the
+forwarding method and NOOUTPUT flag from the destination. Preserve
+IP_VS_CONN_F_ONE_PACKET and IP_VS_CONN_F_INACTIVE in the connection
+flags and update hashed connections through
+ip_vs_conn_change_fwd_mask().
 
-Thanks,
-zhuorao
+Fixes: f20c73b0460d ("ipvs: use more keys for connection hashing")
+Signed-off-by: zhuorao yang <alex000young@gmail.com>
+---
+Changes in v2:
+- Treat HASHED connections like SYNC connections when inheriting the forwardi=
+ng method from the destination.
+- Preserve IP_VS_CONN_F_ONE_PACKET and IP_VS_CONN_F_INACTIVE in cp->flags.
+- This addresses Julian's note that a non-SYNC connection can already have a =
+forwarding method such as BYPASS.
+- Link to v1: https://lore.kernel.org/all/20261201110012.77694-1-alex000young=
+@gmail.com/
+
+ net/netfilter/ipvs/ip_vs_conn.c | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
+index 83d8a9153a34..bdc5b4d2e755 100644
+--- a/net/netfilter/ipvs/ip_vs_conn.c
++++ b/net/netfilter/ipvs/ip_vs_conn.c
+@@ -1122,7 +1122,7 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_des=
+t *dest)
+ 	if (flags & IP_VS_CONN_F_TEMPLATE)
+ 		conn_flags &=3D ~IP_VS_CONN_F_ONE_PACKET;
+ 	/* Bind with the destination and its corresponding transmitter */
+-	if (flags & IP_VS_CONN_F_SYNC) {
++	if (flags & (IP_VS_CONN_F_SYNC | IP_VS_CONN_F_HASHED)) {
+ 		/* Synced conns are hashed, so they can not get this flag */
+ 		conn_flags &=3D ~IP_VS_CONN_F_ONE_PACKET;
+=20
+@@ -1134,17 +1134,16 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_d=
+est *dest)
+ 		/* connections inherit forwarding method from dest */
+ 		flags &=3D ~(IP_VS_CONN_F_FWD_MASK | IP_VS_CONN_F_NOOUTPUT);
+ 		flags |=3D conn_flags;
+-		/* Changing forwarding method for hashed conn can
+-		 * happen only under locks
+-		 */
+-		if (cp->flags & IP_VS_CONN_F_HASHED)
+-			ip_vs_conn_change_fwd_mask(cp, flags);
+-		else
+-			cp->flags =3D flags;
+ 	} else {
+ 		flags |=3D conn_flags;
+-		cp->flags =3D flags;
+ 	}
++	/* Changing forwarding method for hashed conn can
++	 * happen only under locks.
++	 */
++	if (cp->flags & IP_VS_CONN_F_HASHED)
++		ip_vs_conn_change_fwd_mask(cp, flags);
++	else
++		cp->flags =3D flags;
+ 	cp->dest =3D dest;
+=20
+ 	IP_VS_DBG_BUF(7, "Bind-dest %s c:%s:%d v:%s:%d "
+--=20
+2.56.0
