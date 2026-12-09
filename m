@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813128;
-	b=z+KTJ7ESb1+F/HPkpc/7Mfz9Pc+J2DTbMgiFzEqQlppXfOYxIWA/Xzz23lJfUPn8Es+Y
-	 zMtEkwCigKwSMBAY52kXd1u3AgL1jlkBy0T5U6D+FLTAIfc5vArveOEo/Hr/SrJEN2Xs/
-	 lCEY3mCTm5AAa0bIk24DA0idbFONBSeikc4Kk0tcOQlU1beVh99WBQ3ET0s2BylHBNSvT
-	 6IXCVaHTTvYe+8R+tv0NCcUsekzs9vmQWf5EwKj5b0Xw7RpVZAgoYk7zReF0E3oMabEZH
-	 x+aoEsu0w7UHj/8jWbr7zu6l/PBGXphIUq4TJMoZv/XIRPWLWTZp92GGt1ObNrSjFgw==
+	t=1796813195;
+	b=yazDLsZbH56j0tkycMzPA4GiCyAyUkoJzlZcMtuEOHLPLA4cNXAESRotBTnpjzgYLct0
+	 +bKoQRjPSsbDLjp0WZKrCc8l1hBup6afyXZTEp//hzi1rscuYqBvrPtE9biHe0lJ76lur
+	 hcVNqHWUitDGRXYEQ27APNi2y0BKd+WmbkY+1hhm8zDSonyGEOyBkMxUuivlG73fgXn8d
+	 zvxoOWArg3RIMGSBo1C0W4S0ykx6Th+3P34fCD1cVPfcyphRNkzPjDzoTwWFhgJ6P9oWK
+	 SO4K5fD8gm3h0vbiK0nC0j8m9QkDNdsHKTNeta/T1yHB9rLnRXhH5pSGq94Ijozewww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813128;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813195;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=6b6+4fLD1VjC5gWolvkBHYbr6UeQmJxVfiz9lNgr4Ms=;
-	b=JtEO8f2igyOviMrPeL/Om+l3nEi3G+vUN8PhnxXAiXRqH5fuorkMI06z0t7MqJg8NLsm
-	 F2PDDWsMKFGtS+DGrt3JIW2R3bEZMTuLyszy1pca7A8boQQoKNo4P4yCCIIsZduULrzBY
-	 phohckP+iVfONdxQIiXeA6VAHGtWjYvia2JxZ9vq5sFb6R3qzsCOPM4DiSTko9CvMhUo7
-	 9rvfB+H+mnKeV3GMYLGa+rPIQF6pF8HzhCJJZzPoDBzVYnIWC0gAuLWRq3Ws3at5KircJ
-	 uatdb6BjR0Uq92lu+TDXRD5UQe/hSgGbDtuEuTaM4YDxIKQcEccSCQGt+3jlUdUmF6w==
+	bh=fdYinMCuyvn3eLwSKXCngoBhVgM89pnMYdW5qYBrjR4=;
+	b=yH5ltsHQkg0Xo3XVt2tT5/acKebb/U90VpjQx65+wZEXlFaP+b7XWD1IOOi3QybjqZQi
+	 dZ/WBlFadtilYY4ZauLdGmIioqiSeCdxBccLbbeoCUGot2RrjiLHHhOCkM6zi5p46zbR2
+	 ubsS4/TtoGd1eEvIyKx9qYmPI92wIUUYyBvQtb0OSD6ltvTlVlNbfHJ4Kusu+g6ub+R0J
+	 KvvnyHi2AXbTBvyXOlx7VP+dtg0yCA/HkMr0HVS54/AklfRFU0fDRG73Q2m8Idl/kn4aq
+	 Y6rYbAX1pGmEjek4iyjlTjt5uXUvHmRmJEzxY4qR0GAQhfcvAmYVS77Zs3l4w1fSETA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7306C606A32F
-	for <netfilter-devel@vger.kernel.org>; Wed,  9 Dec 2026 10:45:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7306C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE9C606A31D
+	for <netfilter-devel@vger.kernel.org>; Wed,  9 Dec 2026 10:46:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE9C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 0359660CC5; Wed, 09 Dec 2026 11:45:19 +0100 (CET)
+	id 19BE560CC5; Wed, 09 Dec 2026 11:46:33 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next] netfilter: skip expired expectations when walking list
-Date: Wed,  9 Dec 2026 11:45:12 +0100
-Message-ID: <20261209104512.27707-1-fw@strlen.de>
+Subject: [PATCH nf-next] netfilter: ctnetlink: cap too large expectation timeout
+Date: Wed,  9 Dec 2026 11:46:27 +0100
+Message-ID: <20261209104627.27775-1-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
@@ -49,58 +49,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Expectations are no longer unlinked from a timer when they expire, they
-stay linked until the conntrack GC, a hash lookup or an insertion reaps
-them.  Two walkers of the per-master list do not skip such entries:
+Expectation expiry is evaluated as a signed 32-bit delta of a u32 jiffies
+timestamp, so the remaining lifetime can be at most S32_MAX jiffies.
 
-- nf_nat_sip_expected() can select an expired paired expectation to
-  derive the SNAT range for a media flow.
-- ctnetlink_exp_ct_dump_table() reports expired or dead expectations,
-  unlike ctnetlink_exp_dump_table() and the /proc output.
-
-Skip entries for which nf_ct_exp_is_expired() is true.
+ctnetlink_change_expect() computes nfct_time_stamp + timeout * HZ in u32
+without checking the user supplied value.  A timeout of S32_MAX / HZ
+seconds or more reads as already expired, so the expectation is reaped
+right away by the conntrack GC or the next lookup.
 
 This was reported by an LLM review (sashiko); no actual bug or reproducer
 was reported.
 
-Fixes: b8b09dc2bf35 ("netfilter: nf_conntrack_expect: use conntrack GC to reap expectations")
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- net/netfilter/nf_conntrack_netlink.c | 6 ++++++
- net/netfilter/nf_nat_sip.c           | 3 +++
- 2 files changed, 9 insertions(+)
+ net/netfilter/nf_conntrack_netlink.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
 diff --git a/net/netfilter/nf_conntrack_netlink.c b/net/netfilter/nf_conntrack_netlink.c
-index 26599e34a47b..3f3a32cd40eb 100644
+index 3f3a32cd40eb..ae03a82ac103 100644
 --- a/net/netfilter/nf_conntrack_netlink.c
 +++ b/net/netfilter/nf_conntrack_netlink.c
-@@ -3236,6 +3236,12 @@ ctnetlink_exp_ct_dump_table(struct sk_buff *skb, struct netlink_callback *cb)
- 				continue;
- 			cb->args[1] = 0;
- 		}
-+		/* Check expiry only after the resume anchor matched, else an
-+		 * anchor that expired between recvmsg() calls is never found
-+		 * and the dump restarts from the list head.
-+		 */
-+		if (nf_ct_exp_is_expired(exp))
-+			continue;
- 		if (ctnetlink_exp_fill_info(skb, NETLINK_CB(cb->skb).portid,
- 					    cb->nlh->nlmsg_seq,
- 					    IPCTNL_MSG_EXP_NEW,
-diff --git a/net/netfilter/nf_nat_sip.c b/net/netfilter/nf_nat_sip.c
-index 8c412bcf6cff..4f2a5ba07faa 100644
---- a/net/netfilter/nf_nat_sip.c
-+++ b/net/netfilter/nf_nat_sip.c
-@@ -366,6 +366,9 @@ static void nf_nat_sip_expected(struct nf_conn *ct,
- 	if (exp->class != SIP_EXPECT_SIGNALLING) {
- 		spin_lock_bh(&nf_conntrack_expect_lock);
- 		hlist_for_each_entry(pair_exp, &help->expectations, lnode) {
-+			if (nf_ct_exp_is_expired(pair_exp))
-+				continue;
+@@ -3488,9 +3488,15 @@ static int
+ ctnetlink_change_expect(struct nf_conntrack_expect *x,
+ 			const struct nlattr * const cda[])
+ {
+-	if (cda[CTA_EXPECT_TIMEOUT])
+-		WRITE_ONCE(x->timeout, nfct_time_stamp +
+-			   ntohl(nla_get_be32(cda[CTA_EXPECT_TIMEOUT])) * HZ);
++	if (cda[CTA_EXPECT_TIMEOUT]) {
++		u32 timeout = ntohl(nla_get_be32(cda[CTA_EXPECT_TIMEOUT]));
 +
- 			if (pair_exp->tuple.src.l3num == nf_ct_l3num(ct) &&
- 			    pair_exp->tuple.dst.protonum == ct->tuplehash[IP_CT_DIR_ORIGINAL].tuple.dst.protonum &&
- 			    nf_inet_addr_cmp(&ct->tuplehash[IP_CT_DIR_ORIGINAL].tuple.src.u3, &pair_exp->saved_addr) &&
++		/* values larger than this would time out instantly */
++		if (timeout > S32_MAX / HZ)
++			timeout = S32_MAX / HZ;
++
++		WRITE_ONCE(x->timeout, nfct_time_stamp + timeout * HZ);
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.56.1
 
