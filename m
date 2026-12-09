@@ -1,60 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811427;
-	b=bLAT6McOhFQ42VUgVbHyCdt/d/P91iOE/2sljYL74swwWK6tcRq58pHAM1Jyleo/9TSQ
-	 jETOfnVfwMBo9kapOeI1/6palEuX8KRJCGHs7S3flmbG8KaNit+OV3cpt5fp1nAaMi0/v
-	 W9cNz1aO2J7dKW0Dzk3+KBHbHK6JHOWjGceGFyipSRqiGDDjShjEROP7Uxjb2KmyCqyDl
-	 ZmZwPBgDTMvj888m7nb7KeTTsKeRUPzn/gtE6O8dub1F3pGo0NLZYLXXtoZ6QbVXi8dqG
-	 hgmx15t+QIu/EjoJhI9oeqoPswP1GgEQ6yZg4/dD7hiv1O+d8AY19RBPax6EMRA5eGA==
+	t=1796811549;
+	b=kO3IO2V2yXB+tj1F/TtG6D6R0LgCmABBTT0MTb/M25VfiprLu774pvQF1fUUADcg45gM
+	 JBUsXLvDE12WmOQLdVy4+Jpf2Gnvd4hIIAXh4jMFUVZbmO5eNLrHNg41SVFM0BMpZA1Dw
+	 AVVlrfw4uR5E97p69W0sozf9+N7xG/lXNCuMdxq2uN3syziMhKDTywIE/sA3dYxxUf6eP
+	 gWXqmzwWdB+BGUv/5W4tSlRcbfKp40Ist7UjnAHG4VvXigE1K8CgmruEsklJLVPJdFltH
+	 QIfUern59gDrUgfrvKE15XQaCLMj65W0MSDp8TJs3YpE3qtOUTvh7CimhYxSozlmPjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811427;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=Kgw6sge9JKka61WpBPDMyCbVzV/pssx3bernX8rxUfIEhkQDAK1iNAOPFmMgy2QmyHWi
-	 cgBXtjBQJ8RUIcuEKj/F7sKXXc+In2gFwB+uS8dqPvnFSc8nsdCK0laay4NmCtrHRw7Kg
-	 bCW07L9bvQI3GAyiP3sU5n4K3oyeyB+xmnUOWOBksBLCXwgO1HQlId+ADkF2vXmnQ6hTb
-	 Er+7C6EokEY2HVKWbvVtzhiJZP4zZfwZwxOX7C+3tSj1ZiDHjUX9KRT5sS/olhEiU6FEi
-	 Ije2WB8CIMifCwMptkdj0VY4UFMkBEu7+ccS0jyHIWn1ykzgmenLV++/SGQm0SFkjGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811549;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CFhuR838QOemcoNcK6KFUWDtV/TYObiA2WkCuWz/O8I=;
+	b=TODrNgmKcdrBT+fmXj2mXdv43HVC2UDOP4vnVKUDljH78Q4JtLEi2Lf51vnNCDWJ73r+
+	 1dPumS+uKqm4l5Us3NezPlY/RnL/Fcqqkjc9nD+vzx7V7dYi7Cc1FxHEe9f0JCrVe3bV1
+	 vVID+Agc7GOihd0zWVYqLO0zzU07CT9d2LJ6xFZzdRrO5GiMGMAPMHhLvP38nGcyc1Scu
+	 U+ipT07P1Ctn3t7IEcQBH9/hMewILbxg13H6oCQU6HHRAoGZ6vJr9gyNiIROvlevPqVCf
+	 vHz+csMxhw5VFtGVzH3ExYUvO+fyApljfv5uVbXFIdqjGApE34ugbtqLxQzCdGfRfYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJvKWADA;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=strlen.de;
+	spf=pass smtp.mailfrom=strlen.de;
+	arc=none smtp.remote-ip=91.216.245.30
+Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E74F606A31D;
-	Wed,  9 Dec 2026 10:17:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJvKWADA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B50D1F00A04;
-	Wed,  9 Dec 2026 10:17:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796811426;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NJvKWADA0pwixHtaPZqpSLW6kZdDwfgzBofvJh5HRtokXtpU4PohSph6yeG/EMK2K
-	 I3mQbOrgAMO66dXoLtBMYWc+bZ20WBcQaDbj1pqr538I/gDYZjsDkL0zE/V+QSpcCH
-	 4T39W35DF98EXex/yd+bmS3SS9gHItkxBBRFW0fFJlalCzrb6g0IfZ+v+TiQ0rs7St
-	 8BgSOtASyLrl1hUAt+x+yR2o7dILci2csB9pNvBZ9LUL3wumvQwQ22vWULic7H3o6S
-	 o/Ws5QkIL/jNy7lv5LqMgnKMwlOvnezPK+KmQSvxeh4jJ38u5Ddm/rQC464e/RyWWJ
-	 OpCYjjGf/7poQ==
-From: netdev-bot+sinfo@kernel.org
-To: zhuorao yang <alex000young@gmail.com>
-Cc: ja@ssi.bg, pablo@netfilter.org, fw@strlen.de, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
- netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Subject: Re: [PATCH net v2] ipvs: inherit forwarding fields when binding
- hashed connections
-Date: Wed, 09 Dec 2026 10:17:05 +0000
-Message-ID: <179681142560.3307.880014345822182011@kernel.org>
-In-Reply-To: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
-References: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53EAA606A680;
+	Wed,  9 Dec 2026 10:19:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53EAA606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=strlen.de
+Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
+	id 205FA60CC5; Wed, 09 Dec 2026 11:19:06 +0100 (CET)
+Date: Wed, 9 Dec 2026 11:19:05 +0100
+From: Florian Westphal <fw@strlen.de>
+To: netdev-bot+sashiko@kernel.org
+Cc: pablo@netfilter.org, netfilter-devel@vger.kernel.org,
+	davem@davemloft.net, netdev@vger.kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, edumazet@kernel.org, horms@kernel.org, ja@ssi.bg
+Subject: Re: [PATCH net-next 4/5] netfilter: ipset: re-add
+ IP_SET_HASH_WITH_MULTI support
+Message-ID: <axkrGdvPuHJF8_nK@strlen.de>
+References: <20261208011540.2179355-5-pablo@netfilter.org>
+ <179678039398.3148.144256481688638146@kernel.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -64,26 +51,49 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179678039398.3148.144256481688638146@kernel.org>
 
-Hi!
+netdev-bot+sashiko@kernel.org <netdev-bot+sashiko@kernel.org> wrote:
+> Can packet and byte counter updates be lost here when an existing
+> hash:net,iface element is re-added?
+> 
+> In the IP_SET_HASH_WITH_MULTI branch, old is replaced by e with
+> hlist_replace_rcu() and then grp->lock is released. Only after that does
+> mtype_add_replace_old() merge the counters, and it does so with a single
+> snapshot:
+> 
+> net/netfilter/ipset/ip_set_hash_gen.h:mtype_add_replace_old() {
+>     ...
+> 	if (ext->packets == ULLONG_MAX)
+> 		atomic64_add(atomic64_read(&old_c->packets), &new_c->packets);
+> 	if (ext->bytes == ULLONG_MAX)
+> 		atomic64_add(atomic64_read(&old_c->bytes), &new_c->bytes);
+>     ...
+> 	kfree_rcu(old, rcu);
+>     ...
+> }
+> 
+> The packet path only holds rcu_read_lock_bh() and never takes grp->lock.
+> A reader that found old before the replace can still update old's
+> counter:
+> 
+> mtype_test() / mtype_test_cidrs()
+>   mtype_group_test()
+>     mtype_data_match(&e->elem, ...)
+>       ip_set_match_extensions()
+>         ip_set_update_counter(counter, ext, flags)
+> 
+> Any increment that lands on old after the atomic64_read() snapshot goes
+> to an element already queued for kfree_rcu(). It is never carried over
+> to e, so the counter ends up too low.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+I'm stupid and cannot find better ways to do it.  AI could never propose
+a patch to 'solve' this problem either.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+We can't synchronize_rcu here, and doing the update from RCU callback
+(when counters would be stable) requires costly re-lookup of the
+new element, else we'd add a fresh UaF write.
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Snapshot was the best I could do here.
