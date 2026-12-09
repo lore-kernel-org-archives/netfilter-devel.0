@@ -1,131 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796848493;
-	b=PTP24gbE6os57iKFKcKo9P/UbhcGSkJzSq9gWe+Qwm8JbZEjO1At9l2299nsCOW2J3+g
-	 +BHE8qzCoEchE8Z7L07/xOyuUb0Sc+fAozUNhb3kUYjjiD3GAH4Kke+J3JkuxwxsBNQG3
-	 u1+HufnsprN1bHbagO+fYquQRy4hiMiBBP4vwIw+Zvt7qSYJRifkBtqz9oDqVeD/xTYQd
-	 ivz5eSLAYmTEHIAJ5NZjbkNolI+DeXJIJVdk2e5oUcB2wq3KuGVHLkkJgArxhyLkUP4YK
-	 8mOCatyVwMK99Haom4DFJHYvUEF0c+CqzUZ4DuHYDjio8EJppKYECx0uoi16wCG2JuQ==
+	t=1796848498;
+	b=CwuP6jN/N1Q05BC4sWPgUdG2eYScZjfOUOj3yt0hhfYe9fUM7i7PkkHhJmcnKc+2IOvc
+	 CaarqUc9kpb0tOi3e8BYxVn8Mh4t0s/CrO8h2NoHloMf/tknjHXilZ/Izzrd/beperKDx
+	 DnBa5OTRVx2Fl8NtQvUXi2tYW3awyn3/dq3mwYAjyZWIw4HKG3ecs71vLUX/6fTi7znAh
+	 bRqp92GKmu043JOrDtzZUjMQ0i/zNP+loEcDAFtf5kBCEm/8L6Uz7pTFWpaNMpWm2R/jQ
+	 0UCFGIVi9ZeMAoUgqiB702HENkRNMF+Y0V+NA1mO+8yjApgznxeBYFv0GRr6YECBbxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796848493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796848498;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-DetectorID-Processed;
-	bh=4WTE3jcyxGP5sRaJr3ai/s8kC3FU5wuI8DVDdPi1cHI=;
-	b=sdYArzDxGeWmh8giGTJ3net02jDixxJU7jPBoEk6iTn/w1OUwePZwoy3c6JEZmtBwRdN
-	 iEZEZB2mGseI5g6duqn/GtcyhEjleVWrU6vWlLgvolThcgbECF0xsptrAFSunRM2tMrwQ
-	 O+HC48PDVC+IiixNt8fUl/j9pBHJeJJN1rLPzdA6NovO8c5MyliDoIFBqUviRErsMyzFy
-	 Pvmr8O8ADHEeH6cjWt2ECVI2fXYynmmoY0tbJaAfPVzc+UCaWcCAKkVZDDm1uJQrEufOg
-	 r97uEhLzkWurSR+XfyvDOKINlsI0iO9IW84gwNDu6/Kbmd2ROojJiA6KsnLT7GDY7fg==
+	bh=BS10qzObuEhTDKc54bGw/4mG51CMAxI+oMEVRWfn0eI=;
+	b=dZuGjr7kvhhYA0n+xUh8usxf7Ay5d+/2xlhQ48QKVNrJgydBMoe2QoyloGorSfGNa0JH
+	 tjPw+BlwAWtjNvvlwISxX1QPuIgX5yvZ1iaMTLiayCPNv8TEeV7jQ8uV7tQZhL00bn3OR
+	 oXitRE5nBeSJtksaT4nzNBWswjjIAM+dOLUGeMoiotD2FeWp+sNE3ph56s5flh7eo750w
+	 yiXDFSCIPs+FRB7z4hG9JdLitUzL87ESioIrKE7dhEkhjNXZ/TYamrIHn4MA4qE+eIFSu
+	 YgQ0MmfX4gbhAhPrcvcc/6h2tRxZ5oKE7f9nUJS5NKoLEvWmWF4ZQzY1Riyy7Gl1zfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Y3zy4cnH;
-	arc=none smtp.remote-ip=209.85.128.228
-Received: from mail-yw1-f228.google.com (mail-yw1-f228.google.com [209.85.128.228])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=eNoMjWAi;
+	arc=none smtp.remote-ip=209.85.214.228
+Received: from mail-pl1-f228.google.com (mail-pl1-f228.google.com [209.85.214.228])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA77B606A6AF
-	for <netfilter-devel@vger.kernel.org>; Wed,  9 Dec 2026 20:34:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA77B606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35CB3606A698
+	for <netfilter-devel@vger.kernel.org>; Wed,  9 Dec 2026 20:34:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35CB3606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=Y3zy4cnH
-Received: by mail-yw1-f228.google.com with SMTP id 00721157ae682-8b4d07494b0so3201857b3.0
-        for <netfilter-devel@vger.kernel.org>; Wed, 09 Dec 2026 12:34:51 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=eNoMjWAi
+Received: by mail-pl1-f228.google.com with SMTP id d9443c01a7336-2f0213202fdso9036405ad.3
+        for <netfilter-devel@vger.kernel.org>; Wed, 09 Dec 2026 12:34:55 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796848490; x=1797453290;
+        d=1e100.net; s=20260707; t=1796848494; x=1797453294;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4WTE3jcyxGP5sRaJr3ai/s8kC3FU5wuI8DVDdPi1cHI=;
-        b=h4mIAw8nsDzLdBoiyxvV/V6EKmQOQgkAF5kL7oQuLjgLCg8o+wFl6KJMstv7gO37D5
-         4//cj7hz4X6nFYiC1VU1CwWeuKf/XH+4Vbo9XnsDRkWwyxMBbltSIkfPdy7aPUc+rHzB
-         UfTfM2JjVTwqOeNoR9/CHHBiFJP2xUAsQwAbk9IEAYeRBvc3Tn2kj55uRgr2iD0ReFXK
-         3kZXpzajpVOtTpdMiROgolpQJ9hYBUrBNk8rK9cN4rLNj30zB/7rU71MFH3RDS7EfLb+
-         IVZWYXHKB4kiKKc/A4KeJt0wll16U6CYk6n7xmavJKAkdG9Rp7nHhP2Rb/+uDXckbraL
-         8PNg==
-X-Forwarded-Encrypted: i=1; AL+hErFH32QClOjsKBOBDmkFNvLOYBvGb9WfAM7u8k2PJpxPiJAt8avui9JHawlNUQmLDNhyEDMWR4s21cnfVeBRGB8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+pHYMyWjWrJh37ncr0kYua0ygyQH3o5St0d6G8yxrbAo5FIupP
-	Y7enVB2/w9TYZBnV9NuUnBcUjUWtozU31hcQX82x4AR9HIvidRgkF9+1sHkDS7+MpiHD4NISR24
-	pHkOug+eUPRVdyVugklFimQqCC9mkupYHFZFV7Jg6TR9Oy5Fb2ITT6+kAB2SEUYWFDAfZmmy2Ck
-	ZxJRqH0wQJlK6RcE33metBUd3CL5YkgsriBuG9kUrHA9cI9fVenrjYo/OVmQc9xCbTMPz5Q0JXG
-	cBL2bKIFGBtFGATtc5eR5XgTzz8
-X-Gm-Gg: AZFdTZeh/6yncACDGkCg28R7vjl2Jh/acUfyw5v7AKs1ogsXz7PhdefxSvXpr/t80YO
-	5S9HbF6gSAcCVN8YqT7eMNUSABFKbOoPdOR7vA6BFnfXCG2IcCK7uNox/eSsx4PMAVz+T/YszNC
-	uClJL+iHaKIX4zCZBQujS5ecc14dCesMvyKwenf5QOTpt0x2MY12C6RU9IngEIqrTtMf2RJr5M9
-	6+9mm6TXRQviqy2/ZUAfrVb7tTnuSqdA1t4AuS2hIIFXu9Dd1f3NXaVizhDncEsV5u4D4FAnVPk
-	hQzzzMbCJyel9/s9/yAsZfstC7Vh2nkSSGbX7LWQEm6lfAeOX6kZmDLXxamHSKzFicvWODk3YeL
-	w8GG/Ltf+QVwAz0mi6ipMlTGIRIGghtdDEeTXO6KlSnZMvlAdabplibdHVpqTco91
-X-Received: by 2002:a05:690e:1289:b0:67c:6cdd:7ec9 with SMTP id 956f58d0204a3-6803caddfe5mr355422d50.24.1796848490383;
-        Wed, 09 Dec 2026 12:34:50 -0800 (PST)
+        bh=BS10qzObuEhTDKc54bGw/4mG51CMAxI+oMEVRWfn0eI=;
+        b=NQVfh4la55pRUjjBzCuwNpYt7OSQU5Jay2GG98unHp6LnMgbyB2bUjXAcTBT0huTPA
+         l5txDO8X9MPA5IW4irnqgOCjp6/Bq/WX2pN6MMljkAeriL+VRMtgYDMiVHkfWDTxfjjL
+         0dR/rdJxf9OF+vlPOQRT26uU9vw+2QmBHdcB3zNVFDsa+h3W5HLNg7ST0+GU1X2zqakI
+         oHzCsQIP3w95/lbzXW6Eur66dEFuFuTJxyjtwVakl7isK2BBKb47cqwZ8eMACgv51Aa/
+         4S/cnB/ydY3T7tA0dbOlFPRv0lKmK5s/xDQnEvnjG+cKhnK65z06owElazZqcgYmQW+V
+         OlRw==
+X-Forwarded-Encrypted: i=1; AL+hErEk1mbf/nmH9cfwLd9w4F/uUGRT/cbMHLQ4v1Jpbtcjksim0i4+y/g/PEf+TakKAUlnE7yhYkJgl0NLMeE9/V0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFAcL4JfLT3DwH+FP0keNMHSaolQ84ILt5U7akGWuQI3In5E4S3
+	DVYP5TDj0EJ/24PVMeID126YgZ15v1+7xCuvbKT7gTgcAJ+fhDYP0vdEn1KFh9wij2SbUuL+7Hm
+	8WlGS8HxPxtc4zpR8v/x8kPwNRUm9Z1oN9Ah7EsnHcaj5hz4AYJc4bMCdKwZ0sGzWi2zl/E+SB8
+	E8xKBujCouuf8Q5OD/+b5fmuE8PfC2YZH7bpW0xkx2S8T7AsoU4gnGiDQOlkNVnjFcu/6Lnd+vV
+	jOe+Z8hDXdzgYiiOWrQf/Qx7E11
+X-Gm-Gg: AZFdTZeJzsom4Vlv8ULaAcqWRsbIgL0se6FUI5FtpQc9kbTD5PWWpGJWLmn6Yx+vErU
+	WEoKRzpxcy1w6xxyrVxWZGxJBwJCYhdxjqrn30ebK44fvWJ/VM8bJDrf32Urb9Qe56/6UMElfJl
+	/YkACdgJGfNRF6fa3qmmt87Oj/E66D4/QT1+NZbQbi+Y76XOHAFN5bS6UQXZfMSllMyo5of//yA
+	z8nbI4e5pi+asAr27KayHwhvzcl48gKkrQFO1YdT6s8BdW9CFClodeEcrMVh8w7oWugMJGpgcOb
+	3VoWftq8ePdKRxJl9itf91KY7iQXqiSCfZdT+E2He8YqGxd36aGlv0nFz750lFiN2qyY9eflHyi
+	ry1TO2vM0V0+agZdJ0LmQwvnCeGdBBHJsUYFgAGXkTZXjsPoHWLHN4aquOJumsxxy
+X-Received: by 2002:a17:90a:dfcb:b0:3b4:1997:3495 with SMTP id 98e67ed59e1d1-3b86f370f6bmr4057094a91.57.1796848494493;
+        Wed, 09 Dec 2026 12:34:54 -0800 (PST)
 Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id 956f58d0204a3-6802caef2ddsm76556d50.28.2026.12.09.12.34.50
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b8a04b66c6sm49240a91.4.2026.12.09.12.34.54
         for <netfilter-devel@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-        Wed, 09 Dec 2026 12:34:50 -0800 (PST)
+        Wed, 09 Dec 2026 12:34:54 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-5364f562140so5007771cf.0
-        for <netfilter-devel@vger.kernel.org>; Wed, 09 Dec 2026 12:34:49 -0800 (PST)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-55d846fd50aso33580951cf.0
+        for <netfilter-devel@vger.kernel.org>; Wed, 09 Dec 2026 12:34:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796848489; x=1797453289; darn=vger.kernel.org;
+        d=broadcom.com; s=google; t=1796848493; x=1797453293; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4WTE3jcyxGP5sRaJr3ai/s8kC3FU5wuI8DVDdPi1cHI=;
-        b=Y3zy4cnHCaYPtsfqI+2YT5yNqfXAQqDkeuyYirZMlkeWtwZBj9VoE41gQBGqFIdHpf
-         NvPI/iWiklaT8u8v1+r2jwr3N8CgVG6BmSv6tOcsLtLfSVZvpWgPi51/reMR/xkw5XqJ
-         RAxcDXHRXOfz0hY3Wgtzp+1Oe1Ajs9QrZRkIY=
-X-Forwarded-Encrypted: i=1; AL+hErGQZaEZjZE9S5tZ6ImbJAHGIVwDWBlaD3H84DCEqY8/0JPzaeY7YDm9ERpz5mk2YZUt1244oW1DDmhl+GonGRo=@vger.kernel.org
-X-Received: by 2002:a05:622a:13cb:b0:535:96cd:559a with SMTP id d75a77b69052e-55e8a8ad78dmr12409301cf.16.1796848488403;
-        Wed, 09 Dec 2026 12:34:48 -0800 (PST)
-X-Received: by 2002:a05:622a:13cb:b0:535:96cd:559a with SMTP id d75a77b69052e-55e8a8ad78dmr12408261cf.16.1796848487296;
-        Wed, 09 Dec 2026 12:34:47 -0800 (PST)
+        bh=BS10qzObuEhTDKc54bGw/4mG51CMAxI+oMEVRWfn0eI=;
+        b=eNoMjWAikePe4D0NLZ1xWvhxO6fwXt/VkdBwBVAeVscSNv3EABfovCfELQi8DO0h0T
+         evj7VhPA5eJY1z4ItN2OPjOvB03K2qrtNSjgdIPnnT4V3ek8AOvqEApY+yl3FL1XGhks
+         yAIi1DCOuwWa1t5ffa52V3gJtlFBtSY81G22A=
+X-Forwarded-Encrypted: i=1; AL+hErHglXErA4rxNi+6OimADNDbrfN2um9LWhRodBC/Cv8cAB0N6QD4MxxA6+GDgoas9kf1QBqzThQZgfmvuuemuKE=@vger.kernel.org
+X-Received: by 2002:a05:622a:4899:b0:55c:8b2d:bb41 with SMTP id d75a77b69052e-55e7da7c4cfmr62321761cf.57.1796848492304;
+        Wed, 09 Dec 2026 12:34:52 -0800 (PST)
+X-Received: by 2002:a05:622a:4899:b0:55c:8b2d:bb41 with SMTP id d75a77b69052e-55e7da7c4cfmr62320941cf.57.1796848491312;
+        Wed, 09 Dec 2026 12:34:51 -0800 (PST)
 Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c90ab2fsm28693041cf.1.2026.12.09.12.34.44
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55e7c90ab2fsm28693041cf.1.2026.12.09.12.34.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 12:34:46 -0800 (PST)
+        Wed, 09 Dec 2026 12:34:50 -0800 (PST)
 From: Florian Fainelli <florian.fainelli@broadcom.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	andrew@lunn.ch,
-	coreteam@netfilter.org,
+	corbet@lwn.net,
 	davem@davemloft.net,
 	edumazet@kernel.org,
-	fw@strlen.de,
 	horms@kernel.org,
-	jonas.gorski@gmail.com,
 	kuba@kernel.org,
+	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	olteanv@gmail.com,
 	pabeni@redhat.com,
-	pablo@netfilter.org,
-	phil@nwl.cc,
+	rdunlap@infradead.org,
+	skhan@linuxfoundation.org,
 	andrew+netdev@lunn.ch,
+	andrew@lunn.ch,
 	bcm-kernel-feedback-list@broadcom.com,
 	bridge@lists.linux.dev,
 	conor+dt@kernel.org,
-	corbet@lwn.net,
+	coreteam@netfilter.org,
 	devicetree@vger.kernel.org,
+	fw@strlen.de,
 	idosch@nvidia.com,
+	jonas.gorski@gmail.com,
 	krzk+dt@kernel.org,
-	linux-doc@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	olteanv@gmail.com,
+	pablo@netfilter.org,
+	phil@nwl.cc,
 	rafal@milecki.pl,
 	razor@blackwall.org,
-	rdunlap@infradead.org,
-	robh@kernel.org,
-	skhan@linuxfoundation.org
-Subject: [PATCH net-next v3 7/8] net: add KUnit coverage for FA and flowtable path validation
-Date: Wed,  9 Dec 2026 12:34:10 -0800
-Message-ID: <20261209203411.1103378-8-florian.fainelli@broadcom.com>
+	robh@kernel.org
+Subject: [PATCH net-next v3 8/8] docs: net: document Northstar FA setup and NAT qualification
+Date: Wed,  9 Dec 2026 12:34:11 -0800
+Message-ID: <20261209203411.1103378-9-florian.fainelli@broadcom.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
 References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
@@ -141,1749 +141,712 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-Exercise Northstar NAT fields, byte order, protocol-aware hash learning,
-TCP control identity, lookup gating, MTU tracking and owner
-invalidation. Check B53 UDF layout, every IPv4 packet length, failed-
-guard readiness, source-guard sharing and exhaustion, and FA/ordinary
-switch tags.
+Describe the supported topology, GMAC2 data and GMAC0 exception wiring,
+configuration, counters and software fallback. Provide classic/software/
+hardware NAT controls and same-live-tuple TTL, MTU and ingress-policy
+checks. Cover live route/neighbour changes, reachability probes and
+read/insertion/deletion completion injection with reprobe recovery.
 
-Validate actual cached routes, expired cookies and neighbours, missing
-context and the authoritative reverse peer MAC. Cover untagged bridge
-path changes and queued hardware admission. The preceding bridge-cache
-patch already tests software GC removal and ownership release.
+Explain that every notified IPv4 route, rule or nexthop event retires
+all hardware owners, including unrelated and local-table updates.
+Document the resulting offload-residency cost and distinguish actual
+cached-path validation from the driver's incomplete FIB eligibility
+probe. State the limits of FIB notifications and of the GMAC3-hosted
+registers.
 
-Add seven route-initialization and GC scenarios for direct software and
-validation-only routes, direct tunnels, neighbour routes and XFRM. Check
-legacy automatic-validation policy and balanced dst references. Exercise
-the RCU-only STP accessor, auxiliary forwarding marks and the ninth CFP
-UDF validity bit. Keep private tests in their parent translation units
-and the combined 38-case configuration beside the FA backend.
+Describe a standalone WAN opposite a four-port LAN bridge with software
+members, physical-only hardware flowtable devices, source-MAC guards,
+per-flow FDB validation and GC convergence, software-to-wired movement
+and mixed NAT/L2 tests.
 
 Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
 ---
 Changes in v3:
-  - Replace namespace-generation expectations with per-flow FDB checks,
-    including pending hardware admission. Keep focused GC tests in the
-    bridge-cache patch. The final combined QEMU suite passes 38 cases.
+  - Describe per-flow FDB validation, unaffected flows and asynchronous GC
+    recovery. Remove the namespace-generation and immediate packet-lookup
+    invalidation claims. Update the movement and FDB-scope test procedure.
 
- MAINTAINERS                                   |   3 +
- drivers/net/dsa/b53/Kconfig                   |  11 +
- drivers/net/dsa/b53/b53_common.c              |   4 +
- drivers/net/dsa/b53/b53_fa_test.c             | 124 +++
- drivers/net/ethernet/broadcom/.kunitconfig    |  24 +
- drivers/net/ethernet/broadcom/Kconfig         |  13 +
- .../net/ethernet/broadcom/bcm-ns-fa-test.c    | 795 ++++++++++++++++++
- drivers/net/ethernet/broadcom/bcm-ns-fa.c     |   4 +
- net/dsa/Kconfig                               |  11 +
- net/dsa/tag_brcm.c                            |   4 +
- net/dsa/tag_brcm_test.c                       | 200 +++++
- net/netfilter/Kconfig                         |  15 +-
- net/netfilter/nf_flow_table_core_test.c       |  92 ++
- net/netfilter/nf_flow_table_offload.c         |   4 +
- net/netfilter/nf_flow_table_offload_test.c    | 243 ++++++
- 15 files changed, 1540 insertions(+), 7 deletions(-)
- create mode 100644 drivers/net/dsa/b53/b53_fa_test.c
- create mode 100644 drivers/net/ethernet/broadcom/.kunitconfig
- create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
- create mode 100644 net/dsa/tag_brcm_test.c
- create mode 100644 net/netfilter/nf_flow_table_offload_test.c
+ .../ethernet/broadcom/bcm-ns-fa.rst           | 648 ++++++++++++++++++
+ .../device_drivers/ethernet/index.rst         |   1 +
+ MAINTAINERS                                   |   1 +
+ 3 files changed, 650 insertions(+)
+ create mode 100644 Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
 
+diff --git a/Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst b/Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
+new file mode 100644
+index 0000000000000..27c2e4854314f
+--- /dev/null
++++ b/Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
+@@ -0,0 +1,648 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++
++Broadcom Northstar flow accelerator
++===================================
++
++Status and scope
++----------------
++
++The driver supports BCM4708, BCM53011 and BCM53012. IPv4 TCP and UDP
++SNAT/DNAT have been validated on BCM953012ER (BCM53012), including normal
++and software-flowtable controls, external wire checks, hardware table
++pressure, software fallback, natural aging, teardown and recovery.
++
++BCM4708 and BCM53011 remain unvalidated. BCM53012 validation covers the
++limited topology below; maximum throughput has not been established.
++
++The driver accepts nftables flowtable offload through ``TC_SETUP_FT`` on
++bgmac. DSA forwards flowtable binds from its user ports to the GMAC2 conduit.
++The FA is inline on the UniMAC2 / switch IMP0 (port 8) path. GMAC0 and GMAC1
++are pass-through paths and cannot accelerate these flows.
++
++The initial supported configuration is deliberately limited:
++
++* IPv4 TCP/UDP with source NAT or destination NAT, including port translation.
++* Two untagged router interfaces in the initial network namespace: either
++  two standalone DSA ports, or a standalone WAN port and one LAN bridge.
++  The bridge may contain all four LAN switch ports and software ports such
++  as a PCIe WLAN interface. Accelerated ingress and egress must both be
++  DSA ports of the same switch, using GMAC2 as their conduit.
++* Distinct unicast MAC addresses on the LAN and WAN router interfaces.
++* MTU 1500 on both router interfaces and their physical ports, one hardware
++  flowtable, and no upper devices other than the untagged LAN bridge.
++
++IPv6, VLAN devices or VLAN-filtering bridges, PPPoE, tunnels, bonds, hairpin forwarding,
++plain routing, multipath/nexthop-object routes, and simultaneous source and
++destination NAT in one direction
++are rejected for hardware offload. They can still use software forwarding.
++Hardware admission requires a second, operational CPU connection from switch
++port 5 to GMAC0. B53 CFP redirects IPv4 exceptions through this connection,
++physically bypassing FA. This includes TCP SYN/FIN/RST, TTL 0/1, IP lengths
++above 1500, and packets that do not match the input port's router MAC. TCP
++also requires the flowtable FIN/RST exclusion mask. Boards without the
++auxiliary connection retain software forwarding for both protocols.
++
++The hardware has 1024 directional IPv4 entries, arranged in 256 four-way
++buckets, four router MAC entries, and 128 next-hop entries. Capacity exhaustion
++returns an error to the flowtable infrastructure, leaving traffic in software.
++One connection normally needs two directional entries. Next-hop entries are
++shared by destination MAC; router MACs are shared with an internal/external
++side attribute. The driver learns the tuple hash from opcode-2 miss tags,
++so it does not implement an assumed software equivalent of the hardware CRC.
++A finite RX hash cache can also cause an offload attempt to fall back to
++software under miss floods.
++
++The new ``brcm-fa`` DSA tag protocol carries the prepended FA miss descriptor.
++Its hash, bucket, and parser status fields differ from the ordinary switch
++tag. The bgmac receive hook observes the metadata for hash learning; the DSA
++tagger consumes it and selects the input port. Timestamp descriptors are not
++supported. The ordinary ``brcm`` and ``brcm-prepend`` taggers retain their
++opcode validation.
++
++Implementation notes
++--------------------
++
++Table operations use the documented indirect access sequence. DATA0 triggers
++the transfer; reads discard the initial DATA0 value and wait for the fetch
++before consuming DATA7 through DATA0. Every wait is bounded. The driver keeps
++clear-on-read disabled because clearing on a read gives unreliable hit counts.
++Instead it reads cumulative packet counts and computes wrapping deltas in
++software.
++
++The indirect read port is released after each access, including an access
++that times out. Leaving read mode armed prevents per-entry hit counters from
++updating and breaks the flowtable's activity accounting.
++
++Live packet lookups must not overlap software table transactions. On the
++tested BCM53012, that overlap can advance the indirect address more than
++once and persistently copy one flow's key into another slot. Before each
++transaction, the driver requests GMAC2 CPU flow control, waits for pause to
++assert and allows an in-flight frame to drain. It preserves automatic flow
++control and restores the previous MAC control on every exit path. The switch
++CPU port must honor pause, with matching internal link speeds at both ends.
++The FA stays in normal mode so packet and Broadcom-header processing retain
++their usual paths. Completion checks cover both the busy bit and the
++auto-incremented table address. Frequent statistics and debugfs reads also
++consume time on the internal link; include that work in performance tests.
++
++Router destination MAC validation is enabled before publishing a forwarding
++entry. With no installed entries, it is disabled to obtain hashes for the
++first unknown tuples. VLAN TPIDs are disabled in the FA parser so tagged
++packets cannot match an installed untagged tuple merely by sharing its inner
++five-tuple, including the TCP/UDP protocol bit. When both CPU connections
++are explicitly described, B53 CFP reserves rules for TCP SYN/FIN/RST, TTL
++0/1 and IPv4 total lengths above 1500. These redirect to port 5 with a
++classification and termination reason. Nine masked prefixes cover every
++length from 1501 through 65535. Router-MAC guards redirect packets using
++another router interface's destination MAC to port 5. All ports of the LAN
++bridge share its router MAC and routing domain. Other destination MACs
++cannot match the FA router-MAC pool; normal LAN switching and copies to
++software bridge members continue. MAC and bridge membership changes disable
++admission while updating these rules, and a MAC change which fails restores
++them. Both
++meter outcomes use the same action. Ordinary data uses port 8 only; unicast
++and multicast flooding to the auxiliary CPU is disabled. Redirected frames
++stay subject to VLAN filtering, so the auxiliary CPU port follows the VLAN
++membership of port 8. Standalone ports use basic EAP mode, with
++private VLAN membership restricting forwarding to the CPU connections.
++VLAN, EAP and STP filtering remain enabled. CFP classification is disabled
++on CPU ports. Router-domain guards cover every user port, including bridge
++members. FA cannot separate an additional active routing domain, so such a
++configuration is declined for hardware offload.
++
++Each accelerated LAN client also owns a classifier source-MAC guard. It
++redirects IPv4 packets from that MAC on any switch port other than the one
++recorded by the bridge FDB. This makes wired roaming observable even when
++the client continues an already accelerated tuple without ARP or TCP control
++traffic. The first packet reaches Linux bridge learning, which invalidates
++the old forwarding cache before a new hardware egress can be admitted.
++There are 128 shared client guards; exhaustion retains software forwarding.
++Classifier failures disable FA until reprobe. Redirected bridge frames are
++not marked as already forwarded by hardware, so Linux can forward them to
++other wired ports as well as WLAN.
++
++FA must ignore switch exception metadata to accelerate standalone data,
++which normally carries the switch flooding reason. Consequently, an inline
++SYN/FIN/RST trap through port 8 is insufficient: FA would accelerate those
++packets as well. The auxiliary GMAC0 path avoids that lookup entirely. It
++uses embedded Broadcom tags; the port 8 data path uses prepended FA metadata.
++The tagger dispatches control packets to FA before delivering them to Linux.
++The auxiliary conduit uses promiscuous mode to receive the router port MACs.
++Before disabling its CFP redirects, B53 disables hardware lookup, retires
++all entries and blocks admission. Re-enabling the path permits fresh
++connections to offload.
++
++On a valid TCP control packet, NAPI marks the matching direction as closing
++and immediately disables IPv4 lookup in the parser. Broadcom-tag relocation
++remains active so the control packet can traverse the software forwarding
++path. A worker removes both NAT directions before resuming lookups. Global
++bypass is unsuitable here because it also disables tag relocation. Control
++packets match either direction of an entry by their exact ports, including
++packets with IP options. Fragments other than the first, which carry no TCP
++header, are left to the slow path, as in the software flowtable. A direction
++installed while its peer is being retired is retired as well. RCU protects entry
++identity, and a generation check prevents an insertion learned before the
++control packet from racing past it. Closing rows retain their final packet
++delta for software accounting until the flowtable deletes their ownership.
++
++Hardware packet counters refresh flowtable last-used time and packet
++accounting. The hardware has no per-entry byte counter; reported byte totals
++therefore do not include accelerated traffic. Three-bit timestamps are not
++used for aging. Debugfs reads do not consume the driver's accounting deltas.
++
++Netdevice shutdown, address/MTU changes, new active switch ports, and upper
++interface changes flush entries. Bridge port state, security flags and VLAN
++changes also invalidate the cache. For cached untagged bridge paths, the
++flowtable garbage collector resolves the cached peer through the current
++FDB and retires connections whose egress disappeared, moved or changed its
++router MAC. This includes software-only and hardware-capacity fallback
++owners. Other MACs on that bridge and unrelated bridges do not invalidate
++the connection, and bridge learning does not call a new notifier chain.
++
++FDB retirement is asynchronous: a cache can still use its previous port
++until the next GC pass, normally one second later, plus any queued hardware
++deletion. Admission rechecks the resolved path, and a change racing with
++publication is caught by GC. Neighbor probes use the bridge L3 interface,
++rather than a member port. Accelerated packets do not refresh the software
++FDB; its normal aging may therefore retire that connection and require
++relearning during a long connection.
++Every IPv4 FIB route, rule and nexthop event
++which the kernel notifies flushes all FA-owned flows, including unrelated
++prefixes and local-table entries. This is intentional: the rule does not carry
++enough routing-policy context to prove that an event cannot affect an
++installed path. The kernel only notifies the first alias of a prefix in a
++table, so a change to a route which is not first, such as a route with a
++non-zero DSCP (``tos``) next to the default one for the same prefix, is not
++seen, and neither are the route MTUs of such aliases. Do not use DSCP-specific
++routes for traffic which uses FA. Work is
++coalesced, but even unrelated routing churn can reduce offload residency.
++Redirects and next-hop MAC or validity changes also disable lookup and schedule
++entry retirement. The driver also notifies the flowtable owner to retire
++its cached software path; merely removing hardware rows would leave stale
++direct-transmit routes and destination MACs in use. Generation checks reject observations and publications
++that raced with invalidation. Before admitting a rule, the flowtable owner
++validates its actual cached routes and direct-path neighbours. Hardware
++flowtables retain validation-only route references, so this check preserves the mark,
++DSCP and output-interface context used when those paths were selected.
++Software bridge caches also retain their routes for per-flow FDB checks.
++These references do not enable automatic route checks for plain direct
++flows in other drivers or hardware-enabled flowtables. Existing direct
++tunnel, neighbour and XFRM route checks keep their previous behaviour.
++A proven stale cached route or neighbour retires the software owner too.
++The driver's separate FIB lookup is only a hardware eligibility probe:
++it lacks the complete policy context, so any mismatch declines hardware
++offload without tearing down a valid software owner. Unsupported route types,
++such as multipath, nexthop objects and lightweight tunnels, decline hardware
++admission without tearing down valid software flowtable forwarding.
++Valid neighbour aging transitions do not unnecessarily flush entries.
++Hardware counter activity drives Linux
++neighbour reachability probes, so an accelerated connection cannot leave a
++stale neighbour untested indefinitely.
++
++The flowtable classifier provides no per-route MTU. The driver therefore
++keeps all flows in software while any IPv4 route in the initial network
++namespace has an explicit MTU below 1500. The initial FIB notifier replay
++seeds a hash of low-MTU table/prefix pairs; route replacements and deletions
++update it incrementally without further FIB dumps. Ordinary routes use no
++tracking memory. If allocation fails or more than 1024 low-MTU prefixes
++need tracking, hardware admission remains disabled until reprobe; route
++updates and software forwarding continue. This conservative restriction also
++applies to unrelated routes. The CFP length trap handles packets exceeding
++the admitted interface MTU, including packets of an already installed tuple.
++
++A table timeout disables parser lookup
++and prevents further hardware insertion until reprobe. Tag relocation remains
++active for software fallback. Reconfiguration can
++leave an existing conntrack entry temporarily labelled HW_OFFLOAD after its
++hardware entries have been flushed. Use fresh connections after topology or
++ruleset changes; the label alone is never proof of forwarding by hardware.
++
++Device tree and kernel configuration
++------------------------------------
++
++Enable at least::
++
++  CONFIG_BGMAC_BCMA=y
++  CONFIG_BCM_NS_FA=y
++  CONFIG_NET_DSA=y
++  CONFIG_B53=y
++  CONFIG_B53_SRAB_DRIVER=y
++  CONFIG_NET_DSA_TAG_BRCM_FA=y
++  CONFIG_NF_CONNTRACK=y
++  CONFIG_NF_TABLES=y
++  CONFIG_NF_FLOW_TABLE=y
++  CONFIG_NF_FLOW_TABLE_INET=y
++  CONFIG_NFT_FLOW_OFFLOAD=y
++  CONFIG_NFT_NAT=y
++  CONFIG_NF_NAT=y
++  CONFIG_DEBUG_FS=y
++
++Modules are supported too. Use the board's existing ARM configuration and
++retain its PHY, switch, filesystem, and boot-device options.
++
++For a BCM53012 board, add the following node under the root address space
++(adjust the compatible to ``brcm,bcm53011-fa`` for BCM53011)::
++
++  / {
++      fa: flow-accelerator@18027c00 {
++          compatible = "brcm,bcm53012-fa";
++          reg = <0x18027c00 0xc0>;
++      };
++  };
++
++  &gmac2 {
++      brcm,flow-accelerator = <&fa>;
++      status = "okay";
++  };
++
++Both tested user ports must use switch port 8 and GMAC2. In the existing B53
++switch node, port 8 must have ``ethernet = <&gmac2>``. Also enable
++switch port 5 with ``ethernet = <&gmac0>``, ``phy-mode = "internal"`` and a
++1 Gbps full-duplex fixed link. Enable GMAC0 and bring its network interface
++up before testing either protocol; retain port 8 as the preferred conduit for
++user ports.
++Remove any other conflicting CPU assignments for this test. B53 selects ``brcm-fa``
++for a BCM5301x switch when the ethernet node of its port 8 has the phandle to
++an enabled accelerator node compatible with ``brcm,bcm4708-fa``,
++``brcm,bcm53011-fa`` or ``brcm,bcm53012-fa``. These are the compatibles which
++the backend accepts, so both agree on whether FA metadata is used. Another
++compatible on an enabled node fails the probe of GMAC2. The binding lists
++the supported SoCs: BCM4708, BCM53011 and BCM53012. Do not set
++``dsa-tag-protocol``: B53 does not implement the runtime protocol-change
++operation. No existing board is enabled automatically by this series.
++
++The FA registers are in the 4 KiB BCMA window of the GMAC3 core, outside the
++0x800 bytes of its own registers. They are managed by the GMAC2 consumer; they
++do not need a separate platform driver or character device. The driver neither
++enables nor resets the GMAC3 core. bgmac only probes GMAC3 when it has a MAC
++address, which would reset the core and the accelerator state: do not
++give GMAC3 one. Whether the registers can be accessed depends on the state in
++which the bootloader leaves that core, which has not been established for all
++boards. Leave the accelerator disabled or omit the GMAC2 phandle to retain the
++existing board configuration.
++
++Standalone WAN and bridged LAN
++------------------------------
++
++A common router configuration keeps the WAN separate and assigns the LAN
++IPv4 address to a bridge. For example, with ``lan1`` through ``lan4`` as
++switch ports, ``wan`` as the standalone WAN, and ``wlan0`` as the WLAN::
++
++  ip link add br-lan type bridge vlan_filtering 0
++  ip link set br-lan address 02:00:00:00:01:01
++  for dev in lan1 lan2 lan3 lan4 wlan0; do
++      ip link set "$dev" master br-lan
++      ip link set "$dev" up
++  done
++  ip address add 192.0.2.1/24 dev br-lan
++  ip link set br-lan up
++  ip link set wan address 02:00:00:00:03:01
++  ip address add 198.51.100.1/24 dev wan
++  ip link set wan up
++
++Remove the LAN IPv4 address from individual member ports before assigning
++it to the bridge. The LAN and WAN router MACs must be distinct. Keep the
++GMAC0 exception connection operational as for the standalone-port setup.
++Use bridge ports in the flowtable and the bridge name in routed firewall
++and NAT rules::
++
++  flowtable ft {
++      hook ingress priority 0;
++      devices = { lan1, lan2, lan3, lan4, wan };
++      flags offload;
++      counter;
++  }
++
++The hardware table can bind only devices which support flowtable offload.
++Keep WLAN devices out of this table: their connections use normal software
++forwarding, including the bridge FDB lookup. For the software-flowtable
++control test, omit ``flags offload`` and add ``wlan0`` to the device list.
++
++For the later test rules, replace LAN ``iifname`` and ``oifname`` matches
++with ``br-lan`` and retain ``wan`` for the WAN. Wired LAN-to-WAN connections
++can use FA in both directions. Connections using a WLAN or another software
++bridge port retain software forwarding; adding that member does not disable
++wired offload. VLAN filtering, stacked bridges, locked or isolated accelerated
++ports, and a second active LAN routing domain are not supported by this
++initial bridge implementation.
++
++Bridge paths are revalidated per connection by flowtable GC, including
++software-only owners. A client move to another wired or software member
++converges after a GC pass and any pending hardware deletion. During that
++window, replies may still reach the old port. After retirement, packets
++use normal forwarding until a fresh cache resolves the new physical port.
++Qualification must measure that window and require correct forwarding
++after convergence, while unrelated FDB changes leave live owners intact.
++
++Qualify both protocols and NAT initiation directions using classic,
++software-flowtable and hardware modes. While counters advance, exercise:
++
++* All four wired LAN members, including ordinary LAN-to-LAN switching,
++  unknown-unicast flooding and broadcast delivery to a software member.
++* The bridge MAC differing from every member MAC, and a failed MAC change.
++* Wired client movement while reusing a live tuple without ARP or TCP
++  SYN/FIN/RST, and movement between a wired port and WLAN.
++* FDB replacement, deletion and aging, including ``master dynamic`` entries
++  intentionally omitted from switchdev notifications.
++* Member removal/addition, STP blocking, auxiliary-link loss, and a VLAN
++  filtering toggle. Unsupported configurations must keep working in software.
++* Concurrent WLAN software forwarding and wired FA traffic, checking
++  duplicate delivery, wire NAT/checksum/TTL correctness and raw FA keys.
++* Client-guard and NAT-table exhaustion, teardown, recovery, and a mixed
++  TCP/UDP soak with bridge FDB aging left enabled.
++
++A veth bridge member can test software-member forwarding and movement in
++an automated lab. It does not qualify a real WLAN driver or association
++and roaming behavior; repeat those cases with the intended PCIe radio.
++
++Three-host hardware test
++------------------------
++
++Before any traffic test, read the accelerator control registers at 0x18027c00,
++for example with ``devmem``, after a cold boot, both with GMAC3 enabled and
++disabled in the device tree. A bus error or a timeout during probe means that
++the registers are not accessible in the state in which the bootloader leaves
++that core, and the board cannot use the accelerator.
++
++Use a dedicated test router with serial access and two external Linux hosts.
++Traffic generated on the router itself does not exercise the inline receive
++path. Keep all other switch user ports administratively down. Replace the
++interface names below with those on the board::
++
++  LAN host                 BCM5301X router               WAN host
++  192.0.2.2/24 -- lan1 192.0.2.1   198.51.100.1 wan -- 198.51.100.2/24
++                           \       /
++                         GMAC2 / FA
++
++Assign distinct router MACs before bringing up the interfaces::
++
++  ip link set lan1 down
++  ip link set wan down
++  ip link set lan1 address 02:00:00:00:01:01
++  ip link set wan address 02:00:00:00:02:01
++  ip addr add 192.0.2.1/24 dev lan1
++  ip addr add 198.51.100.1/24 dev wan
++  ip link set lan1 up
++  ip link set wan up
++  sysctl -w net.ipv4.ip_forward=1
++
++On the LAN host, assign 192.0.2.2/24 and a default route via 192.0.2.1.
++On the WAN host, assign 198.51.100.2/24 and a default route via 198.51.100.1.
++Do not put the router ports in a bridge or create VLAN uppers. Ensure that
++other firewall rules on this lab router permit the test packets.
++
++Mount debugfs if necessary and locate the FA status file::
++
++  mount -t debugfs none /sys/kernel/debug
++  find /sys/kernel/debug -name fa -type f
++  cat /sys/kernel/debug/<GMAC2-device-name>/fa
++
++The file contains ``failed``, global ``hits`` and ``misses``, error bits,
++and a row for every programmed directional entry. Each row identifies its
++slot, cookie, input/output interfaces, and raw hardware packet count. Save
++snapshots with timestamps before, during, and after every test.
++
++The adjacent ``fa_table`` file shows each software-owned tuple and the eight
++hardware words in DATA7 through DATA0 order. It uses the same lock and
++bounded indirect accesses as statistics collection. Save it when an entry
++stops counting to compare the hardware key against software ownership.
++
++Install a uniquely named test table; do not flush unrelated tables::
++
++  table inet fa_test {
++      flowtable ft {
++          hook ingress priority 0;
++          devices = { lan1, wan };
++          flags offload;
++          counter;
++      }
++      chain forward {
++          type filter hook forward priority 0; policy drop;
++          meta l4proto { tcp, udp } ct state established flow add @ft
++          ct state established,related counter accept
++          iifname "lan1" oifname "wan" meta l4proto { tcp, udp } th dport 5001 counter accept
++          iifname "wan" oifname "lan1" meta l4proto { tcp, udp } th dport 5001 ct status dnat counter accept
++      }
++      chain prerouting {
++          type nat hook prerouting priority dstnat; policy accept;
++          iifname "wan" udp dport 15001 dnat ip to 192.0.2.2:5001
++          iifname "wan" tcp dport 15001 dnat ip to 192.0.2.2:5001
++      }
++      chain postrouting {
++          type nat hook postrouting priority srcnat; policy accept;
++          iifname "lan1" oifname "wan" meta l4proto udp ip saddr 192.0.2.2 snat ip to 198.51.100.1:45000
++          iifname "lan1" oifname "wan" meta l4proto tcp ip saddr 192.0.2.2 snat ip to 198.51.100.1:45000
++      }
++  }
++
++Save this as a ruleset and load it with ``nft -f <file>``. For the two control
++runs described below, edit only this test table. Delete it between phases
++with ``nft delete table inet fa_test``. Delete matching conntrack entries
++between phases, for example::
++
++  conntrack -D -p udp --orig-src 192.0.2.2 --orig-dst 198.51.100.2 --dport 5001
++
++For SNAT, run a UDP or TCP echo server on the WAN host at
++198.51.100.2:5001. Run a client on the LAN host, bind its source to
++192.0.2.2:40000, and connect to that server. Verify the server observes
++the translated peer 198.51.100.1:45000. Include a sequence number in each
++payload and check every returned payload for loss or corruption.
++
++Run three phases with a fresh connection each time:
++
++1. **Normal forwarding:** omit the ``flow add @ft`` rule. Forward-chain
++   counters should grow throughout the test. FA entry counts and hit counts
++   should not grow for this traffic.
++2. **Software flowtable:** restore ``flow add @ft`` and omit ``flags offload``.
++   Expect OFFLOAD and no hardware entries/hit growth for this flow. Reduced
++   forward-chain counters in this phase demonstrate why those counters alone
++   cannot prove hardware offload.
++3. **Hardware flowtable:** restore ``flags offload``. Wait a few seconds for
++   asynchronous rule installation, then compare multiple debugfs snapshots.
++
++The hardware phase passes only when all of the following hold:
++
++* The WAN server sees the peer as 198.51.100.1:45000, proving address and
++  source-port translation. The client receives the original payloads.
++* ``conntrack -L -p udp -o extended`` identifies the expected original and
++  reply tuples and reports HW_OFFLOAD. OFFLOAD alone is insufficient.
++* There are two hardware entry rows for the connection and **both** packet
++  counters advance while the echo stream runs. The netfilter core can mark
++  HW_OFFLOAD when only one direction is accepted, so check each direction.
++* The global FA hit count advances with the transfer, ``failed`` remains 0,
++  and hardware error bits do not increase.
++* Captures on the external hosts show the expected rewritten IPv4/TCP or
++  IPv4/UDP tuples, valid checksums, unchanged payloads, and exactly one TTL
++  decrement.
++* Router CPU load and GMAC DMA packet growth are substantially below the
++  software phase at the same offered packet rate. A router-side capture
++  should see initial misses but few steady-state packets from this stream.
++  Compare external captures; packet-capture placement and GRO can affect
++  counts on the router.
++
++Use ``tcpdump -ni <host-interface> -vv -w <capture.pcap> udp`` on both external
++hosts. If host checksum offload obscures validation, temporarily disable the
++relevant offloads on the test hosts and restore them afterward. Capture from
++the receiving host or a wire tap when checking checksums.
++
++For DNAT, stop the WAN server and run the echo server on the LAN host at
++192.0.2.2:5001. Run the client on the WAN host, bind it to 198.51.100.2:40001,
++and connect it to 198.51.100.1:15001. Verify destination IP/port translation
++on the LAN capture and the source IP/port restoration on the WAN reply.
++Repeat all three phases and require hit growth in both directions.
++
++Stress, teardown, and negative tests
++------------------------------------
++
++* Change SNAT to a port range for parallel sessions. Exercise multiple
++  clients and next hops, hot buckets, more than 128 next-hop MACs, and over
++  512 bidirectional sessions. Failures to allocate must fall back to software
++  without modifying a different connection's entry. Four-way collisions can
++  exhaust a bucket before the whole table is full.
++* Keep a densely occupied table active while repeatedly reading statistics.
++  Compare the software tuples with the raw entries in ``fa_table`` before
++  and after the test. Every valid hardware key must match its owning slot,
++  cookies must stay stable and every active direction's counter must grow.
++  Intact echoes and HW_OFFLOAD labels alone can conceal damaged entries
++  whose traffic has fallen back to software.
++* Stop the generator and wait longer than the configured UDP conntrack
++  timeout. Hardware rows must disappear. Run sustained traffic longer than
++  that timeout and verify that counter-based last-used refresh keeps the
++  connection alive. Check packet counter wrap handling during a long soak.
++* Delete the test flowtable during traffic. Entries must disappear and
++  forwarding must continue through the remaining firewall/NAT path. Delete
++  only the flow-add rule first if retaining the table is useful for this test.
++* Disable ``hw-tc-offload`` on the conduit with ethtool. Entries must be
++  flushed and new hardware insertions rejected. Re-enable it and use fresh
++  connections.
++* Test port down/up, a third port up, router MAC changes, MTU changes, a bridge
++  or VLAN upper being added, conduit down/up, module unload/reload, and
++  suspend/resume if supported. Require removal of stale entries and clean
++  resource reuse. Start fresh connections after each topology change.
++* Try IPv6, ICMP, GRE, PPPoE, VLAN and QinQ devices, double NAT, and
++  hairpin NAT. They must not create FA entries. Exercise tagged packets whose
++  inner tuple equals a live untagged offload; they must not hit that entry.
++* Send IPv4 fragments, IP options, bad IP checksums, runt/truncated headers,
++  and switch exception traffic. Require software handling or the normal
++  stack/switch drop behavior, never a stale or unrelated hardware hit.
++* Verify UDP zero-checksum packets, nonzero checksums, packets whose updated
++  checksum folds to zero, minimum-size frames, and maximum MTU packets.
++* Repeat SNAT, DNAT, table pressure, software fallback, aging and recovery
++  with TCP. Require the TCP bit in every owned raw table key and advancing
++  counters in both directions. Compare classic, software and hardware modes.
++* While hardware data counters advance, capture SYN/FIN/RST on the GMAC0
++  auxiliary conduit. Require embedded Broadcom tags and delivery to Linux.
++  Close with FIN and RST, reuse the same tuple, and change its NAT
++  mapping; require immediate removal of the old hardware directions, correct
++  new peers and intact framed payloads. Repeat with options and fragmented
++  control packets. An HW_OFFLOAD label alone does not qualify this test.
++  Bring GMAC0 down while TCP data flows. Require removal of its hardware
++  rows, intact software forwarding, and rejection of new TCP hardware
++  entries. Bring GMAC0 up and require fresh connections to offload again.
++* Run TCP and UDP with identical IP addresses and transport ports. Require
++  independent hashes, hardware protocol bits and correct payload delivery;
++  closing TCP must leave the UDP directions installed and advancing.
++* With a development fault-injection mechanism, force an indirect-port busy
++  timeout. Require bounded completion, ``failed 1``, no further insertions,
++  no reuse of uncertain table resources, and working software forwarding.
++  Reprobe before repeating. The driver provides no writable debugfs register
++  interface; do not poke live registers from userspace.
++
++Boundary and invalidation qualification
++---------------------------------------
++
++Run these tests with UDP and TCP, SNAT and DNAT, and classic, software
++flowtable and hardware forwarding. Install both hardware directions and
++verify their raw keys before injecting packets of that same live tuple:
++
++* TTL 0 and 1 must produce the software baseline's ICMP time-exceeded
++  response without forwarding a wrapped TTL. Ordinary traffic must decrement
++  TTL exactly once.
++* An IP length of 1500 must pass. At 1501, DF must produce ICMP fragmentation
++  needed with MTU 1500; without DF, Linux must fragment into packets no
++  larger than 1500. Check transport checksums after reassembly.
++* Inject the tuple on the opposite physical port, addressed both to the
++  original input MAC and the receiving port's MAC. Require the same ingress
++  firewall policy as the software baseline. Also test unrelated unicast,
++  broadcast and multicast destination MACs. These must not enter IPv4
++  forwarding merely because a five-tuple matches.
++
++While a hardware connection is live, replace its neighbour MAC and require
++all subsequently forwarded frames to use the new MAC. Set the neighbour to
++``NUD_FAILED`` while preventing ARP replies and require forwarding to stop.
++Restore reachability and require recovery. Force a valid neighbour to STALE
++while hardware counters advance and require a Linux ARP reachability probe.
++
++Install a blackhole host route and then a source-policy blackhole rule;
++require forwarding to stop after each netlink acknowledgment. Remove each
++change and check payload delivery and fresh hardware admission. Add an MTU
++1200 host route both during an existing connection and before a fresh one.
++Require zero hardware entries, intact small software-forwarded packets and
++ICMP fragmentation-needed with MTU 1200 for a 1280-byte DF probe. Remove
++that route and verify recovery. Keep the flowtable installed throughout;
++recreating it would conceal missing invalidation.
++
++Fault injection qualification
++-----------------------------
++
++A development kernel can enable ``CONFIG_FAULT_INJECTION``,
++``CONFIG_FAULT_INJECTION_DEBUG_FS`` and
++``CONFIG_BCM_NS_FA_FAULT_INJECTION``. The per-device ``fail_table`` directory
++uses the standard fault-injection attributes. The default probability is
++zero. Injection returns a timeout after an indirect transfer has completed,
++which deliberately makes completion uncertain to its caller. This tests
++software handling of uncertain reads and writes, including a write that may
++already have published an entry; it does not emulate a physical bus hang.
++The ordinary hardware busy/address waits remain bounded independently.
++
++For one injected failure, with the device name adjusted as needed::
++
++  D=/sys/kernel/debug/bcma0:5
++  echo 1 > $D/fail_table/times
++  echo 1 > $D/fail_table/interval
++  echo 0 > $D/fail_table/space
++  echo 100 > $D/fail_table/probability
++
++The next table access fails. To restrict injection to a table write, set
++``fail_table_write_only`` to ``Y`` before arming it, then insert a fresh
++connection or delete an installed one. Run read, insertion and deletion
++cases on separate clean probes. Verify ``failed 1`` and exactly one
++``fault_injections`` increment. Lookup must be disabled before the paused
++switch traffic resumes. Broadcom-tag relocation must remain active, and
++uncertain entries and MAC resources must not be reused until reprobe.
++
++Keep UDP and TCP SNAT/DNAT traffic active across each failure. Validate all
++eight wire directions for correct tuples, payloads, checksums and exactly
++one TTL decrement. Require a fresh connection to work in software and an
++ethtool feature toggle to leave the failed state latched. Stop the test,
++reprobe and require clean hardware admission again. Do not poke live
++registers from userspace; no writable register interface is provided.
++
++Automated validation
++--------------------
++
++Run the supplied KUnit configuration from a clean source tree::
++
++  ./tools/testing/kunit/kunit.py run --arch=x86_64 \
++      --kunitconfig=drivers/net/ethernet/broadcom/.kunitconfig \
++      --build_dir=/tmp/bcm-ns-fa-kunit
++
++The backend, switch and tagger provide KUnit suites named ``bcm-ns-fa``,
++``b53-fa-guards`` and ``brcm-fa-tag``. Enable ``CONFIG_BCM_NS_FA_KUNIT_TEST``,
++``CONFIG_NET_DSA_TAG_BRCM_FA_KUNIT_TEST`` and ``CONFIG_B53_FA_KUNIT_TEST``
++with KUnit and their parent drivers. ``CONFIG_NF_FLOW_TABLE_KUNIT_TEST``
++adds the ``nf-flow-lifetime`` and ``nf-flow-path`` suites for flowtable
++ownership and cached route validation, which the configuration also enables,
++so do not filter the suites by name. A few cases which access registers are
++skipped on UML, where MMIO is emulated.
++They cover cross-word field layout and endianness, NAT action rejection,
++miss-hash learning exclusions, opcode validation, source-port demultiplexing,
++consumption of the four-byte metadata tag, route-MTU admission and CFP UDF
++layout. The length-prefix test checks all 65536 possible IPv4 lengths.
++These tests do not simulate the FA.
++
++Build the bgmac, B53, and DSA objects with ``W=1`` for ARM, plus an x86
++COMPILE_TEST configuration; also check the FA-disabled configuration and
++built-in/module combinations. Run ``dt_binding_check`` for both new schemas,
++``checkpatch.pl``, and ``git diff --check``. The hardware matrix above remains
++mandatory even when all automated checks pass.
+diff --git a/Documentation/networking/device_drivers/ethernet/index.rst b/Documentation/networking/device_drivers/ethernet/index.rst
+index 403ae9c2b06a9..007e5c5c892ac 100644
+--- a/Documentation/networking/device_drivers/ethernet/index.rst
++++ b/Documentation/networking/device_drivers/ethernet/index.rst
+@@ -18,6 +18,7 @@ Contents:
+    amd/pds_vdpa
+    amd/pds_vfio_pci
+    aquantia/atlantic
++   broadcom/bcm-ns-fa
+    chelsio/cxgb
+    dlink/dl2k
+    davicom/dm9000
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 80969b91af402..c05ac2258889e 100644
+index c05ac2258889e..7fbc78f9dd413 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -5305,6 +5305,7 @@ F:	drivers/net/dsa/bcm_sf2*
- F:	include/linux/dsa/brcm.h
- F:	include/linux/platform_data/b53.h
- F:	net/dsa/tag_brcm.c
-+F:	net/dsa/tag_brcm_test.c
- 
- BROADCOM BCM2711/BCM2835 ARM ARCHITECTURE
- M:	Florian Fainelli <florian.fainelli@broadcom.com>
-@@ -5671,6 +5672,8 @@ S:	Maintained
+@@ -5672,6 +5672,7 @@ S:	Maintained
  F:	Documentation/devicetree/bindings/net/brcm,amac.yaml
  F:	Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
  F:	Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
-+F:	drivers/net/dsa/b53/b53_fa_test.c
-+F:	drivers/net/ethernet/broadcom/.kunitconfig
++F:	Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
+ F:	drivers/net/dsa/b53/b53_fa_test.c
+ F:	drivers/net/ethernet/broadcom/.kunitconfig
  F:	drivers/net/ethernet/broadcom/bcm-ns-fa*
- F:	drivers/net/ethernet/broadcom/bgmac*
- F:	drivers/net/ethernet/broadcom/unimac.h
-diff --git a/drivers/net/dsa/b53/Kconfig b/drivers/net/dsa/b53/Kconfig
-index 8e2a8c20bc4ac..5a03bacef2e55 100644
---- a/drivers/net/dsa/b53/Kconfig
-+++ b/drivers/net/dsa/b53/Kconfig
-@@ -13,6 +13,17 @@ menuconfig B53
- 	  BCM5325E, BCM5365, BCM539x, BCM53115 and BCM53125 as well as BCM63XX
- 	  integrated switches.
- 
-+config B53_FA_KUNIT_TEST
-+	bool "KUnit tests for B53 FA exception guards" if !KUNIT_ALL_TESTS
-+	depends on KUNIT=y && B53
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Tests are compiled into the parent driver and require built-in KUnit.
-+	  Verify the original FA classifier field layout and complete packet
-+	  length range used to divert unsafe packets around the accelerator.
-+	  Check cross-word destination MAC encoding and every 16-bit IPv4
-+	  packet length against the standard MTU without accessing hardware.
-+
- config B53_SPI_DRIVER
- 	tristate "B53 SPI connected switch driver"
- 	depends on B53 && SPI
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index 234c6a2905e26..1a6fcb9b9a710 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -3893,6 +3893,10 @@ int b53_switch_register(struct b53_device *dev)
- }
- EXPORT_SYMBOL(b53_switch_register);
- 
-+#if IS_ENABLED(CONFIG_B53_FA_KUNIT_TEST)
-+#include "b53_fa_test.c"
-+#endif
-+
- MODULE_AUTHOR("Jonas Gorski <jogo@openwrt.org>");
- MODULE_DESCRIPTION("B53 switch library");
- MODULE_LICENSE("Dual BSD/GPL");
-diff --git a/drivers/net/dsa/b53/b53_fa_test.c b/drivers/net/dsa/b53/b53_fa_test.c
-new file mode 100644
-index 0000000000000..9e0e7936da925
---- /dev/null
-+++ b/drivers/net/dsa/b53/b53_fa_test.c
-@@ -0,0 +1,124 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <kunit/test.h>
-+
-+static int b53_fa_test_write16(struct b53_device *dev, u8 page, u8 reg, u16 value)
-+{
-+	u16 *control = dev->priv;
-+
-+	if (page != B53_CFP_PAGE || reg != B53_CFP_CTRL)
-+		return -EINVAL;
-+	*control = value;
-+	return 0;
-+}
-+
-+static void b53_fa_test_port_guards(struct kunit *test)
-+{
-+	static const struct b53_io_ops ops = { .write16 = b53_fa_test_write16 };
-+	struct b53_device *dev = kunit_kzalloc(test, sizeof(*dev), GFP_KERNEL);
-+	struct dsa_switch_tree tree = {};
-+	struct dsa_switch ds = { .dst = &tree };
-+	struct dsa_port control = {
-+		.ds = &ds, .index = 5, .type = DSA_PORT_TYPE_CPU,
-+		.conduit_admin_up = true, .conduit_oper_up = true,
-+	};
-+	u16 map = 0;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, dev);
-+	INIT_LIST_HEAD(&tree.ports);
-+	list_add(&control.list, &tree.ports);
-+	dev->ds = &ds;
-+	dev->ops = &ops;
-+	dev->priv = &map;
-+	dev->fa_cfp_enabled = true;
-+	dev->fa_cfp_ports = BIT(0) | BIT(1);
-+	dev->fa_user_ports = BIT(0) | BIT(1);
-+	mutex_init(&dev->reg_mutex);
-+
-+	/* Bridge changes must not resurrect incomplete or failed guards. */
-+	KUNIT_ASSERT_EQ(test, b53_fa_update(dev, true), 0);
-+	KUNIT_EXPECT_EQ(test, map, (u16)0);
-+	dev->fa_guards_ready = true;
-+	KUNIT_ASSERT_EQ(test, b53_fa_update(dev, true), 0);
-+	KUNIT_EXPECT_EQ(test, map, (u16)(BIT(0) | BIT(1)));
-+	/* Incomplete router-domain guards keep every port disabled. */
-+	dev->fa_cfp_ports &= ~BIT(1);
-+	KUNIT_ASSERT_EQ(test, b53_fa_update(dev, true), 0);
-+	KUNIT_EXPECT_EQ(test, map, (u16)0);
-+	dev->fa_cfp_ports |= BIT(1);
-+	KUNIT_ASSERT_EQ(test, b53_fa_update(dev, true), 0);
-+	KUNIT_EXPECT_EQ(test, map, (u16)(BIT(0) | BIT(1)));
-+	dev->fa_guards_failed = true;
-+	KUNIT_ASSERT_EQ(test, b53_fa_update(dev, true), 0);
-+	KUNIT_EXPECT_EQ(test, map, (u16)0);
-+	KUNIT_ASSERT_EQ(test, b53_fa_update(dev, true), 0);
-+	KUNIT_EXPECT_EQ(test, map, (u16)0);
-+	KUNIT_EXPECT_EQ(test, dev->fa_cfp_ports, (u16)(BIT(0) | BIT(1)));
-+	dev->fa_guards_failed = false;
-+	control.conduit_oper_up = false;
-+	KUNIT_ASSERT_EQ(test, b53_fa_update(dev, false), 0);
-+	KUNIT_EXPECT_EQ(test, map, (u16)0);
-+}
-+
-+static void b53_fa_test_length_range(struct kunit *test)
-+{
-+	unsigned int length, i;
-+
-+	for (length = 0; length <= U16_MAX; length++) {
-+		bool trap = false;
-+
-+		for (i = 0; i < ARRAY_SIZE(b53_fa_lengths); i++)
-+			if ((length & b53_fa_lengths[i][1]) == b53_fa_lengths[i][0])
-+				trap = true;
-+		KUNIT_ASSERT_EQ_MSG(test, trap, length > ETH_DATA_LEN, "length %u", length);
-+	}
-+}
-+
-+static void b53_fa_test_udf_layout(struct kunit *test)
-+{
-+	u32 data[8] = {}, mask[8] = {};
-+
-+	b53_fa_udf(data, mask, 2, 1501, 0xffff);
-+	KUNIT_EXPECT_EQ(test, data[1], 0x0005dd00U);
-+	KUNIT_EXPECT_EQ(test, mask[1], 0x00ffff00U);
-+	KUNIT_EXPECT_EQ(test, mask[5], (u32)BIT(26));
-+	memset(data, 0, sizeof(data));
-+	memset(mask, 0, sizeof(mask));
-+	b53_fa_udf(data, mask, 3, 0x0200, 0xffff);
-+	b53_fa_udf(data, mask, 4, 0x0000, 0xffff);
-+	b53_fa_udf(data, mask, 5, 0x0101, 0xffff);
-+	KUNIT_EXPECT_EQ(test, data[1], 0U);
-+	KUNIT_EXPECT_EQ(test, data[2], 0x01000002U);
-+	KUNIT_EXPECT_EQ(test, data[3], 1U);
-+	KUNIT_EXPECT_EQ(test, mask[1], 0xff000000U);
-+	KUNIT_EXPECT_EQ(test, mask[2], 0xffffffffU);
-+	KUNIT_EXPECT_EQ(test, mask[3], 0x000000ffU);
-+	KUNIT_EXPECT_EQ(test, mask[5], (u32)(BIT(27) | BIT(28) | BIT(29)));
-+}
-+
-+static void b53_fa_test_source_udf(struct kunit *test)
-+{
-+	u32 data[8] = {}, mask[8] = {};
-+
-+	/* The ninth UDF validity bit crosses from DATA5 into DATA6. */
-+	b53_fa_udf(data, mask, 8, 0xabcd, 0xffff);
-+	KUNIT_EXPECT_EQ(test, data[4], 0x00abcd00U);
-+	KUNIT_EXPECT_EQ(test, mask[4], 0x00ffff00U);
-+	KUNIT_EXPECT_EQ(test, data[5], 0U);
-+	KUNIT_EXPECT_EQ(test, data[6], 1U);
-+	KUNIT_EXPECT_EQ(test, mask[6], 1U);
-+}
-+
-+static struct kunit_case b53_fa_cases[] = {
-+	KUNIT_CASE(b53_fa_test_port_guards),
-+	KUNIT_CASE(b53_fa_test_length_range),
-+	KUNIT_CASE(b53_fa_test_udf_layout),
-+	KUNIT_CASE(b53_fa_test_source_udf),
-+	{}
-+};
-+
-+static struct kunit_suite b53_fa_suite = {
-+	.name = "b53-fa-guards",
-+	.test_cases = b53_fa_cases,
-+};
-+
-+kunit_test_suite(b53_fa_suite);
-diff --git a/drivers/net/ethernet/broadcom/.kunitconfig b/drivers/net/ethernet/broadcom/.kunitconfig
-new file mode 100644
-index 0000000000000..6ef784dfce24b
---- /dev/null
-+++ b/drivers/net/ethernet/broadcom/.kunitconfig
-@@ -0,0 +1,24 @@
-+CONFIG_KUNIT=y
-+CONFIG_DEBUG_KERNEL=y
-+CONFIG_NET_DEV_REFCNT_TRACKER=y
-+CONFIG_COMPILE_TEST=y
-+CONFIG_NET=y
-+CONFIG_INET=y
-+CONFIG_NETDEVICES=y
-+CONFIG_NET_VENDOR_BROADCOM=y
-+CONFIG_NETFILTER=y
-+CONFIG_NF_CONNTRACK=y
-+CONFIG_NF_TABLES=y
-+CONFIG_NF_FLOW_TABLE=y
-+CONFIG_NF_FLOW_TABLE_KUNIT_TEST=y
-+CONFIG_NET_DSA=y
-+CONFIG_OF=y
-+CONFIG_BCM_NS_FA=y
-+CONFIG_BCM_NS_FA_KUNIT_TEST=y
-+CONFIG_NET_DSA_TAG_BRCM_FA=y
-+CONFIG_NET_DSA_TAG_BRCM_FA_KUNIT_TEST=y
-+CONFIG_B53=y
-+CONFIG_B53_FA_KUNIT_TEST=y
-+CONFIG_VLAN_8021Q=y
-+CONFIG_BRIDGE=y
-+CONFIG_BRIDGE_VLAN_FILTERING=y
-diff --git a/drivers/net/ethernet/broadcom/Kconfig b/drivers/net/ethernet/broadcom/Kconfig
-index bb86e73757ee1..6f132061253fb 100644
---- a/drivers/net/ethernet/broadcom/Kconfig
-+++ b/drivers/net/ethernet/broadcom/Kconfig
-@@ -192,6 +192,19 @@ config BCM_NS_FA_FAULT_INJECTION
- 	  reprobe and leaves forwarding to software. Intended for driver testing.
- 	  Injection is disabled by default and can be armed through debugfs.
- 
-+config BCM_NS_FA_KUNIT_TEST
-+	bool "KUnit tests for the Northstar flow accelerator" if !KUNIT_ALL_TESTS
-+	depends on KUNIT=y && BCM_NS_FA
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Test NAT action validation, table field encoding, and RX hash learning.
-+	  Exercise upper-device inspection under RCU with real netdevices.
-+	  Tests are compiled into the parent driver and require built-in KUnit.
-+	  These tests run without an accelerator and do not simulate table I/O.
-+	  The few cases which access registers use plain memory instead, and
-+	  are skipped where MMIO is emulated, such as on UML.
-+	  Use the hardware validation plan to check actual forwarding.
-+
- config BGMAC_BCMA
- 	tristate "Broadcom iProc GBit BCMA support"
- 	depends on BCM_NS_FA || !BCM_NS_FA
-diff --git a/drivers/net/ethernet/broadcom/bcm-ns-fa-test.c b/drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
-new file mode 100644
-index 0000000000000..8a3858699dcd6
---- /dev/null
-+++ b/drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
-@@ -0,0 +1,795 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Included in bcm-ns-fa.c to exercise private table formats and validation. */
-+#include <kunit/test.h>
-+#include <net/lwtunnel.h>
-+#include <net/nexthop.h>
-+#include <linux/rtnetlink.h>
-+#include <linux/panic.h>
-+
-+static netdev_tx_t fa_test_xmit(struct sk_buff *skb, struct net_device *dev)
-+{
-+	dev_kfree_skb_any(skb);
-+	return NETDEV_TX_OK;
-+}
-+
-+static const struct net_device_ops fa_test_netdev_ops = {
-+	.ndo_start_xmit = fa_test_xmit,
-+};
-+
-+/* Cases which read and write registers cannot run where MMIO is emulated
-+ * with indirect accessors, as on UML: they reject plain memory addresses.
-+ */
-+#define FA_TEST_REQUIRE_DIRECT_MMIO(test)					\
-+	do {									\
-+		if (IS_ENABLED(CONFIG_INDIRECT_IOMEM))				\
-+			kunit_skip(test, "needs direct MMIO accesses");		\
-+	} while (0)
-+
-+static void fa_test_free_netdev(void *data)
-+{
-+	struct net_device *dev = data;
-+
-+	if (dev->reg_state == NETREG_REGISTERED)
-+		unregister_netdev(dev);
-+	free_netdev(dev);
-+}
-+
-+static void fa_test_upper_device_rcu(struct kunit *test)
-+{
-+	struct net_device *lower, *upper;
-+	bool has_upper;
-+	int err;
-+
-+	lower = alloc_etherdev(0);
-+	KUNIT_ASSERT_NOT_NULL(test, lower);
-+	err = kunit_add_action_or_reset(test, fa_test_free_netdev, lower);
-+	KUNIT_ASSERT_EQ(test, err, 0);
-+	upper = alloc_etherdev(0);
-+	KUNIT_ASSERT_NOT_NULL(test, upper);
-+	err = kunit_add_action_or_reset(test, fa_test_free_netdev, upper);
-+	KUNIT_ASSERT_EQ(test, err, 0);
-+	lower->netdev_ops = &fa_test_netdev_ops;
-+	upper->netdev_ops = &fa_test_netdev_ops;
-+	eth_hw_addr_random(lower);
-+	eth_hw_addr_random(upper);
-+	KUNIT_ASSERT_EQ(test, register_netdev(lower), 0);
-+	KUNIT_ASSERT_EQ(test, register_netdev(upper), 0);
-+
-+	/* Rule workers inspect topology under RCU without taking RTNL. */
-+	rcu_read_lock();
-+	has_upper = fa_has_upper_dev_rcu(lower);
-+	rcu_read_unlock();
-+	KUNIT_EXPECT_FALSE(test, has_upper);
-+
-+	rtnl_lock();
-+	err = netdev_upper_dev_link(lower, upper, NULL);
-+	rtnl_unlock();
-+	KUNIT_ASSERT_EQ(test, err, 0);
-+	rcu_read_lock();
-+	has_upper = fa_has_upper_dev_rcu(lower);
-+	rcu_read_unlock();
-+	KUNIT_EXPECT_TRUE(test, has_upper);
-+
-+	rtnl_lock();
-+	netdev_upper_dev_unlink(lower, upper);
-+	rtnl_unlock();
-+	rcu_read_lock();
-+	has_upper = fa_has_upper_dev_rcu(lower);
-+	rcu_read_unlock();
-+	KUNIT_EXPECT_FALSE(test, has_upper);
-+}
-+
-+static void fa_test_bridge_state_rcu(struct kunit *test)
-+{
-+	struct net_device *dev;
-+	int tainted;
-+	u8 state;
-+
-+	dev = alloc_etherdev(0);
-+	KUNIT_ASSERT_NOT_NULL(test, dev);
-+	tainted = test_taint(TAINT_WARN);
-+	/* FA rule workers hold RCU, not RTNL. A device outside a bridge must
-+	 * be rejected without requiring an unrelated global configuration lock.
-+	 */
-+	rcu_read_lock();
-+	state = br_port_get_stp_state(dev);
-+	rcu_read_unlock();
-+	KUNIT_EXPECT_EQ(test, state, (u8)BR_STATE_DISABLED);
-+	KUNIT_EXPECT_EQ(test, test_taint(TAINT_WARN), tainted);
-+	free_netdev(dev);
-+}
-+
-+static u64 fa_test_bits(const u32 *data, unsigned int low, unsigned int width)
-+{
-+	u64 val = 0;
-+	unsigned int i;
-+
-+	for (i = 0; i < width; i++)
-+		if (data[(low + i) / 32] & BIT((low + i) % 32))
-+			val |= BIT_ULL(i);
-+	return val;
-+}
-+
-+static void fa_test_encode(struct kunit *test)
-+{
-+	struct fa_rule rule = {
-+		.tuple = { cpu_to_be32(0xc0000202), cpu_to_be32(0xc6336402),
-+			   cpu_to_be16(0x1234), cpu_to_be16(0xabcd) },
-+		.remap_ip = 0xcb007109,
-+		.remap_port = 0x5678,
-+		.action = FA_ACT_REMAP_IP | FA_ACT_REMAP_PORT,
-+		.direction = FA_DIR_DNAT,
-+	};
-+	u32 data[8] = {};
-+
-+	fa_encode(&rule, 3, 127, 4, data);
-+	/* Compare against the bit ranges in the hardware table definition,
-+	 * including fields that straddle words and host/network byte order.
-+	 */
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 0, 35), 0ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 35, 2), 3ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 37, 1), 0ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 38, 2), 3ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 40, 7), 127ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 47, 32), 0xcb007109ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 79, 16), 0x5678ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 95, 16), 0xabcdULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 111, 16), 0x1234ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 127, 1), 0ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 128, 32), 0xc6336402ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 160, 32), 0xc0000202ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 192, 1), 1ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 193, 10), 16ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 209, 3), 1ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 212, 1), 1ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 255, 1), 1ULL);
-+}
-+
-+static void fa_test_mac_encode(struct kunit *test)
-+{
-+	const u8 addr[ETH_ALEN] = { 0xfe, 0xdc, 0xba, 0x98, 0x76, 0x54 };
-+	u32 data[8] = {};
-+
-+	fa_mac_encode(addr, true, false, data);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 0, 1), 1ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 1, 48), 0xfedcba987654ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 49, 15), 0ULL);
-+	memset(data, 0, sizeof(data));
-+	fa_mac_encode(addr, false, false, data);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 0, 1), 0ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 1, 48), 0xfedcba987654ULL);
-+	memset(data, 0, sizeof(data));
-+	fa_mac_encode(addr, false, true, data);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 0, 1), 0ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 1, 2), 2ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 3, 16), 0ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 19, 48), 0xfedcba987654ULL);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 67, 29), 0ULL);
-+	/* Hit-count bits must exclude the adjacent timestamp and action bits. */
-+	data[0] = U32_MAX;
-+	data[1] = U32_MAX;
-+	KUNIT_EXPECT_EQ(test, fa_hits(data), U32_MAX);
-+	data[0] = 7;
-+	data[1] = ~7U;
-+	KUNIT_EXPECT_EQ(test, fa_hits(data), 0U);
-+}
-+
-+static void fa_test_nat_actions(struct kunit *test)
-+{
-+	struct fa_rule rule = { .direction = FA_DIR_UNSET, .l4proto = IPPROTO_UDP };
-+	struct flow_action_entry act = {
-+		.mangle = {
-+			.htype = FLOW_ACT_MANGLE_HDR_TYPE_IP4,
-+			.offset = offsetof(struct iphdr, saddr),
-+			.val = (__force u32)cpu_to_be32(0xc0000201),
-+		},
-+	};
-+
-+	KUNIT_ASSERT_EQ(test, fa_mangle(&rule, &act), 0);
-+	KUNIT_EXPECT_EQ(test, rule.remap_ip, 0xc0000201U);
-+	KUNIT_EXPECT_EQ(test, rule.direction, 0);
-+	act.mangle.htype = FLOW_ACT_MANGLE_HDR_TYPE_UDP;
-+	act.mangle.offset = 0;
-+	act.mangle.mask = (__force u32)cpu_to_be32(0x0000ffff);
-+	act.mangle.val = (__force u32)cpu_to_be32(0xabcd0000);
-+	KUNIT_ASSERT_EQ(test, fa_mangle(&rule, &act), 0);
-+	KUNIT_EXPECT_EQ(test, rule.remap_port, (u16)0xabcd);
-+	KUNIT_EXPECT_EQ(test, rule.action, (u8)3);
-+	/* Every negative case starts from its own rule, so that only the check
-+	 * under test can reject it.
-+	 */
-+	rule = (struct fa_rule){ .direction = FA_DIR_UNSET, .l4proto = IPPROTO_UDP };
-+	act.mangle.htype = FLOW_ACT_MANGLE_HDR_TYPE_IP4;
-+	act.mangle.offset = offsetof(struct iphdr, saddr);
-+	act.mangle.mask = 0;
-+	KUNIT_ASSERT_EQ(test, fa_mangle(&rule, &act), 0);
-+	/* Opposite-side rewrites cannot share a hardware entry. */
-+	act.mangle.htype = FLOW_ACT_MANGLE_HDR_TYPE_UDP;
-+	act.mangle.offset = 0;
-+	act.mangle.mask = (__force u32)cpu_to_be32(0xffff0000);
-+	KUNIT_EXPECT_EQ(test, fa_mangle(&rule, &act), -EOPNOTSUPP);
-+	/* A second rewrite of the same field is rejected. */
-+	rule = (struct fa_rule){ .direction = FA_DIR_UNSET, .l4proto = IPPROTO_UDP };
-+	act.mangle.mask = (__force u32)cpu_to_be32(0x0000ffff);
-+	KUNIT_ASSERT_EQ(test, fa_mangle(&rule, &act), 0);
-+	KUNIT_EXPECT_EQ(test, fa_mangle(&rule, &act), -EOPNOTSUPP);
-+	/* Partial IPv4 masks and arbitrary offsets must not be accepted. */
-+	rule = (struct fa_rule){ .direction = FA_DIR_UNSET, .l4proto = IPPROTO_UDP };
-+	act.mangle.htype = FLOW_ACT_MANGLE_HDR_TYPE_IP4;
-+	act.mangle.offset = offsetof(struct iphdr, daddr);
-+	act.mangle.mask = 1;
-+	KUNIT_EXPECT_EQ(test, fa_mangle(&rule, &act), -EOPNOTSUPP);
-+	rule = (struct fa_rule){ .direction = FA_DIR_UNSET, .l4proto = IPPROTO_UDP };
-+	act.mangle.mask = 0;
-+	act.mangle.offset = offsetof(struct iphdr, ttl);
-+	KUNIT_EXPECT_EQ(test, fa_mangle(&rule, &act), -EOPNOTSUPP);
-+}
-+
-+static void fa_test_ethernet_actions(struct kunit *test)
-+{
-+	const u8 expected[12] = { 0x02, 1, 2, 3, 4, 5, 0x02, 6, 7, 8, 9, 10 };
-+	struct fa_rule rule = {};
-+	struct flow_action_entry act = {
-+		.mangle.htype = FLOW_ACT_MANGLE_HDR_TYPE_ETH,
-+	};
-+	int i;
-+
-+	for (i = 0; i < sizeof(expected); i += 4) {
-+		act.mangle.offset = i;
-+		memcpy(&act.mangle.val, expected + i, 4);
-+		KUNIT_ASSERT_EQ(test, fa_mangle(&rule, &act), 0);
-+	}
-+	KUNIT_EXPECT_MEMEQ(test, rule.eth, expected, sizeof(expected));
-+	KUNIT_EXPECT_PTR_EQ(test, memchr_inv(rule.eth_mask, 0xff, 12), NULL);
-+	act.mangle.offset = 9;
-+	KUNIT_EXPECT_EQ(test, fa_mangle(&rule, &act), -EOPNOTSUPP);
-+}
-+
-+static void fa_test_rx_learning(struct kunit *test)
-+{
-+	struct bcm_ns_fa *fa = kunit_kzalloc(test, sizeof(*fa), GFP_KERNEL);
-+	struct sk_buff *skb;
-+	struct ethhdr *eth;
-+	struct iphdr *ip;
-+	struct udphdr *udp;
-+	u8 *tag;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fa);
-+	fa->learned = kunit_kcalloc(test, FA_SLOTS, sizeof(*fa->learned), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, fa->learned);
-+	spin_lock_init(&fa->learn_lock);
-+	INIT_LIST_HEAD(&fa->entries);
-+	skb = alloc_skb(64, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	tag = skb_put_zero(skb, 4 + ETH_HLEN + sizeof(*ip) + sizeof(*udp));
-+	tag[0] = FA_MISS_OPCODE << 5;
-+	tag[1] = 0xfe;
-+	tag[3] = 3;
-+	eth = (void *)(tag + 4);
-+	eth->h_proto = htons(ETH_P_IP);
-+	eth->h_dest[0] = 2;
-+	ip = (void *)(eth + 1);
-+	ip->version = 4;
-+	ip->ihl = 5;
-+	ip->protocol = IPPROTO_UDP;
-+	ip->tot_len = htons(sizeof(*ip) + sizeof(*udp));
-+	ip->saddr = htonl(0xc0000201);
-+	ip->daddr = htonl(0xc6336402);
-+	udp = (void *)(ip + 1);
-+	udp->source = htons(1234);
-+	udp->dest = htons(5678);
-+	ip->check = ip_fast_csum(ip, ip->ihl);
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->learn_next, 1U);
-+	KUNIT_EXPECT_TRUE(test, fa->learned[0].valid);
-+	KUNIT_EXPECT_EQ(test, fa->learned[0].hash, (u8)0xfe);
-+	KUNIT_EXPECT_EQ(test, fa->learned[0].port, (u8)3);
-+	KUNIT_EXPECT_EQ(test, fa->learned[0].tuple.src, htonl(0xc0000201));
-+	KUNIT_EXPECT_EQ(test, fa->learned[0].tuple.dport, htons(5678));
-+	/* Preserve metadata for the brcm-fa DSA tagger. */
-+	KUNIT_EXPECT_EQ(test, tag[0], (u8)(FA_MISS_OPCODE << 5));
-+	ip->frag_off = htons(IP_MF);
-+	ip->check = 0;
-+	ip->check = ip_fast_csum(ip, ip->ihl);
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->learn_next, 1U);
-+	ip->frag_off = 0;
-+	ip->check = 0;
-+	ip->check = ip_fast_csum(ip, ip->ihl);
-+	tag[2] = 1;
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->learn_next, 1U);
-+	tag[2] = 0;
-+	ip->protocol = IPPROTO_TCP;
-+	ip->check = 0;
-+	ip->check = ip_fast_csum(ip, ip->ihl);
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->learn_next, 1U);
-+	ip->protocol = IPPROTO_UDP;
-+	ip->check = 0;
-+	ip->check = ip_fast_csum(ip, ip->ihl);
-+	eth->h_proto = htons(ETH_P_8021Q);
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->learn_next, 1U);
-+	skb_trim(skb, 3);
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->learn_next, 1U);
-+	kfree_skb(skb);
-+}
-+
-+static void fa_test_tcp_encode_and_mangle(struct kunit *test)
-+{
-+	struct fa_rule rule = { .l4proto = IPPROTO_TCP, .direction = FA_DIR_UNSET };
-+	struct flow_action_entry act = {
-+		.mangle = {
-+			.htype = FLOW_ACT_MANGLE_HDR_TYPE_TCP,
-+			.mask = (__force u32)cpu_to_be32(0xffff0000),
-+			.val = (__force u32)cpu_to_be32(0x00001234),
-+		},
-+	};
-+	u32 data[8] = {};
-+
-+	KUNIT_ASSERT_EQ(test, fa_mangle(&rule, &act), 0);
-+	KUNIT_EXPECT_EQ(test, rule.remap_port, (u16)0x1234);
-+	KUNIT_EXPECT_EQ(test, rule.direction, 1);
-+	act.mangle.htype = FLOW_ACT_MANGLE_HDR_TYPE_UDP;
-+	KUNIT_EXPECT_EQ(test, fa_mangle(&rule, &act), -EOPNOTSUPP);
-+	fa_encode(&rule, 1, 2, 3, data);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 127, 1), 1ULL);
-+	rule.l4proto = IPPROTO_UDP;
-+	fa_encode(&rule, 1, 2, 3, data);
-+	KUNIT_EXPECT_EQ(test, fa_test_bits(data, 127, 1), 0ULL);
-+}
-+
-+static void fa_test_tcp_identity(struct kunit *test)
-+{
-+	struct fa_rule rule = {
-+		.tuple = { cpu_to_be32(0xc0000202), cpu_to_be32(0xc6336402),
-+			   cpu_to_be16(40000), cpu_to_be16(5001) },
-+		.l4proto = IPPROTO_TCP,
-+		.remap_ip = 0xcb007101,
-+		.remap_port = 45000,
-+		.action = FA_ACT_REMAP_IP | FA_ACT_REMAP_PORT,
-+	};
-+	struct fa_flow entry = { .l4proto = IPPROTO_TCP, .in_port = 3 };
-+	struct fa_learned learn = { .valid = true, .l4proto = IPPROTO_UDP };
-+	struct fa_tuple reply, control;
-+
-+	fa_reply_tuple(&rule, &reply);
-+	KUNIT_EXPECT_EQ(test, reply.src, rule.tuple.dst);
-+	KUNIT_EXPECT_EQ(test, reply.dst, htonl(rule.remap_ip));
-+	KUNIT_EXPECT_EQ(test, reply.sport, rule.tuple.dport);
-+	KUNIT_EXPECT_EQ(test, reply.dport, htons(rule.remap_port));
-+	rule.direction = FA_DIR_DNAT;
-+	fa_reply_tuple(&rule, &reply);
-+	KUNIT_EXPECT_EQ(test, reply.src, htonl(rule.remap_ip));
-+	KUNIT_EXPECT_EQ(test, reply.dst, rule.tuple.src);
-+	KUNIT_EXPECT_EQ(test, reply.sport, htons(rule.remap_port));
-+	KUNIT_EXPECT_EQ(test, reply.dport, rule.tuple.sport);
-+
-+	entry.tuple = rule.tuple;
-+	entry.reply = reply;
-+	entry.out_port = 4;
-+	control = rule.tuple;
-+	KUNIT_EXPECT_TRUE(test, fa_control_match(&entry, &control, 3));
-+	KUNIT_EXPECT_FALSE(test, fa_control_match(&entry, &control, 2));
-+	control.sport++;
-+	KUNIT_EXPECT_FALSE(test, fa_control_match(&entry, &control, 3));
-+	/* The reply direction retires the entry too, on its own ingress port. */
-+	control = reply;
-+	KUNIT_EXPECT_TRUE(test, fa_control_match(&entry, &control, 4));
-+	KUNIT_EXPECT_FALSE(test, fa_control_match(&entry, &control, 3));
-+	entry.l4proto = IPPROTO_UDP;
-+	KUNIT_EXPECT_FALSE(test, fa_control_match(&entry, &control, 4));
-+
-+	/* Equal TCP/UDP four-tuples must never share a learned hash. A TCP
-+	 * control packet also invalidates observations from the old lifetime.
-+	 */
-+	learn.tuple = rule.tuple;
-+	KUNIT_EXPECT_FALSE(test, fa_learn_matches(&learn, &rule, 0));
-+	learn.l4proto = IPPROTO_TCP;
-+	KUNIT_EXPECT_TRUE(test, fa_learn_matches(&learn, &rule, 0));
-+	KUNIT_EXPECT_FALSE(test, fa_learn_matches(&learn, &rule, 1));
-+	rule.l4proto = IPPROTO_UDP;
-+	learn.l4proto = IPPROTO_UDP;
-+	/* UDP uses the route/neighbour epoch, independent of TCP controls. */
-+	KUNIT_EXPECT_TRUE(test, fa_learn_matches(&learn, &rule, 0));
-+	KUNIT_EXPECT_FALSE(test, fa_learn_matches(&learn, &rule, 1));
-+}
-+
-+static void fa_test_tcp_rx_control(struct kunit *test)
-+{
-+	struct bcm_ns_fa *fa = kunit_kzalloc(test, sizeof(*fa), GFP_KERNEL);
-+	struct sk_buff *skb;
-+	struct ethhdr *eth;
-+	struct iphdr *ip;
-+	struct tcphdr *tcp;
-+	u8 *tag;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fa);
-+	fa->learned = kunit_kcalloc(test, FA_SLOTS, sizeof(*fa->learned), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, fa->learned);
-+	INIT_LIST_HEAD(&fa->entries);
-+	spin_lock_init(&fa->learn_lock);
-+	skb = alloc_skb(128, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	tag = skb_put_zero(skb, FA_TAG_LEN + ETH_HLEN + sizeof(*ip) + sizeof(*tcp));
-+	tag[0] = FA_MISS_OPCODE << 5;
-+	tag[1] = 0xab;
-+	tag[3] = 2;
-+	eth = (void *)(tag + FA_TAG_LEN);
-+	eth->h_proto = htons(ETH_P_IP);
-+	ip = (void *)(eth + 1);
-+	ip->version = 4;
-+	ip->ihl = 5;
-+	ip->protocol = IPPROTO_TCP;
-+	ip->tot_len = htons(sizeof(*ip) + sizeof(*tcp));
-+	ip->saddr = htonl(0xc0000202);
-+	ip->daddr = htonl(0xc6336402);
-+	ip->check = ip_fast_csum(ip, ip->ihl);
-+	tcp = (void *)(ip + 1);
-+	tcp->doff = 5;
-+	tcp->source = htons(40000);
-+	tcp->dest = htons(5001);
-+	tcp->syn = 1;
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->learn_next, 0U);
-+	KUNIT_EXPECT_EQ(test, fa->control_generation, 1UL);
-+	tcp->syn = 0;
-+	tcp->ack = 1;
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->learn_next, 1U);
-+	KUNIT_EXPECT_EQ(test, fa->learned[0].l4proto, (u8)IPPROTO_TCP);
-+	KUNIT_EXPECT_EQ(test, fa->learned[0].hash, (u8)0xab);
-+	KUNIT_EXPECT_EQ(test, fa->learned[0].generation, 1UL);
-+	/* Opcode-zero switch traps contain no hash, but still retire TCP. */
-+	tag[0] = 0;
-+	tag[1] = 1;
-+	tag[2] = BIT(3);
-+	tcp->fin = 1;
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->learn_next, 1U);
-+	KUNIT_EXPECT_EQ(test, fa->control_generation, 2UL);
-+	tcp->fin = 0;
-+	tcp->rst = 1;
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->control_generation, 3UL);
-+	tcp->doff = 4;
-+	bcm_ns_fa_rx(fa, skb);
-+	KUNIT_EXPECT_EQ(test, fa->control_generation, 3UL);
-+	kfree_skb(skb);
-+}
-+
-+static void fa_test_tcp_control_readiness(struct kunit *test)
-+{
-+	struct bcm_ns_fa *fa = kunit_kzalloc(test, sizeof(*fa), GFP_KERNEL);
-+
-+	FA_TEST_REQUIRE_DIRECT_MMIO(test);
-+	KUNIT_ASSERT_NOT_NULL(test, fa);
-+	fa->regs = (void __iomem *)kunit_kzalloc(test, 0xc0, GFP_KERNEL);
-+	fa->learned = kunit_kcalloc(test, FA_SLOTS, sizeof(*fa->learned), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, fa->regs);
-+	KUNIT_ASSERT_NOT_NULL(test, fa->learned);
-+	mutex_init(&fa->lock);
-+	spin_lock_init(&fa->learn_lock);
-+	fa_control_state_change(fa, true);
-+	KUNIT_EXPECT_TRUE(test, fa->tcp_ready);
-+	fa_control_state_change(fa, false);
-+	KUNIT_EXPECT_FALSE(test, fa->tcp_ready);
-+	fa->stopping = true;
-+	fa_control_state_change(fa, true);
-+	KUNIT_EXPECT_FALSE(test, fa->tcp_ready);
-+}
-+
-+static void fa_test_lookup_gate_preserves_tags(struct kunit *test)
-+{
-+	struct bcm_ns_fa *fa = kunit_kzalloc(test, sizeof(*fa), GFP_KERNEL);
-+	u32 *regs = kunit_kzalloc(test, 0xc0, GFP_KERNEL);
-+	u32 control = FA_CTL_CRC_OVERWRITE | FA_CTL_NO_DA_CHECK;
-+	u32 header = FA_BRCM_HW | FA_BRCM_RX | FA_BRCM_TX | FA_BRCM_PARSE_EXCEPTIONS;
-+
-+	FA_TEST_REQUIRE_DIRECT_MMIO(test);
-+	KUNIT_ASSERT_NOT_NULL(test, fa);
-+	KUNIT_ASSERT_NOT_NULL(test, regs);
-+	fa->regs = (void __iomem *)regs;
-+	writel(control, fa->regs + FA_CTL);
-+	writel(header, fa->regs + FA_BRCM_HDR);
-+	fa->enabled = true;
-+	fa->tcp_ready = true;
-+	fa->route_mtu_ok = true;
-+	fa_lookup_update(fa);
-+	KUNIT_EXPECT_EQ(test, readl(fa->regs + FA_L2_ETHERTYPE),
-+			(u32)(ETH_P_IP | ETH_P_IPV6 << 16));
-+	fa->control_pending = true;
-+	fa_lookup_update(fa);
-+	KUNIT_EXPECT_EQ(test, readl(fa->regs + FA_L2_ETHERTYPE), 0U);
-+	fa->control_pending = false;
-+	fa_lookup_update(fa);
-+	KUNIT_EXPECT_NE(test, readl(fa->regs + FA_L2_ETHERTYPE), 0U);
-+	fa->route_mtu_ok = false;
-+	fa_lookup_update(fa);
-+	KUNIT_EXPECT_EQ(test, readl(fa->regs + FA_L2_ETHERTYPE), 0U);
-+	fa->route_mtu_ok = true;
-+	fa->tcp_ready = false;
-+	fa_lookup_update(fa);
-+	KUNIT_EXPECT_EQ(test, readl(fa->regs + FA_L2_ETHERTYPE), 0U);
-+	fa->tcp_ready = true;
-+	fa->enabled = false;
-+	fa_lookup_update(fa);
-+	KUNIT_EXPECT_EQ(test, readl(fa->regs + FA_L2_ETHERTYPE), 0U);
-+	KUNIT_EXPECT_EQ(test, readl(fa->regs + FA_CTL), control);
-+	KUNIT_EXPECT_EQ(test, readl(fa->regs + FA_BRCM_HDR), header);
-+}
-+
-+static void fa_test_mtu_cleanup(void *ptr)
-+{
-+	struct bcm_ns_fa *fa = ptr;
-+
-+	fa_fib_reset(&fa->fib_nb);
-+}
-+
-+static void fa_test_route_mtu(struct kunit *test)
-+{
-+	struct bcm_ns_fa *fa = kunit_kzalloc(test, sizeof(*fa), GFP_KERNEL);
-+	struct dst_metrics metrics = {};
-+	struct fib_info fi = { .fib_metrics = &metrics };
-+	struct fib_entry_notifier_info entry = {
-+		.info.family = AF_INET, .fi = &fi, .tb_id = RT_TABLE_MAIN,
-+		.dst = 0xc0000200, .dst_len = 24,
-+	};
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fa);
-+	spin_lock_init(&fa->learn_lock);
-+	hash_init(fa->mtu_routes);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, fa_test_mtu_cleanup, fa), 0);
-+
-+	fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	KUNIT_EXPECT_TRUE(test, fa->route_mtu_ok);
-+	metrics.metrics[RTAX_MTU - 1] = 1500;
-+	fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	KUNIT_EXPECT_TRUE(test, fa->route_mtu_ok);
-+	metrics.metrics[RTAX_MTU - 1] = 1200;
-+	fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	KUNIT_EXPECT_FALSE(test, fa->route_mtu_ok);
-+	KUNIT_EXPECT_EQ(test, fa->nr_mtu_routes, 1U);
-+	/* Replays/replacements are idempotent; tables and prefixes are distinct. */
-+	fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	KUNIT_EXPECT_EQ(test, fa->nr_mtu_routes, 1U);
-+	entry.tb_id++;
-+	fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	entry.dst_len++;
-+	fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	KUNIT_EXPECT_EQ(test, fa->nr_mtu_routes, 3U);
-+	fa_mtu_route_update(fa, FIB_EVENT_ENTRY_DEL, &entry);
-+	entry.dst_len--;
-+	metrics.metrics[RTAX_MTU - 1] = 1500;
-+	fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	KUNIT_EXPECT_FALSE(test, fa->route_mtu_ok);
-+	entry.tb_id--;
-+	fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	KUNIT_EXPECT_EQ(test, fa->nr_mtu_routes, 0U);
-+	KUNIT_EXPECT_TRUE(test, fa->route_mtu_ok);
-+	/* A registration retry must discard a partial replay before starting over. */
-+	metrics.metrics[RTAX_MTU - 1] = 1000;
-+	fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	fa_fib_reset(&fa->fib_nb);
-+	KUNIT_EXPECT_TRUE(test, hash_empty(fa->mtu_routes));
-+	KUNIT_EXPECT_TRUE(test, fa->route_mtu_ok);
-+}
-+
-+static void fa_test_route_mtu_capacity(struct kunit *test)
-+{
-+	struct bcm_ns_fa *fa = kunit_kzalloc(test, sizeof(*fa), GFP_KERNEL);
-+	struct dst_metrics metrics = {};
-+	struct fib_info fi = { .fib_metrics = &metrics };
-+	struct fib_entry_notifier_info entry = {
-+		.info.family = AF_INET, .fi = &fi, .tb_id = RT_TABLE_MAIN, .dst_len = 32,
-+	};
-+	unsigned int i;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fa);
-+	spin_lock_init(&fa->learn_lock);
-+	hash_init(fa->mtu_routes);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, fa_test_mtu_cleanup, fa), 0);
-+	/* Ordinary routes consume no tracking memory, regardless of FIB size. */
-+	for (i = 0; i < 10000; i++) {
-+		entry.dst = i;
-+		fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	}
-+	KUNIT_EXPECT_EQ(test, fa->nr_mtu_routes, 0U);
-+	KUNIT_EXPECT_TRUE(test, fa->route_mtu_ok);
-+	metrics.metrics[RTAX_MTU - 1] = 1200;
-+	for (i = 0; i <= FA_MTU_ROUTES_MAX; i++) {
-+		entry.dst = i;
-+		fa_mtu_route_update(fa, FIB_EVENT_ENTRY_REPLACE, &entry);
-+	}
-+	KUNIT_EXPECT_EQ(test, fa->nr_mtu_routes, (unsigned int)FA_MTU_ROUTES_MAX);
-+	KUNIT_EXPECT_TRUE(test, fa->mtu_tracking_failed);
-+	for (i = 0; i < FA_MTU_ROUTES_MAX; i++) {
-+		entry.dst = i;
-+		fa_mtu_route_update(fa, FIB_EVENT_ENTRY_DEL, &entry);
-+	}
-+	KUNIT_EXPECT_EQ(test, fa->nr_mtu_routes, 0U);
-+	KUNIT_EXPECT_FALSE(test, fa->route_mtu_ok);
-+	fa_fib_reset(&fa->fib_nb);
-+	KUNIT_EXPECT_TRUE(test, fa->route_mtu_ok);
-+}
-+
-+static void fa_test_route_suitability(struct kunit *test)
-+{
-+	struct dst_metrics metrics = {};
-+	struct fib_info fi = { .fib_metrics = &metrics, .fib_nhs = 1 };
-+	struct fib_nh_common nhc = {};
-+	struct fib_result res = { .fi = &fi, .nhc = &nhc, .type = RTN_UNICAST };
-+	struct fa_rule rule = {};
-+
-+	rule.out = kunit_kzalloc(test, sizeof(*rule.out), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, rule.out);
-+	nhc.nhc_dev = rule.out;
-+	rule.out_l3 = rule.out;
-+	KUNIT_EXPECT_EQ(test, fa_route_supported(&rule, &res), 0);
-+	/* A partial driver-side lookup cannot establish a stale owner. */
-+	fi.fib_nhs = 2;
-+	KUNIT_EXPECT_EQ(test, fa_route_supported(&rule, &res), -EOPNOTSUPP);
-+	fi.fib_nhs = 1;
-+	fi.nh = kunit_kzalloc(test, sizeof(*fi.nh), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, fi.nh);
-+	KUNIT_EXPECT_EQ(test, fa_route_supported(&rule, &res), -EOPNOTSUPP);
-+	fi.nh = NULL;
-+	nhc.nhc_lwtstate = kunit_kzalloc(test, sizeof(*nhc.nhc_lwtstate), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, nhc.nhc_lwtstate);
-+	KUNIT_EXPECT_EQ(test, fa_route_supported(&rule, &res), -EOPNOTSUPP);
-+	nhc.nhc_lwtstate = NULL;
-+	metrics.metrics[RTAX_MTU - 1] = 1200;
-+	KUNIT_EXPECT_EQ(test, fa_route_supported(&rule, &res), -EOPNOTSUPP);
-+	metrics.metrics[RTAX_MTU - 1] = 0;
-+	nhc.nhc_gw_family = AF_INET6;
-+	KUNIT_EXPECT_EQ(test, fa_route_supported(&rule, &res), -EOPNOTSUPP);
-+	nhc.nhc_gw_family = 0;
-+	nhc.nhc_dev = NULL;
-+	KUNIT_EXPECT_EQ(test, fa_route_supported(&rule, &res), -EOPNOTSUPP);
-+	nhc.nhc_dev = rule.out;
-+	res.type = RTN_BLACKHOLE;
-+	KUNIT_EXPECT_EQ(test, fa_route_supported(&rule, &res), -EOPNOTSUPP);
-+}
-+
-+struct fa_test_owner {
-+	struct bcm_ns_fa *fa;
-+	unsigned int calls;
-+	bool lookup_stopped;
-+};
-+
-+static void fa_test_owner_invalidate(unsigned long cookie)
-+{
-+	struct fa_test_owner *owner = (struct fa_test_owner *)cookie;
-+
-+	owner->calls++;
-+	owner->lookup_stopped = !readl(owner->fa->regs + FA_L2_ETHERTYPE);
-+}
-+
-+static void fa_test_empty_work(struct work_struct *work)
-+{
-+}
-+
-+static void fa_test_invalidation(struct kunit *test)
-+{
-+	struct bcm_ns_fa *fa = kunit_kzalloc(test, sizeof(*fa), GFP_KERNEL);
-+	struct fa_test_owner owner = { .fa = fa };
-+	struct fa_flow entry = {
-+		.cookie = (unsigned long)&owner,
-+		.invalidate = fa_test_owner_invalidate,
-+	};
-+
-+	FA_TEST_REQUIRE_DIRECT_MMIO(test);
-+	KUNIT_ASSERT_NOT_NULL(test, fa);
-+	fa->regs = (void __iomem *)kunit_kzalloc(test, 0xc0, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, fa->regs);
-+	spin_lock_init(&fa->learn_lock);
-+	INIT_WORK(&fa->control_work, fa_test_empty_work);
-+	INIT_LIST_HEAD(&fa->entries);
-+	list_add(&entry.list, &fa->entries);
-+	fa->enabled = true;
-+	fa->tcp_ready = true;
-+	fa->route_mtu_ok = true;
-+	fa_lookup_update(fa);
-+	fa_invalidate(fa);
-+	flush_work(&fa->control_work);
-+	KUNIT_EXPECT_EQ(test, owner.calls, 1U);
-+	KUNIT_EXPECT_TRUE(test, owner.lookup_stopped);
-+	KUNIT_EXPECT_TRUE(test, test_bit(FA_FLOW_CLOSING, &entry.flags));
-+	KUNIT_EXPECT_TRUE(test, fa->control_pending);
-+	KUNIT_EXPECT_TRUE(test, fa->route_mtu_ok);
-+	KUNIT_EXPECT_EQ(test, fa->invalidate_generation, 1UL);
-+}
-+
-+struct fa_test_guards {
-+	unsigned int adds, deletes;
-+};
-+
-+static int fa_test_set_guard(void *priv, unsigned int slot, const u8 *addr, unsigned int port)
-+{
-+	struct fa_test_guards *guards = priv;
-+
-+	if (addr)
-+		guards->adds++;
-+	else
-+		guards->deletes++;
-+	return 0;
-+}
-+
-+static void fa_test_unregister_switch(void *priv)
-+{
-+	brcm_fa_switch_unregister(priv);
-+}
-+
-+static void fa_test_client_guards(struct kunit *test)
-+{
-+	struct bcm_ns_fa *fa = kunit_kzalloc(test, sizeof(*fa), GFP_KERNEL);
-+	struct fa_test_guards *guards = kunit_kzalloc(test, sizeof(*guards), GFP_KERNEL);
-+	struct brcm_fa_switch *sw = kunit_kzalloc(test, sizeof(*sw), GFP_KERNEL);
-+	u8 addr[ETH_ALEN] = { 2, 0, 0, 0, 0, 1 };
-+	int first, shared, i;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fa);
-+	KUNIT_ASSERT_NOT_NULL(test, guards);
-+	KUNIT_ASSERT_NOT_NULL(test, sw);
-+	/* The opaque conduit identity need not be registered for the registry. */
-+	fa->conduit = kunit_kzalloc(test, sizeof(*fa->conduit), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, fa->conduit);
-+	sw->conduit = fa->conduit;
-+	sw->set_guard = fa_test_set_guard;
-+	sw->priv = guards;
-+	brcm_fa_switch_register(sw);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, fa_test_unregister_switch, sw), 0);
-+	first = fa_client_get_port(fa, addr, 0);
-+	KUNIT_ASSERT_GT(test, first, 0);
-+	shared = fa_client_get_port(fa, addr, 0);
-+	KUNIT_EXPECT_EQ(test, shared, first);
-+	KUNIT_EXPECT_EQ(test, guards->adds, 1U);
-+	/* A move cannot silently replace the guard of another live owner. */
-+	KUNIT_EXPECT_EQ(test, fa_client_get_port(fa, addr, 1), -EAGAIN);
-+	fa_client_put(fa, shared);
-+	KUNIT_EXPECT_EQ(test, guards->deletes, 0U);
-+	fa_client_put(fa, first);
-+	KUNIT_EXPECT_EQ(test, guards->deletes, 1U);
-+
-+	for (i = 0; i < BRCM_FA_BRIDGE_GUARDS; i++) {
-+		addr[5] = i;
-+		KUNIT_ASSERT_GT(test, fa_client_get_port(fa, addr, 0), 0);
-+	}
-+	addr[4]++;
-+	KUNIT_EXPECT_EQ(test, fa_client_get_port(fa, addr, 0), -ENOSPC);
-+	for (i = 1; i <= BRCM_FA_BRIDGE_GUARDS; i++)
-+		fa_client_put(fa, i);
-+	KUNIT_EXPECT_EQ(test, guards->adds, guards->deletes);
-+	KUNIT_EXPECT_EQ(test, brcm_fa_bridge_guard(fa->conduit, BRCM_FA_BRIDGE_GUARDS,
-+						   addr, 0), -EINVAL);
-+}
-+
-+static struct kunit_case fa_test_cases[] = {
-+	KUNIT_CASE(fa_test_upper_device_rcu),
-+	KUNIT_CASE(fa_test_bridge_state_rcu),
-+	KUNIT_CASE(fa_test_client_guards),
-+	KUNIT_CASE(fa_test_encode),
-+	KUNIT_CASE(fa_test_mac_encode),
-+	KUNIT_CASE(fa_test_nat_actions),
-+	KUNIT_CASE(fa_test_ethernet_actions),
-+	KUNIT_CASE(fa_test_rx_learning),
-+	KUNIT_CASE(fa_test_tcp_encode_and_mangle),
-+	KUNIT_CASE(fa_test_tcp_identity),
-+	KUNIT_CASE(fa_test_tcp_rx_control),
-+	KUNIT_CASE(fa_test_tcp_control_readiness),
-+	KUNIT_CASE(fa_test_lookup_gate_preserves_tags),
-+	KUNIT_CASE(fa_test_route_mtu),
-+	KUNIT_CASE(fa_test_route_mtu_capacity),
-+	KUNIT_CASE(fa_test_route_suitability),
-+	KUNIT_CASE(fa_test_invalidation),
-+	{}
-+};
-+
-+static struct kunit_suite fa_test_suite = {
-+	.name = "bcm-ns-fa",
-+	.test_cases = fa_test_cases,
-+};
-+
-+kunit_test_suite(fa_test_suite);
-diff --git a/drivers/net/ethernet/broadcom/bcm-ns-fa.c b/drivers/net/ethernet/broadcom/bcm-ns-fa.c
-index 67bccb9d1d542..7d7930430a97b 100644
---- a/drivers/net/ethernet/broadcom/bcm-ns-fa.c
-+++ b/drivers/net/ethernet/broadcom/bcm-ns-fa.c
-@@ -2201,5 +2201,9 @@ struct bcm_ns_fa *bcm_ns_fa_init(struct net_device *dev)
- }
- EXPORT_SYMBOL_GPL(bcm_ns_fa_init);
- 
-+#if IS_ENABLED(CONFIG_BCM_NS_FA_KUNIT_TEST)
-+#include "bcm-ns-fa-test.c"
-+#endif
-+
- MODULE_DESCRIPTION("Broadcom Northstar IPv4 TCP/UDP NAT flow accelerator");
- MODULE_LICENSE("GPL");
-diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
-index d62de6f716cd9..16adbe4d54f7a 100644
---- a/net/dsa/Kconfig
-+++ b/net/dsa/Kconfig
-@@ -81,6 +81,17 @@ config NET_DSA_TAG_BRCM_FA
- 	  The B53 driver selects this tagger and uses it only for a switch
- 	  explicitly connected to an accelerator.
- 
-+config NET_DSA_TAG_BRCM_FA_KUNIT_TEST
-+	bool "KUnit tests for Broadcom FA tags" if !KUNIT_ALL_TESTS
-+	depends on KUNIT=y && NET_DSA_TAG_BRCM_FA
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Tests are compiled into the parent driver and require built-in KUnit.
-+	  Verify FA miss demultiplexing, parser-status handling, and rejection
-+	  of unsupported opcodes without changing ordinary Broadcom tagging.
-+	  Exercise source-port demultiplexing and consumption of the metadata
-+	  tag through the receive path, without requiring a physical switch.
-+
- config NET_DSA_TAG_HELLCREEK
- 	tristate "Tag driver for Hirschmann Hellcreek TSN switches"
- 	help
-diff --git a/net/dsa/tag_brcm.c b/net/dsa/tag_brcm.c
-index df1e43f8b11a9..e41b409400be7 100644
---- a/net/dsa/tag_brcm.c
-+++ b/net/dsa/tag_brcm.c
-@@ -577,5 +577,9 @@ static struct dsa_tag_driver *dsa_tag_driver_array[] =	{
- 
- module_dsa_tag_drivers(dsa_tag_driver_array);
- 
-+#if IS_ENABLED(CONFIG_NET_DSA_TAG_BRCM_FA_KUNIT_TEST)
-+#include "tag_brcm_test.c"
-+#endif
-+
- MODULE_DESCRIPTION("DSA tag driver for Broadcom switches using in-frame headers");
- MODULE_LICENSE("GPL");
-diff --git a/net/dsa/tag_brcm_test.c b/net/dsa/tag_brcm_test.c
-new file mode 100644
-index 0000000000000..e9c71e29a3781
---- /dev/null
-+++ b/net/dsa/tag_brcm_test.c
-@@ -0,0 +1,200 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Included in tag_brcm.c: test the real receive path with a minimal DSA tree. */
-+#include <kunit/test.h>
-+
-+struct brcm_fa_test_ctx {
-+	struct dsa_switch_tree tree;
-+	struct dsa_switch ds;
-+	struct dsa_port cpu, user;
-+	struct net_device *conduit, *port;
-+};
-+
-+static void brcm_fa_test_free_netdev(void *ptr)
-+{
-+	free_netdev(ptr);
-+}
-+
-+static int brcm_fa_test_init(struct kunit *test)
-+{
-+	struct brcm_fa_test_ctx *ctx;
-+	struct dsa_user_priv *priv;
-+	int err;
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx);
-+	ctx->conduit = alloc_etherdev(0);
-+	KUNIT_ASSERT_NOT_NULL(test, ctx->conduit);
-+	err = kunit_add_action_or_reset(test, brcm_fa_test_free_netdev, ctx->conduit);
-+	if (err)
-+		return err;
-+	ctx->port = alloc_etherdev(sizeof(*priv));
-+	KUNIT_ASSERT_NOT_NULL(test, ctx->port);
-+	err = kunit_add_action_or_reset(test, brcm_fa_test_free_netdev, ctx->port);
-+	if (err)
-+		return err;
-+	INIT_LIST_HEAD(&ctx->tree.ports);
-+	ctx->ds.dst = &ctx->tree;
-+	ctx->cpu.index = 8;
-+	ctx->cpu.type = DSA_PORT_TYPE_CPU;
-+	ctx->cpu.ds = &ctx->ds;
-+	ctx->cpu.dst = &ctx->tree;
-+	ctx->user.ds = &ctx->ds;
-+	ctx->user.dst = &ctx->tree;
-+	ctx->user.index = 3;
-+	ctx->user.type = DSA_PORT_TYPE_USER;
-+	ctx->user.user = ctx->port;
-+	list_add(&ctx->user.list, &ctx->tree.ports);
-+	ctx->conduit->dsa_ptr = &ctx->cpu;
-+	priv = netdev_priv(ctx->port);
-+	priv->dp = &ctx->user;
-+	test->priv = ctx;
-+	return 0;
-+}
-+
-+static struct sk_buff *brcm_fa_test_skb(u8 opcode, u8 status, u8 port)
-+{
-+	struct sk_buff *skb = alloc_skb(64, GFP_KERNEL);
-+	u8 *data;
-+
-+	if (!skb)
-+		return NULL;
-+	data = skb_put_zero(skb, 64);
-+	data[0] = opcode << BRCM_OPCODE_SHIFT;
-+	data[1] = 0xff; /* Hash: not a classification identifier. */
-+	data[2] = status;
-+	data[3] = port;
-+	/* Reproduce eth_type_trans(): the tagger gets data after ETH_HLEN. */
-+	skb_reset_mac_header(skb);
-+	skb_pull(skb, ETH_HLEN);
-+	return skb;
-+}
-+
-+static void brcm_fa_test_miss(struct kunit *test)
-+{
-+	struct brcm_fa_test_ctx *ctx = test->priv;
-+	struct sk_buff *skb, *result;
-+	u8 *start;
-+
-+	/* A parser failure is for the software IP stack to handle; it must
-+	 * not be confused with the reserved bits in a normal switch reason.
-+	 */
-+	skb = brcm_fa_test_skb(BRCM_FA_OPCODE_MISS, 0xff, 3);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	start = skb->data;
-+	result = brcm_fa_tag_rcv(skb, ctx->conduit);
-+	KUNIT_ASSERT_NOT_NULL(test, result);
-+	KUNIT_EXPECT_PTR_EQ(test, result->dev, ctx->port);
-+	KUNIT_EXPECT_PTR_EQ(test, result->data, start + BRCM_TAG_LEN);
-+	KUNIT_EXPECT_EQ(test, result->len, 64U - ETH_HLEN - BRCM_TAG_LEN);
-+	kfree_skb(result);
-+}
-+
-+static void brcm_fa_test_opcodes(struct kunit *test)
-+{
-+	struct brcm_fa_test_ctx *ctx = test->priv;
-+	struct sk_buff *skb, *result;
-+	int opcode;
-+
-+	for (opcode = 0; opcode < 8; opcode++) {
-+		skb = brcm_fa_test_skb(opcode, 0, 3);
-+		KUNIT_ASSERT_NOT_NULL(test, skb);
-+		result = brcm_fa_tag_rcv(skb, ctx->conduit);
-+		if (!opcode || opcode == BRCM_FA_OPCODE_MISS) {
-+			KUNIT_ASSERT_NOT_NULL(test, result);
-+			kfree_skb(result);
-+		} else {
-+			KUNIT_EXPECT_PTR_EQ(test, result, NULL);
-+		}
-+	}
-+}
-+
-+static void brcm_fa_test_strict_normal_tag(struct kunit *test)
-+{
-+	struct brcm_fa_test_ctx *ctx = test->priv;
-+	struct sk_buff *skb;
-+
-+	skb = brcm_fa_test_skb(BRCM_FA_OPCODE_MISS, 0, 3);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	KUNIT_EXPECT_PTR_EQ(test, brcm_tag_rcv_ll(skb, ctx->conduit, ETH_HLEN, false), NULL);
-+	skb = brcm_fa_test_skb(0, BRCM_EG_RC_RSVD, 3);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	KUNIT_EXPECT_PTR_EQ(test, brcm_fa_tag_rcv(skb, ctx->conduit), NULL);
-+	skb = brcm_fa_test_skb(BRCM_FA_OPCODE_MISS, 0, 7);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	KUNIT_EXPECT_PTR_EQ(test, brcm_fa_tag_rcv(skb, ctx->conduit), NULL);
-+}
-+
-+struct brcm_fa_control_test {
-+	unsigned int calls, port;
-+	__be16 protocol;
-+};
-+
-+static void brcm_fa_test_receive(void *priv, struct sk_buff *skb, unsigned int port)
-+{
-+	struct brcm_fa_control_test *state = priv;
-+
-+	state->calls++;
-+	state->port = port;
-+	state->protocol = eth_hdr(skb)->h_proto;
-+}
-+
-+static void brcm_fa_test_auxiliary_control(struct kunit *test)
-+{
-+	struct brcm_fa_test_ctx *ctx = test->priv;
-+	struct brcm_fa_control_test state = {};
-+	struct brcm_fa_control control = {
-+		.conduit = ctx->port,
-+		.receive = brcm_fa_test_receive,
-+		.priv = &state,
-+	};
-+	struct dsa_port *data_cpu;
-+	struct sk_buff *skb, *result;
-+	u8 *data;
-+
-+	data_cpu = kunit_kzalloc(test, sizeof(*data_cpu), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, data_cpu);
-+	data_cpu->ds = &ctx->ds;
-+	data_cpu->type = DSA_PORT_TYPE_CPU;
-+	data_cpu->index = 8;
-+	data_cpu->conduit = ctx->port;
-+	list_add(&data_cpu->list, &ctx->tree.ports);
-+	ctx->cpu.index = 5;
-+	skb = alloc_skb(64, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, skb);
-+	data = skb_put_zero(skb, 64);
-+	data[0] = 2;
-+	data[6] = 2;
-+	data[13] = 1; /* Classification ID. */
-+	data[14] = BRCM_EG_RC_PROT_TERM;
-+	data[15] = 3;
-+	put_unaligned_be16(ETH_P_IP, data + 16);
-+	skb_reset_mac_header(skb);
-+	skb_pull(skb, ETH_HLEN);
-+	brcm_fa_control_register(&control);
-+	result = brcm_fa_tag_rcv(skb, ctx->conduit);
-+	brcm_fa_control_unregister(&control);
-+	KUNIT_ASSERT_NOT_NULL(test, result);
-+	KUNIT_EXPECT_PTR_EQ(test, result->dev, ctx->port);
-+	KUNIT_EXPECT_EQ(test, result->len, 64U - ETH_HLEN - BRCM_TAG_LEN);
-+	KUNIT_EXPECT_FALSE(test, result->offload_fwd_mark);
-+	KUNIT_EXPECT_EQ(test, state.calls, 1U);
-+	KUNIT_EXPECT_EQ(test, state.port, 3U);
-+	KUNIT_EXPECT_EQ(test, state.protocol, htons(ETH_P_IP));
-+	kfree_skb(result);
-+}
-+
-+static struct kunit_case brcm_fa_test_cases[] = {
-+	KUNIT_CASE(brcm_fa_test_miss),
-+	KUNIT_CASE(brcm_fa_test_auxiliary_control),
-+	KUNIT_CASE(brcm_fa_test_opcodes),
-+	KUNIT_CASE(brcm_fa_test_strict_normal_tag),
-+	{}
-+};
-+
-+static struct kunit_suite brcm_fa_test_suite = {
-+	.name = "brcm-fa-tag",
-+	.init = brcm_fa_test_init,
-+	.test_cases = brcm_fa_test_cases,
-+};
-+
-+kunit_test_suite(brcm_fa_test_suite);
-diff --git a/net/netfilter/Kconfig b/net/netfilter/Kconfig
-index 952724e462043..b80c568cc5da9 100644
---- a/net/netfilter/Kconfig
-+++ b/net/netfilter/Kconfig
-@@ -719,16 +719,17 @@ config NF_FLOW_TABLE
- 	  To compile it as a module, choose M here.
- 
- config NF_FLOW_TABLE_KUNIT_TEST
--	bool "KUnit tests for flowtable ownership" if !KUNIT_ALL_TESTS
-+	bool "KUnit tests for flowtable ownership and cached paths" if !KUNIT_ALL_TESTS
- 	depends on KUNIT=y && NF_FLOW_TABLE
- 	default KUNIT_ALL_TESTS
- 	help
--	  Test conntrack offload ownership during flowtable teardown.
--	  Check that GC keeps ownership until the flow is removed from the
--	  hash tables, after a pending hardware deletion has run, and that
--	  late teardown notifications cannot release a replacement owner.
--	  Check that GC does not extend a conntrack timeout repaired by teardown.
--	  These private tests are embedded in the flowtable core.
-+	  Test that flowtable GC keeps conntrack ownership until the flow is
-+	  removed from the hash tables, after a pending hardware deletion has
-+	  run, that repeated teardown notifications cannot release a
-+	  replacement owner, and that GC does not extend a timeout repaired by
-+	  teardown. Also validate cached forwarding paths.
-+	  Tests cover route expiry, neighbour changes and unsupported contexts.
-+	  The tests are embedded in their parent translation units.
- 
- config NF_FLOW_TABLE_PROCFS
- 	bool "Supply flow table statistics in procfs"
-diff --git a/net/netfilter/nf_flow_table_core_test.c b/net/netfilter/nf_flow_table_core_test.c
-index 4659462c319a4..6ea8e65ab42ea 100644
---- a/net/netfilter/nf_flow_table_core_test.c
-+++ b/net/netfilter/nf_flow_table_core_test.c
-@@ -111,6 +111,97 @@ static void nf_flow_test_extend_after_teardown(struct kunit *test)
- 	KUNIT_EXPECT_EQ(test, refcount_read(&ct->ct_general.use), 2);
- }
- 
-+static struct dst_entry *nf_flow_test_gc_dst_check(struct dst_entry *dst, u32 cookie)
-+{
-+	return dst->error ? NULL : dst;
-+}
-+
-+static void nf_flow_test_gc_routes(struct kunit *test)
-+{
-+	static const struct {
-+		const char *name;
-+		enum flow_offload_xmit_type type;
-+		bool keep_dst;
-+		bool tunnel;
-+		bool check;
-+	} cases[] = {
-+		{ "software direct", FLOW_OFFLOAD_XMIT_DIRECT, false, false, false },
-+		{ "validation only", FLOW_OFFLOAD_XMIT_DIRECT, true, false, false },
-+		{ "direct tunnel", FLOW_OFFLOAD_XMIT_DIRECT, false, true, true },
-+		{ "HW direct tunnel", FLOW_OFFLOAD_XMIT_DIRECT, true, true, true },
-+		{ "neighbour", FLOW_OFFLOAD_XMIT_NEIGH, false, false, true },
-+		{ "HW neighbour", FLOW_OFFLOAD_XMIT_NEIGH, true, false, true },
-+		{ "XFRM", FLOW_OFFLOAD_XMIT_XFRM, true, false, true },
-+	};
-+	static struct dst_ops ops = {
-+		.family = AF_INET,
-+		.check = nf_flow_test_gc_dst_check,
-+	};
-+	static struct nf_flowtable_type type;
-+	unsigned int i, dir;
-+
-+	for (i = 0; i < ARRAY_SIZE(cases); i++) {
-+		struct nf_flowtable table = { .type = &type };
-+		struct nf_flow_route route = {};
-+		struct flow_offload *flow;
-+		struct net_device *dev;
-+		struct rtable *rt;
-+		struct nf_conn *ct;
-+
-+		flow = kunit_kzalloc(test, sizeof(*flow), GFP_KERNEL);
-+		dev = kunit_kzalloc(test, sizeof(*dev), GFP_KERNEL);
-+		rt = kunit_kcalloc(test, FLOW_OFFLOAD_DIR_MAX, sizeof(*rt), GFP_KERNEL);
-+		ct = kunit_kzalloc(test, sizeof(*ct), GFP_KERNEL);
-+		KUNIT_ASSERT_NOT_NULL(test, flow);
-+		KUNIT_ASSERT_NOT_NULL(test, dev);
-+		KUNIT_ASSERT_NOT_NULL(test, rt);
-+		KUNIT_ASSERT_NOT_NULL(test, ct);
-+		dev_net_set(dev, &init_net);
-+		dev->mtu = 1500;
-+		write_pnet(&ct->ct_net, &init_net);
-+		ct->tuplehash[0].tuple.dst.protonum = IPPROTO_ICMP;
-+		refcount_set(&ct->ct_general.use, 2);
-+		flow->ct = ct;
-+		flow->timeout = nf_flowtable_time_stamp + NF_FLOW_TIMEOUT;
-+		/* Torn down flows are hardware flows with their deletion already
-+		 * queued, so GC leaves them alone, rather than freeing the test
-+		 * objects. Others are software flows: GC does nothing for them,
-+		 * and cannot queue any STATS work, which would outlive the test.
-+		 */
-+		if (cases[i].check) {
-+			set_bit(NF_FLOW_HW, &flow->flags);
-+			set_bit(NF_FLOW_HW_DYING, &flow->flags);
-+		}
-+		set_bit(IPS_OFFLOAD_BIT, &ct->status);
-+		for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++) {
-+			struct dst_entry *dst = &rt[dir].dst;
-+
-+			dst->dev = dev;
-+			dst->ops = &ops;
-+			dst->obsolete = DST_OBSOLETE_FORCE_CHK;
-+			dst_init_metrics(dst, dst_default_metrics.metrics, true);
-+			/* One fixture reference and one transferred route reference. */
-+			rcuref_init(&dst->__rcuref, 2);
-+			flow->tuplehash[dir].tuple.l3proto = NFPROTO_IPV4;
-+			route.tuple[dir].dst = dst;
-+			route.tuple[dir].xmit_type = cases[i].type;
-+			route.tuple[dir].in.num_tuns = cases[i].tunnel;
-+		}
-+		flow_offload_route_init(flow, &route, cases[i].keep_dst);
-+		/* Simulate the expired dst returned after an IPv4 generation change. */
-+		rt[0].dst.error = ENETUNREACH;
-+		KUNIT_EXPECT_EQ_MSG(test,
-+				    !nf_flow_dst_check(&flow->tuplehash[0].tuple), cases[i].check,
-+				    "packet path: %s", cases[i].name);
-+		nf_flow_offload_gc_step(&table, flow, NULL);
-+		KUNIT_EXPECT_EQ_MSG(test, test_bit(NF_FLOW_TEARDOWN, &flow->flags),
-+				    cases[i].check, "GC path: %s", cases[i].name);
-+		flow_offload_route_release(flow);
-+		for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++)
-+			KUNIT_EXPECT_EQ(test, rcuref_read(&rt[dir].dst.__rcuref), 1);
-+	}
-+}
-+
- struct nf_flow_test_fdb {
- 	struct net_device bridge;
- 	struct net_device port[2];
-@@ -293,6 +384,7 @@ static struct kunit_case nf_flow_lifetime_cases[] = {
- 	KUNIT_CASE(nf_flow_test_teardown_repeat),
- 	KUNIT_CASE(nf_flow_test_hardware_retirement),
- 	KUNIT_CASE(nf_flow_test_extend_after_teardown),
-+	KUNIT_CASE(nf_flow_test_gc_routes),
- 	KUNIT_CASE(nf_flow_test_bridge_cache),
- 	KUNIT_CASE(nf_flow_test_bridge_construction_race),
- 	KUNIT_CASE(nf_flow_test_bridge_validation_scope),
-diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
-index b931d23eb54e7..15b517656c96c 100644
---- a/net/netfilter/nf_flow_table_offload.c
-+++ b/net/netfilter/nf_flow_table_offload.c
-@@ -1494,3 +1494,7 @@ void nf_flow_table_offload_exit(void)
- 	destroy_workqueue(nf_flow_offload_del_wq);
- 	destroy_workqueue(nf_flow_offload_stats_wq);
- }
-+
-+#if IS_ENABLED(CONFIG_NF_FLOW_TABLE_KUNIT_TEST)
-+#include "nf_flow_table_offload_test.c"
-+#endif
-diff --git a/net/netfilter/nf_flow_table_offload_test.c b/net/netfilter/nf_flow_table_offload_test.c
-new file mode 100644
-index 0000000000000..47c4b9819f3bb
---- /dev/null
-+++ b/net/netfilter/nf_flow_table_offload_test.c
-@@ -0,0 +1,243 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <kunit/test.h>
-+
-+struct nf_flow_test_path {
-+	struct dst_entry dst;
-+	struct neighbour neigh;
-+	bool no_neigh;
-+};
-+
-+struct nf_flow_test_ctx {
-+	struct flow_offload flow;
-+	struct nf_flow_test_path paths[FLOW_OFFLOAD_DIR_MAX];
-+	struct net_device *dev;
-+	struct net_device bridge;
-+	struct net_device *bridge_port;
-+	bool bridge_vlan;
-+};
-+
-+static int nf_flow_test_bridge_path(struct net_device_path_ctx *ctx,
-+				    struct net_device_path *path)
-+{
-+	struct nf_flow_test_ctx *test_ctx = container_of(ctx->dev, struct nf_flow_test_ctx, bridge);
-+
-+	if (!test_ctx->bridge_port)
-+		return -ENOENT;
-+	path->type = DEV_PATH_BRIDGE;
-+	path->dev = ctx->dev;
-+	path->bridge.vlan_id = test_ctx->bridge_vlan;
-+	path->bridge.vlan_mode = DEV_PATH_BR_VLAN_KEEP;
-+	ctx->dev = test_ctx->bridge_port;
-+	return 0;
-+}
-+
-+static const struct net_device_ops nf_flow_test_bridge_ops = {
-+	.ndo_fill_forward_path = nf_flow_test_bridge_path,
-+};
-+
-+static const struct net_device_ops nf_flow_test_port_ops;
-+
-+static struct dst_entry *nf_flow_test_dst_check(struct dst_entry *dst, u32 cookie)
-+{
-+	return !dst->error && cookie == 42 ? dst : NULL;
-+}
-+
-+static struct neighbour *nf_flow_test_neigh(const struct dst_entry *dst,
-+					    struct net_device *dev,
-+					    const struct flow_offload_tuple *other)
-+{
-+	struct nf_flow_test_path *path = container_of(dst, struct nf_flow_test_path, dst);
-+
-+	return path->no_neigh ? NULL : &path->neigh;
-+}
-+
-+static int nf_flow_test_init(struct kunit *test)
-+{
-+	static struct dst_ops ops = {
-+		.family = AF_INET,
-+		.check = nf_flow_test_dst_check,
-+	};
-+	const u8 mac[ETH_ALEN] = { 2, 0, 0, 0, 0, 1 };
-+	struct nf_flow_test_ctx *ctx;
-+	unsigned int dir;
-+
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	if (!ctx)
-+		return -ENOMEM;
-+	ctx->dev = kunit_kzalloc(test, sizeof(*ctx->dev), GFP_KERNEL);
-+	if (!ctx->dev)
-+		return -ENOMEM;
-+	ctx->dev->ifindex = 10;
-+	ctx->dev->addr_len = ETH_ALEN;
-+	ctx->dev->netdev_ops = &nf_flow_test_port_ops;
-+	for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++) {
-+		struct flow_offload_tuple *tuple = &ctx->flow.tuplehash[dir].tuple;
-+		struct nf_flow_test_path *path = &ctx->paths[dir];
-+
-+		path->dst.dev = ctx->dev;
-+		path->dst.ops = &ops;
-+		path->dst.obsolete = DST_OBSOLETE_FORCE_CHK;
-+		path->neigh.dev = ctx->dev;
-+		path->neigh.nud_state = NUD_REACHABLE;
-+		refcount_set(&path->neigh.refcnt, 1);
-+		seqlock_init(&path->neigh.ha_lock);
-+		ether_addr_copy(path->neigh.ha, mac);
-+		tuple->dir = dir;
-+		tuple->dst_cache = &path->dst;
-+		tuple->dst_cookie = 42;
-+		tuple->dst_validation_only = true;
-+		tuple->l3proto = NFPROTO_IPV4;
-+		tuple->xmit_type = FLOW_OFFLOAD_XMIT_DIRECT;
-+		tuple->out.ifidx = ctx->dev->ifindex;
-+		ether_addr_copy(tuple->out.h_dest, mac);
-+	}
-+	kunit_activate_static_stub(test, nf_flow_offload_neigh, nf_flow_test_neigh);
-+	test->priv = ctx;
-+	return 0;
-+}
-+
-+static void nf_flow_test_cached_path(struct kunit *test)
-+{
-+	struct nf_flow_test_ctx *ctx = test->priv;
-+	unsigned long cookie = (unsigned long)&ctx->flow.tuplehash[0].tuple;
-+
-+	/* Validation uses the selected dst and its cookie, without a new FIB
-+	 * lookup that could omit mark/DSCP/oif from the owner's routing context.
-+	 */
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), 0);
-+	ctx->paths[1].dst.error = ENETUNREACH;
-+	/* On-demand validation still checks a driver-only reference. */
-+	KUNIT_EXPECT_TRUE(test, nf_flow_dst_check(&ctx->flow.tuplehash[1].tuple));
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -ESTALE);
-+	ctx->paths[1].dst.error = 0;
-+	ctx->flow.tuplehash[1].tuple.dst_cookie = 41;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -ESTALE);
-+	KUNIT_EXPECT_EQ(test, refcount_read(&ctx->paths[0].neigh.refcnt), 1);
-+}
-+
-+static void nf_flow_test_neighbour_change(struct kunit *test)
-+{
-+	struct nf_flow_test_ctx *ctx = test->priv;
-+	unsigned long cookie = (unsigned long)&ctx->flow.tuplehash[1].tuple;
-+
-+	ctx->paths[0].neigh.ha[5]++;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -ESTALE);
-+	ctx->paths[0].neigh.ha[5]--;
-+	ctx->paths[0].neigh.nud_state = NUD_FAILED;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -ESTALE);
-+	/* A missing entry, such as one which was garbage collected, does not
-+	 * prove the path stale, and validation must not create one.
-+	 */
-+	ctx->paths[0].neigh.nud_state = NUD_REACHABLE;
-+	ctx->paths[0].no_neigh = true;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -EOPNOTSUPP);
-+	KUNIT_EXPECT_EQ(test, refcount_read(&ctx->paths[0].neigh.refcnt), 1);
-+}
-+
-+static void nf_flow_test_unsupported_context(struct kunit *test)
-+{
-+	struct nf_flow_test_ctx *ctx = test->priv;
-+	unsigned long cookie = (unsigned long)&ctx->flow.tuplehash[0].tuple;
-+	struct dst_entry *dst = ctx->flow.tuplehash[0].tuple.dst_cache;
-+
-+	ctx->flow.tuplehash[0].tuple.dst_cache = NULL;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -EOPNOTSUPP);
-+	ctx->flow.tuplehash[0].tuple.dst_cache = dst;
-+	ctx->flow.tuplehash[0].tuple.out.ifidx++;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -EOPNOTSUPP);
-+	ctx->flow.tuplehash[0].tuple.out.ifidx--;
-+	ctx->flow.tuplehash[0].tuple.l3proto = NFPROTO_IPV6;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -EOPNOTSUPP);
-+}
-+
-+static void nf_flow_test_bridge_validation(struct kunit *test)
-+{
-+	struct nf_flow_test_ctx *ctx = test->priv;
-+	struct flow_offload_tuple *tuple = &ctx->flow.tuplehash[0].tuple;
-+	unsigned long cookie = (unsigned long)tuple;
-+	const u8 mac[ETH_ALEN] = { 2, 0, 0, 0, 0, 2 };
-+
-+	ctx->bridge.priv_flags = IFF_EBRIDGE;
-+	ctx->bridge.ifindex = 20;
-+	ctx->bridge.addr_len = ETH_ALEN;
-+	ctx->bridge.netdev_ops = &nf_flow_test_bridge_ops;
-+	ctx->bridge_port = ctx->dev;
-+	/* dev_addr is normally initialized by alloc_netdev(). */
-+	ctx->bridge.dev_addr = mac;
-+	ether_addr_copy(tuple->out.h_source, mac);
-+	ctx->paths[0].dst.dev = &ctx->bridge;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), 0);
-+
-+	/* Moving to another wired or wireless port invalidates the old cache. */
-+	tuple->out.ifidx++;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -ESTALE);
-+	tuple->out.ifidx--;
-+	ctx->bridge_port = NULL;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -ESTALE);
-+	ctx->bridge_port = ctx->dev;
-+	ctx->bridge_vlan = true;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -EOPNOTSUPP);
-+	ctx->bridge_vlan = false;
-+	tuple->out.h_source[5]++;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -ESTALE);
-+}
-+
-+static void nf_flow_test_ingress_mac(struct kunit *test)
-+{
-+	struct nf_flow_test_ctx *ctx = test->priv;
-+	struct flow_offload_tuple *tuple = &ctx->flow.tuplehash[0].tuple;
-+	u8 mac[ETH_ALEN];
-+	unsigned long cookie = (unsigned long)tuple;
-+
-+	/* The ingress peer comes from the reverse cached route, not the last
-+	 * observed packet, which might have a different Ethernet source.
-+	 */
-+	ctx->paths[1].neigh.ha[5] = 7;
-+	ctx->flow.tuplehash[1].tuple.out.h_dest[5] = 7;
-+	KUNIT_ASSERT_EQ(test, nf_flow_offload_validate(cookie, mac), 0);
-+	KUNIT_EXPECT_EQ(test, mac[5], 7);
-+	cookie = (unsigned long)&ctx->flow.tuplehash[1].tuple;
-+	KUNIT_ASSERT_EQ(test, nf_flow_offload_validate(cookie, mac), 0);
-+	KUNIT_EXPECT_EQ(test, mac[5], 1);
-+	tuple->xmit_type = FLOW_OFFLOAD_XMIT_NEIGH;
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, mac), -EOPNOTSUPP);
-+}
-+
-+static void nf_flow_test_bridge_pending_add(struct kunit *test)
-+{
-+	struct nf_flow_test_ctx *ctx = test->priv;
-+	struct flow_offload_tuple *tuple = &ctx->flow.tuplehash[0].tuple;
-+	unsigned long cookie = (unsigned long)tuple;
-+	const u8 mac[ETH_ALEN] = { 2, 0, 0, 0, 0, 2 };
-+
-+	ctx->bridge.priv_flags = IFF_EBRIDGE;
-+	ctx->bridge.addr_len = ETH_ALEN;
-+	ctx->bridge.netdev_ops = &nf_flow_test_bridge_ops;
-+	ctx->bridge.dev_addr = mac;
-+	ctx->bridge_port = ctx->dev;
-+	ctx->paths[0].dst.dev = &ctx->bridge;
-+	ether_addr_copy(tuple->out.h_source, mac);
-+	__set_bit(NF_FLOW_BRIDGE, &ctx->flow.flags);
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), 0);
-+	ctx->bridge_port = NULL;
-+	/* A queued hardware add must revalidate its own FDB destination. */
-+	KUNIT_EXPECT_EQ(test, nf_flow_offload_validate(cookie, NULL), -ESTALE);
-+}
-+
-+static struct kunit_case nf_flow_path_cases[] = {
-+	KUNIT_CASE(nf_flow_test_cached_path),
-+	KUNIT_CASE(nf_flow_test_neighbour_change),
-+	KUNIT_CASE(nf_flow_test_unsupported_context),
-+	KUNIT_CASE(nf_flow_test_bridge_validation),
-+	KUNIT_CASE(nf_flow_test_ingress_mac),
-+	KUNIT_CASE(nf_flow_test_bridge_pending_add),
-+	{}
-+};
-+
-+static struct kunit_suite nf_flow_path_suite = {
-+	.name = "nf-flow-path",
-+	.init = nf_flow_test_init,
-+	.test_cases = nf_flow_path_cases,
-+};
-+
-+kunit_test_suite(nf_flow_path_suite);
