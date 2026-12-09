@@ -1,60 +1,43 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796809959;
-	b=O7Roz3xK55pUyvXtk8YEn1sdRwAk2bUjMEICMfcbj/ddNqUstt6v125/y7AvhwuR9VwV
-	 aVb38GbIkSHoQJOkLNlDl4EFsHkta1NJuWTbIxTwtOy+/yxJ0J/XiRbYbbfc6Rlbm95Rh
-	 XGN1ge0EqwTwdDPFyMxp/bt2EwaaJrWhQjfvumpfsTanHoWxEA7unHEgQh4pw2cstZ7rE
-	 MgYFw0T4rqpj0+QZdclJ7Yqlfte1bj1cqFvPtdQDrYTrPpQmN1L9VEawRMLGXDy9c+aHL
-	 lZ74nUrt0bkJNUeARTn34Z1EUQ/RLezLi8a2J5+c5+PCZ325Y0hdxJr0hLhsO2lls7Q==
+	t=1796810076;
+	b=jymeiXH+/4fgndNMuBAMB2W4m4jN7G4Fjm4aG5A7QZqiOSn4Hp+v/H2zuftIwG6L0u/R
+	 6XpnEga37IZ0dw6Xs6AX+y8sBBCLKF7U7OtRz7of/IZFHEq49vAE8IYwj1OyYwMemJnz5
+	 faN82lIpUTK3SX7C+bH0qCg3XFbEzXyczUJMhMRyL4wUDRfFTvn2DEwNuqBlpKSYb9buq
+	 v48yO7R61wONWneHPwgxFcpqtsDKtlXvduNf97YuoRDAjvDcT9nX18si2+DSl4cwMJMeP
+	 fntpAcgFTiK6EFn+R+iAGaTCrY5ns1ZHIE1ucSY9DrYI7LwGWHRNzb9r3Ysfe1obnsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796809959;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=3+PrnfpkW/GQM9oRvS9glj3Xy4zAqRQrJY7ETFEj1CU=;
-	b=H+bKMmXw16vcmXmApw1Fd78gdXH0xCkM5qiNpghW96zG6qZnk43hkgFcb6LkbsQ/kvaU
-	 T2fTBC6SvUmjZmCognaTrTtBCcDI9PaXs+YKrUJEXh5UBtuRtxL4UbuQZnTHDmYQT41tX
-	 pmk1VKY1sUe06LYqj7TnV3BiP4kdVeK88TKvKywQTD0rfv61kqOHry/B21g6WDOP+LaJT
-	 XNOlzzOA677Air0Zp98m1nutujVHR5oqXEVGrrsrQeFP6YLBRV0N3nCcUNPjCMfUVH/Iu
-	 u8jg5QBExrxbR24dDQcB31CpJ5DYRq7iNgP0yEbcBrFHHm5DxCf3PDnoyaBSbXf1v8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796810076;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=fUf5SgpTLZk5N/Am7wTaUzzMlnS8ArHfrm/pMdcgpYI=;
+	b=jpXFvDrG4jyiErRDsZ2Ml2GeycXWZr+U3DJBbXFaHZt634PfzfgbqYOScPEm9BXu4q2w
+	 Z40YvAwZVWb6GrtwfEZIf90pRE577YrCIX9u/Wh5qt2Br/eMqvtz/X6u2VF+6tqrjM6jC
+	 X4LvUuh37K+kJIMqoroYWHarumMNktWl7Wlel2OOwb2355ervwr9KWszl952+A2x29MwK
+	 m/VTZjdGZCwvGyokEj3kdU66EwKzXhMlHk5GxReqqFbmlWsXMK15uBJxhribpyQdNEuek
+	 XldJjwRPeXjPbC/CBFcMcJM0ZXpxY6LbLRP5EmDT6g+NU0KwjEIQRGbthTCNBcXqArA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=QvILnJxg;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dmarc=none header.from=strlen.de;
+	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
+	arc=none smtp.remote-ip=91.216.245.30
+Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 5ADFF606A31D;
-	Wed,  9 Dec 2026 09:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADFF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=QvILnJxg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796809955;
-	bh=3+PrnfpkW/GQM9oRvS9glj3Xy4zAqRQrJY7ETFEj1CU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=QvILnJxgjqDvnaJgYoePfaLVSWN9/rxaFGSPOmOsVKRLYyuHVUvyIzWh98zMX1Ckn
-	 AV9MlJBSBMHNIYuXklNYj4kycEcLCUtXIl3gnSrCD791LvYxMriThc0xj9yVkOBdyN
-	 U+9ewRJ+RCVSYhkgm7olGtqkXVn3rISCmrPCwR85oLoW5ktGURZvWwKA3J5FZJMZKF
-	 MAGxPwwdwB3uLVcMo55F7g8rDnxVglDpIL1CA9V7v6TLeCzZa6Q3FTbAJYmMsg0kOj
-	 3/dL9dv42JslhwWZLBwCgcBUCRRhNbfmC8IHR4WM2/vvecg2og9CtgDlr0in6YHHbK
-	 YxykPvTGDQJpA==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 3F3B060182;
-	Wed,  9 Dec 2026 10:52:35 +0100 (CET)
-Date: Wed, 9 Dec 2026 10:52:33 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: netfilter-devel@vger.kernel.org
-Cc: davem@davemloft.net, netdev@vger.kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, edumazet@kernel.org, horms@kernel.org,
-	fw@strlen.de, ja@ssi.bg
-Subject: Re: [PATCH net-next 0/5] Netfilter updates for net-next
-Message-ID: <axkk4eJFDy4JPVFH@chamomile>
-References: <20261208011540.2179355-1-pablo@netfilter.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D07FA606A31D
+	for <netfilter-devel@vger.kernel.org>; Wed,  9 Dec 2026 09:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D07FA606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
+Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
+	id 582D960CC5; Wed, 09 Dec 2026 10:54:33 +0100 (CET)
+From: Florian Westphal <fw@strlen.de>
+To: <netfilter-devel@vger.kernel.org>
+Cc: Florian Westphal <fw@strlen.de>
+Subject: [PATCH nf-next] netfilter: conntrack: do not let userspace clear IPS_HELPER
+Date: Wed,  9 Dec 2026 10:54:28 +0100
+Message-ID: <20261209095428.25717-1-fw@strlen.de>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -64,100 +47,77 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261208011540.2179355-1-pablo@netfilter.org>
+Content-Transfer-Encoding: 8bit
 
-Hi,
+IPS_HELPER is set whenever the helper extension is added and tells the
+conntrack GC to reap expired expectations of that entry.  Its meaning
+changed from "helper was explicitly attached, don't auto-assign" to
+"has helper extension, run expectation GC".
 
-This is a summary of the netdev/sashiko report:
+The bit is not part of IPS_UNCHANGEABLE_MASK, so a CTA_STATUS update
+via ctnetlink can clear it on an existing conntrack.  Effects:
 
-Patch #1 comes with a round of comments on kernel-doc.
+- nf_ct_help_gc() and the gc_worker check are skipped for the entry.
+  Expired expectations of the master stay hashed and accounted in
+  expect_count until another reaper gets to them: a lookup in the same
+  bucket, eviction on the same master, or the table-full work item.
+- __nf_ct_try_assign_helper() and nft_ct no longer see the "helper
+  already attached" marker.  They only run on unconfirmed entries that
+  userspace cannot reach, so this has no practical effect.
 
-Patch #2 complains on memcg for the rhashtable memory, ipset situation
-in that regard can be improve, patches are holding after this series:
+Add IPS_HELPER to IPS_UNCHANGEABLE_MASK to prevent clearing it.  As a
+side effect, setting it via CTA_STATUS is now ignored too.  That had no
+functional impact before: all users of the bit check for the helper
+extension.
 
-https://lore.kernel.org/netfilter-devel/20260821143827.183963-6-pablo@netfilter.org/
+Also update the IPS_HELPER_BIT comment and the ctnetlink comment to
+reflect the new meaning.
 
-Patch #3 refers to pre-existing issues in my understanding such
-as missing NLM_F_DUMP_INTR, perhaps missing cond_schedule().
+Fixes: b8b09dc2bf35 ("netfilter: nf_conntrack_expect: use conntrack GC to reap expectations")
+Signed-off-by: Florian Westphal <fw@strlen.de>
+---
+ include/uapi/linux/netfilter/nf_conntrack_common.h | 7 +++++--
+ net/netfilter/nf_conntrack_netlink.c               | 2 +-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
 
-Patch #4 refers to probably another pre-existing issue?
+diff --git a/include/uapi/linux/netfilter/nf_conntrack_common.h b/include/uapi/linux/netfilter/nf_conntrack_common.h
+index ee51045ae1d6..4058adf40359 100644
+--- a/include/uapi/linux/netfilter/nf_conntrack_common.h
++++ b/include/uapi/linux/netfilter/nf_conntrack_common.h
+@@ -106,7 +106,10 @@ enum ip_conntrack_status {
+ 	IPS_NAT_CLASH = IPS_UNTRACKED,
+ #endif
+ 
+-	/* Conntrack got a helper explicitly attached (ruleset, ctnetlink). */
++	/* Conntrack has the helper extension; set by the kernel when it is
++	 * added, which also makes the conntrack GC reap expired expectations
++	 * of this entry.  Cannot be changed from userspace.
++	 */
+ 	IPS_HELPER_BIT = 13,
+ 	IPS_HELPER = (1 << IPS_HELPER_BIT),
+ 
+@@ -124,7 +127,7 @@ enum ip_conntrack_status {
+ 	IPS_UNCHANGEABLE_MASK = (IPS_NAT_DONE_MASK | IPS_NAT_MASK |
+ 				 IPS_EXPECTED | IPS_CONFIRMED | IPS_DYING |
+ 				 IPS_SEQ_ADJUST | IPS_TEMPLATE | IPS_UNTRACKED |
+-				 IPS_OFFLOAD | IPS_HW_OFFLOAD),
++				 IPS_HELPER | IPS_OFFLOAD | IPS_HW_OFFLOAD),
+ 
+ 	__IPS_MAX_BIT = 16,
+ };
+diff --git a/net/netfilter/nf_conntrack_netlink.c b/net/netfilter/nf_conntrack_netlink.c
+index 1f8d94a05240..26599e34a47b 100644
+--- a/net/netfilter/nf_conntrack_netlink.c
++++ b/net/netfilter/nf_conntrack_netlink.c
+@@ -2296,7 +2296,7 @@ ctnetlink_create_conntrack(struct net *net,
+ 			    helper->from_nlattr)
+ 				helper->from_nlattr(helpinfo, ct);
+ 
+-			/* disable helper auto-assignment for this entry */
++			/* mark that this entry has a helper extension */
+ 			ct->status |= IPS_HELPER;
+ 			if (!refcount_inc_not_zero(&helper->ct_refcnt)) {
+ 				err = -ENOENT;
+-- 
+2.56.1
 
-Patch #5 refers to a corner case?
-
-This is addressing longstanding issues in the hash ipset backend, it
-would be better if we can make progress from upstream.
-
-So please, pull this series!
-
-Thanks!
-
-On Tue, Dec 08, 2026 at 02:15:35AM +0100, Pablo Neira Ayuso wrote:
-> Hi,
-> 
-> The following batch contains Netfilter updates for net-next:
-> 
-> This series migrates the ipset hash types to the rhashtable, including a
-> new rhashtable helper function to flush and destroy the hashtable.
-> 
-> This is a rework that aims at fixing the existing resize races in the
-> ipset hash type, which have triggered a myriad of LLM patches addressing
-> the symptoms but not the core issue.
-> 
-> This large so we prefer net-next for this rework.
-> 
-> Series from Florian Westphal, plus one patch for rhashtable to add a
-> flush and destroy helper function by Herbert Xu; including assistance
-> by Jozsef Kadlecsik.
-> 
-> Please, pull these changes from:
-> 
->   git://git.kernel.org/pub/scm/linux/kernel/git/netfilter/nf-next.git nf-next-26-12-08
-> 
-> Thanks.
-> 
-> ----------------------------------------------------------------
-> 
-> The following changes since commit d61ae230f2f0abf745283676f206950e8e545bf8:
-> 
->   netdevsim: fix the inverted queue count check in flow control (2026-12-07 15:18:02 +0100)
-> 
-> are available in the Git repository at:
-> 
->   git://git.kernel.org/pub/scm/linux/kernel/git/netfilter/nf-next.git nf-next-26-12-08
-> 
-> for you to fetch changes up to b199db0c11f1bb8d7a2a077fb0633301abcc6f13:
-> 
->   netfilter: ipset: re-add forceadd support (2026-12-08 01:38:27 +0100)
-> 
-> ----------------------------------------------------------------
-> netfilter pull request 26-12-08
-> 
-> ----------------------------------------------------------------
-> Florian Westphal (4):
->       netfilter: ipset: add rhashtable boilerplate stubs
->       netfilter: ipset: replace internal hash table with rhashtable
->       netfilter: ipset: re-add IP_SET_HASH_WITH_MULTI support
->       netfilter: ipset: re-add forceadd support
-> 
-> Herbert Xu (1):
->       rhashtable: Add rhashtable_flush_and_free helper
-> 
->  include/linux/rhashtable.h                   |   40 +-
->  lib/rhashtable.c                             |  186 ++-
->  net/netfilter/ipset/ip_set_hash_gen.h        | 2210 +++++++++++++++-----------
->  net/netfilter/ipset/ip_set_hash_ip.c         |    6 +-
->  net/netfilter/ipset/ip_set_hash_ipmac.c      |    6 +-
->  net/netfilter/ipset/ip_set_hash_ipmark.c     |    6 +-
->  net/netfilter/ipset/ip_set_hash_ipport.c     |    6 +-
->  net/netfilter/ipset/ip_set_hash_ipportip.c   |    6 +-
->  net/netfilter/ipset/ip_set_hash_ipportnet.c  |    6 +-
->  net/netfilter/ipset/ip_set_hash_mac.c        |    3 +-
->  net/netfilter/ipset/ip_set_hash_net.c        |    6 +-
->  net/netfilter/ipset/ip_set_hash_netiface.c   |   73 +-
->  net/netfilter/ipset/ip_set_hash_netnet.c     |    6 +-
->  net/netfilter/ipset/ip_set_hash_netport.c    |    6 +-
->  net/netfilter/ipset/ip_set_hash_netportnet.c |    6 +-
->  15 files changed, 1502 insertions(+), 1070 deletions(-)
-> 
