@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813195;
-	b=yazDLsZbH56j0tkycMzPA4GiCyAyUkoJzlZcMtuEOHLPLA4cNXAESRotBTnpjzgYLct0
-	 +bKoQRjPSsbDLjp0WZKrCc8l1hBup6afyXZTEp//hzi1rscuYqBvrPtE9biHe0lJ76lur
-	 hcVNqHWUitDGRXYEQ27APNi2y0BKd+WmbkY+1hhm8zDSonyGEOyBkMxUuivlG73fgXn8d
-	 zvxoOWArg3RIMGSBo1C0W4S0ykx6Th+3P34fCD1cVPfcyphRNkzPjDzoTwWFhgJ6P9oWK
-	 SO4K5fD8gm3h0vbiK0nC0j8m9QkDNdsHKTNeta/T1yHB9rLnRXhH5pSGq94Ijozewww==
+	t=1796813244;
+	b=ZUnyQMlP10HZ2aOK9JRLW37nA3ijuF2cQ+jr1y3TwmGFTOw6QxB7LArGzSujr0vhoh1a
+	 fm4ZSihlO4LP/0JPsfoEq6ouTfUCwP0KmVUHlPlGHJC/V6rrB6daT1VLjbctYXAnx6q9F
+	 hDOSkAwSjTzYTEj9wPJt8bA9DEVSDtPXrc3Zb+ygcY2ULUoTXnaUKPxBOkudm3ng+NjIk
+	 3JyIt4BW3/Sk1WqXdccUw3UUZwJIRm+q/ZTfFD9NM+Cbrf/gDFrZZyvw7f2Hi7j/EWfbP
+	 95jIwqxVqb4723oOpR3TGpPWy9G9jJKBYRKlKOdz+tLF3C3Xjghz1Tf7WaXzG01gnSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813195;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796813244;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=fdYinMCuyvn3eLwSKXCngoBhVgM89pnMYdW5qYBrjR4=;
-	b=yH5ltsHQkg0Xo3XVt2tT5/acKebb/U90VpjQx65+wZEXlFaP+b7XWD1IOOi3QybjqZQi
-	 dZ/WBlFadtilYY4ZauLdGmIioqiSeCdxBccLbbeoCUGot2RrjiLHHhOCkM6zi5p46zbR2
-	 ubsS4/TtoGd1eEvIyKx9qYmPI92wIUUYyBvQtb0OSD6ltvTlVlNbfHJ4Kusu+g6ub+R0J
-	 KvvnyHi2AXbTBvyXOlx7VP+dtg0yCA/HkMr0HVS54/AklfRFU0fDRG73Q2m8Idl/kn4aq
-	 Y6rYbAX1pGmEjek4iyjlTjt5uXUvHmRmJEzxY4qR0GAQhfcvAmYVS77Zs3l4w1fSETA==
+	bh=klXOzWbfiAqlPyxF+SRZngW4IbZhQxp6y1RDWX5x7hQ=;
+	b=dfN3Xfi5TAqutwylZdOa298ytTyeSgXFk6eAMBH5Otf7l+O9AMxqLnYJuI8BLo1/tUsb
+	 uNuzQ7WWxbkuPh+RaIZy19OgyU74GmcfCZzq2tY8FHjvzu3TOyXHVP+N+6SyzaFsYdejh
+	 Dp3Sr6PhxAgCupvrsdNInZm+35/NCws7KvQ7hasU35qbsvJQ9cSkMunjaC29kCKCHylUb
+	 GXHWCNqvMmkRVP5ryJvquRzHgkmelnLjcOU9TZ/fQUysHE14uu9wBye1AnMELEeUQBl0u
+	 cBeRV3Owiz/N+/r0fxAqA41GbW+CjboJ8kA8WjYE10y1vRB4t74MWir3f9+k4SV6E2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE9C606A31D
-	for <netfilter-devel@vger.kernel.org>; Wed,  9 Dec 2026 10:46:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE9C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D661B606A31D
+	for <netfilter-devel@vger.kernel.org>; Wed,  9 Dec 2026 10:47:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D661B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 19BE560CC5; Wed, 09 Dec 2026 11:46:33 +0100 (CET)
+	id 342DC60CC5; Wed, 09 Dec 2026 11:47:22 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next] netfilter: ctnetlink: cap too large expectation timeout
-Date: Wed,  9 Dec 2026 11:46:27 +0100
-Message-ID: <20261209104627.27775-1-fw@strlen.de>
+Subject: [PATCH nf-next] netfilter: nf_conntrack_sip: cap expires of signal expectation
+Date: Wed,  9 Dec 2026 11:47:17 +0100
+Message-ID: <20261209104717.27834-1-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
@@ -49,45 +49,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Expectation expiry is evaluated as a signed 32-bit delta of a u32 jiffies
-timestamp, so the remaining lifetime can be at most S32_MAX jiffies.
+refresh_signalling_expectation() computes nfct_time_stamp + expires * HZ
+in u32 from the "expires" value found in the SIP message, i.e. a value
+controlled by the peer.
 
-ctnetlink_change_expect() computes nfct_time_stamp + timeout * HZ in u32
-without checking the user supplied value.  A timeout of S32_MAX / HZ
-seconds or more reads as already expired, so the expectation is reaped
-right away by the conntrack GC or the next lookup.
+Expectation expiry is evaluated as a signed 32-bit delta, so a large
+value (or one where the product wraps) reads as already expired and the
+expectation is reaped right away.  A value that does not wrap can also
+keep the expectation around far longer than needed.
+
+Cap expires to sip_timeout, the timeout of the master conntrack which
+owns the expectation and releases it on destruction, and to
+S32_MAX / HZ, so sip_timeout set to a huge value cannot reintroduce the
+problem.
 
 This was reported by an LLM review (sashiko); no actual bug or reproducer
 was reported.
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- net/netfilter/nf_conntrack_netlink.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ net/netfilter/nf_conntrack_sip.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/net/netfilter/nf_conntrack_netlink.c b/net/netfilter/nf_conntrack_netlink.c
-index 3f3a32cd40eb..ae03a82ac103 100644
---- a/net/netfilter/nf_conntrack_netlink.c
-+++ b/net/netfilter/nf_conntrack_netlink.c
-@@ -3488,9 +3488,15 @@ static int
- ctnetlink_change_expect(struct nf_conntrack_expect *x,
- 			const struct nlattr * const cda[])
- {
--	if (cda[CTA_EXPECT_TIMEOUT])
--		WRITE_ONCE(x->timeout, nfct_time_stamp +
--			   ntohl(nla_get_be32(cda[CTA_EXPECT_TIMEOUT])) * HZ);
-+	if (cda[CTA_EXPECT_TIMEOUT]) {
-+		u32 timeout = ntohl(nla_get_be32(cda[CTA_EXPECT_TIMEOUT]));
-+
-+		/* values larger than this would time out instantly */
-+		if (timeout > S32_MAX / HZ)
-+			timeout = S32_MAX / HZ;
-+
-+		WRITE_ONCE(x->timeout, nfct_time_stamp + timeout * HZ);
-+	}
+diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_conntrack_sip.c
+index b05dc8858d09..a252a79dec30 100644
+--- a/net/netfilter/nf_conntrack_sip.c
++++ b/net/netfilter/nf_conntrack_sip.c
+@@ -884,6 +884,12 @@ static int refresh_signalling_expectation(struct nf_conn *ct,
+ 	if (!help)
+ 		return 0;
  
- 	return 0;
- }
++	/* 'expires' is supplied by the peer.  Do not let it outlive the
++	 * master conntrack, and keep the lifetime within what the signed
++	 * jiffies delta check in nf_ct_exp_is_expired() can represent.
++	 */
++	expires = min3(expires, sip_timeout, (unsigned int)(S32_MAX / HZ));
++
+ 	spin_lock_bh(&nf_conntrack_expect_lock);
+ 	hlist_for_each_entry_safe(exp, next, &help->expectations, lnode) {
+ 		if (exp->class != SIP_EXPECT_SIGNALLING ||
 -- 
 2.56.1
 
