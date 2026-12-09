@@ -1,67 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796774227;
-	b=RkK82ull6ab2s2C/BuLBEaKNMdLCXeRkNIsCITMUrT1jnBX1cda8ZLm2cf28+Rk/cLjY
-	 v2kSPTXbTfe8oH9JgDug1Fmk+8RXvjEFTAxFriKLwmMDkQuIoseKGfqyd3iOCGpVerfkD
-	 p/fwuaAvhvN6TpCM96BZjk3xM151svFuiQvgaQvy44euStfG4eJSpVvLAXaZ8ws4quzzA
-	 XL57olUJH8j5wv3qU2LVH7luUlyB9K3lxRUSVcMcW76TgpD5YlCQeVk8zUf5ysi4OFynS
-	 zb+vmzRytEuo8vUAPhS/z1xw+jM7gyKwEj0Jl92GXw6R80cfdFbMkZhtew3dPmXMhVQ==
+	t=1796780391;
+	b=Ep+kXFWkUDv47vaBzV6vQCo5T4g3NKlBejvKJwddA69r/RJ5yttNvVErzBBGX5Y8D9YY
+	 RuXEI5r4SzQ5cewu48+jghUsum5mVknQTS3q5Jo6z7qAUfZzb3wRlIroLEsNjw0aVEVLs
+	 7brY6qjbT/SIMqG3VroS+cf88+baUjIfRoHGZD8xaDrwk2+uy4InS/1/TkznBrf4My13h
+	 kY0fd0QT2eFjrPO7DOYRWybI2eIfeYlOLh+HTC5Q/XA1VdFY4FuBjSNEotvh0vHq/CsTP
+	 pINBSoAHW/xpON/BGUhePM1lpZnWqBFGHu5b4uYtdxFEaiQRRc4DImfHOZqeGzBBXLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796774227;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=x5mLTeAswye9Rp9o9lS8qKZkxr/G1lfjUdYI7sjymEU=;
-	b=ceL+csK/4QlgTrh/RyXoS6Kb9YMNtXXbGESGqXXVnU7DDwSlaSsEdWLms248R51FNdqf
-	 +C9YX1mmG16333H5NgnMbUak1IFODVT7Ba63EtzfBlUEfxYxKloold4I4La+lh3vvQOdX
-	 HQc6ypzUh/cehGV7/huebYw+uGbCo2SF5sieO1n+6DzR9pJR7IJUMwOojwbuhFxyvmwx1
-	 TT2CY9SEHi1v0oY7QEitR6ReLLzVEjcRdb1D1DjBSmYB8Yrk7CMNXdM9pKV9RTGZ3sNtT
-	 ebv9iEf6rC6c4w2efyPhtFuX6OlWVaUMk2nT2iXi1Nxjt6bSptabpfI9t1f0Mro7Qag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796780391;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=qbX4DusT5vhs+u+mbQG2v+OL5Wq3nr79hsWmRNYYdgg=;
+	b=XYt0uqaZmo/kudbs2bdpXmxZSBjpAm4VycKnj2Ag38MQRk5PP/bv1xW7PDY0CEE5yDNC
+	 dL08eZLaUg2Oo5GqHx3InuaN+Ip37oZOMuiXjmxxpyED9OWjCuej9HVxRfhj0oe6SMfCR
+	 j1+g5rZZkR+fsTlrJ95edE7+BNLAFQIXe3PrXnCJOf5Kefj8SSi1RcfW4QKXZRIis9kYg
+	 3OM0IOm8SBdLP+NPOcACpKq/ebL24RB7W3Wtr3E9IM+HJqNX42z+UornZKzlXDzmu+kcT
+	 XqxynuYmm/lCyVMkx6MSSc0o4ykG0KqUc3433cghL6kZXtJa2agIWQd6rFBP979a+/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RlpEXlaX;
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI5lWjqJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 8D056606A31D;
-	Tue,  8 Dec 2026 23:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D056606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA1D4606A31D;
+	Wed,  9 Dec 2026 01:39:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=RlpEXlaX
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796774224;
-	bh=x5mLTeAswye9Rp9o9lS8qKZkxr/G1lfjUdYI7sjymEU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=RlpEXlaXz2YV/ED/k3Nl8LWu1Vx+V3dL5kjviq8i46tjNkCvKPaZuNe4a4IgINh7o
-	 aTppu9k1j8HLJSyq7L3X5beCMM9L+Gi487lC4Vpzdkwev5B+odRRMKLFQRpcgWE2L1
-	 RNHDHtmcNttdMUuqM7lgbclPIX5Ay+k1rUWOs/NnsNhkppAL+gQRi8po3MlWLO0eCN
-	 LsChMJfgA63RbTrNzglcstNg6vmYGY9eMOhXMVIThOh2e7JpiKLQYM3JJqwqGN72oq
-	 bs70piaj4dDabGivA+PjSffz9H31j6upF504vPLO/VK80T6yOCmF/MspJzUrnH0RxZ
-	 vDq+oZ9icNFSg==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 0799460078;
-	Wed,  9 Dec 2026 00:57:04 +0100 (CET)
-Date: Wed, 9 Dec 2026 00:57:00 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: ryosuke@ikotaslabs.com
-Cc: fw@strlen.de, phil@nwl.cc, netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org, stable@vger.kernel.org, n.fellner@logics.de,
-	yudai@ikotaslabs.com, satoki@ikotaslabs.com
-Subject: Re: [PATCH v3 nf] netfilter: nf_conntrack_reasm: fix IPv6 transport
- header offset
-Message-ID: <axiZTO_TLTLVof_x@chamomile>
-References: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com>
- <axacyZjVlwiXcSE1@chamomile>
- <CAN2NGG71p+tjvaRpO30RrduiUTAn1-H14y-ufrWDgAyrjHJrtg@mail.gmail.com>
- <axcTvj2FjboxVP8A@chamomile>
- <axdAAx_O3td6Syw6@chamomile>
- <CAN2NGG5uWSPm1PmstPg2kpgtzyJyS4Ekvo4QWcS3ktsMf7FD9g@mail.gmail.com>
- <axiXHpAK8oAX9PTA@chamomile>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HI5lWjqJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B51341F0092B;
+	Wed,  9 Dec 2026 01:39:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796780391;
+	bh=qbX4DusT5vhs+u+mbQG2v+OL5Wq3nr79hsWmRNYYdgg=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HI5lWjqJbTOqKTGoyU0ZgmlVVN4jJ9vAEjORkZbwy9aEvmr/fjKj+ZRBKGqXhRScs
+	 2GPgs7SO4JQ2z5GiGwDfjB5voBrnQ4JvNVQ5OZvcafEJqW7Zvi13Ck/otijh86a/52
+	 7+hWX3bni74t/0eROVCrWAPna7nHS6kIiRFoIOTC1lznRFbsvB+Z4cE1Rn1/cVE1FQ
+	 DePQhXvhdxGBADeFTRrNTvisWv+Heee3DuBYurpDr3xlx2u35eL/LWJgje5aHNwPin
+	 5RjLmjwMxSDG4vaeoPHEZJHJ8p8RFOzdNimxFJKrnKnBzwFqh8el1UJOgNPuaInVK9
+	 DIr0GStZmPKAg==
+Subject:
+ Re: [PATCH net-next 1/5] rhashtable: Add rhashtable_flush_and_free helper
+From: netdev-bot+sashiko@kernel.org
+To: pablo@netfilter.org
+Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
+ netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
+Date: Wed, 09 Dec 2026 01:39:50 +0000
+Message-ID: <179678039027.3148.5048707017753989446@kernel.org>
+In-Reply-To: <20261208011540.2179355-2-pablo@netfilter.org>
+References: <20261208011540.2179355-2-pablo@netfilter.org>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -71,103 +63,245 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <axiXHpAK8oAX9PTA@chamomile>
 
-On Wed, Dec 09, 2026 at 12:47:45AM +0100, Pablo Neira Ayuso wrote:
-> Hi,
-> 
-> On Tue, Dec 08, 2026 at 02:35:51PM -0800, ryosuke@ikotaslabs.com wrote:
-> > Hi Pablo,
-> > 
-> > > But where is transport header used in act_ct?
-> > 
-> > In my test act_ct only does the defrag; a later basic ematch
-> > (cmp u16 at 2 layer transport) reads the port, in em_cmp_match().
-> > 
-> > > I'm missing what breaks with my patch here, help me see.
-> >
-> > Plain IPv6 -> Fragment -> UDP on virtio-net clsact ingress
-> > (CONFIG_DEBUG_NET off). On entry to gather transport_header equals
-> > network_header; your December transport_header patch keeps them equal,
-> > so the ematch reads the low 16 bits of the flow label: fragmented dport
-> > 9204 (flow label 0) misses, 9205 (flow label 9204) matches. Unpatched
-> > net ends at 40 and gets both right. Your scan-limit fix does not change
-> > this. Only tc classification differs.
-> 
-> Plain IPv6 -> UDP on virtio-net clsact ingress (act_ct in place). No
-> fragmentation at all. The transport_header equals network_header; then
-> ematch reads the low 16 bits of the flow label: No match.
-> 
-> Plain IPv6 -> Fragment -> UDP. In old code, the transport_header
-> equals network_header now points. The transport header equals the UDP
-> header: Match.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Correction:
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-Plain IPv6 -> Fragment -> UDP. In old code, the transport header
-equals the UDP header: Match. In new code, the transport_header equals
-the network_header: No match, but it now behaves like the
-Plain IPv6 -> UDP case.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> How consistent is this behaviour?
-> 
-> Such ematch is already broken depending on whether the UDP packet
-> comes fragmented or not.
-> 
-> How popular is the combination of act_ct + ematch? I'm surveying LLMs,
-> they claim this is rare.
-> 
-> > With an 8-byte Destination Options header before Fragment, your patch
-> > ends at 40, the start of that header, instead of 48 (UDP) on routed and
-> > bridge egress (the br_netfilter reset runs before gather), so the cmp
-> > at +2 reads the PadN type/length (0x0104). But unfragmented packets
-> > already miss there on both kernels, and my November v3 also misses when
-> > a forwarded packet is reassembled at PRE_ROUTING.
-> 
-> I assume this is again an ematch coming after br_netfilter.
-> 
-> Plain IPv6 -> dstopt -> UDP. No fragmentation at all. The ematch
-> matches on the dstopt header, not the UDP header.
-> 
-> Plain IPv6 -> dstopt -> Fragment -> UDP. The ematch matches on the UDP
-> header.
-> 
-> Again inconsistent behaviour?
-> 
-> > Would it make sense to keep skb_reset_transport_header() in
-> > nf_ct_frag6_reasm() and restore the offset only on local delivery? In my
-> > local candidate, nf_ct_frag6_queue() saves the transport header offset
-> > of the offset-zero fragment, measured from the IPv6 header, in
-> > IP6CB(skb)->frag_rx_offset, and ip6_input_finish() restores it before
-> > ip6_protocol_deliver_rcu().
-> > 
-> > 	if (unlikely(opt->flags & IP6SKB_FRAG_RX_OFFSET)) {
-> > 		unsigned int offset = skb_network_offset(skb) + opt->frag_rx_offset;
-> > 
-> > 		opt->flags &= ~IP6SKB_FRAG_RX_OFFSET;
-> > 		if (offset > skb->len || !skb_set_transport_header_careful(skb, offset)) {
-> > 			reason = SKB_DROP_REASON_PKT_TOO_SMALL;
-> > 			goto drop;
-> > 		}
-> > 	}
-> > 
-> > In my tests, the plain case above got both ports right, and a valid
-> > local Destination Options -> Fragment -> UDP packet was delivered, while
-> > one whose option calls for discard was dropped.
-> > 
-> > I'm reading the source and RFCs with AI help and don't fully understand
-> > the kernel networking code, so sorry if I missed a case.
-> 
-> If my reasoning is correct, if the breakage is limited to rare
-> combination where inconsistent behaviour is shown, we have two
-> options:
-> 
-> a) Keep pretending this can work, ie. add a workaround to
->    nf_conntrack_reasm to workaround the exposed use-case.
-> 
-> b) Break these rare? use-cases and fix the inconsistency behaviour
->    in nf_conntrack_reasm, for good.
-> 
-> Let me know if I'm missing anything, thanks!
+- [Medium] The kernel-doc for the new exported
+  rhashtable_flush_and_free() (lib/rhashtable.c:1372-1392) says only…
+- [Low] When the body of rhashtable_free_and_destroy() is moved into
+  rhashtable_free(), the patch deletes the comment that explained why…
+- [Low] rhashtable_flush_and_free() affects iterators in ways that depend
+  on timing, are not documented, and do not match the…
+- [Low] The rhashtable_flush_and_free() kernel-doc
+  (lib/rhashtable.c:1380-1381) says 'The detached table is then walked…
+
+--
+
+rhashtable: Add rhashtable_flush_and_free helper
+
+This patch adds rhashtable_flush_and_free() and rhltable_flush_and_free().
+They swap the bucket table for an empty one and free the elements of the
+old table, and the hash table stays usable afterwards. ht->tbl is briefly
+NULL during the flush, so the rest of rhashtable is updated to handle
+that, and rhashtable_free_and_destroy() now uses disable_work_sync().
+
+> diff --git a/lib/rhashtable.c b/lib/rhashtable.c
+> index 500c45cd13048..7b33dd046f677 100644
+> --- a/lib/rhashtable.c
+> +++ b/lib/rhashtable.c
+
+[ ... ]
+
+> @@ -1223,45 +1232,12 @@ static void rhashtable_free_one(struct rhashtable *ht, struct rhash_head *obj,
+
+[ ... ]
+
+> -void rhashtable_free_and_destroy(struct rhashtable *ht,
+> -				 void (*free_fn)(void *ptr, void *arg),
+> -				 void *arg)
+> +static void rhashtable_free(struct rhashtable *ht, struct bucket_table *tbl,
+> +			    void (*free_fn)(void *ptr, void *arg), void *arg)
+>  {
+> -	struct bucket_table *tbl, *next_tbl;
+> +	struct bucket_table *next_tbl;
+>  	unsigned int i;
+>  
+> -	irq_work_sync(&ht->run_irq_work);
+> -	cancel_work_sync(&ht->run_work);
+> -
+> -	/*
+> -	 * Do NOT take ht->mutex here. The rehash worker establishes
+> -	 * ht->mutex -> fs_reclaim via GFP_KERNEL bucket allocation under
+> -	 * the mutex; callers on the reclaim path (e.g. simple_xattr_ht_free()
+> -	 * from evict() under the dcache shrinker for shmem/kernfs/pidfs
+> -	 * inodes) would otherwise close a circular dependency
+> -	 * fs_reclaim -> ht->mutex.
+> -	 */
+
+[Severity: Low]
+This comment explained why rhashtable_free_and_destroy() must not take
+ht->mutex. The rehash worker creates ht->mutex -> fs_reclaim through its
+GFP_KERNEL allocation. Callers such as simple_xattr_ht_free() from evict()
+under the dcache shrinker create fs_reclaim -> ht->mutex.
+
+rhashtable_free_and_destroy() still avoids the mutex, but the reason is
+gone. The commit message does not mention removing it. The new
+rhashtable_flush_and_free() takes ht->mutex, and its kernel-doc says
+nothing about reclaim context.
+
+Was dropping this comment intended? Could it stay in
+rhashtable_free_and_destroy()?
+
+Separately, rhashtable_walk_stop() now checks tbl->dying instead of
+calling rcu_head_after_call_rcu(), so nothing in lib/rhashtable.c uses
+rcu_head_after_call_rcu() any more. Is this call still needed?
+
+lib/rhashtable.c:bucket_table_alloc() {
+    ...
+	rcu_head_init(&tbl->rcu);
+    ...
+}
+
+rcu_head_init() is documented as existing only for
+rcu_head_after_call_rcu().
+
+[ ... ]
+
+> @@ -1362,3 +1368,79 @@ struct rhash_lock_head __rcu **rht_bucket_nested_insert(
+>  
+>  }
+>  EXPORT_SYMBOL_GPL(rht_bucket_nested_insert);
+> +
+> +/**
+> + * rhashtable_flush_and_free - detach and discard all current elements
+> + * @ht:		the hash table to flush
+> + * @free_fn:	callback to release resources of an element, may be %NULL
+> + * @arg:	pointer passed to free_fn
+> + *
+> + * Swaps the bucket table backing @ht for a new, empty table.
+> + *
+> + * The detached table is then walked and every element found is
+> + * unlinked, and, if @free_fn is given, handed to it for release.
+
+[Severity: Low]
+Does this match what rhashtable_free() does? The whole bucket walk is
+guarded by free_fn:
+
+lib/rhashtable.c:rhashtable_free() {
+    ...
+restart:
+	if (free_fn) {
+		for (i = 0; i < tbl->size; i++) {
+    ...
+}
+
+With a NULL free_fn, no elements are visited and only the bucket tables
+are freed. Even with a free_fn, elements are never unlinked. Their next
+pointers still point into the old chains. They just can no longer be
+reached from ht.
+
+Also, the rhltable_flush_and_free() kernel-doc in
+include/linux/rhashtable.h looks copied from rhltable_free_and_destroy():
+
+ * @hlt:	the hash list table to destroy
+
+Should this say flush, since the table stays usable afterwards?
+
+> + *
+> + * Unlike rhashtable_destroy(), @ht is left fully initialized and may
+> + * continue to be used for lookups, insertions, and removals.
+
+[Severity: Medium]
+Could this kernel-doc describe what concurrent callers see during the
+flush? Between RCU_INIT_POINTER(ht->tbl, NULL) and
+rcu_assign_pointer(ht->tbl, new_tbl), with a synchronize_rcu() in between:
+
+  - Inserts fail with ERR_PTR(-ESTALE). No insert API returned this
+    before. Both __rhashtable_insert_fast() and rhashtable_try_insert()
+    return it:
+
+	void *data = ERR_PTR(-ESTALE);
+	...
+	tbl = rht_dereference_rcu(ht->tbl, ht);
+	if (!tbl)
+		goto out;
+
+  - Lookups return NULL.
+
+  - __rhashtable_remove_fast() and rhashtable_replace_fast() return
+    -ENOENT without looking at the old table.
+
+After new_tbl is published, removing an object that is still in old_tbl
+also returns -ENOENT, because the object is not in new_tbl.
+
+In each of these cases the object is still linked in old_tbl. It is later
+passed to free_fn by:
+
+	rhashtable_free(ht, old_tbl, free_fn, arg);
+
+Meanwhile, the rhashtable_remove_fast() kernel-doc still says:
+
+ * Returns zero on success, -ENOENT if the entry could not be found.
+
+None of the insert kernel-docs mention -ESTALE.
+
+Consider a caller that runs rhashtable_remove_fast() and then
+kfree_rcu(obj) regardless of the return value, or one that re-inserts
+the object after -ENOENT. Wouldn't that be a double free or
+use-after-free against free_fn? Likewise, an insert that lands on the old
+table just before the NULL store returns success, and the object is then
+freed by free_fn.
+
+The ipset user in this series frees an object only when remove returns 0.
+After a replace returns -ENOENT it falls back to insert. So it handles
+ownership correctly. However, mtype_add() passes -ESTALE from
+rhashtable_lookup_insert_key() back to ipset callers.
+
+Should the kernel-doc document the transient -ESTALE and -ENOENT results?
+It could also state that free_fn owns any object whose remove fails
+during a flush.
+
+[ ... ]
+
+> +	/* Detach walkers from the old hash table. */
+> +	tbl = old_tbl;
+> +	spin_lock(&ht->lock);
+> +	do {
+> +		tbl->dying = true;
+> +		list_for_each_entry(walker, &tbl->walkers, list) {
+> +			struct rhashtable_iter *iter = container_of(
+> +				walker, struct rhashtable_iter, walker);
+> +
+> +			walker->tbl = NULL;
+> +			iter->end_of_table = true;
+> +			iter->p = NULL;
+> +		}
+
+[Severity: Low]
+Is this walker behaviour intended? Depending on timing, a walk that
+overlaps a flush either ends silently or restarts on the new table.
+
+A walker parked between rhashtable_walk_stop() and the next start is on
+old_tbl->walkers, so this loop sets end_of_table on it. The next
+rhashtable_walk_start_check() then returns 0:
+
+	if (iter->end_of_table)
+		return 0;
+
+rhashtable_walk_next() then returns NULL. The walk ends and the caller
+gets no signal.
+
+A walker that is active during the flush is not on the list. Its
+rhashtable_walk_stop() sees tbl->dying and clears walker.tbl. The next
+rhashtable_walk_start_check() reloads ht->tbl and returns -EAGAIN. That
+looks like a resize, and the walk rewinds onto new_tbl.
+
+A walker that enters while ht->tbl is NULL gets end_of_table set in
+rhashtable_walk_enter(). It never sees the new table.
+
+The rhashtable_walk_start_check() kernel-doc ties -EAGAIN only to resize
+events, and the flush kernel-doc says nothing about walkers. The ipset
+user in this series parks walkers across netlink dump callbacks
+(mtype_list()) and gc reschedules (mtype_gc_do()), so both paths look
+reachable.
+
+Could the walker behaviour be documented, or made consistent?
+
+> +
+> +		tbl = rcu_dereference_raw(tbl->future_tbl);
+> +	} while (tbl);
+> +	spin_unlock(&ht->lock);
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261208011540.2179355-2-pablo%40netfilter.org
