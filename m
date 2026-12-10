@@ -1,49 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796896824;
-	b=5LOHk+OG45PwWR4tQ0t73ERSb+EGnSlbLkp2dhWI6y5cHkaNzRtHHNaqc04SbcbqKQWr
-	 6gW1fv1wqUJVm3mq6GnBUEJcYQCIrByggCN9lgUHWMa1sSNdaPI4sIybhwjk5/oZoftel
-	 aWvKJO92v3z0+JpOq6KPs70dRl5QBtZnGHl36bn2khCUrq8OGGAsM25ABMtwKRVvJ/6M+
-	 Lbf7SN1V1ypgW2gvWI7aqL3luo5MNYPQx4gs6TwGFJvbkr6o5fLoEziv1YJ5n+1BWfcEY
-	 5R3dCLnxpsDVzs7TL/L0amg92GNzZaf6HJPW1+bj5NG8L1TAXvELqvIz7awDq1ukrAQ==
+	t=1796897473;
+	b=LbVtYPyokV0yr+rLjQyCS0llsjr1pBvWaIEIWsNcVrJ2RE3yLqtGMZWbakoZHq0kr6HN
+	 pgJ/dfQGGw6MTUG+o1SK7xRap9a/yNde+4KpO7+SG9ggbNfnbieAAZb4qANiGB6PEn82e
+	 305HL6HXU4T+FXP//wbirp0ghEeQEuo5IEeDEfE0uulQGvVq2fmijVcFuLxy47Rg9d/aJ
+	 +Z9yYz7Ctv7xbHYT1Cz7+QNQMqIPgs03eho6E3q6yN2zPdpIi9O9i5g98khEGz/Z34yqC
+	 gd0Hgcg7rqTo6zK/kJCGjUZiifViB3JeqCpR6hTyVoeXyxC1m6f7i2vm4MaxmV12M5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796896824;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=95T+fr7Dg61wzAtLykbbXK+dJYFuPHuuKSLZFxoCL5w=;
-	b=b/z3CcYIbtCILWeEN0p/BhwHoxX9CdciijdbCs8GF5/lgrODfdOyhwSVdy9DYhqIVxAX
-	 Q23XtPL8JXS10jPpQtAOJFOSAMRpIfw9IANh8JNlT7Ogbi8huPDLypwpN5KR5EoU1vNM/
-	 Icl66yCwb4jltYMHO3uAfSw9Xhz0f4oIIFGsM2MhQVcdLQ2SsS/GwATQBZX9QqXC5PT2Y
-	 MDQJoHPgiREewvtsWTWLLuaZIaEvPH7/As9lOOAWNvhOp5qnb6qCXJiQD7biYVz2fSdvF
-	 TqgfmeWUz4SppRcD3OYPbz0GscRDre0k5evu0m2HWRFA0vIDhNox5WPgm1t56SXt4yg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796897473;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nYcCAn3grHicV5sI88+gfsneBGPmU/6pIlhPfBrHMOM=;
+	b=qamdsX3J0WKYfJd3UV69yru8IWTvRCRe7ikkVuK4oQMisJAquQBHEnrrmtBAzEMWID5u
+	 QJwI8MTzIGv2cZAid+PfPbmzS8n64nkDfb5OEzy/NT0A1RaTMx484pc3Ahca0umW8QqFO
+	 y/p6IULLs4u/MT94RsDo5wMzr54qXL2bdHnhU7c02zknEANdtk4bDocKF5VLkO8uh5jcz
+	 vV3ZDd7IEJ/YXtQeCqmCh6rRSohgD99cvzt5XOPEjNvH4BvdG2UYDNe+/SA7vA68KfP4z
+	 yOcTDT8vt/GZtqeMTsO8QWul1+6G81TsmquUjWw+uNwqx3am5ntGb0YI9ctGKRORm7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4WoQQie;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K+TP+Jl4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCBB606A338;
-	Thu, 10 Dec 2026 10:00:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4695606A335;
+	Thu, 10 Dec 2026 10:11:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h4WoQQie
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E216E1F00A04;
-	Thu, 10 Dec 2026 10:00:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796896823;
-	bh=95T+fr7Dg61wzAtLykbbXK+dJYFuPHuuKSLZFxoCL5w=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=h4WoQQieALSlRTeTBvxY2DoCXGKTN/Z7uv6mpfD2ibHoyLfnlowDLCbHMx1ovF6hr
-	 MbVax9ipiPS8hsScr6IkjDgr2kZskJMhSDmKR8JdqLwfLtBU+PVFzoeV6u7ghbTaPh
-	 7OqgUvFQ933Ji/oJ+PcWumznqj7PLTwzocaU9uAOn0xrtKfKdJHqbe8mlcxQ4qSM4Y
-	 8jGSHFrncOtSi26nsfQp3TtbzOOsYRQnrgLma0ZBAcWACBJDCiNdZzSji7zc+7Zuwo
-	 ahfy3ldnd8x26HkHv6fC+i3Afrn/zmbhmvkr/imQeWA1CGdW9fk/vyg+LINMuxPigu
-	 AP6gwMtBqcm6A==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BD3380DBFD;
-	Thu, 10 Dec 2026 10:00:23 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=K+TP+Jl4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D23EF1F0092B;
+	Thu, 10 Dec 2026 10:11:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796897473;
+	bh=nYcCAn3grHicV5sI88+gfsneBGPmU/6pIlhPfBrHMOM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=K+TP+Jl4rkIn96QO6terY7Nrt6gTED6SFSvV/ESgwDHxGCXFVWLmhtartKZq5Rap3
+	 TZVjr9pmKLrTYr+SOku4e7MzRHQ8OFPJOgg3Ro1+0cRNLsxoTra2mb9ocDr+NrSkrt
+	 EJGyFEhcrGj+AG5wDscjdQzReMCQBRK56bfpsM5s=
+Date: Thu, 10 Dec 2026 11:11:11 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Usama Arif <usama.arif@linux.dev>, Al Viro <viro@zeniv.linux.org.uk>,
+	brauner@kernel.org, jack@suse.cz, rafael@kernel.org,
+	dakr@kernel.org, johan@kernel.org, pablo@netfilter.org,
+	fw@strlen.de, phil@nwl.cc, davem@davemloft.net, edumazet@kernel.org,
+	kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+	horms@kernel.org, hawk@kernel.org, linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev, netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, riel@surriel.com,
+	shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+	harry@kernel.org
+Subject: Re: [PATCH 3/3] seq_file: start with a 4K buffer regardless of
+ PAGE_SIZE
+Message-ID: <2026121025-yield-irritable-e7ea@gregkh>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+ <20261208222408.67218-4-usama.arif@linux.dev>
+ <20261210091812.3323044b@pumpkin>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -53,47 +65,45 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 1/3] netfilter: nfnetlink_queue: drain cleanup work on
- netns exit
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179689682245.2982641.2895700638608478472.git-patchwork-notify@kernel.org>
-Date: Thu, 10 Dec 2026 10:00:22 +0000
-References: <20261208204759.2493808-2-pablo@netfilter.org>
-In-Reply-To: <20261208204759.2493808-2-pablo@netfilter.org>
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
- netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210091812.3323044b@pumpkin>
 
-Hello:
-
-This series was applied to netdev/net.git (main)
-by Pablo Neira Ayuso <pablo@netfilter.org>:
-
-On Tue,  8 Dec 2026 21:47:57 +0100 you wrote:
-> From: Junyoung Jang <graypanda.inzag@gmail.com>
+On Thu, Dec 10, 2026 at 09:18:12AM +0000, David Laight wrote:
+> On Tue,  8 Dec 2026 14:23:34 -0800
+> Usama Arif <usama.arif@linux.dev> wrote:
 > 
-> NETLINK_URELEASE unlinks an NFQUEUE instance and schedules its
-> destruction through queue_rcu_work(). The RCU callback queues
-> instance_destroy_work() on nfq_cleanup_wq. Queued entries retain
-> entry->state.net, but nf_queue_entry_get_refs() pins only their
-> sockets and network devices.
+> > The first read of a seq_file allocates a PAGE_SIZE buffer: 64K with the
+> > 64K pages of arm64 and powerpc, 16K with LoongArch's default.  With
+> > init_on_alloc, all of it gets zeroed.
 > 
-> [...]
+> The sysfs code may well zero it as well.
+> 
+> >  Most seq files are far smaller:
+> > on a 72-CPU arm64 host with 64K pages, 99.4% of the 125K seq files
+> > closed in 10 seconds had returned less than 4K, mostly /proc/<pid>/stat,
+> > status and cgroup files, yet nearly all of them had a 64K buffer.
+> > 
+> > Start with 4K, as kernels with 4K pages already do.  sysfs still gets
+> > PAGE_SIZE, which sysfs_kf_seq_show() needs, from seq_set_initial_size().
+> > A record that doesn't fit grows the buffer by doubling, running ->show()
+> > again for each step, and a read() of a multi-record file returns about
+> > 4K at a time.  Both already happen with 4K pages, where nothing changes.
+> 
+> I don't think you can change that copy of PAGE_SIZE unless you also change
+> all of the other places that PAGE_SIZE is used in association with the
+> sysfs_code.
+> ISTR that sysfs_emit() relies on the same allocated buffer.
+> So the PAGE_SIZE all need changing to (say) SYSFS_BUF_SZ before the value
+> can be changed.
+> 
+> Even after changing all the snprintf() to sysfs_emit() there are a small
+> number of files in drivers that need extra changes.
 
-Here is the summary with links:
-  - [net,1/3] netfilter: nfnetlink_queue: drain cleanup work on netns exit
-    https://git.kernel.org/netdev/net/c/60c6d3f41fd2
-  - [net,2/3] netfilter: nf_conntrack_reasm: Implement limits on extension header parsing
-    https://git.kernel.org/netdev/net/c/1901011103a1
-  - [net,3/3] netfilter: nf_conntrack_reasm: do not set transport header to fragment header
-    https://git.kernel.org/netdev/net/c/e048a66805d8
+Yeah, let's not go there please.  sysfs files are tied to PAGE_SIZE
+implicitly.  Let's not change that unless there is a real problem here
+that this is causing, which I don't see happening here.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+thanks,
 
-
+greg k-h
