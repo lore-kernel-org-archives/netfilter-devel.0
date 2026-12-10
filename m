@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915085;
-	b=NS0juw3K7Ac+Dun/DAhnmObFTATMWQpmPAS/V9PJeSbYFdw0HSLh8xi2KfhOgZr6SaFa
-	 eumZcf0ZRcwii5q3pa9SQAl5jExzEoOx9imXxgW9oynFRrdPkWPVQVJiENc74vWBzSIk8
-	 8qcU3JHO59/Tw38bI2jLYf4KMl0eIri/P1itirvNtxcqqQlLCx6uumGZBCLVQtI48616T
-	 r8L3ifAsr73gGoaI5bmLNi85jr2gQl6c8LnSZXnGV3wuV2HVhhkeQuD/ipDeGjxXR2KLP
-	 ix+fZsVfZNXCVHq5kfDFCrPTndrHI6lTxy7QrTSPCu2I0MUdL0GnqAsaoN7oibCNZGA==
+	t=1796915088;
+	b=g67g/W7/406UUCS50+BcGTkmvnNy1nWkPPEGBpXuvA7PMsSrNoO/q56gz62I93vjy0Ht
+	 ogvyuzPl37SNPGGtOslOOOw47GSCc3a202Y0hx6y1kN6fVksnlLXDkJ+RzrVlAc0eetEG
+	 E06csrhX4EdYvzBEUCY9+vkuRgqu/zC0p5gUB82kxYgQ9y+Lqzuhskgt1+9u32NyLbGDF
+	 jw85VotPIOO3Rm5xrz1ljksLMimtZOg3afokMyxOb1TdnabLVwUb9SJ5Hj9xAV6UuuhFf
+	 EIf4bwI23vVVZCW5KlUyzq0+eqRZdWszsTv0YPQOY9nedehAYXob+A9XSb7PPPhYzsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915085;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915088;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8z4dPBXbGW1HZD0lxNIEPITI3F/FDYaWmd7VGUONyi4=;
-	b=qXHmKT1BmzbsH7m3XJ45SauMK0wuYwDBk9AzWJIvJ0ytcqIj265zy4pJSw9M1uBMd4pr
-	 8LIq7FX1iHVILFI3xnTM1dtoTji32/66f7YX5stKYy7nyatjslR/YZMjGx4/NTMfwDJQJ
-	 T09w4520pRHnG/wWxrd5aa+AhlLJhZFsllHJgS41Gv/YR8VSnyA2qcIJxeGOCYStQQgJH
-	 GX3dnguyYUNMjPcqQD6TAjgpZSy9N3M4/vEi3vkSgaIeJPdpqoS0MdaGHaAAzxPSuno6Y
-	 EcINnnt8Jh6Fr/Me+1AaRgTPneOdKzvEQagso6Ya7Lva3D0jsNkpVjRQ0a/DfYKZQRQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=V5TmQ7MYV81TNaInpnHNSkg3s/dsJYuK3XJ1LQBJARM=;
+	b=PzAw/PavxHBgUYRftGUfu5H/58u0OWwlUFc413g+t+2CeJqZ+nHocJlzCu+857Avwz+l
+	 DFRs7Bthg0JVvxfEh5h1HmPypKR0GaYrwOWI+S+3D1Z8TNAWeN9sM83nisPajVTqQp3mq
+	 YuvTrNXXoSZ6JMiL5oWOalUVXwQ4CFdjpZ5XOM4Cu0GeGyxgBoOZ0wK3WjKGCynGiRp1E
+	 FrqGdqsKZeYsYGgaS4YwQI0U9/ly8mhkrSucln2yyEuYWLEy/82Auqm6TAmvnAItw+gBY
+	 1aJwW90o6qwmeIGUEUc0vnFNgM7gCBZ+2B9/a0SEyfNzkAZfIkImoRzEJrLv6t50/BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,20 +24,22 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BF0606A335
-	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 15:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63BF0606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F37B606A31D
+	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 15:04:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F37B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 3FD3260286; Thu, 10 Dec 2026 16:04:42 +0100 (CET)
+	id 87D4060286; Thu, 10 Dec 2026 16:04:46 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next 0/9] ipset: rhashtable followups
-Date: Thu, 10 Dec 2026 16:04:27 +0100
-Message-ID: <20261210150436.15105-1-fw@strlen.de>
+Subject: [PATCH nf-next 1/9] netfilter: ipset: limit hashsize to 2^30
+Date: Thu, 10 Dec 2026 16:04:28 +0100
+Message-ID: <20261210150436.15105-2-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261210150436.15105-1-fw@strlen.de>
+References: <20261210150436.15105-1-fw@strlen.de>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -49,90 +51,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-First patch resolves one issue reported by sashiko in the initial
-conversion.  After that there are are bunch of removal patches for
-code no longer used after the rhashtable conversion.
-Then, we remove unecessary BH disable sections, simplify
-extension destruction again, remove a few rcu_barrier() calls and
-finally rework the lockdep anntations.
+The create path accepts any hashsize up to INT_MAX, but htable_bits is
+fls(hashsize - 1), so a hashsize in (2^30, INT_MAX] results in
+htable_bits = 31.  mtype_head() then reports jhash_size(31) = 2^31, which
+is above INT_MAX, so 'ipset save | ipset restore' fails with -ENOMEM.
 
-If you think its too much at this stage, patches up to 5 (or 6)
-are a more conservative selection.
+Reject hashsize values above 2^30 so every reported hashsize can be
+created again.
 
-1) Limit ipset hashsize to 2^30 to prevent htable_bits from reaching 31 and
-jhash_size from overflowing. Avoids 'ipset save | ipset restore' failures
-with -ENOMEM for hashsize values above 2^30.
+Fixes: d9e64be130e1 ("netfilter: ipset: replace internal hash table with rhashtable")
+Signed-off-by: Florian Westphal <fw@strlen.de>
+---
+ net/netfilter/ipset/ip_set_hash_gen.h | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-2) Remove obsolete data_next stubs from ipset. Retain them only in the few
-backends that still use them for netmask expansion on insert.
-
-3) Move ipset lock responsibility into kadt/uadt/flush callbacks. Remove the
-last region_lock users. Keep TEST lockless, deferring locking to the
-backend set type.
-
-4) Remove ipset resize code, no longer needed after the rhashtable switch.
-From Jozsef Kadlecsik.
-
-5) Remove trivial kvfree wrapper in netfilter/ipset. It is a leftover from
-the pre-kvmalloc era.
-
-6) Replace softirq-disabling RCU read lock with plain rcu_read_lock in ipset.
-
-7) Move list:set extension destruction from the lockless RCU callback into
-the set-lock-held unlink path, aligning with hash and bitmap types.
-Release elements directly via kfree_rcu(), dropping __list_set_del_rcu()
-and the unused set back pointer. Extension teardown now runs under
-set->lock, removing the need for lockdep special-casing.
-
-8) Remove rcu_barrier() from ipset destroy paths as list:set no longer uses
-call_rcu() and needs no teardown wait. Drop the 'need_wait' and 'features'
-locals that existed solely for the barriers. Preserve rcu_barrier() in
-module exit handlers.
-
-9) Replace always-true rcu_dereference_protected() arguments with real
-lockdep-checkable conditions across ipset. Add lockdep assertions to
-bitmap and list:set add/delete paths, and introduce a "dead" flag to
-distinguish destruction from runtime access. Provide
-ip_set_ext_destroy_exclusive() for hash-type callers that free
-exclusively-owned elements without set->lock.
-
-Florian Westphal (8):
-  netfilter: ipset: limit hashsize to 2^30
-  netfilter: ipset: remove obsolete data_next stubs
-  netfilter: ipset: remove last region lock usage
-  netfilter: ipset: remove trivial kvfree wrapper
-  netfilter: ipset: use plain rcu_read_lock
-  netfilter: ipset: list:set: destroy extensions at unlink time
-  netfilter: ipset: remove rcu_barrier from destroy paths
-  netfilter: ipset: improve lockdep coverage
-
-Jozsef Kadlecsik (1):
-  netfilter: ipset: remove resize completely
-
- include/linux/netfilter/ipset/ip_set.h       |  36 +++--
- net/netfilter/ipset/ip_set_bitmap_gen.h      |  14 +-
- net/netfilter/ipset/ip_set_bitmap_ip.c       |  16 +-
- net/netfilter/ipset/ip_set_bitmap_ipmac.c    |  22 ++-
- net/netfilter/ipset/ip_set_bitmap_port.c     |  16 +-
- net/netfilter/ipset/ip_set_core.c            | 148 +++++++++----------
- net/netfilter/ipset/ip_set_hash_gen.h        |  44 +++---
- net/netfilter/ipset/ip_set_hash_ip.c         |   5 -
- net/netfilter/ipset/ip_set_hash_ipmac.c      |  13 --
- net/netfilter/ipset/ip_set_hash_ipmark.c     |   6 -
- net/netfilter/ipset/ip_set_hash_ipport.c     |   7 -
- net/netfilter/ipset/ip_set_hash_ipportip.c   |   7 -
- net/netfilter/ipset/ip_set_hash_ipportnet.c  |   7 -
- net/netfilter/ipset/ip_set_hash_mac.c        |   6 -
- net/netfilter/ipset/ip_set_hash_net.c        |   6 -
- net/netfilter/ipset/ip_set_hash_netiface.c   |   6 -
- net/netfilter/ipset/ip_set_hash_netnet.c     |  14 +-
- net/netfilter/ipset/ip_set_hash_netport.c    |   7 -
- net/netfilter/ipset/ip_set_hash_netportnet.c |  15 +-
- net/netfilter/ipset/ip_set_list_set.c        |  38 ++---
- 20 files changed, 194 insertions(+), 239 deletions(-)
-
+diff --git a/net/netfilter/ipset/ip_set_hash_gen.h b/net/netfilter/ipset/ip_set_hash_gen.h
+index 193a5e87989f..6f3474720baa 100644
+--- a/net/netfilter/ipset/ip_set_hash_gen.h
++++ b/net/netfilter/ipset/ip_set_hash_gen.h
+@@ -2025,9 +2025,12 @@ IPSET_TOKEN(HTYPE, _create)(struct net *net, struct ip_set *set,
+ 	if (tb[IPSET_ATTR_HASHSIZE]) {
+ 		/* Not used anymore, just for backwards compat, old hash
+ 		 * implementation used to -ENOMEM on too large hashsize.
++		 * Limit to 2^30 so that the size reported back via
++		 * mtype_head() (a power of two) is never above INT_MAX and
++		 * can always be fed back to create.
+ 		 */
+ 		hashsize = ip_set_get_h32(tb[IPSET_ATTR_HASHSIZE]);
+-		if (hashsize > INT_MAX)
++		if (hashsize > (1U << 30))
+ 			return -ENOMEM;
+ 		if (hashsize < IPSET_MIMINAL_HASHSIZE)
+ 			hashsize = IPSET_MIMINAL_HASHSIZE;
 -- 
 2.56.1
-
-
 
