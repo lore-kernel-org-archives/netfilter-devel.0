@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796911854;
-	b=arJwG/5lqyoMdIGbhzI/I6NEHcEHyW8O3egcJcGsU6fNZGpnRHrZHjIL8uBhnjG1VZSG
-	 ddY1iX/iu3LTE5wgWYRUNONDMsaOcLCySRz7LEG/FQAPNC2coIny2xp+G2unD5r/1ihSx
-	 +PKA4QQF/UuyExBMwi20Ea5PbQJGTbaLHTwD6mn3hWOhYskWzbAgmTqFrCNecQaE+V4b5
-	 01LJ6ryeZ62I1BT4j5OZP1WkY9iJ0Q/d0vClg8Qn0m97+4wYDzV76+JtRZSrh4ZItvdpS
-	 ZkqyptaDxBdGixGVJWZKcgugRAq1Ae1qaMW5JPNW3KZNiVuKjHJe6CiRhjJuHhtW9Hg==
+	t=1796911858;
+	b=0Z7dmI1AgZRz3bqlXpacPkMruM7zf9KPLdCl/MN2Fi0PZydpdzdD1GjMFaBTH+bizWxD
+	 QWA592zPcebTcwD8iCReP0GOHn7Gge/IErNbawqIDrc75byXY4qlb3kXJ0TQe23wUrqsW
+	 R6XDgWXFue750wrLz6KoCkHf50yCcqUAgQdz7/snjWfIJYGMyKydbUJEDLo1C4azImaDj
+	 s4AX+TZkiJ+I3nbcwrE7ZWiBf264/FatsSBS2mLjIBiabu1ORB1I55yy71qR1vew4OxEY
+	 FbXQCaxNCJXbJ3cxD1JlMEjr15Ax0mIU0PtUy2sHrpKQgD6J35gMssLkdrUcTEgTvSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796911854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796911858;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=AeJFkVBXddn4EHaxOL6Eh2XzrSbojIIfYzL/SGxeU6M=;
-	b=GKMrxAde9hsB1yj5gcHm/AnCeSvUChwHu1RVjLhAdkqV+STV4m5nF2wSf3apSuStWLe2
-	 BXSWTu4wY7wTbxZTxItF+myJFpMzs9lez/U9cRXR85ZhOfeTrbyqOOnyQ5UIX1Ifz9KVS
-	 bkSD6Z8uojwpMo5Vqet7/rkGpTwAmpXj6r643sp8vDSodWnO1uo++vfGZouLONBNPjPXe
-	 TY6ZXc/np8ejD0Oj7AubyBVfrJZ19nRpAqv1TiJ76keYGkerhK7QVWOeewWFagbc1irfe
-	 Ep5aAbFN5E1MacES/GHTizMWyKPHSlDMhC01VO3EkhvTcwVHYPkqoRpfnEQ897YL24Q==
+	bh=1P9SPBZEJX7xesyWMgZ7HXELAvjQUeGoyAlE4s7USPE=;
+	b=YiBjf+3o89K8Q2oMK1Mbo+NWR3KeaMjO2cf3Qp1GLkWztsVqIs/ESlRU9QU/mvYX2SY2
+	 Wnp2KP+r4KnvA8e+GyfcJ+RCYIsOe7uSwTF5pPkHsblHMdbGC18AAZnIXURs2T+zyrv2D
+	 dOZ28UYajiqRjfC+Don3NwCYYyrYSvhe0Jr5SNzUymE3psfxAjEERNFH+wyhebToFXAXZ
+	 rlzZCURnpsY84eHHvAfmPND3fmPYgMgKDV9GGCUE0uYjXnCoavUL21VUh6kAYCKNl2PzI
+	 b1tNqz199g32DJshdA0xYqc05hJG9M8n8M6VEMw4wwaFIQhHjqO9S0LJWAHXKz+yRQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45C8D606A31A
-	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 14:10:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45C8D606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE24606A32E
+	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 14:10:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE24606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 8F81B60286; Thu, 10 Dec 2026 15:10:52 +0100 (CET)
+	id D6C7860286; Thu, 10 Dec 2026 15:10:56 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next 1/2] netfilter: nf_conntrack_expect: reap expired expectations when table is full
-Date: Thu, 10 Dec 2026 15:10:37 +0100
-Message-ID: <20261210141038.12702-2-fw@strlen.de>
+Subject: [PATCH nf-next 2/2] netfilter: nf_conntrack_expect: count pending expectation in pair insert
+Date: Thu, 10 Dec 2026 15:10:38 +0100
+Message-ID: <20261210141038.12702-3-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210141038.12702-1-fw@strlen.de>
 References: <20261210141038.12702-1-fw@strlen.de>
@@ -51,101 +51,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Expired expectations are no longer unlinked from a timer.  They stay
-hashed and accounted in expect_count until the conntrack GC, a lookup in
-the same bucket or an eviction on the same master reaps them.
+nf_ct_expect_related_pair() runs __nf_ct_expect_check() for both
+expectations before inserting either one.  expect_count is only bumped on
+insertion, so the second check cannot see the first expectation.  With
+expect_count at nf_ct_expect_max - 1 both checks pass and the count ends
+up at nf_ct_expect_max + 1.
 
-__nf_ct_expect_check() only reaps the bucket of the new tuple before it
-compares expect_count against nf_ct_expect_max, so a burst of short-lived
-expectations spread over many buckets and masters can make new insertions
-fail with -EMFILE ("expectation table full") until the next GC pass, which
-can take up to GC_SCAN_INTERVAL_MAX.
+The "bug" is benign: nf_ct_expect_max is a soft limit, the
+overshoot is bounded to one expectation as the next insertion sees
+expect_count >= nf_ct_expect_max and fails, and nothing depends on the
+count never exceeding the limit.
 
-Walking the whole table from the packet path is too expensive, so queue a
-work item that reaps expired expectations from process context when the
-limit is hit.  The kick is rate limited to once per second, as it runs
-on every insertion that hits the limit.  The timestamp uses 64-bit jiffies
-so that neither the initial value after boot on 32-bit kernels nor a jiffies
-wrap suppresses kicks.  The insertion that hit the limit still fails, later
-ones benefit.
+Add a 'pending' argument to __nf_ct_expect_check() that is added to
+expect_count for the global limit check.  The pair function passes the
+index of the expectation being checked, the single insert passes 0.
+
+Also add a kdoc comment for nf_ct_expect_related_pair().
 
 This was reported by an LLM review (sashiko); no actual bug or reproducer
 was reported.
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- net/netfilter/nf_conntrack_expect.c | 44 +++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ net/netfilter/nf_conntrack_expect.c | 25 +++++++++++++++++++++----
+ 1 file changed, 21 insertions(+), 4 deletions(-)
 
 diff --git a/net/netfilter/nf_conntrack_expect.c b/net/netfilter/nf_conntrack_expect.c
-index 06242c86e1dc..3b8ed7ada163 100644
+index 3b8ed7ada163..4ab661e2275e 100644
 --- a/net/netfilter/nf_conntrack_expect.c
 +++ b/net/netfilter/nf_conntrack_expect.c
-@@ -61,6 +61,48 @@ void nf_ct_expectation_gc(struct nf_conn_help *master_help)
- 	spin_unlock_bh(&nf_conntrack_expect_lock);
- }
+@@ -506,7 +506,8 @@ static void evict_oldest_expect(struct nf_conn_help *master_help,
  
-+/* Expired expectations are not unlinked from a timer, they are reaped by
-+ * the conntrack gc, hash lookups and insertions.  Those only visit parts
-+ * of the table, so expired entries can still count against
-+ * nf_ct_expect_max.  When the limit is hit, reap the whole expectation
-+ * hash from process context: walking it from the packet path is too
-+ * expensive.
-+ */
-+static void nf_ct_expect_gc_worker(struct work_struct *work)
-+{
-+	struct nf_conntrack_expect *exp;
-+	struct hlist_node *next;
-+	unsigned int i;
-+
-+	for (i = 0; i < nf_ct_expect_hsize; i++) {
-+		spin_lock_bh(&nf_conntrack_expect_lock);
-+		hlist_for_each_entry_safe(exp, next, &nf_ct_expect_hash[i], hnode) {
-+			if (nf_ct_exp_is_expired(exp))
-+				nf_ct_unlink_expect(exp);
-+		}
-+		spin_unlock_bh(&nf_conntrack_expect_lock);
-+		cond_resched();
-+	}
-+}
-+
-+static DECLARE_WORK(nf_ct_expect_gc_work, nf_ct_expect_gc_worker);
-+
-+static void nf_ct_expect_gc_kick(void)
-+{
-+	/* jiffies64: a 32-bit jiffies timestamp can wrap and suppress kicks,
-+	 * and a zero initial value is "in the future" after boot there.
-+	 */
-+	static atomic64_t last_kick = ATOMIC64_INIT(0);
-+	u64 now = get_jiffies_64();
-+
-+	/* called from packet path on every insertion that hits the limit */
-+	if (time_before64(now, (u64)atomic64_read(&last_kick) + HZ))
-+		return;
-+
-+	atomic64_set(&last_kick, now);
-+	schedule_work(&nf_ct_expect_gc_work);
-+}
-+
- /* nf_conntrack_expect helper functions */
- void nf_ct_unlink_expect_report(struct nf_conntrack_expect *exp,
- 				u32 portid, int report)
-@@ -519,6 +561,7 @@ static inline int __nf_ct_expect_check(struct nf_conntrack_expect *expect,
+ static inline int __nf_ct_expect_check(struct nf_conntrack_expect *expect,
+ 				       struct nf_conn_help *master_help,
+-				       unsigned int flags)
++				       unsigned int flags,
++				       unsigned int pending)
+ {
+ 	const struct nf_conntrack_expect_policy *p;
+ 	struct nf_conntrack_expect *i;
+@@ -560,7 +561,8 @@ static inline int __nf_ct_expect_check(struct nf_conntrack_expect *expect,
+ 	}
  
  	cnet = nf_ct_pernet(net);
- 	if (cnet->expect_count >= nf_ct_expect_max) {
-+		nf_ct_expect_gc_kick();
+-	if (cnet->expect_count >= nf_ct_expect_max) {
++	/* pending: expectations already accepted but not yet inserted */
++	if (cnet->expect_count + pending >= nf_ct_expect_max) {
+ 		nf_ct_expect_gc_kick();
  		net_warn_ratelimited("nf_conntrack: expectation table full\n");
  		ret = -EMFILE;
+@@ -582,7 +584,7 @@ int nf_ct_expect_related_report(struct nf_conntrack_expect *expect,
+ 		goto out;
  	}
-@@ -819,6 +862,7 @@ int nf_conntrack_expect_init(void)
  
- void nf_conntrack_expect_fini(void)
+-	ret = __nf_ct_expect_check(expect, master_help, flags);
++	ret = __nf_ct_expect_check(expect, master_help, flags, 0);
+ 	if (ret < 0)
+ 		goto out;
+ 
+@@ -599,6 +601,21 @@ int nf_ct_expect_related_report(struct nf_conntrack_expect *expect,
+ }
+ EXPORT_SYMBOL_GPL(nf_ct_expect_related_report);
+ 
++/**
++ * nf_ct_expect_related_pair - insert two expectations atomically
++ * @expect: array of two expectations, both with the same master
++ * @flags: NF_CT_EXP_F_* flags, applied to both expectations
++ *
++ * Takes nf_conntrack_expect_lock and checks that both expectations fit
++ * (per-master policy, clashes, global nf_ct_expect_max) before inserting
++ * either one.  Either both expectations are inserted or neither is, so
++ * callers do not need to unexpect the first one on failure.
++ *
++ * The two expectations are not checked against each other for clashes;
++ * callers must ensure their tuples differ (e.g. RTP/RTCP ports).
++ *
++ * Return: 0 on success, negative errno otherwise.
++ */
+ int nf_ct_expect_related_pair(struct nf_conntrack_expect *expect[],
+ 			      unsigned int flags)
  {
-+	cancel_work_sync(&nf_ct_expect_gc_work);
- 	rcu_barrier(); /* Wait for call_rcu() before destroy */
- 	kmem_cache_destroy(nf_ct_expect_cachep);
- 	kvfree(nf_ct_expect_hash);
+@@ -613,7 +630,7 @@ int nf_ct_expect_related_pair(struct nf_conntrack_expect *expect[],
+ 	}
+ 
+ 	for (i = 0; i < 2; i++) {
+-		ret = __nf_ct_expect_check(expect[i], master_help, flags);
++		ret = __nf_ct_expect_check(expect[i], master_help, flags, i);
+ 		if (ret < 0) {
+ 			if (i == 1)
+ 				master_help->expecting[expect[0]->class]--;
 -- 
 2.56.1
 
