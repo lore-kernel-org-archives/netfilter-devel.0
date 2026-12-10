@@ -1,96 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796874451;
-	b=dun1HEbpgWnBRohKCgdVrta1nuczCQiLYtm/GL5/RB5KAxwlchb5euRNZz6tyo5dPDUi
-	 AFM00DqrA1t4njKHGIQY/51uBlT1O7eusx40EswSihf012nlmspUtKYRW+Fmmlf2/T7Za
-	 1GDa8VL7HvbYWKHD0FHFrVR3tr5KY4ffnL+NePuGNH6K9PYkBp9suwdJz7R7DftmTUkUn
-	 nJqGqFbA0zgYqLG3W0yTgh+ZX/7Pk2jUqolmjOGu32ju67NFksC/NpBsaJh9wDlx/DKEE
-	 q9VXFfpgzm0uY1sSqNfEmvbbEyacsGGEyv0XDochs5VeM69zEuWt71qHoWAAmd1tfHQ==
+	t=1796878855;
+	b=VstarV8tsNJPtTRmcIjPQh47JGETH6jLI0PHmbaVzeBU4oK8kRgSWdUhaOFDe8JUzTc/
+	 mCArC3SNqT53cfHHLCiqes7SH44zrY8sD3n6yy4qzstOi0/Un1X5tFkHYI79rYJ7HiC1h
+	 +PFRf63MmW4JzNeslwYKjwi6oBtBIFCNV+UV0BYinsR+gGiQmelV8OcT5zORwfC9sWNNA
+	 Avn+oBwf9qQFyrKcIMb6PjnyAGKdNJIE2Kfa40njmgZMXxP2q6IsJRgDb2jAXmlapCwto
+	 Y3VJwR3oGc0u8EYWEUGRTjtcBAPfUBXtuEMDYWFPgT69/TKIogAlWdpK/nI0ofN4s2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796874451;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=1mrKBW6chobj4ylduo9WumYGnAbxDAku6eZqGMVNsJc=;
-	b=uSjdbA7mFdnnd8ah1/yPlXG/Sezfd0fQytV5r0icSQpHG0FPLAip0jjWdTlEyjf7w9cQ
-	 xxACPJNEHffBBgjysuApaTZ9XyKRjkXqta0YqdDAnD1CMKVkKFhYFj2s71sFLfpLzL2k7
-	 1yJb+NAp/vRsS5zIrjcS30a8O4aCYX3PCjWVqiKWiuu3oPC5UYJPLTLxLVVnkBIdFZdSn
-	 2NgPPPySrDOL/zwdzx3KrHemnigj1pfSaxgEpb3+TMAeIDdKwI4/CULvCLwyCgfSiBMiQ
-	 PcobVmQBAq+sZ7CRriR7AajSX0HjAHzrwrOFA6QVq2RUR1dC6tP3zNUDTcnOhr7J+sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796878855;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=HY+C7zoKuoD/GgESRj9Xg3W+eW99Oo4ujsnlwDFA8XM=;
+	b=RbhDxx1ecTv342MqIi17f9jq9oW3W+a1a7o+HhNz7LtvFofv33w974o1kSvLu6sy9m8r
+	 ylWU9DagG8OonBA+QzW0xjWVgsHXSg/tzTAH24LMolGM0tfska2kvW66KoJHmdOKQX1vN
+	 6Z5tJhhi8VIXRoaESSj3B3Yr6yLfyGbYaCvCD9L0Zs3xTCLD7czxZfJAKeEXRLhm1faXh
+	 5VHVncKiduvqyDuMtbNYXZjL0NZOF5eQhcLg4Hb8lABy0B502DvlGUHGSHiLW/vfGhYWc
+	 VWDiQfiLxCJjSqNsEnc17pKygPqeoB3qmaviem5ra1kYX495mKvER8A2AbGsJJzqa6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TdbB9Xl6;
-	arc=none smtp.remote-ip=74.125.82.177
-Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=ASFjdUx8;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4B1C606A31A
-	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 03:47:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4B1C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BFD606A323;
+	Thu, 10 Dec 2026 05:00:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51BFD606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TdbB9Xl6
-Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso3552319eec.0
-        for <netfilter-devel@vger.kernel.org>; Wed, 09 Dec 2026 19:47:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796874450; x=1797479250; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1mrKBW6chobj4ylduo9WumYGnAbxDAku6eZqGMVNsJc=;
-        b=TdbB9Xl6oZsM1fj9ztD3xxJPWoXTEuTx138aT6qkxFx6sy6wyjQA83m6JD1PVCMpv6
-         JUYlMxDuuFEBbMcJMB4uGrZ5jSB5dqrC5mAYI4hX+E6fNlV3HpIes0ZmltnCrb2N3BVU
-         Alv45/oRf4YIZVp0Gp2a0xUmJ42B3nneIE4Tz8dxwMkvi8OkqtyfxyL4Lu428aqLen5N
-         AOZni9T/CcFrWknRPsg5dYOPJbHGpeGhlaX3Umz1E79v+zPujlvon2iF6E+R1+rqoTeV
-         dXiKbFYKF01KP22sUms3xDir1VRrqpgoqg3nmil9VYkzxdTQ04x5X+12UM6EpW5RBIOd
-         QVxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796874450; x=1797479250;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1mrKBW6chobj4ylduo9WumYGnAbxDAku6eZqGMVNsJc=;
-        b=nv1XFYIzRv2plYuzKYfDUQHmf4n3DRoYdsroVDYDmQHRM66Ocs4ije/hNA8O2rm2U9
-         wVAOlrTcLVWSeltUIzYC0yd81+7jYLVqgL2BwzqBjcN6CGPAMtZRLKZZDq8Gv1q7zbek
-         TGg/1GzdJw02160pGi5PkCBmOlDoDqu/ZYD71SKI9CAfT8SrVJlkXSAVf185NCRsiNvF
-         lTa2hG6HeQe4FeSEruVuePcb+Y9Y2I24cCTSzUio5FJHlhyGJ2NAx14KFvxJkTZe3kR5
-         svp0y38+K/hbewuhtwyFExaA/Sqp2cT1BpOkXI3by4DSOYympDl1H498YJo7iETkCdoW
-         31LQ==
-X-Gm-Message-State: AB4q+uHTMAyL7ximnR6eVgjby5qid54FQ1JyUDMNPf04Jq+/qZpvZZRE
-	a+8XbhDgHJu+C3jG1Wm/b4UkWjplkKMqtXar0/C7aDasvgzCirCKOg8D
-X-Gm-Gg: AZFdTZfeKCljuSVhRsRCfxlUyvAQfZwenxFFuUm8ejYa0ezHnvPp2b3/ugX+9SY13xq
-	pVdARqjPc4TH9ENOKusZVzwnXcDtnMDHsejGsXoFJ79kL+9wnvXjfz5Ewo5ZDnvhxRSON2YL9XU
-	pzzr5KHHTHTNCmHz55m4igjVRN9ieFLfNPwR8b/uLEZ5jvkvH9uxdtHIlKxDB1oE3oYR231JyR8
-	lls1aHx7VwHYGBw8wY9I2p4y7gMW6woUdTfSzJi92UrzeSe/8wCNlLUaeHusVQRFqjX/Tj1ORE0
-	6VL0kS6oxD1BLkev1etRA+sWE1D6WGweyUW7KB8sRsUtvtskCga2pmREs84wx4MqvuCeHudDh63
-	d+LGbBfkVTetitvGj8Jv4xCTt9odTHZC2FJ8cbdwbkPLSvoN2cimyPyvmvvnuS/iZZR5TdbidKH
-	Wv7kXY3qaYIqiOzyHrWxalvMKG6yeCZIC6G33PZEXHbjmLLDwslZ3TZO59KXw5+hLKEZkj8dw0O
-	YuxwOaJIq6XdyDbhXb67ItXF14dvMXo7YnjW4CcFrmybd/QVCxuSklNlYnHpmvX+PVQ78NS9jHF
-	4KYJxqxrbiH85D/SA/uhWKswwq0bWBkPjqItd3kEtLACr2WrzqCpB02x+wnD6LMnC8yX+D04C2n
-	8
-X-Received: by 2002:a05:7301:705:b0:387:533f:71d7 with SMTP id 5a478bee46e88-389bc5b83d5mr4761947eec.29.1796874449948;
-        Wed, 09 Dec 2026 19:47:29 -0800 (PST)
-Received: from pragnesh-TP14s5AMD.. ([2405:201:1007:22d6:cfac:8aa8:fc79:91a3])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389becad15fsm14587748eec.2.2026.12.09.19.47.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 19:47:29 -0800 (PST)
-From: pg.radadia@gmail.com
-To: pablo@netfilter.org
-Cc: netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	fw@strlen.de,
-	phil@nwl.cc,
-	stable@vger.kernel.org
-Subject: Re: [PATCH nf] netfilter: xt_physdev: avoid module load deadlock under nft_compat
-Date: Thu, 10 Dec 2026 09:17:16 +0530
-Message-ID: <20261210034716.19919-1-pg.radadia@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <axmkwtYAsBVIdS5k@chamomile>
-References: <20261209164303.36486-1-pg.radadia@gmail.com> <axmkwtYAsBVIdS5k@chamomile>
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=ASFjdUx8
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 646FF208D4;
+	Thu, 10 Dec 2026 07:00:51 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=HY+C7zoKuoD/GgESRj9Xg3W+eW99Oo4ujsnlwDFA8XM=; b=ASFjdUx82Rl6
+	cCcDNPt+DoNUPK8OHxUZ22ljPMLiKmokJxvEbmYWZJrtar3x+vjIB0JMdmO1TB5k
+	7RU9359+6sejrjKaej9gQQT3Ublkq2AkPQi4v9QJpwMJKJYHqZJOVQAW+MPv5tpe
+	/FTdDklRYq2RXSxg029xm2oYQ6LxagoSdA1uZooL3rVEeOL+TUCKIWdGPzsagbjr
+	e1EsXgv75s3wgCzebQob7RX965PQmi2wCkwa/Pgln3PGajkzwiRK/Y+KzG27RoK9
+	aV/bQjWpf/0gxezMNEhlbqFnKyHp4yngIQsFXWPRd1Hf6AJUa5asMpdplSjrzjWu
+	qgj3STXFXYlQR2JOidnhuAYVo0MyD9C6jUtZVhsbRNqlgLBu4WbcUc0ET96XzteN
+	BJmIYhkL+yGS4vKue2BIetBWj410vPYsBK89l+c4qIoObefPoz6UM57ORdFz925J
+	+LW+Ebk5NIv+n/tfJqJZg8AdEr5rKRiVVMl2ovV0H0/duypsmg9gjzRo9LPSEelh
+	qJjUlZ8nZFDEz0txz1J2OeSRhSS1IOCV+ia3epqh+TK0nUHY0swnyQ9CEufLr7Kx
+	v6rFLHLCidTUnz0g2cbBkKAhGlQUiTFrtPYkc4DOuvE6mWAqx4G6kL5jmtNYTiTj
+	bDX/mIQrpdELP9A0/eK1pWUIqb/Hk/g=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Thu, 10 Dec 2026 07:00:51 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id E273D60372;
+	Thu, 10 Dec 2026 07:00:50 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BA50jYG007865;
+	Thu, 10 Dec 2026 07:00:46 +0200
+Date: Thu, 10 Dec 2026 07:00:45 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: zhuorao yang <alex000young@gmail.com>
+cc: pablo@netfilter.org, fw@strlen.de, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        willemb@google.com, netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
+        netfilter-devel@vger.kernel.org, coreteam@netfilter.org
+Subject: Re: [PATCH net v2] ipvs: inherit forwarding fields when binding
+ hashed connections
+In-Reply-To: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
+Message-ID: <c5a7ac56-3cd8-f64f-2693-29408dbe7e8d@ssi.bg>
+References: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -100,32 +81,93 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
 
-Hi Pablo,
 
-> Maybe move this to physdev_mt_init?
+	Hello,
 
-physdev_mt_init() is the module_init (it only calls
-xt_register_matches()); struct xt_match has no per-match ->init callback.
+On Wed, 9 Dec 2026, zhuorao yang wrote:
 
-Putting the request there means "load br_netfilter whenever xt_physdev is
-loaded".  That is the coupling 8e2f311a6849 removed: xt_physdev gets
-loaded just to resolve the match as well (e.g. the stray "iptables -D
-FORWARD -m physdev"), and loading it would enable the call-iptables hooks
-again, which can drop bridged traffic.
+> v2 now follows Julian's suggestion and treats hashed connections like synchronized connections when inheriting forwarding fields from the destination.
+> 
+> >From dd441a3be7713fa67a9d450b70b5890cca3aafb8 Mon Sep 17 00:00:00 2001
+> From: zhuorao yang <alex000young@gmail.com>
+> Date: Wed, 9 Dec 2026 18:02:54 +0800
+> Subject: [PATCH v2] ipvs: inherit forwarding fields when binding hashed
+>  connections
+> 
+> ip_vs_try_bind_dest() can late-bind an existing connection that is
+> already hashed but does not carry IP_VS_CONN_F_SYNC. The current
+> non-SYNC path only ORs the destination flags, so an old forwarding
+> method such as BYPASS is not replaced by the destination forwarding
+> method.
+> 
+> Treat hashed and synchronized connections alike when inheriting the
+> forwarding method and NOOUTPUT flag from the destination. Preserve
+> IP_VS_CONN_F_ONE_PACKET and IP_VS_CONN_F_INACTIVE in the connection
+> flags and update hashed connections through
+> ip_vs_conn_change_fwd_mask().
+> 
+> Fixes: f20c73b0460d ("ipvs: use more keys for connection hashing")
+> Signed-off-by: zhuorao yang <alex000young@gmail.com>
 
-It also still deadlocks when the match is loaded from inside a batch:
-nft_match_select_ops() -> xt_request_find_match() calls
-request_module("ipt_physdev") from nf_tables_newrule() with commit_mutex
-held, so physdev_mt_init() would wait for br_netfilter_init() ->
-rtnl_lock() while the transaction still holds commit_mutex.  And
-module_init() has no way to return the -EAGAIN that makes nfnetlink drop
-commit_mutex and replay the batch.
+	Patch looks good to me for the nf tree, thanks!
 
-->checkentry() is the only hook that runs both for an actual rule
-insertion and inside the transaction that can be aborted and replayed,
-so the request has to stay there.
+Acked-by: Julian Anastasov <ja@ssi.bg>
 
-Thanks,
-Pragnesh
+> ---
+> Changes in v2:
+> - Treat HASHED connections like SYNC connections when inheriting the forwarding method from the destination.
+> - Preserve IP_VS_CONN_F_ONE_PACKET and IP_VS_CONN_F_INACTIVE in cp->flags.
+> - This addresses Julian's note that a non-SYNC connection can already have a forwarding method such as BYPASS.
+> - Link to v1: https://lore.kernel.org/all/20261201110012.77694-1-alex000young@gmail.com/
+> 
+>  net/netfilter/ipvs/ip_vs_conn.c | 17 ++++++++---------
+>  1 file changed, 8 insertions(+), 9 deletions(-)
+> 
+> diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
+> index 83d8a9153a34..bdc5b4d2e755 100644
+> --- a/net/netfilter/ipvs/ip_vs_conn.c
+> +++ b/net/netfilter/ipvs/ip_vs_conn.c
+> @@ -1122,7 +1122,7 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
+>  	if (flags & IP_VS_CONN_F_TEMPLATE)
+>  		conn_flags &= ~IP_VS_CONN_F_ONE_PACKET;
+>  	/* Bind with the destination and its corresponding transmitter */
+> -	if (flags & IP_VS_CONN_F_SYNC) {
+> +	if (flags & (IP_VS_CONN_F_SYNC | IP_VS_CONN_F_HASHED)) {
+>  		/* Synced conns are hashed, so they can not get this flag */
+>  		conn_flags &= ~IP_VS_CONN_F_ONE_PACKET;
+>  
+> @@ -1134,17 +1134,16 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
+>  		/* connections inherit forwarding method from dest */
+>  		flags &= ~(IP_VS_CONN_F_FWD_MASK | IP_VS_CONN_F_NOOUTPUT);
+>  		flags |= conn_flags;
+> -		/* Changing forwarding method for hashed conn can
+> -		 * happen only under locks
+> -		 */
+> -		if (cp->flags & IP_VS_CONN_F_HASHED)
+> -			ip_vs_conn_change_fwd_mask(cp, flags);
+> -		else
+> -			cp->flags = flags;
+>  	} else {
+>  		flags |= conn_flags;
+> -		cp->flags = flags;
+>  	}
+> +	/* Changing forwarding method for hashed conn can
+> +	 * happen only under locks.
+> +	 */
+> +	if (cp->flags & IP_VS_CONN_F_HASHED)
+> +		ip_vs_conn_change_fwd_mask(cp, flags);
+> +	else
+> +		cp->flags = flags;
+>  	cp->dest = dest;
+>  
+>  	IP_VS_DBG_BUF(7, "Bind-dest %s c:%s:%d v:%s:%d "
+> -- 
+> 2.56.0
+
+Regards
+
+--
+Julian Anastasov <ja@ssi.bg>
+
