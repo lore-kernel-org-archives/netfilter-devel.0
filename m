@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915110;
-	b=07oQ36JBICgIWTpiTew/Wb4lvgUsFeqmvy+F0v37LDu8PjSKJhF7+ZrJo+et4KURiEBf
-	 mLzxzkAVbF9bWSqAaoWlLNSTvtDdE/HuYilQv61dMRObabffP5ZW1kDdVT4jHPKyDylMv
-	 GLuSIctrpzDgJOFWwI460ldLEWGzM/bXjybRktpmIdYuOtNRas56WE1qxLctvqV9Nxvmq
-	 YUc/uzoBpq/sqARM2H9k+xGIUqzRCAuZHAsLDdHpFVI+osmbG35PqUUKZeRC1gl8Rg7Kx
-	 zyn968Os0Aa1ZaOxx9E/NbBVfsDo8+b8pfmEUbwPqXrFjkw3sIm3zzuSck0wbNqTIig==
+	t=1796915114;
+	b=SVd/us8Z5p6AXKTxFdTF7CNjYTrcCUwUtoh4Rg7k9w7kAXg283urD67N/YSt34p9hRwV
+	 ACLex+3KNIGo8ppbNVvQeOWZPKJ3dFerek5VPc5ZtvOhHm/m4KUq2CUO4hWCJmOWpXD+a
+	 lTf35FdarBNyTB56Huls+qghOoctSPgGUMyBN67L3rhqBloEg4NavRTqhByeyq5KWDLL3
+	 8WgdL8W/DDZMLYhGc8W9xmRfAdis8H/XpdmpH50VOTdvnYxSQNInrnJB2K/nCnABXqhva
+	 CwdlTdMh7gJ9LsWAgqqi8uzGxj9dl0bGaKzSqXQ/3PxIIGMKxim0iSIvf2/j7dPKcGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915114;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=DmRvkVWjan7/PoHFgIL5YUsbnTuKJD/p4qS71/w409M=;
-	b=f4RlOJF7AwFi9Ih88PEvfjaFm9fo3i1AUH8ie4TAkpp+W94rE+oLg+yHan5XadPr0c2n
-	 dT2VHyJLkfFDdWNmXbDuSSHJnWksor7piaDf3aLVAKQ9X38juFniwntMzIZvlqSI1oUme
-	 s5FzaY/whL/pFVY4V2I4RMSDSbyNDO3C28wGonSSFhJtOfqRJyxBUltotRNM+GIhZMRe9
-	 3pagGSCBIdl2A5l7yZfkY+165e3FvTRfhWvyknhwPWMxGqKjSAxzTqVLQgxYg169qh4Pp
-	 NscFTBxNgVhuut720RQPVx6gWDwnfcBLKuP8IgD5j1rNEE+nujT81FITB9EVRHHJxpg==
+	bh=6xPd/APg1AUruzJggYIKyI68SSjMHrMrCAS2CfSqrtA=;
+	b=Wgpe6p5S1kHhpiUd9O0TuWzVXR+6L34yymeTQ9XS3ijv01pC8PSeCLg0SNq/UV8EJ+h0
+	 1VDxZwzFi3XjCtR6iBAAh/0btjai1uml0ARHWG0i7E9shHj+ld8eeUqwB44jaMbUNb51V
+	 JxYal00M1hZ5qwoON37HSjJnb4RgUiSI/YKhu5GLWlcQ31/NzOD2QAKR1XGvMScwZ/lWC
+	 tTu+EQzcjD7MAzUs+EaPm+BWgrd8ujmfJgcSfoyB5HcpMRS9tfGpGrFKyIwgz8SDthrgR
+	 U1OAOU7mVNJljrGuFMGr+FSwjH2tuyEh8viQFmRvEITBJSDdXDs36R0tEm4qsILTPCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8056606A31D
-	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 15:05:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8056606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3AB2606A31A
+	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 15:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3AB2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 0E4966042E; Thu, 10 Dec 2026 16:05:08 +0100 (CET)
+	id 54E4F6042E; Thu, 10 Dec 2026 16:05:12 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next 6/9] netfilter: ipset: use plain rcu_read_lock
-Date: Thu, 10 Dec 2026 16:04:33 +0100
-Message-ID: <20261210150436.15105-7-fw@strlen.de>
+Subject: [PATCH nf-next 7/9] netfilter: ipset: list:set: destroy extensions at unlink time
+Date: Thu, 10 Dec 2026 16:04:34 +0100
+Message-ID: <20261210150436.15105-8-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210150436.15105-1-fw@strlen.de>
 References: <20261210150436.15105-1-fw@strlen.de>
@@ -51,173 +51,106 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-No need to disable/reenable softirqs here.
+list:set is the only set type that destroys element extensions from a
+call_rcu() callback, i.e. after the grace period and without holding
+set->lock.  The hash and bitmap types destroy extensions while the
+element is unlinked, under the set lock, and release the element via
+kfree_rcu().
+
+The deferral dates back to commit 45040978c899 ("netfilter: ipset:
+Fix set:list type crash when flush/dump set in parallel").  The thing
+that needed to wait for the grace period there was the reference
+counter decrement: a parallel dump calls ip_set_name_byindex() for each
+element it still sees, so the referenced set must not go away early.
+ip_set_ext_destroy() was moved into the callback only because it was
+called from the same helper.  It never needed the delay: the comment
+extension has always been released via kfree_rcu() and is read with
+rcu_dereference() by the dump code.
+
+Commit 439cd39ea136 ("netfilter: ipset: list:set: Decrease refcount
+synchronously on deletion and replace") then made the reference count
+update synchronous again, so the callback only destroyed extensions and
+freed the element.
+
+Do the same as the other set types: call ip_set_ext_destroy() from
+list_set_del() and list_set_replace(), both of which are always called
+with set->lock held.  Readers walking the list under rcu_read_lock()
+remain safe: the counter, timeout and skbinfo extensions are embedded in
+the element and live until the grace period has elapsed, and the comment
+is either seen as NULL or still valid because it is freed via
+kfree_rcu().
+
+The element can then be released with kfree_rcu() directly, so remove
+__list_set_del_rcu() and the now unused set_elem->set back pointer.
+
+As a side effect, extension destruction no longer happens in a lockless
+context, so lockdep checks in the destroy paths need no special casing
+for list:set.
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- net/netfilter/ipset/ip_set_core.c            |  4 ++--
- net/netfilter/ipset/ip_set_hash_gen.h        | 19 ++++++++-----------
- net/netfilter/ipset/ip_set_hash_netnet.c     |  8 ++++----
- net/netfilter/ipset/ip_set_hash_netportnet.c |  8 ++++----
- 4 files changed, 18 insertions(+), 21 deletions(-)
+ net/netfilter/ipset/ip_set_list_set.c | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
 
-diff --git a/net/netfilter/ipset/ip_set_core.c b/net/netfilter/ipset/ip_set_core.c
-index d98aebb8c229..4e60fc548029 100644
---- a/net/netfilter/ipset/ip_set_core.c
-+++ b/net/netfilter/ipset/ip_set_core.c
-@@ -1868,9 +1868,9 @@ static int ip_set_utest(struct sk_buff *skb, const struct nfnl_info *info,
- 			     set->type->adt_policy, NULL))
- 		return -IPSET_ERR_PROTOCOL;
+diff --git a/net/netfilter/ipset/ip_set_list_set.c b/net/netfilter/ipset/ip_set_list_set.c
+index 5343101c69ac..d43af739ee21 100644
+--- a/net/netfilter/ipset/ip_set_list_set.c
++++ b/net/netfilter/ipset/ip_set_list_set.c
+@@ -26,7 +26,6 @@ MODULE_ALIAS("ip_set_list:set");
+ struct set_elem {
+ 	struct rcu_head rcu;
+ 	struct list_head list;
+-	struct ip_set *set;	/* Sigh, in order to cleanup reference */
+ 	ip_set_id_t id;
+ } __aligned(__alignof__(u64));
  
--	rcu_read_lock_bh();
-+	rcu_read_lock();
- 	ret = set->variant->uadt(set, tb, IPSET_TEST, &lineno, 0, 0);
--	rcu_read_unlock_bh();
-+	rcu_read_unlock();
- 	/* Userspace can't trigger element to be re-added */
- 	if (ret == -EAGAIN)
- 		ret = 1;
-diff --git a/net/netfilter/ipset/ip_set_hash_gen.h b/net/netfilter/ipset/ip_set_hash_gen.h
-index 67b1bf801873..373c20709e8f 100644
---- a/net/netfilter/ipset/ip_set_hash_gen.h
-+++ b/net/netfilter/ipset/ip_set_hash_gen.h
-@@ -17,9 +17,6 @@
- #define ipset_dereference_nfnl(p)	\
- 	rcu_dereference_protected(p,	\
- 		lockdep_nfnl_is_held(NFNL_SUBSYS_IPSET))
--#define ipset_dereference_bh_nfnl(p)	\
--	rcu_dereference_bh_check(p, 	\
--		lockdep_nfnl_is_held(NFNL_SUBSYS_IPSET))
+@@ -139,16 +138,6 @@ list_set_kadt(struct ip_set *set, const struct sk_buff *skb,
  
- /* Kept for backward compatibility */
- #define AHASH_INIT_SIZE			2
-@@ -1236,7 +1233,7 @@ mtype_add(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	struct mtype_rht_elem *e, *old;
- 	int ret = 0;
+ /* Userspace interfaces: we are protected by the nfnl mutex */
  
--	rcu_read_lock_bh();
-+	rcu_read_lock();
- #ifdef IP_SET_HASH_WITH_MULTI
- 	{
- 		struct mtype_group *grp;
-@@ -1345,7 +1342,7 @@ mtype_add(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	else if (ret == -EMFILE || ret == -E2BIG)
- 		ret = -IPSET_ERR_HASH_FULL;
+-static void
+-__list_set_del_rcu(struct rcu_head * rcu)
+-{
+-	struct set_elem *e = container_of(rcu, struct set_elem, rcu);
+-	struct ip_set *set = e->set;
+-
+-	ip_set_ext_destroy(set, e);
+-	kfree(e);
+-}
+-
+ static void
+ list_set_del(struct ip_set *set, struct set_elem *e)
+ {
+@@ -156,8 +145,9 @@ list_set_del(struct ip_set *set, struct set_elem *e)
  
--	rcu_read_unlock_bh();
-+	rcu_read_unlock();
- 	return ret;
+ 	set->elements--;
+ 	list_del_rcu(&e->list);
++	ip_set_ext_destroy(set, e);
+ 	ip_set_put_byindex(map->net, e->id);
+-	call_rcu(&e->rcu, __list_set_del_rcu);
++	kfree_rcu(e, rcu);
  }
  
-@@ -1359,7 +1356,7 @@ mtype_del(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	struct mtype_rht_elem *e;
- 	int ret = -IPSET_ERR_EXIST;
+ static void
+@@ -166,8 +156,9 @@ list_set_replace(struct ip_set *set, struct set_elem *e, struct set_elem *old)
+ 	struct list_set *map = set->data;
  
--	rcu_read_lock_bh();
-+	rcu_read_lock();
- #ifdef IP_SET_HASH_WITH_MULTI
- 	{
- 		struct mtype_group *grp;
-@@ -1394,7 +1391,7 @@ mtype_del(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	kfree_rcu(e, rcu);
- #endif
- out_unlock:
--	rcu_read_unlock_bh();
-+	rcu_read_unlock();
- 	return ret ? -IPSET_ERR_EXIST : 0;
+ 	list_replace_rcu(&old->list, &e->list);
++	ip_set_ext_destroy(set, old);
+ 	ip_set_put_byindex(map->net, old->id);
+-	call_rcu(&old->rcu, __list_set_del_rcu);
++	kfree_rcu(old, rcu);
  }
  
-@@ -1515,10 +1512,10 @@ mtype_test_cidrs(struct ip_set *set, struct mtype_elem *d,
- 	pr_debug("test by nets\n");
- retry:
- 	stop = false;
--	nets0 = ipset_dereference_bh_nfnl(h->rnets[0]);
-+	nets0 = rcu_dereference(h->rnets[0]);
- 	seq0 = read_seqcount_begin(&nets0->seq);
- #if IPSET_NET_COUNT == 2
--	nets1 = ipset_dereference_bh_nfnl(h->rnets[1]);
-+	nets1 = rcu_dereference(h->rnets[1]);
- 	seq1 = read_seqcount_begin(&nets1->seq);
- #endif
- 	for (j = 0; j < nets0->len && !stop; j++) {
-@@ -1582,7 +1579,7 @@ mtype_test(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	int i;
- #endif
- 
--	rcu_read_lock_bh();
-+	rcu_read_lock();
- #ifdef IP_SET_HASH_WITH_NETS
- 	/* If we test an IP address and not a network address,
- 	 * try all possible network sizes
-@@ -1610,7 +1607,7 @@ mtype_test(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	ret = mtype_data_match(&e->elem, ext, mext, set, flags);
- #endif
- out:
--	rcu_read_unlock_bh();
-+	rcu_read_unlock();
- 	return ret;
- }
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_netnet.c b/net/netfilter/ipset/ip_set_hash_netnet.c
-index a6bd24e3b1ac..6b768725e4cd 100644
---- a/net/netfilter/ipset/ip_set_hash_netnet.c
-+++ b/net/netfilter/ipset/ip_set_hash_netnet.c
-@@ -148,10 +148,10 @@ hash_netnet4_kadt(struct ip_set *set, const struct sk_buff *skb,
- 	struct hash_netnet4_elem e = { };
- 	struct ip_set_ext ext = IP_SET_INIT_KEXT(skb, opt, set);
- 
--	rcu_read_lock_bh();
-+	rcu_read_lock();
- 	e.cidr[0] = INIT_CIDR(h->rnets[0], HOST_MASK);
- 	e.cidr[1] = INIT_CIDR(h->rnets[1], HOST_MASK);
--	rcu_read_unlock_bh();
-+	rcu_read_unlock();
- 	if (adt == IPSET_TEST)
- 		e.ccmp = (HOST_MASK << (sizeof(e.cidr[0]) * 8)) | HOST_MASK;
- 
-@@ -382,10 +382,10 @@ hash_netnet6_kadt(struct ip_set *set, const struct sk_buff *skb,
- 	struct hash_netnet6_elem e = { };
- 	struct ip_set_ext ext = IP_SET_INIT_KEXT(skb, opt, set);
- 
--	rcu_read_lock_bh();
-+	rcu_read_lock();
- 	e.cidr[0] = INIT_CIDR(h->rnets[0], HOST_MASK);
- 	e.cidr[1] = INIT_CIDR(h->rnets[1], HOST_MASK);
--	rcu_read_unlock_bh();
-+	rcu_read_unlock();
- 	if (adt == IPSET_TEST)
- 		e.ccmp = (HOST_MASK << (sizeof(u8) * 8)) | HOST_MASK;
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_netportnet.c b/net/netfilter/ipset/ip_set_hash_netportnet.c
-index 8575a2c5e215..d1e4ce2f2afa 100644
---- a/net/netfilter/ipset/ip_set_hash_netportnet.c
-+++ b/net/netfilter/ipset/ip_set_hash_netportnet.c
-@@ -155,10 +155,10 @@ hash_netportnet4_kadt(struct ip_set *set, const struct sk_buff *skb,
- 	struct hash_netportnet4_elem e = { };
- 	struct ip_set_ext ext = IP_SET_INIT_KEXT(skb, opt, set);
- 
--	rcu_read_lock_bh();
-+	rcu_read_lock();
- 	e.cidr[0] = INIT_CIDR(h->rnets[0], HOST_MASK);
- 	e.cidr[1] = INIT_CIDR(h->rnets[1], HOST_MASK);
--	rcu_read_unlock_bh();
-+	rcu_read_unlock();
- 	if (adt == IPSET_TEST)
- 		e.ccmp = (HOST_MASK << (sizeof(e.cidr[0]) * 8)) | HOST_MASK;
- 
-@@ -444,10 +444,10 @@ hash_netportnet6_kadt(struct ip_set *set, const struct sk_buff *skb,
- 	struct hash_netportnet6_elem e = { };
- 	struct ip_set_ext ext = IP_SET_INIT_KEXT(skb, opt, set);
- 
--	rcu_read_lock_bh();
-+	rcu_read_lock();
- 	e.cidr[0] = INIT_CIDR(h->rnets[0], HOST_MASK);
- 	e.cidr[1] = INIT_CIDR(h->rnets[1], HOST_MASK);
--	rcu_read_unlock_bh();
-+	rcu_read_unlock();
- 	if (adt == IPSET_TEST)
- 		e.ccmp = (HOST_MASK << (sizeof(u8) * 8)) | HOST_MASK;
- 
+ static void
+@@ -298,7 +289,6 @@ list_set_uadd(struct ip_set *set, void *value, const struct ip_set_ext *ext,
+ 	if (!e)
+ 		return -ENOMEM;
+ 	e->id = d->id;
+-	e->set = set;
+ 	INIT_LIST_HEAD(&e->list);
+ 	list_set_init_extensions(set, ext, e);
+ 	if (n) {
 -- 
 2.56.1
 
