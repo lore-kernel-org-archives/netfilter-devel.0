@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915093;
-	b=z4+SeYKVc69meSP+UFt1DH+uaPyYTq0WQ2naSyMwq+AWav2s7XZSnhWfT+SvAAWDJB5G
-	 nra8+9X653xykMpQzCiojiwGH+qipRmxu+GI1TN4VXsvnLcbkPCub034cr6sw0MDnxWEu
-	 ruLQDWENTV/VZPUN32wywvBciio+WhVKnBblOcJSEXV16UMSLSvteCQCZO+NibkR2IkpP
-	 JrGNRzazgi5m5Q6rR/xZfXA8MwpMBtQqc5fMSc0ACiJ5kP+Ekk5RhFiwbkEqWVkU9Kn2V
-	 WdkKA4gGc3gdd4cFpaQdt36C+5DvilAxjlRRCZmfHDw6LLS/31Mws2WFVHA1lEDe6ag==
+	t=1796915097;
+	b=q3B1OMnXuP5ws+hndV7yfG43G0BJb7HqjPHUuBd53K5PQMOzcB2CNvTsIbmAf+ZqFNxc
+	 f+H/dOV0N5dkxlWhDzIRfWUrT8A9TCOAIdH5A702q1GKrDlQh6WXnzlvG2YWfLHg0I7Fg
+	 iLUpUjD6EKyqzFwwtpjjcAf5NeqVF7ysuZEJdvGFSJVHOz1kUeUqKS/bcfKuX313lkf9m
+	 BOu74GkItirudl4C7unHHJxlG1Q0M7MgVReE4zNdBjsFIdYiY+JrwKOtsWiDqziArAxQg
+	 z9vKGC2baO0dzqN4TaiVkwwS1zYXGevlnF1XfrPhHHiPKDzap2m3ql3c6CkUknFPP0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915093;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796915097;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=3itVXAbddc20qdgUuA9uVJ/g9Dh4TnW+eRe//Raejwk=;
-	b=zVqQjduofJJpJ8Co9hgJYvOGvF4TKWsc9BP1KXFzqztko/cZ1epAA5xJQ1QH3Mb6srwl
-	 dgKfOl5r1wj7D1vb2qAsQ8dBYlRmZK2cy9mZEZAxy9CYVdzRCYZ+q1TKvZYtYXICwdg+X
-	 2DEnKzjd+eATyMPUWDCYoIl2zF5MgvuZ1yOvQbeW6RP/1bigQd41zu0N9k5pnbPqRRwRR
-	 WiwvrpvpxhF+r2z5Boj6IxxQKaGKzhO5eumq9UCPNAA/bwBXQJ53fwboomsmn3re6kw3r
-	 OCHeLlBgCewxvgmURUEgDXH6Auc4V+wOCi2ODHMv4QJg5iAVMli8+9l0gseMKyBWp6A==
+	bh=aebq9P2dbZIe8iLKORNYrY5ouoSEru42fWyro1MVeQ4=;
+	b=3SlqwmSIf2WBF50H6+iZcKcEQvO+RSjFOeYwqg+Dcctw1hhLX1Goj8E/X7cxQ3rms4+q
+	 cGOpxXjbAyuQlZFvOabiw3G//jb8EkrNPiSOEk2U2u/BAY2onMLeTPUgi8ylzzPHf/nqo
+	 hV1RNV0sfzAHDlDNT6E0w6ZGoDMeqmnBpNdpYZClSjq/Elrmro/mabe4DwYDYDDA/JdxH
+	 Da8xlzNujp+C8b96kbBb91rl78bqD6QvfV7XObrsNChJYtTbXfnPM9CFc1m6jTBidzABO
+	 JcAg3vgeJ20K56e5KCcQXGL/ukGDtIAMRKAKN4rqZrzmbgr9GmIa767qj94+f656Lzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B7A606A31A
-	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 15:04:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77B7A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04127606A327
+	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 15:04:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04127606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id D18B76042E; Thu, 10 Dec 2026 16:04:50 +0100 (CET)
+	id 2344A6042E; Thu, 10 Dec 2026 16:04:55 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nf-next 2/9] netfilter: ipset: remove obsolete data_next stubs
-Date: Thu, 10 Dec 2026 16:04:29 +0100
-Message-ID: <20261210150436.15105-3-fw@strlen.de>
+Subject: [PATCH nf-next 3/9] netfilter: ipset: remove last region lock usage
+Date: Thu, 10 Dec 2026 16:04:30 +0100
+Message-ID: <20261210150436.15105-4-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261210150436.15105-1-fw@strlen.de>
 References: <20261210150436.15105-1-fw@strlen.de>
@@ -51,281 +51,335 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Was used in the generic resize code.  This code is now gone, we only
-need this is a few selected set backends for netmask expansion on
-insert.
+Move lock responsibility into kadt/uadt/flush callbacks and remove the
+last .region_lock users.
 
-Retain it in those specific helpers and remove all the obsolete/unused
-stubs.
+core only had the lock wrapper for ADD/DEL, so TEST is kept lockless
+(resp. locking responsibility is with the backend set type).
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- net/netfilter/ipset/ip_set_hash_gen.h        |  4 ----
- net/netfilter/ipset/ip_set_hash_ip.c         |  5 -----
- net/netfilter/ipset/ip_set_hash_ipmac.c      | 13 -------------
- net/netfilter/ipset/ip_set_hash_ipmark.c     |  6 ------
- net/netfilter/ipset/ip_set_hash_ipport.c     |  7 -------
- net/netfilter/ipset/ip_set_hash_ipportip.c   |  7 -------
- net/netfilter/ipset/ip_set_hash_ipportnet.c  |  7 -------
- net/netfilter/ipset/ip_set_hash_mac.c        |  6 ------
- net/netfilter/ipset/ip_set_hash_net.c        |  6 ------
- net/netfilter/ipset/ip_set_hash_netiface.c   |  6 ------
- net/netfilter/ipset/ip_set_hash_netnet.c     |  6 ------
- net/netfilter/ipset/ip_set_hash_netport.c    |  7 -------
- net/netfilter/ipset/ip_set_hash_netportnet.c |  7 -------
- 13 files changed, 87 deletions(-)
+ include/linux/netfilter/ipset/ip_set.h    |  8 -------
+ net/netfilter/ipset/ip_set_bitmap_gen.h   |  2 ++
+ net/netfilter/ipset/ip_set_bitmap_ip.c    | 14 +++++++++--
+ net/netfilter/ipset/ip_set_bitmap_ipmac.c | 20 ++++++++++++++--
+ net/netfilter/ipset/ip_set_bitmap_port.c  | 14 +++++++++--
+ net/netfilter/ipset/ip_set_core.c         | 29 +----------------------
+ net/netfilter/ipset/ip_set_hash_gen.h     |  1 -
+ net/netfilter/ipset/ip_set_list_set.c     | 12 +++++++++-
+ 8 files changed, 56 insertions(+), 44 deletions(-)
 
+diff --git a/include/linux/netfilter/ipset/ip_set.h b/include/linux/netfilter/ipset/ip_set.h
+index c46864cc6623..37cfda517c1b 100644
+--- a/include/linux/netfilter/ipset/ip_set.h
++++ b/include/linux/netfilter/ipset/ip_set.h
+@@ -188,14 +188,6 @@ struct ip_set_type_variant {
+ 	bool (*same_set)(const struct ip_set *a, const struct ip_set *b);
+ 	/* Cancel ongoing garbage collectors before destroying the set*/
+ 	void (*cancel_gc)(struct ip_set *set);
+-	/* Region-locking is used */
+-	bool region_lock;
+-};
+-
+-struct ip_set_region {
+-	spinlock_t lock;	/* Region lock */
+-	size_t ext_size;	/* Size of the dynamic extensions */
+-	u32 elements;		/* Number of elements vs timeout */
+ };
+ 
+ /* Max range where every element is added/deleted in one step */
+diff --git a/net/netfilter/ipset/ip_set_bitmap_gen.h b/net/netfilter/ipset/ip_set_bitmap_gen.h
+index ae376fa3e7a3..cc61f26f82be 100644
+--- a/net/netfilter/ipset/ip_set_bitmap_gen.h
++++ b/net/netfilter/ipset/ip_set_bitmap_gen.h
+@@ -73,11 +73,13 @@ mtype_flush(struct ip_set *set)
+ {
+ 	struct mtype *map = set->data;
+ 
++	spin_lock_bh(&set->lock);
+ 	if (set->extensions & IPSET_EXT_DESTROY)
+ 		mtype_ext_cleanup(set);
+ 	bitmap_zero(map->members, map->elements);
+ 	set->elements = 0;
+ 	DEBUG_NET_WARN_ON_ONCE(atomic64_read(&set->ext_size) > 0);
++	spin_unlock_bh(&set->lock);
+ }
+ 
+ /* Calculate the actual memory size of the set data */
+diff --git a/net/netfilter/ipset/ip_set_bitmap_ip.c b/net/netfilter/ipset/ip_set_bitmap_ip.c
+index ac7febce074f..9307c89d2837 100644
+--- a/net/netfilter/ipset/ip_set_bitmap_ip.c
++++ b/net/netfilter/ipset/ip_set_bitmap_ip.c
+@@ -115,6 +115,7 @@ bitmap_ip_kadt(struct ip_set *set, const struct sk_buff *skb,
+ 	ipset_adtfn adtfn = set->variant->adt[adt];
+ 	struct bitmap_ip_adt_elem e = { .id = 0 };
+ 	struct ip_set_ext ext = IP_SET_INIT_KEXT(skb, opt, set);
++	int ret;
+ 	u32 ip;
+ 
+ 	ip = ntohl(ip4addr(skb, opt->flags & IPSET_DIM_ONE_SRC));
+@@ -123,7 +124,14 @@ bitmap_ip_kadt(struct ip_set *set, const struct sk_buff *skb,
+ 
+ 	e.id = ip_to_id(map, ip);
+ 
+-	return adtfn(set, &e, &ext, &opt->ext, opt->cmdflags);
++	if (adt == IPSET_TEST)
++		return adtfn(set, &e, &ext, &opt->ext, opt->cmdflags);
++
++	spin_lock_bh(&set->lock);
++	ret = adtfn(set, &e, &ext, &opt->ext, opt->cmdflags);
++	spin_unlock_bh(&set->lock);
++
++	return ret;
+ }
+ 
+ static int
+@@ -178,15 +186,17 @@ bitmap_ip_uadt(struct ip_set *set, struct nlattr *tb[],
+ 	if (ip < map->first_ip || ip_to > map->last_ip)
+ 		return -IPSET_ERR_BITMAP_RANGE;
+ 
++	spin_lock_bh(&set->lock);
+ 	for (; !before(ip_to, ip); ip += map->hosts) {
+ 		e.id = ip_to_id(map, ip);
+ 		ret = adtfn(set, &e, &ext, &ext, flags);
+ 
+ 		if (ret && !ip_set_eexist(ret, flags))
+-			return ret;
++			break;
+ 
+ 		ret = 0;
+ 	}
++	spin_unlock_bh(&set->lock);
+ 	return ret;
+ }
+ 
+diff --git a/net/netfilter/ipset/ip_set_bitmap_ipmac.c b/net/netfilter/ipset/ip_set_bitmap_ipmac.c
+index 5921fd9d2dca..29cf268c35b1 100644
+--- a/net/netfilter/ipset/ip_set_bitmap_ipmac.c
++++ b/net/netfilter/ipset/ip_set_bitmap_ipmac.c
+@@ -214,6 +214,7 @@ bitmap_ipmac_kadt(struct ip_set *set, const struct sk_buff *skb,
+ 	ipset_adtfn adtfn = set->variant->adt[adt];
+ 	struct bitmap_ipmac_adt_elem e = { .id = 0, .add_mac = 1 };
+ 	struct ip_set_ext ext = IP_SET_INIT_KEXT(skb, opt, set);
++	int ret;
+ 	u32 ip;
+ 
+ 	ip = ntohl(ip4addr(skb, opt->flags & IPSET_DIM_ONE_SRC));
+@@ -235,7 +236,14 @@ bitmap_ipmac_kadt(struct ip_set *set, const struct sk_buff *skb,
+ 	if (is_zero_ether_addr(e.ether))
+ 		return -EINVAL;
+ 
+-	return adtfn(set, &e, &ext, &opt->ext, opt->cmdflags);
++	if (adt == IPSET_TEST)
++		return adtfn(set, &e, &ext, &opt->ext, opt->cmdflags);
++
++	spin_lock_bh(&set->lock);
++	ret = adtfn(set, &e, &ext, &opt->ext, opt->cmdflags);
++	spin_unlock_bh(&set->lock);
++
++	return ret;
+ }
+ 
+ static int
+@@ -273,8 +281,16 @@ bitmap_ipmac_uadt(struct ip_set *set, struct nlattr *tb[],
+ 		memcpy(e.ether, nla_data(tb[IPSET_ATTR_ETHER]), ETH_ALEN);
+ 		e.add_mac = 1;
+ 	}
+-	ret = adtfn(set, &e, &ext, &ext, flags);
+ 
++	if (adt == IPSET_TEST) {
++		ret = adtfn(set, &e, &ext, &ext, flags);
++		goto finish;
++	}
++
++	spin_lock_bh(&set->lock);
++	ret = adtfn(set, &e, &ext, &ext, flags);
++	spin_unlock_bh(&set->lock);
++finish:
+ 	return ip_set_eexist(ret, flags) ? 0 : ret;
+ }
+ 
+diff --git a/net/netfilter/ipset/ip_set_bitmap_port.c b/net/netfilter/ipset/ip_set_bitmap_port.c
+index ca875c982424..ea644bd420c5 100644
+--- a/net/netfilter/ipset/ip_set_bitmap_port.c
++++ b/net/netfilter/ipset/ip_set_bitmap_port.c
+@@ -134,6 +134,7 @@ bitmap_port_kadt(struct ip_set *set, const struct sk_buff *skb,
+ 	struct ip_set_ext ext = IP_SET_INIT_KEXT(skb, opt, set);
+ 	__be16 __port;
+ 	u16 port = 0;
++	int ret;
+ 
+ 	if (!ip_set_get_ip_port(skb, opt->family,
+ 				opt->flags & IPSET_DIM_ONE_SRC, &__port))
+@@ -146,7 +147,14 @@ bitmap_port_kadt(struct ip_set *set, const struct sk_buff *skb,
+ 
+ 	e.id = port_to_id(map, port);
+ 
+-	return adtfn(set, &e, &ext, &opt->ext, opt->cmdflags);
++	if (adt == IPSET_TEST)
++		return adtfn(set, &e, &ext, &opt->ext, opt->cmdflags);
++
++	spin_lock_bh(&set->lock);
++	ret = adtfn(set, &e, &ext, &opt->ext, opt->cmdflags);
++	spin_unlock_bh(&set->lock);
++
++	return ret;
+ }
+ 
+ static int
+@@ -194,15 +202,17 @@ bitmap_port_uadt(struct ip_set *set, struct nlattr *tb[],
+ 	if (port_to > map->last_port)
+ 		return -IPSET_ERR_BITMAP_RANGE;
+ 
++	spin_lock_bh(&set->lock);
+ 	for (; port <= port_to; port++) {
+ 		e.id = port_to_id(map, port);
+ 		ret = adtfn(set, &e, &ext, &ext, flags);
+ 
+ 		if (ret && !ip_set_eexist(ret, flags))
+-			return ret;
++			break;
+ 
+ 		ret = 0;
+ 	}
++	spin_unlock_bh(&set->lock);
+ 	return ret;
+ }
+ 
+diff --git a/net/netfilter/ipset/ip_set_core.c b/net/netfilter/ipset/ip_set_core.c
+index 4aeb767088cf..5bc1809e9bc8 100644
+--- a/net/netfilter/ipset/ip_set_core.c
++++ b/net/netfilter/ipset/ip_set_core.c
+@@ -730,20 +730,6 @@ ip_set_rcu_get(struct net *net, ip_set_id_t index)
+ 	return ip_set_dereference_nfnl(inst->ip_set_list)[index];
+ }
+ 
+-static inline void
+-ip_set_lock(struct ip_set *set)
+-{
+-	if (!set->variant->region_lock)
+-		spin_lock_bh(&set->lock);
+-}
+-
+-static inline void
+-ip_set_unlock(struct ip_set *set)
+-{
+-	if (!set->variant->region_lock)
+-		spin_unlock_bh(&set->lock);
+-}
+-
+ int
+ ip_set_test(ip_set_id_t index, const struct sk_buff *skb,
+ 	    const struct xt_action_param *par, struct ip_set_adt_opt *opt)
+@@ -763,9 +749,7 @@ ip_set_test(ip_set_id_t index, const struct sk_buff *skb,
+ 	if (ret == -EAGAIN) {
+ 		/* Type requests element to be completed */
+ 		pr_debug("element must be completed, ADD is triggered\n");
+-		ip_set_lock(set);
+ 		set->variant->kadt(set, skb, par, IPSET_ADD, opt);
+-		ip_set_unlock(set);
+ 		ret = 1;
+ 	} else {
+ 		/* --return-nomatch: invert matched element */
+@@ -794,9 +778,7 @@ ip_set_add(ip_set_id_t index, const struct sk_buff *skb,
+ 	    !(opt->family == set->family || set->family == NFPROTO_UNSPEC))
+ 		return -IPSET_ERR_TYPE_MISMATCH;
+ 
+-	ip_set_lock(set);
+ 	ret = set->variant->kadt(set, skb, par, IPSET_ADD, opt);
+-	ip_set_unlock(set);
+ 
+ 	return ret;
+ }
+@@ -807,7 +789,6 @@ ip_set_del(ip_set_id_t index, const struct sk_buff *skb,
+ 	   const struct xt_action_param *par, struct ip_set_adt_opt *opt)
+ {
+ 	struct ip_set *set = ip_set_rcu_get(xt_net(par), index);
+-	int ret = 0;
+ 
+ 	BUG_ON(!set);
+ 	pr_debug("set %s, index %u\n", set->name, index);
+@@ -816,11 +797,7 @@ ip_set_del(ip_set_id_t index, const struct sk_buff *skb,
+ 	    !(opt->family == set->family || set->family == NFPROTO_UNSPEC))
+ 		return -IPSET_ERR_TYPE_MISMATCH;
+ 
+-	ip_set_lock(set);
+-	ret = set->variant->kadt(set, skb, par, IPSET_DEL, opt);
+-	ip_set_unlock(set);
+-
+-	return ret;
++	return set->variant->kadt(set, skb, par, IPSET_DEL, opt);
+ }
+ EXPORT_SYMBOL_GPL(ip_set_del);
+ 
+@@ -1311,9 +1288,7 @@ ip_set_flush_set(struct ip_set *set)
+ {
+ 	pr_debug("set: %s\n",  set->name);
+ 
+-	ip_set_lock(set);
+ 	set->variant->flush(set);
+-	ip_set_unlock(set);
+ }
+ 
+ static int ip_set_flush(struct sk_buff *skb, const struct nfnl_info *info,
+@@ -1767,9 +1742,7 @@ call_ad(struct net *net, struct sock *ctnl, struct sk_buff *skb,
+ 			__ip_set_put_netlink(set);
+ 		}
+ 
+-		ip_set_lock(set);
+ 		ret = set->variant->uadt(set, tb, adt, &lineno, flags, retried);
+-		ip_set_unlock(set);
+ 		retried = true;
+ 	} while (ret == -ERANGE ||
+ 		 (ret == -EAGAIN &&
 diff --git a/net/netfilter/ipset/ip_set_hash_gen.h b/net/netfilter/ipset/ip_set_hash_gen.h
-index 6f3474720baa..9fd689085ad5 100644
+index 9fd689085ad5..787b45984a4e 100644
 --- a/net/netfilter/ipset/ip_set_hash_gen.h
 +++ b/net/netfilter/ipset/ip_set_hash_gen.h
-@@ -130,7 +130,6 @@ static const union nf_inet_addr zeromask = {};
- #undef mtype_data_reset_flags
- #undef mtype_data_netmask
- #undef mtype_data_list
--#undef mtype_data_next
- #undef mtype_elem
+@@ -1924,7 +1924,6 @@ static const struct ip_set_type_variant mtype_variant = {
+ 	.resize	= NULL,
+ 	.same_set = mtype_same_set,
+ 	.cancel_gc = mtype_cancel_gc,
+-	.region_lock = true,
+ };
  
- #undef mtype_key_equal
-@@ -204,7 +203,6 @@ static const union nf_inet_addr zeromask = {};
- #define mtype_data_reset_flags	IPSET_TOKEN(MTYPE, _data_reset_flags)
- #define mtype_data_netmask	IPSET_TOKEN(MTYPE, _data_netmask)
- #define mtype_data_list		IPSET_TOKEN(MTYPE, _data_list)
--#define mtype_data_next		IPSET_TOKEN(MTYPE, _data_next)
- #define mtype_elem		IPSET_TOKEN(MTYPE, _elem)
+ #ifdef IP_SET_EMIT_CREATE
+diff --git a/net/netfilter/ipset/ip_set_list_set.c b/net/netfilter/ipset/ip_set_list_set.c
+index f070088742d6..5343101c69ac 100644
+--- a/net/netfilter/ipset/ip_set_list_set.c
++++ b/net/netfilter/ipset/ip_set_list_set.c
+@@ -401,10 +401,18 @@ list_set_uadt(struct ip_set *set, struct nlattr *tb[],
+ 		if (!e.before)
+ 			e.before = -1;
+ 	}
+-	if (adt != IPSET_TEST && SET_WITH_TIMEOUT(set))
++
++	if (adt == IPSET_TEST) {
++		ret = adtfn(set, &e, &ext, &ext, flags);
++		goto finish;
++	}
++
++	spin_lock_bh(&set->lock);
++	if (SET_WITH_TIMEOUT(set))
+ 		set_cleanup_entries(set);
  
- #define mtype_rht_elem		IPSET_TOKEN(MTYPE, _rht_elem)
-@@ -1338,8 +1336,6 @@ mtype_add(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	if (ret == 0 && old)
- 		mtype_add_replace_old(set, h, d, ext, e, old);
+ 	ret = adtfn(set, &e, &ext, &ext, flags);
++	spin_unlock_bh(&set->lock);
  
--	if (0)  /* to be removed */
--		mtype_data_next(&h->next, d);
- out_rcu_unlock:
- 	/* IPSET_ERR values cannot be used with ERR_PTR: IS_ERR_VALUE
- 	 * returns false for them, so translate those here.
-diff --git a/net/netfilter/ipset/ip_set_hash_ip.c b/net/netfilter/ipset/ip_set_hash_ip.c
-index 226c9f9195aa..44aac980b0b2 100644
---- a/net/netfilter/ipset/ip_set_hash_ip.c
-+++ b/net/netfilter/ipset/ip_set_hash_ip.c
-@@ -196,11 +196,6 @@ hash_ip6_data_list(struct sk_buff *skb, const struct hash_ip6_elem *e)
- 	return true;
+ finish:
+ 	if (e.refid != IPSET_INVALID_ID)
+@@ -421,9 +429,11 @@ list_set_flush(struct ip_set *set)
+ 	struct list_set *map = set->data;
+ 	struct set_elem *e, *n;
+ 
++	spin_lock_bh(&set->lock);
+ 	list_for_each_entry_safe(e, n, &map->members, list)
+ 		list_set_del(set, e);
+ 	DEBUG_NET_WARN_ON_ONCE(set->elements > 0);
++	spin_unlock_bh(&set->lock);
  }
  
--static void
--hash_ip6_data_next(struct hash_ip6_elem *next, const struct hash_ip6_elem *e)
--{
--}
--
- #undef MTYPE
- #undef HOST_MASK
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_ipmac.c b/net/netfilter/ipset/ip_set_hash_ipmac.c
-index 6389dbb8b48b..88f4931aadeb 100644
---- a/net/netfilter/ipset/ip_set_hash_ipmac.c
-+++ b/net/netfilter/ipset/ip_set_hash_ipmac.c
-@@ -67,13 +67,6 @@ hash_ipmac4_data_list(struct sk_buff *skb, const struct hash_ipmac4_elem *e)
- 	return true;
- }
- 
--static void
--hash_ipmac4_data_next(struct hash_ipmac4_elem *next,
--		      const struct hash_ipmac4_elem *e)
--{
--	next->ip = e->ip;
--}
--
- #define MTYPE		hash_ipmac4
- #define PF		4
- #define HOST_MASK	32
-@@ -174,12 +167,6 @@ hash_ipmac6_data_list(struct sk_buff *skb, const struct hash_ipmac6_elem *e)
- 	return true;
- }
- 
--static void
--hash_ipmac6_data_next(struct hash_ipmac6_elem *next,
--		      const struct hash_ipmac6_elem *e)
--{
--}
--
- #undef MTYPE
- #undef PF
- #undef HOST_MASK
-diff --git a/net/netfilter/ipset/ip_set_hash_ipmark.c b/net/netfilter/ipset/ip_set_hash_ipmark.c
-index c1eb78b0c7c4..88c8239ea3b8 100644
---- a/net/netfilter/ipset/ip_set_hash_ipmark.c
-+++ b/net/netfilter/ipset/ip_set_hash_ipmark.c
-@@ -199,12 +199,6 @@ hash_ipmark6_data_list(struct sk_buff *skb,
- 	return true;
- }
- 
--static void
--hash_ipmark6_data_next(struct hash_ipmark6_elem *next,
--		       const struct hash_ipmark6_elem *d)
--{
--}
--
- #undef MTYPE
- #undef HOST_MASK
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_ipport.c b/net/netfilter/ipset/ip_set_hash_ipport.c
-index 29f55d6bb659..f2f41700d59e 100644
---- a/net/netfilter/ipset/ip_set_hash_ipport.c
-+++ b/net/netfilter/ipset/ip_set_hash_ipport.c
-@@ -243,13 +243,6 @@ hash_ipport6_data_list(struct sk_buff *skb,
- 	return true;
- }
- 
--static void
--hash_ipport6_data_next(struct hash_ipport6_elem *next,
--		       const struct hash_ipport6_elem *d)
--{
--	next->port = d->port;
--}
--
- #undef MTYPE
- #undef HOST_MASK
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_ipportip.c b/net/netfilter/ipset/ip_set_hash_ipportip.c
-index 4115d7c9afef..7e82bcd9aa42 100644
---- a/net/netfilter/ipset/ip_set_hash_ipportip.c
-+++ b/net/netfilter/ipset/ip_set_hash_ipportip.c
-@@ -242,13 +242,6 @@ hash_ipportip6_data_list(struct sk_buff *skb,
- 	return true;
- }
- 
--static void
--hash_ipportip6_data_next(struct hash_ipportip6_elem *next,
--			 const struct hash_ipportip6_elem *d)
--{
--	next->port = d->port;
--}
--
- #undef MTYPE
- #undef HOST_MASK
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_ipportnet.c b/net/netfilter/ipset/ip_set_hash_ipportnet.c
-index 0cc5c7e1805a..01950dbff27d 100644
---- a/net/netfilter/ipset/ip_set_hash_ipportnet.c
-+++ b/net/netfilter/ipset/ip_set_hash_ipportnet.c
-@@ -373,13 +373,6 @@ hash_ipportnet6_data_list(struct sk_buff *skb,
- 	return true;
- }
- 
--static void
--hash_ipportnet6_data_next(struct hash_ipportnet6_elem *next,
--			  const struct hash_ipportnet6_elem *d)
--{
--	next->port = d->port;
--}
--
- #undef MTYPE
- #undef HOST_MASK
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_mac.c b/net/netfilter/ipset/ip_set_hash_mac.c
-index af96243d5796..0e7b30faddee 100644
---- a/net/netfilter/ipset/ip_set_hash_mac.c
-+++ b/net/netfilter/ipset/ip_set_hash_mac.c
-@@ -56,12 +56,6 @@ hash_mac4_data_list(struct sk_buff *skb, const struct hash_mac4_elem *e)
- 	return true;
- }
- 
--static void
--hash_mac4_data_next(struct hash_mac4_elem *next,
--		    const struct hash_mac4_elem *e)
--{
--}
--
- #define MTYPE		hash_mac4
- #define HOST_MASK	32
- #define IP_SET_EMIT_CREATE
-diff --git a/net/netfilter/ipset/ip_set_hash_net.c b/net/netfilter/ipset/ip_set_hash_net.c
-index 4324e68df0e5..431f0ae56054 100644
---- a/net/netfilter/ipset/ip_set_hash_net.c
-+++ b/net/netfilter/ipset/ip_set_hash_net.c
-@@ -267,12 +267,6 @@ hash_net6_data_list(struct sk_buff *skb, const struct hash_net6_elem *data)
- 	return true;
- }
- 
--static void
--hash_net6_data_next(struct hash_net6_elem *next,
--		    const struct hash_net6_elem *d)
--{
--}
--
- #undef MTYPE
- #undef HOST_MASK
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_netiface.c b/net/netfilter/ipset/ip_set_hash_netiface.c
-index 1eff96e3f23e..582a6140b830 100644
---- a/net/netfilter/ipset/ip_set_hash_netiface.c
-+++ b/net/netfilter/ipset/ip_set_hash_netiface.c
-@@ -407,12 +407,6 @@ hash_netiface6_data_list(struct sk_buff *skb,
- 	return true;
- }
- 
--static void
--hash_netiface6_data_next(struct hash_netiface6_elem *next,
--			 const struct hash_netiface6_elem *d)
--{
--}
--
- #undef MTYPE
- #undef HOST_MASK
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_netnet.c b/net/netfilter/ipset/ip_set_hash_netnet.c
-index fe2c9e32da86..a6bd24e3b1ac 100644
---- a/net/netfilter/ipset/ip_set_hash_netnet.c
-+++ b/net/netfilter/ipset/ip_set_hash_netnet.c
-@@ -357,12 +357,6 @@ hash_netnet6_data_list(struct sk_buff *skb,
- 	return true;
- }
- 
--static void
--hash_netnet6_data_next(struct hash_netnet6_elem *next,
--		       const struct hash_netnet6_elem *d)
--{
--}
--
- #undef MTYPE
- #undef HOST_MASK
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_netport.c b/net/netfilter/ipset/ip_set_hash_netport.c
-index eaa96c7dcd47..a301aff67c6d 100644
---- a/net/netfilter/ipset/ip_set_hash_netport.c
-+++ b/net/netfilter/ipset/ip_set_hash_netport.c
-@@ -328,13 +328,6 @@ hash_netport6_data_list(struct sk_buff *skb,
- 	return true;
- }
- 
--static void
--hash_netport6_data_next(struct hash_netport6_elem *next,
--			const struct hash_netport6_elem *d)
--{
--	next->port = d->port;
--}
--
- #undef MTYPE
- #undef HOST_MASK
- 
-diff --git a/net/netfilter/ipset/ip_set_hash_netportnet.c b/net/netfilter/ipset/ip_set_hash_netportnet.c
-index e9d08c5de4fb..8575a2c5e215 100644
---- a/net/netfilter/ipset/ip_set_hash_netportnet.c
-+++ b/net/netfilter/ipset/ip_set_hash_netportnet.c
-@@ -419,13 +419,6 @@ hash_netportnet6_data_list(struct sk_buff *skb,
- 	return true;
- }
- 
--static void
--hash_netportnet6_data_next(struct hash_netportnet6_elem *next,
--			   const struct hash_netportnet6_elem *d)
--{
--	next->port = d->port;
--}
--
- #undef MTYPE
- #undef HOST_MASK
- 
+ static void
 -- 
 2.56.1
 
