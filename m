@@ -1,77 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796878855;
-	b=VstarV8tsNJPtTRmcIjPQh47JGETH6jLI0PHmbaVzeBU4oK8kRgSWdUhaOFDe8JUzTc/
-	 mCArC3SNqT53cfHHLCiqes7SH44zrY8sD3n6yy4qzstOi0/Un1X5tFkHYI79rYJ7HiC1h
-	 +PFRf63MmW4JzNeslwYKjwi6oBtBIFCNV+UV0BYinsR+gGiQmelV8OcT5zORwfC9sWNNA
-	 Avn+oBwf9qQFyrKcIMb6PjnyAGKdNJIE2Kfa40njmgZMXxP2q6IsJRgDb2jAXmlapCwto
-	 Y3VJwR3oGc0u8EYWEUGRTjtcBAPfUBXtuEMDYWFPgT69/TKIogAlWdpK/nI0ofN4s2w==
+	t=1796891810;
+	b=2Zqupkarkqvfm24mXM2lRXKXM2WFw0v6OTerhbnMbe6pRpbNm2yHJUHbbQYP8aQm4bc3
+	 jtPCpxDgHZxXXHxVtRUEgnXMe8ElfR3FdcZHWdI6tl29d6B7egO4Rgjfj0b8VOjOhDOcY
+	 dpcnHzL+2qfpnFiJStSR3UUeyXcpIilq1CU0y8WCdM+bzLATgHTK3bDAld4uw1zTS0R9D
+	 bHb9ShW7cjfewWAmU0R3TV6o0JT+3tfzfVLLPqd+rPz7eNsy+47Tt1c0H3dPtIW/E49VD
+	 FK/4bpPExEMENhNU+YLk7pvm9uqZFgLQV0kCwIg0232aPZlgvw4rJmonAVVb3eD5L6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796878855;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=HY+C7zoKuoD/GgESRj9Xg3W+eW99Oo4ujsnlwDFA8XM=;
-	b=RbhDxx1ecTv342MqIi17f9jq9oW3W+a1a7o+HhNz7LtvFofv33w974o1kSvLu6sy9m8r
-	 ylWU9DagG8OonBA+QzW0xjWVgsHXSg/tzTAH24LMolGM0tfska2kvW66KoJHmdOKQX1vN
-	 6Z5tJhhi8VIXRoaESSj3B3Yr6yLfyGbYaCvCD9L0Zs3xTCLD7czxZfJAKeEXRLhm1faXh
-	 5VHVncKiduvqyDuMtbNYXZjL0NZOF5eQhcLg4Hb8lABy0B502DvlGUHGSHiLW/vfGhYWc
-	 VWDiQfiLxCJjSqNsEnc17pKygPqeoB3qmaviem5ra1kYX495mKvER8A2AbGsJJzqa6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891810;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=aukUU7J9DIi59w7MXQrAEC2vPP6itbEOvVDOQW9tJ/I=;
+	b=4CoCkupAHR3r5vvmz2c9h4XXzIG1G6GphADNVYAlfF81T89ycdkS3iSeogELjfScU11d
+	 DFC09Uo9F0VzCZbZksIytJSDmG1v0MsycG+oI1/RCAIs4z4U6AmLNxNVflGTVxSTJ6Wnq
+	 7WtLYXA1nwGbuAl/j6iEN0owDY3E9YqRy8uWvuN6R4Kg5g8vJx5Q2+JgH6p4r5JtGytKt
+	 GagW5SUW9tRbIln6XfUkBz4mYHsTPSHvU6qGkWVL9ZJ/hK4+VIxw8v1hk1PKRVxSdTBYj
+	 HkVjZ46z7+Cun9sBwCOy3YSgxIV27Wk10d9RzbvIKh7tNM4ZGtGviYDb7OYGu/fkbYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=ASFjdUx8;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXPVGl++;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51BFD606A323;
-	Thu, 10 Dec 2026 05:00:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51BFD606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C65BD606A687;
+	Thu, 10 Dec 2026 08:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=ASFjdUx8
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 646FF208D4;
-	Thu, 10 Dec 2026 07:00:51 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=HY+C7zoKuoD/GgESRj9Xg3W+eW99Oo4ujsnlwDFA8XM=; b=ASFjdUx82Rl6
-	cCcDNPt+DoNUPK8OHxUZ22ljPMLiKmokJxvEbmYWZJrtar3x+vjIB0JMdmO1TB5k
-	7RU9359+6sejrjKaej9gQQT3Ublkq2AkPQi4v9QJpwMJKJYHqZJOVQAW+MPv5tpe
-	/FTdDklRYq2RXSxg029xm2oYQ6LxagoSdA1uZooL3rVEeOL+TUCKIWdGPzsagbjr
-	e1EsXgv75s3wgCzebQob7RX965PQmi2wCkwa/Pgln3PGajkzwiRK/Y+KzG27RoK9
-	aV/bQjWpf/0gxezMNEhlbqFnKyHp4yngIQsFXWPRd1Hf6AJUa5asMpdplSjrzjWu
-	qgj3STXFXYlQR2JOidnhuAYVo0MyD9C6jUtZVhsbRNqlgLBu4WbcUc0ET96XzteN
-	BJmIYhkL+yGS4vKue2BIetBWj410vPYsBK89l+c4qIoObefPoz6UM57ORdFz925J
-	+LW+Ebk5NIv+n/tfJqJZg8AdEr5rKRiVVMl2ovV0H0/duypsmg9gjzRo9LPSEelh
-	qJjUlZ8nZFDEz0txz1J2OeSRhSS1IOCV+ia3epqh+TK0nUHY0swnyQ9CEufLr7Kx
-	v6rFLHLCidTUnz0g2cbBkKAhGlQUiTFrtPYkc4DOuvE6mWAqx4G6kL5jmtNYTiTj
-	bDX/mIQrpdELP9A0/eK1pWUIqb/Hk/g=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Thu, 10 Dec 2026 07:00:51 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id E273D60372;
-	Thu, 10 Dec 2026 07:00:50 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BA50jYG007865;
-	Thu, 10 Dec 2026 07:00:46 +0200
-Date: Thu, 10 Dec 2026 07:00:45 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: zhuorao yang <alex000young@gmail.com>
-cc: pablo@netfilter.org, fw@strlen.de, davem@davemloft.net,
-        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-        willemb@google.com, netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
-        netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Subject: Re: [PATCH net v2] ipvs: inherit forwarding fields when binding
- hashed connections
-In-Reply-To: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
-Message-ID: <c5a7ac56-3cd8-f64f-2693-29408dbe7e8d@ssi.bg>
-References: <dd440ee99784441391f026c25bdcfef9@kernelpatch.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NXPVGl++
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59B6E1F00AD9;
+	Thu, 10 Dec 2026 08:36:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796891810;
+	bh=aukUU7J9DIi59w7MXQrAEC2vPP6itbEOvVDOQW9tJ/I=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=NXPVGl++/0yokmRBOApqVmH4IHI8MuuHno47TfcJGh5kCBSGD1bWAJXPT+Ubb1gkM
+	 prML2wXhvhk9rurzOWMhffMnjkKOYwQIEA8BGywAMqoR/IOqwTeGIyL+L0pGZZaoLS
+	 RJWhBOCdOp0wdjxjSyJ0TutVp/86oOdnSqhV1FQtlBci9WR4YM5crX1XeUiNZMp8yl
+	 vsrwY2/eqW1d+efKMY2ppYaqjOTa1f+pyvlF84srmcrYp46Dx0cSIJNG2lGWFVpwh3
+	 EnyZ840AH5Nb+SC1BiZ6YCnwyG/z7TnbdQne5hrSIHFXPpIds+Ttd1sqqSmwlQUgng
+	 zmHMsNmuznvmg==
+Subject: Re: [PATCH net 1/2] ipv6: Honor throw routes in fib6_lookup()
+From: netdev-bot+sashiko@kernel.org
+To: mathewkastrama@gmail.com
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ willemb@google.com, horms@kernel.org, pablo@netfilter.org, fw@strlen.de,
+ phil@nwl.cc, shuah@kernel.org, netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org, linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
+ leonard@lausen.nl
+Date: Thu, 10 Dec 2026 08:36:48 +0000
+Message-ID: <179689180888.3148.1913743122624832473@kernel.org>
+In-Reply-To: <20261207203438.433842-2-mathewkastrama@gmail.com>
+References: <20261207203438.433842-2-mathewkastrama@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -81,93 +65,165 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-	Hello,
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-On Wed, 9 Dec 2026, zhuorao yang wrote:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> v2 now follows Julian's suggestion and treats hashed connections like synchronized connections when inheriting forwarding fields from the destination.
-> 
-> >From dd441a3be7713fa67a9d450b70b5890cca3aafb8 Mon Sep 17 00:00:00 2001
-> From: zhuorao yang <alex000young@gmail.com>
-> Date: Wed, 9 Dec 2026 18:02:54 +0800
-> Subject: [PATCH v2] ipvs: inherit forwarding fields when binding hashed
->  connections
-> 
-> ip_vs_try_bind_dest() can late-bind an existing connection that is
-> already hashed but does not carry IP_VS_CONN_F_SYNC. The current
-> non-SYNC path only ORs the destination flags, so an old forwarding
-> method such as BYPASS is not replaced by the destination forwarding
-> method.
-> 
-> Treat hashed and synchronized connections alike when inheriting the
-> forwarding method and NOOUTPUT flag from the destination. Preserve
-> IP_VS_CONN_F_ONE_PACKET and IP_VS_CONN_F_INACTIVE in the connection
-> flags and update hashed connections through
-> ip_vs_conn_change_fwd_mask().
-> 
-> Fixes: f20c73b0460d ("ipvs: use more keys for connection hashing")
-> Signed-off-by: zhuorao yang <alex000young@gmail.com>
-
-	Patch looks good to me for the nf tree, thanks!
-
-Acked-by: Julian Anastasov <ja@ssi.bg>
-
-> ---
-> Changes in v2:
-> - Treat HASHED connections like SYNC connections when inheriting the forwarding method from the destination.
-> - Preserve IP_VS_CONN_F_ONE_PACKET and IP_VS_CONN_F_INACTIVE in cp->flags.
-> - This addresses Julian's note that a non-SYNC connection can already have a forwarding method such as BYPASS.
-> - Link to v1: https://lore.kernel.org/all/20261201110012.77694-1-alex000young@gmail.com/
-> 
->  net/netfilter/ipvs/ip_vs_conn.c | 17 ++++++++---------
->  1 file changed, 8 insertions(+), 9 deletions(-)
-> 
-> diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-> index 83d8a9153a34..bdc5b4d2e755 100644
-> --- a/net/netfilter/ipvs/ip_vs_conn.c
-> +++ b/net/netfilter/ipvs/ip_vs_conn.c
-> @@ -1122,7 +1122,7 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
->  	if (flags & IP_VS_CONN_F_TEMPLATE)
->  		conn_flags &= ~IP_VS_CONN_F_ONE_PACKET;
->  	/* Bind with the destination and its corresponding transmitter */
-> -	if (flags & IP_VS_CONN_F_SYNC) {
-> +	if (flags & (IP_VS_CONN_F_SYNC | IP_VS_CONN_F_HASHED)) {
->  		/* Synced conns are hashed, so they can not get this flag */
->  		conn_flags &= ~IP_VS_CONN_F_ONE_PACKET;
->  
-> @@ -1134,17 +1134,16 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
->  		/* connections inherit forwarding method from dest */
->  		flags &= ~(IP_VS_CONN_F_FWD_MASK | IP_VS_CONN_F_NOOUTPUT);
->  		flags |= conn_flags;
-> -		/* Changing forwarding method for hashed conn can
-> -		 * happen only under locks
-> -		 */
-> -		if (cp->flags & IP_VS_CONN_F_HASHED)
-> -			ip_vs_conn_change_fwd_mask(cp, flags);
-> -		else
-> -			cp->flags = flags;
->  	} else {
->  		flags |= conn_flags;
-> -		cp->flags = flags;
->  	}
-> +	/* Changing forwarding method for hashed conn can
-> +	 * happen only under locks.
-> +	 */
-> +	if (cp->flags & IP_VS_CONN_F_HASHED)
-> +		ip_vs_conn_change_fwd_mask(cp, flags);
-> +	else
-> +		cp->flags = flags;
->  	cp->dest = dest;
->  
->  	IP_VS_DBG_BUF(7, "Bind-dest %s c:%s:%d v:%s:%d "
-> -- 
-> 2.56.0
-
-Regards
+- [Medium] The fix only covers one of the two branches of fib6_lookup()
+  (net/ipv6/fib6_rules.c).
+- [Low] The commit message lists nft_fib_ipv6 and bpf_fib_lookup() as the
+  callers whose behaviour changes.
+- [Low] The new check in fib6_rule_action_alt() looks only at
+  `res->fib6_type != RTN_THROW`.
 
 --
-Julian Anastasov <ja@ssi.bg>
 
+ipv6: Honor throw routes in fib6_lookup()
+
+With this patch, fib6_rule_action_alt() returns -EAGAIN for RTN_THROW
+results. When custom rules are configured, fib6_lookup() then moves on to
+the next FIB rule, as ip6_route_output() and IPv4 already do. The aim is
+to stop the nftables fib expression from dropping IPv6 packets covered by
+throw routes, for example with Tailscale exit nodes.
+
+Link: https://github.com/projectcalico/calico/issues/14122
+
+> bpf_fib_lookup() calls fib6_lookup() too and, by code inspection,
+> returns BPF_FIB_LKUP_RET_NOT_FWDED for such destinations; this was
+> not tested.
+
+[ ... ]
+
+> Fixes: 1c32b24c234b ("netfilter: nft_fib_ipv6: switch to fib6_lookup")
+
+[Severity: Low]
+Should the commit message also mention ip6_route_check_nh() in
+net/ipv6/route.c? It is a third in-tree caller of fib6_lookup(). It runs
+from ip6_validate_gw() when a route or nexthop with a gateway is added:
+
+net/ipv6/route.c:ip6_route_check_nh() {
+    ...
+		err = fib6_lookup(net, cfg->fc_ifindex, &fl6, &res, flags);
+		if (err || res.fib6_flags & RTF_REJECT ||
+		    res.nh->fib_nh_gw_family)
+			err = -EHOSTUNREACH;
+    ...
+}
+
+Take a gateway covered by a throw route in a table that an earlier custom
+rule consults. Before this patch the lookup got an RTF_REJECT result, so
+the route add failed with -EHOSTUNREACH. With this patch the rule walk
+continues, and the same "ip -6 route add ... via GW" can now succeed.
+
+That arguably matches ip6_route_output(), but users can see the change in
+the control plane.
+
+Is the Fixes: tag also too narrow? The condition changed in
+fib6_rule_action_alt() comes from 138118ec96cb ("net/ipv6: Add
+fib6_lookup") and effda4dd97e878. So bpf_fib_lookup() and gateway
+validation have behaved this way since those commits. With only
+1c32b24c234b listed, stable maintainers may not see that older trees are
+affected.
+
+> diff --git a/net/ipv6/fib6_rules.c b/net/ipv6/fib6_rules.c
+> index 7efb0515b5c8b..8055a95356e2f 100644
+> --- a/net/ipv6/fib6_rules.c
+> +++ b/net/ipv6/fib6_rules.c
+> @@ -191,7 +191,8 @@ static int fib6_rule_action_alt(struct fib_rule *rule, struct flowi *flp,
+>  
+>  	oif = (int *)arg->lookup_data;
+>  	err = fib6_table_lookup(net, table, *oif, flp6, res, flags);
+> -	if (!err && res->f6i != net->ipv6.fib6_null_entry)
+> +	if (!err && res->f6i != net->ipv6.fib6_null_entry &&
+> +	    res->fib6_type != RTN_THROW)
+
+[Severity: Medium]
+This covers only the custom rules branch of fib6_lookup(), because
+fib6_rule_action_alt() runs only when net->ipv6.fib6_has_custom_rules is
+set. What happens on the default branch?
+
+net/ipv6/fib6_rules.c:fib6_lookup() {
+    ...
+	} else {
+		err = fib6_table_lookup(net, net->ipv6.fib6_local_tbl, oif,
+					fl6, res, flags);
+		if (err || res->f6i == net->ipv6.fib6_null_entry)
+			err = fib6_table_lookup(net, net->ipv6.fib6_main_tbl,
+						oif, fl6, res, flags);
+	}
+    ...
+}
+
+Suppose there is a throw route in the local table, for example "ip -6
+route add throw P table local", and no ip -6 rule changes. Then f6i is
+the throw entry, main is never consulted, and fib6_lookup() returns 0
+with RTF_REJECT and RTN_THROW.
+
+In the same case, the output path in fib6_rule_lookup() does fall through
+to main:
+
+		if (rt != net->ipv6.ip6_null_entry && rt->dst.error != -EAGAIN)
+			return &rt->dst;
+
+So "ip -6 route get P" resolves through main. Meanwhile nft_fib6_eval()
+with "fib saddr . iif oif exists" sees RTF_REJECT and drops the packet,
+and bpf_ipv6_fib_lookup() returns BPF_FIB_LKUP_RET_NOT_FWDED.
+
+Isn't that the same failure the subject line says this patch fixes?
+
+The two branches now also disagree. When a throw exhausts the rule walk,
+the custom rules path returns -ESRCH, and __nft_fib6_eval_type() maps that
+to RTN_UNREACHABLE. A throw in main on the default branch still reaches
+this code in __nft_fib6_eval_type():
+
+	if (res.fib6_flags & RTF_REJECT)
+		return res.fib6_type;
+
+and returns RTN_THROW. Before 1c32b24c234b, both cases gave
+RTN_UNREACHABLE.
+
+Could "fib daddr type" now give different answers for the same
+destination, depending on whether custom rules exist?
+
+On the default branch, could an RTF_REJECT plus RTN_THROW result also be
+treated as "try the next table", with a null/unreachable result when main
+also throws? That would match fib6_rule_lookup() and IPv4's fib_lookup().
+
+[Severity: Low]
+Should this check also require RTF_REJECT? The output path applies throw
+semantics only when RTF_REJECT is set, in ip6_rt_init_dst():
+
+	if (res->fib6_flags & RTF_REJECT) {
+		ip6_rt_init_dst_reject(rt, res->fib6_type);
+		return;
+	}
+
+The two fields can get out of step through the legacy SIOCADDRT ioctl:
+
+- rtmsg_to_fib6_config() copies rtmsg_type into fc_type and rtmsg_flags
+  into fc_flags independently.
+- fib6_config_validate() only rejects fc_type > RTN_MAX.
+- ip6_route_info_create() stores rt->fib6_type = cfg->fc_type without
+  forcing RTF_REJECT.
+
+For a route with fib6_type == RTN_THROW and no RTF_REJECT,
+ip6_route_output() forwards normally. The patched fib6_rule_action_alt()
+treats the same route as a throw and moves to the next rule.
+
+Would testing (res->fib6_flags & RTF_REJECT) && res->fib6_type ==
+RTN_THROW keep nft fib results in line with the output path?
+
+>  		err = fib6_rule_saddr(net, rule, flags, flp6,
+>  				      res->nh->fib_nh_dev);
+>  	else
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203438.433842-1-mathewkastrama%40gmail.com
