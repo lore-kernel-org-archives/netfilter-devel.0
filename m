@@ -1,46 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796915123;
-	b=dOibfNumJm6FjAKJPEhYkcMOvKQpeUOeWPoqG87DVR7il6gsM68OyAukJVp7LyU35eMA
-	 3rzBVsS8aU+3WKvnE4ep8ZCtX7nnYeaSUSXTI7Cc/+Bh2G65LmnjzHgT0LIiQEWAbdSzh
-	 XY3bB2dgAN8OgO3a2mIfYwYGgtGcWmeWRZU74g9aZtwskPXKezrWijGcWBPt/pVK1Q19j
-	 SSH8r2vI2FbYlEo3IIj3JjtdqxYCWnaGQ6UuuB11Mp4Mu78eo2D9ewg3RfNHWiB90ZJpB
-	 07843k+WHB+agEk4pjkZxqh9jlp0zNJl/Kjbt3MskGT4BV2olTvj4ijLAXunE6eD9FQ==
+	t=1796945200;
+	b=vN83pPmiXETaoMpHoQeDvJ5BzTxPPfIQ4cMWmFIHx7WI5RnJqhJIH984HqDN8iIOy3+h
+	 T0v+jue87rYF+G1cXz/NHZvwMzLKrWBe2HvP1Waj+Kww9XZ6dUT+sLY1tteONmIS1CRKe
+	 +KNgL0i8spC3aP5fAMBzqZXWESpHGs0ykngt5mtSOkLSHRgfYcPpVWHpH1bjg0n91KbvD
+	 Nq9URiJZ7Seo0ai23h5ySPMt/fEQRMOOzdsOIu3HCR9IOVwgOyBM0U7p0IQiVZs10s+H2
+	 ViaXANGSZ7XdTBLZUsy31dB6TDedXkV2LCxKVHlyGuW3b3+h0w73q3UmDI+XWvrIcdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796915123;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=7y2yXCiybFSV0IY7Yh4oDSK3vxal0FTdjway4tsOtdc=;
-	b=OVjU8ALGMIcoTrGS7r7y+XInt35Kr3Eyg5lQ+smTDann6/ZD3D6cjDpiS4tsrPDext5N
-	 Ep7c8x+q2G5cKRyHSAPOZF2fEVKGtjP5dTJMzSoox19N1OLI8y0pM7OMHac7sIifW1Syl
-	 RXEQbg+g1KeVgSFZmMyQ4752XfLko8CgLWmGhGR+pPVsoZlrwTvMApo07ArSxLz6LCLX7
-	 0KMasz1X+ZkskzceCf5CYD+os1wlOP39EWjYfr3USOaNxsw1H3NAEp0847+07te+0IrE2
-	 BCOzqZRGAIuogEfFR3TZ4WGTpIPUZLJVsPY78dZ4eOwRFon665KN+IFgjAa6g0dtbwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796945200;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Az6feh3vaQiHQF03t6gj5VPBAqDumz9aI/fpt8vyNAM=;
+	b=hOQQXQN3+v+f/T7JTegWxPt+sYJ3q+403uB/dRmiKprN0TZNw9jT89xXamaXEmt7/rQS
+	 GGV8gIs/KnoW2mjyFLx9a/P3/87YFvoOMp7KszuXjaiXCQuODAHA2jTfUvbV2uElXPgNK
+	 gafLxN//ddJuWVC5PFEomNcZLyZkJvyGscwG66ClkBhngSdKSLhFN6JKe7QXEaZPkcewN
+	 VXPNd7Fx7S9o4LfUS99ucHctuOdI+YhoFWWO3XQgqoiyLCJO5qc9VYJsERX+KCbFZPnUV
+	 XgxABZ068GRNUpwuqnpGskRerKX0NJaZXR5VqScqj4MvMvpDt1ncU3e3M/+btwPZZOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=strlen.de;
-	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
-	arc=none smtp.remote-ip=91.216.245.30
-Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yutyfMWG;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64BC9606A31A
-	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 15:05:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64BC9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
-Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id E2CBB6042E; Thu, 10 Dec 2026 16:05:20 +0100 (CET)
-From: Florian Westphal <fw@strlen.de>
-To: <netfilter-devel@vger.kernel.org>
-Cc: Florian Westphal <fw@strlen.de>,
-	Jozsef Kadlecsik <kadlec@netfilter.org>
-Subject: [PATCH nf-next 9/9] netfilter: ipset: improve lockdep coverage
-Date: Thu, 10 Dec 2026 16:04:36 +0100
-Message-ID: <20261210150436.15105-10-fw@strlen.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210150436.15105-1-fw@strlen.de>
-References: <20261210150436.15105-1-fw@strlen.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA426606A31A
+	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 23:26:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA426606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yutyfMWG
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-36a6ce64b95so66462eec.1
+        for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 15:26:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796945199; x=1797549999; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Az6feh3vaQiHQF03t6gj5VPBAqDumz9aI/fpt8vyNAM=;
+        b=yutyfMWGDEA9RIJ/5Ss5UtzPeGb2tUhh9fd2EEpQ87Wf/CaRHAwA3mSYv/cSlAOldP
+         Wvm/IohERwSxaFJf/+co1NJ3QOIwrfR4ds6Kd1NU7LtH6g1rfuSdD44zBtp9da0tIxgd
+         cUPYWDnvbTLfR8sB771e32PvdfJUNBo2e6e5DWUdtoy7LcuzDHhs0CG3l+KttR5w2iAK
+         QASl+J6w6uu/Qxj5ZdsSLF2V8s5U6zTcZww84ND8oC6n+735AJfGnmo5eI8JY6iHAcaH
+         jJa+GX80I338S0+qMRMzTicEu2+JI5YWl9Y2Vx5rHVi9G2+3933MxtxMLk7fhieZFwcg
+         mruw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796945199; x=1797549999;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Az6feh3vaQiHQF03t6gj5VPBAqDumz9aI/fpt8vyNAM=;
+        b=Sh9AJVROqrF5kL8QvNp5UIN8OgOj0UeA1DSQZeFvpQ0xmaGJfA9zvaunCD28OD5wHw
+         4OCI3rqIrLAEFjuG3qD6W9Pr25GdiVPlmc/hPxinK0W9xCSwKku5/JigF9gvPgL9VGyQ
+         AJztsIvsrNjrMwf6hiXszY7Ih4wbM6pLz5IGxHIlUNAuhh/vP8SuDzT/uU0XNCzbCOak
+         ood7lT3B79So1PRfS41crM5s2FF8nKIWx+M6aui/0JO7wLEeComLEUtbV8HbC/yH5dF9
+         qaHUUofrWto/uVcq9ccWx2QqRugE0za77aW4sb5I2iDG30oEmHk0aqeEY4qg0JufmmPo
+         +baQ==
+X-Forwarded-Encrypted: i=1; AL+hErGyJ7rMCE81EVW82+fVIwQe00lTTv2a31DA5gOJa77KDiQQDRBE8D1dTWVj4CyioUi2nYCDIIosnJbV/k1j7Pw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGwkUs5CN5cm6G7XVUVmgb4Q+qVMfjwKAp47vbfCDj9ARAPbUan
+	kkHSjfuuypFCD9AFViFSWzPJVtwh8XzDehIVAQK95C7Bg+HP78VsqzxA
+X-Gm-Gg: AZFdTZf66W3G55G1j0PMVmN8KoBsbnBpOjv4ZAa6ntB+K4BM78XKIuRwR4f6LX/rMqD
+	c2oyXI7eJtEYI7ibsr6KW6HUu8PJKj+TmE7UDmEOMOlIppO7ufZgx3zGfK6wbtI2TXVOrLFRGSy
+	zJR7r8lASrQUEhC8WTyOdXH5pObs/4hTLVtfMekDz9XK9BzVon4n4r8KB1bfE8j7pE4HYQ4aZIe
+	f0VfPw+DrZDZjtLMcmnDf6I54phpeyA9+iJUuTNnRfpm5uOFWwyFaU52L5sB1ateXqHsPQgQ8GQ
+	6aTluSVmPgMmPJgD9+/+IQBf0ziDA+AGp2T4vVRNEr4e4WDrp9yKgs8smNKyrUaLT4wrPFvtvpx
+	LIk/V+JrScq3EVxZ9nvuSNGU/eRNTBYpFTgfgOIS21jwfC7cJNWsVYF151uJdpLyoXt7D8AYU/q
+	Y9KCCcFT9DjR+1uS64JcJ0IjHtpoderQoec5Qxb3kyFjiTidooq08L8fwS2f470sCU7uNRDBbca
+	165fHUXbOg9Yfa8/1WYAgWenhFkP1R+/S+6tkkUN+T33aVTTxttCzMLR3OHPYu7aijaeTt0H4RW
+	BuELuKYWTILv8XIorztRHNRykTYeOAb3tx9/ZjjjiQmV4KkavaVGy/2C6asndFqY+nS4OyjUhuC
+	+CHLoe56zRxaGqX6qodlylyNUxyzTtz3GcosCAPF8
+X-Received: by 2002:a05:7300:7304:b0:379:f7aa:1013 with SMTP id 5a478bee46e88-389e3605d8emr669398eec.15.1796945198789;
+        Thu, 10 Dec 2026 15:26:38 -0800 (PST)
+Received: from localhost.localdomain ([76.33.234.50])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b6166bad6dsm944141c88.4.2026.12.10.15.26.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 15:26:38 -0800 (PST)
+From: Hungyu Lin <dennylin0707@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	Valentina Giusti <valentina.giusti@bmw-carit.de>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	Hungyu Lin <dennylin0707@gmail.com>
+Subject: [PATCH nf] netfilter: nfnetlink_queue: report uid/gid in the listener's user namespace
+Date: Thu, 10 Dec 2026 23:26:31 +0000
+Message-ID: <20261210232631.29086-1-dennylin0707@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -52,371 +101,102 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Avoid always-true arguments to rcu_dereference_protected(), they defeat
-lockdep.
+nfqnl_put_sk_uidgid() always translates the socket uid and gid to
+init_user_ns. If the queue is bound from a user namespace, userspace
+gets the ids as seen from the host, not its own.
 
-Replace them with real conditions:
-- ip_set_init_comment() uses rcu_dereference_check() with the nfnl
-  mutex.  It is called from uadd, which holds the nfnl mutex, and from
-  the hash types' packet path (-j SET) when an existing entry is
-  replaced.  The latter only holds rcu_read_lock(), but operates on a
-  not yet published element, so the check also allows rcu read side
-  protection.  Document this with a kernel-doc comment, the old "Called
-  from uadd only" claim was not correct.
-- the rnets dereferences in the hash types use a new helper that
-  requires set->lock.
-- ip_set_ref_netlink() uses rcu_dereference() instead of
-  rcu_dereference_raw().
+For example, with uid 0 mapped to 100000, a packet sent by uid 5 is
+reported as uid 100005. A socket owned by an unmapped user is reported
+with its host id instead of the overflow uid 65534.
 
-Add lockdep assertions to the add and delete paths of the bitmap and
-list:set types to have more confidence that set->lock is held.
+nfnetlink_log already handles this since
+commit 9eea9515cb5f ("userns: nfnetlink_log: Report socket uids in the
+log sockets user namespace"). Do the same here: store the user namespace
+of the socket that binds the queue and use it for the translation. The
+queue is destroyed when that socket is closed, so no extra reference is
+needed.
 
-ip_set_comment_free() is called from different contexts.  Bitmap and
-list:set callers hold set->lock, or the set is being destroyed (the new
-"dead" flag), so check for exactly that.
-
-The hash types call it from rcu read side critical sections without
-set->lock.  This is safe because the element is owned exclusively by the
-caller: it is either already unlinked (rhashtable_remove_fast() or
-rhashtable_replace_fast() succeeded, removed under the group lock,
-detached by flush) or it was never published.  Lockdep cannot verify
-that, so add ip_set_ext_destroy_exclusive() for those callers, which
-skips the lock check and documents the reason.
-
-Jozsef suggests to add a "dead" flag, make it so.
-
-Suggested-by: Jozsef Kadlecsik <kadlec@netfilter.org>
-Signed-off-by: Florian Westphal <fw@strlen.de>
+Fixes: 08c0cad69f32 ("netfilter: nfnetlink_queue: enable UID/GID socket info retrieval")
+Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
 ---
- include/linux/netfilter/ipset/ip_set.h  | 17 ++++++
- net/netfilter/ipset/ip_set_bitmap_gen.h |  8 ++-
- net/netfilter/ipset/ip_set_core.c       | 78 ++++++++++++++++++++-----
- net/netfilter/ipset/ip_set_hash_gen.h   | 14 ++---
- net/netfilter/ipset/ip_set_list_set.c   |  8 ++-
- 5 files changed, 99 insertions(+), 26 deletions(-)
+ net/netfilter/nfnetlink_queue.c | 18 ++++++++++++------
+ 1 file changed, 12 insertions(+), 6 deletions(-)
 
-diff --git a/include/linux/netfilter/ipset/ip_set.h b/include/linux/netfilter/ipset/ip_set.h
-index 47255eb75213..34ac1044d3e7 100644
---- a/include/linux/netfilter/ipset/ip_set.h
-+++ b/include/linux/netfilter/ipset/ip_set.h
-@@ -258,6 +258,8 @@ struct ip_set {
- 	u8 extensions;
- 	/* Create flags */
- 	u8 flags;
-+	/* set is being destroyed */
-+	bool dead;
- 	/* Default timeout value, if enabled */
- 	u32 timeout;
- 	/* Number of elements (vs timeout) */
-@@ -272,6 +274,9 @@ struct ip_set {
- 	void *data;
- };
+diff --git a/net/netfilter/nfnetlink_queue.c b/net/netfilter/nfnetlink_queue.c
+index 862d2a762106..89aa4e06b9ab 100644
+--- a/net/netfilter/nfnetlink_queue.c
++++ b/net/netfilter/nfnetlink_queue.c
+@@ -74,6 +74,7 @@ struct nfqnl_instance {
+ 	struct rhashtable nfqnl_packet_map;
+ 	struct rcu_work	rwork;
  
-+#define ipset_dereference_locked(p, set)		\
-+	rcu_dereference_protected(p, lockdep_is_held(&(set)->lock))
-+
- static inline void
- ip_set_ext_destroy(struct ip_set *set, void *data)
++	struct user_namespace *peer_user_ns;
+ 	u32 peer_portid;
+ 	unsigned int queue_maxlen;
+ 	unsigned int copy_range;
+@@ -139,7 +140,8 @@ instance_lookup(struct nfnl_queue_net *q, u_int16_t queue_num)
+ }
+ 
+ static struct nfqnl_instance *
+-instance_create(struct nfnl_queue_net *q, u_int16_t queue_num, u32 portid)
++instance_create(struct nfnl_queue_net *q, u_int16_t queue_num, u32 portid,
++		struct user_namespace *user_ns)
  {
-@@ -285,6 +290,18 @@ ip_set_ext_destroy(struct ip_set *set, void *data)
+ 	struct nfqnl_instance *inst;
+ 	unsigned int h;
+@@ -151,6 +153,7 @@ instance_create(struct nfnl_queue_net *q, u_int16_t queue_num, u32 portid)
+ 
+ 	inst->queue_num = queue_num;
+ 	inst->peer_portid = portid;
++	inst->peer_user_ns = user_ns;
+ 	inst->queue_maxlen = NFQNL_QMAX_DEFAULT;
+ 	inst->copy_range = NFQNL_MAX_COPY_RANGE;
+ 	inst->copy_mode = NFQNL_COPY_NONE;
+@@ -576,7 +579,8 @@ nfqnl_put_packet_info(struct sk_buff *nlskb, struct sk_buff *packet,
+ 	return flags ? nla_put_be32(nlskb, NFQA_SKB_INFO, htonl(flags)) : 0;
+ }
+ 
+-static int nfqnl_put_sk_uidgid(struct sk_buff *skb, struct sock *sk)
++static int nfqnl_put_sk_uidgid(struct sk_buff *skb, struct sock *sk,
++			       struct user_namespace *user_ns)
+ {
+ 	const struct socket *sock;
+ 	const struct file *file;
+@@ -596,10 +600,10 @@ static int nfqnl_put_sk_uidgid(struct sk_buff *skb, struct sock *sk)
+ 	if (file) {
+ 		cred = file->f_cred;
+ 		if (nla_put_be32(skb, NFQA_UID,
+-		    htonl(from_kuid_munged(&init_user_ns, cred->fsuid))))
++		    htonl(from_kuid_munged(user_ns, cred->fsuid))))
+ 			goto nla_put_failure;
+ 		if (nla_put_be32(skb, NFQA_GID,
+-		    htonl(from_kgid_munged(&init_user_ns, cred->fsgid))))
++		    htonl(from_kgid_munged(user_ns, cred->fsgid))))
+ 			goto nla_put_failure;
  	}
- }
- 
-+void ip_set_comment_free_exclusive(struct ip_set *set, void *ptr);
-+
-+/* Like ip_set_ext_destroy(), for callers that own the element exclusively
-+ * (hash types: unlinked from the rhashtable or not yet published).
-+ */
-+static inline void
-+ip_set_ext_destroy_exclusive(struct ip_set *set, void *data)
-+{
-+	if (SET_WITH_COMMENT(set))
-+		ip_set_comment_free_exclusive(set, ext_comment(data, set));
-+}
-+
- int ip_set_put_flags(struct sk_buff *skb, struct ip_set *set);
- 
- /* Netlink CB args */
-diff --git a/net/netfilter/ipset/ip_set_bitmap_gen.h b/net/netfilter/ipset/ip_set_bitmap_gen.h
-index cf6a7ba2b169..f84ba703166d 100644
---- a/net/netfilter/ipset/ip_set_bitmap_gen.h
-+++ b/net/netfilter/ipset/ip_set_bitmap_gen.h
-@@ -135,7 +135,11 @@ mtype_add(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	struct mtype *map = set->data;
- 	const struct mtype_adt_elem *e = value;
- 	void *x = get_ext(set, map, e->id);
--	int ret = mtype_do_add(e, map, flags, set->dsize);
-+	int ret;
-+
-+	lockdep_assert_held(&set->lock);
-+
-+	ret = mtype_do_add(e, map, flags, set->dsize);
- 
- 	if (ret == IPSET_ADD_FAILED) {
- 		if (SET_WITH_TIMEOUT(set) &&
-@@ -182,6 +186,8 @@ mtype_del(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	const struct mtype_adt_elem *e = value;
- 	void *x = get_ext(set, map, e->id);
- 
-+	lockdep_assert_held(&set->lock);
-+
- 	if (mtype_do_del(e, map))
- 		return -IPSET_ERR_EXIST;
- 
-diff --git a/net/netfilter/ipset/ip_set_core.c b/net/netfilter/ipset/ip_set_core.c
-index a145d793e320..a586b8320d36 100644
---- a/net/netfilter/ipset/ip_set_core.c
-+++ b/net/netfilter/ipset/ip_set_core.c
-@@ -62,7 +62,7 @@ MODULE_ALIAS_NFNL_SUBSYS(NFNL_SUBSYS_IPSET);
- #define ip_set(inst, id)		\
- 	ip_set_dereference(inst)[id]
- #define ip_set_ref_netlink(inst,id)	\
--	rcu_dereference_raw((inst)->ip_set_list)[id]
-+	rcu_dereference((inst)->ip_set_list)[id]
- #define ip_set_dereference_nfnl(p)	\
- 	rcu_dereference_check(p, lockdep_nfnl_is_held(NFNL_SUBSYS_IPSET))
- 
-@@ -323,14 +323,34 @@ ip_set_comment_uget(struct nlattr *tb)
- 	return nla_data(tb);
- }
- 
--/* Called from uadd only, protected by the set spinlock.
-- * The kadt functions don't use the comment extensions in any way.
-+/**
-+ * ip_set_init_comment - set the comment extension of an element
-+ * @set: the set the element belongs to
-+ * @comment: comment extension of the element
-+ * @ext: parsed extensions (never NULL); @ext->comment may be NULL
-+ *
-+ * Replaces any existing comment with a copy of @ext->comment, truncated to
-+ * IPSET_MAX_COMMENT_SIZE.  A previous comment is released via kfree_rcu().
-+ * If @ext->comment is empty, or the allocation fails, the element is left
-+ * without a comment.
-+ *
-+ * Context: Atomic (GFP_ATOMIC allocation).  Callers must have exclusive
-+ * write access to @comment:
-+ *
-+ * - bitmap and list:set uadd: serialized by set->lock;
-+ * - hash uadd and the packet path (-j SET) of the hash types: only
-+ *   rcu_read_lock() is held.  @comment MUST belong to a newly allocated
-+ *   element that is not yet published, so no other writer can reach it.
-+ *
-+ * The lockdep check on the old pointer is also satisfied by any
-+ * rcu_read_lock(), so for the hash types it cannot detect a missing
-+ * serialization.
-  */
- void
- ip_set_init_comment(struct ip_set *set, struct ip_set_comment *comment,
- 		    const struct ip_set_ext *ext)
- {
--	struct ip_set_comment_rcu *c = rcu_dereference_protected(comment->c, 1);
-+	struct ip_set_comment_rcu *c = ip_set_dereference_nfnl(comment->c);
- 	size_t len = ext->comment ? strlen(ext->comment) : 0;
- 
- 	if (unlikely(c)) {
-@@ -362,8 +382,19 @@ ip_set_put_comment(struct sk_buff *skb, const struct ip_set_comment *comment)
- 	return nla_put_string(skb, IPSET_ATTR_COMMENT, c->str);
- }
- 
-+static void
-+__ip_set_comment_free(struct ip_set *set, struct ip_set_comment *comment,
-+		      struct ip_set_comment_rcu *c)
-+{
-+	if (unlikely(!c))
-+		return;
-+	atomic64_sub(sizeof(*c) + strlen(c->str) + 1, &set->ext_size);
-+	rcu_assign_pointer(comment->c, NULL);
-+	kfree_rcu(c, rcu);
-+}
-+
- /* Called from uadd/udel, flush or the garbage collectors protected
-- * by the set spinlock.
-+ * by the set spinlock (bitmap, list:set).
-  * Called when the set is destroyed and when there can't be any user
-  * of the set data anymore.
-  */
-@@ -371,16 +402,27 @@ static void
- ip_set_comment_free(struct ip_set *set, void *ptr)
- {
- 	struct ip_set_comment *comment = ptr;
--	struct ip_set_comment_rcu *c;
- 
--	c = rcu_dereference_protected(comment->c, 1);
--	if (unlikely(!c))
--		return;
--	atomic64_sub(sizeof(*c) + strlen(c->str) + 1, &set->ext_size);
--	rcu_assign_pointer(comment->c, NULL);
--	kfree_rcu(c, rcu);
-+	__ip_set_comment_free(set, comment,
-+			      rcu_dereference_protected(comment->c,
-+					lockdep_is_held(&set->lock) ||
-+					set->dead));
- }
- 
-+/* Hash types: the element is owned exclusively by the caller (already
-+ * unlinked from the rhashtable, or not yet published), so no lock is
-+ * needed to serialize against other writers.  Readers are protected by
-+ * kfree_rcu().
-+ */
-+void ip_set_comment_free_exclusive(struct ip_set *set, void *ptr)
-+{
-+	struct ip_set_comment *comment = ptr;
-+
-+	__ip_set_comment_free(set, comment,
-+			      rcu_dereference_protected(comment->c, 1));
-+}
-+EXPORT_SYMBOL_GPL(ip_set_comment_free_exclusive);
-+
- typedef void (*destroyer)(struct ip_set *, void *);
- /* ipset data extension types, in size order */
- 
-@@ -1014,6 +1056,12 @@ static int ip_set_none(struct sk_buff *skb, const struct nfnl_info *info,
- 	return -EOPNOTSUPP;
- }
- 
-+static void ip_set_destroy_set(struct ip_set *set)
-+{
-+	set->dead = true;
-+	set->variant->destroy(set);
-+}
-+
- static int ip_set_create(struct sk_buff *skb, const struct nfnl_info *info,
- 			 const struct nlattr * const attr[])
- {
-@@ -1129,7 +1177,7 @@ static int ip_set_create(struct sk_buff *skb, const struct nfnl_info *info,
- 
- cleanup:
- 	set->variant->cancel_gc(set);
--	set->variant->destroy(set);
-+	ip_set_destroy_set(set);
- put_out:
- 	module_put(set->type->me);
- out:
-@@ -1149,7 +1197,7 @@ ip_set_setname_policy[IPSET_ATTR_CMD_MAX + 1] = {
- static void
- destroy_and_free_set(struct ip_set *set)
- {
--	set->variant->destroy(set);
-+	ip_set_destroy_set(set);
- 	module_put(set->type->me);
- 	kfree(set);
- }
-@@ -1182,7 +1230,7 @@ _destroy_all_sets(struct ip_set_net *inst)
- 		set = ip_set(inst, i);
- 		if (set) {
- 			ip_set(inst, i) = NULL;
--			set->variant->destroy(set);
-+			ip_set_destroy_set(set);
- 			module_put(set->type->me);
- 			kfree(set);
- 		}
-diff --git a/net/netfilter/ipset/ip_set_hash_gen.h b/net/netfilter/ipset/ip_set_hash_gen.h
-index 373c20709e8f..5a3bb7d58e0a 100644
---- a/net/netfilter/ipset/ip_set_hash_gen.h
-+++ b/net/netfilter/ipset/ip_set_hash_gen.h
-@@ -12,8 +12,6 @@
- #include <linux/netfilter/nfnetlink.h>
- #include <linux/netfilter/ipset/ip_set.h>
- 
--#define __ipset_dereference(p)		\
--	rcu_dereference_protected(p, 1)
- #define ipset_dereference_nfnl(p)	\
- 	rcu_dereference_protected(p,	\
- 		lockdep_nfnl_is_held(NFNL_SUBSYS_IPSET))
-@@ -416,7 +414,7 @@ struct htype {
- 	typeof(set) __set = (set);						\
- 	typeof(e) __e = (e);							\
- 	mtype_del_cidr_all(__set, __set->data, &__e->elem);			\
--	ip_set_ext_destroy(__set, &__e->elem);					\
-+	ip_set_ext_destroy_exclusive(__set, &__e->elem);			\
- 	kfree_rcu(__e, rcu);							\
- } while (0)
- 
-@@ -447,7 +445,7 @@ mtype_add_cidr(struct ip_set *set, struct htype *h, u8 cidr, u8 n)
- 	struct net_prefix np;
- 
- 	spin_lock_bh(&set->lock);
--	nets = __ipset_dereference(h->rnets[n]);
-+	nets = ipset_dereference_locked(h->rnets[n], set);
- 	/* Add in increasing prefix order, so larger cidr first */
- 	for (i = 0, found = -1; i < nets->len; i++) {
- 		np = READ_ONCE(nets->nets[i]);
-@@ -520,7 +518,7 @@ mtype_del_cidr(struct ip_set *set, struct htype *h, u8 cidr, u8 n)
- 	BUILD_BUG_ON(sizeof(struct net_prefix) != sizeof(u32));
- 
- 	spin_lock_bh(&set->lock);
--	nets = __ipset_dereference(h->rnets[n]);
-+	nets = ipset_dereference_locked(h->rnets[n], set);
- 	for (i = 0, found = -1; i < nets->len; i++) {
- 		np = READ_ONCE(nets->nets[i]);
- 		if (np.count && np.cidr == cidr) {
-@@ -1215,7 +1213,7 @@ mtype_add_replace_old(struct ip_set *set, struct htype *h,
- 			atomic64_add(atomic64_read(&old_c->bytes), &new_c->bytes);
+ 	return 0;
+@@ -947,7 +951,7 @@ nfqnl_build_packet_message(struct net *net, struct nfqnl_instance *queue,
  	}
  
--	ip_set_ext_destroy(set, &old->elem);
-+	ip_set_ext_destroy_exclusive(set, &old->elem);
- 	kfree_rcu(old, rcu);
- 	mtype_del_cidr_all(set, h, d);
- }
-@@ -1324,7 +1322,7 @@ mtype_add(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 		ret = rhashtable_lookup_insert_key(&h->ht, d, &e->node, mtype_rht_params);
- 	}
- 	if (ret) {
--		ip_set_ext_destroy(set, &e->elem);
-+		ip_set_ext_destroy_exclusive(set, &e->elem);
- 		kfree_rcu(e, rcu);
- 		/* error: Undo mtype_add_cidr(). */
- 		mtype_del_cidr_all(set, h, d);
-@@ -1387,7 +1385,7 @@ mtype_del(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	if (ret)
- 		goto out_unlock;
- 	mtype_del_cidr_all(set, h, d);
--	ip_set_ext_destroy(set, &e->elem);
-+	ip_set_ext_destroy_exclusive(set, &e->elem);
- 	kfree_rcu(e, rcu);
- #endif
- out_unlock:
-diff --git a/net/netfilter/ipset/ip_set_list_set.c b/net/netfilter/ipset/ip_set_list_set.c
-index d43af739ee21..4f925dd73e6e 100644
---- a/net/netfilter/ipset/ip_set_list_set.c
-+++ b/net/netfilter/ipset/ip_set_list_set.c
-@@ -136,8 +136,6 @@ list_set_kadt(struct ip_set *set, const struct sk_buff *skb,
- 	return ret;
- }
+ 	if ((queue->flags & NFQA_CFG_F_UID_GID) && entskb->sk &&
+-	    nfqnl_put_sk_uidgid(skb, entskb->sk) < 0)
++	    nfqnl_put_sk_uidgid(skb, entskb->sk, queue->peer_user_ns) < 0)
+ 		goto nla_put_failure;
  
--/* Userspace interfaces: we are protected by the nfnl mutex */
--
- static void
- list_set_del(struct ip_set *set, struct set_elem *e)
- {
-@@ -212,6 +210,8 @@ static void
- list_set_init_extensions(struct ip_set *set, const struct ip_set_ext *ext,
- 			 struct set_elem *e)
- {
-+	lockdep_assert_held(&set->lock);
-+
- 	if (SET_WITH_COUNTER(set))
- 		ip_set_init_counter(ext_counter(e, set), ext);
- 	if (SET_WITH_COMMENT(set))
-@@ -232,6 +232,8 @@ list_set_uadd(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	struct set_elem *e, *n, *prev, *next;
- 	bool flag_exist = flags & IPSET_FLAG_EXIST;
- 
-+	lockdep_assert_held(&set->lock);
-+
- 	/* Find where to add the new entry */
- 	n = prev = next = NULL;
- 	list_for_each_entry_rcu(e, &map->members, list) {
-@@ -315,6 +317,8 @@ list_set_udel(struct ip_set *set, void *value, const struct ip_set_ext *ext,
- 	struct set_adt_elem *d = value;
- 	struct set_elem *e, *n, *next, *prev = NULL;
- 
-+	lockdep_assert_held(&set->lock);
-+
- 	list_for_each_entry_safe(e, n, &map->members, list) {
- 		if (SET_WITH_TIMEOUT(set) &&
- 		    ip_set_timeout_expired(ext_timeout(e, set)))
+ 	if (nfqnl_put_sk_classid(skb, entskb->sk) < 0)
+@@ -2004,7 +2008,9 @@ static int nfqnl_recv_config(struct sk_buff *skb, const struct nfnl_info *info,
+ 		case NFQNL_CFG_CMD_BIND:
+ 			if (queue)
+ 				return -EBUSY;
+-			queue = instance_create(q, queue_num, NETLINK_CB(skb).portid);
++			queue = instance_create(q, queue_num,
++						NETLINK_CB(skb).portid,
++						sk_user_ns(NETLINK_CB(skb).sk));
+ 			if (IS_ERR(queue))
+ 				return PTR_ERR(queue);
+ 			break;
+
+base-commit: 15908e5a31434d8e401f705a065ad534c8a6b22a
 -- 
-2.56.1
+2.43.0
 
