@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796904094;
-	b=e+eKM5n1WPKeRU4+7Opd0JQwgJ9pvxqW4dKkdXQ7NEparfy7mXusPAED0QtJp/zZOTmy
-	 xOQ/ojYoGShkB4qoTpnH4FU27VeHacI1zQn+QWtNhHa6YeUjUgCjuj1j26rqMEZASSeOa
-	 nRzHwlwiVTeIILvrMkWahMPzvvk9a6Ec1p8IUXwn+fyoSIqozQM0L/CfXsSaKd5f0nQ3q
-	 Iaj0pwxwiIncAzYl1PQxy0F8rEoc520TajKx6BbZS7KRKRbmAd8Vb748JM8Jv9eFwwiYf
-	 OjhP3XH7rZHvSAS/Mr5A46240MBK2qZBEYI6tcYgojswX8qLpePb049cd2LIMCdmWQw==
+	t=1796905131;
+	b=YO1cV2Re5f5cQVwZTyW6xE4+2sICTMyImjxlI28km2zIe030ZOe+X10LaQjvxFvbSY7u
+	 sWfAyhyZ1vNJFkrp4DCttCptIUAyaLWcPYfHXmK+L23hmcv1mxPte9HaEd43hDY4E+ZTG
+	 9VeLStOrp251gidM2Few4VQKzJcU4oyyEwSrSLPzqv28Qg/A3beyXJBl+Sa1pAPh70aH0
+	 0RwYW7xZT7bg0L+do3d9k9+cR1a0IoHmsnSuodGWnCzaw92HBRB/SHXaxhi83P/ZCZ0W6
+	 lJ56xC1H+QzUVj7nkKUSZlyjbWMn72yS60yryMWf83GMC9nWLV3zNXISrKUW/5POB2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796904094;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=23TzQjEUw1837mN5t3vihyhTmfEMzeK5AUFy7gE4U90=;
-	b=NeJspDxqcRAHJZB9PdSDV5QJ0hhuopetJZvxt+/NpmB2fqQQH0Ec01o1L/pgDB/i54lS
-	 ERvdtSUefncyE17VclQJydd94RcXEuiSsKqXVXlHL3U2tc89w3eLV2HjsknCcwjVFjD92
-	 EWxq/nShVk4JAYLYnjmhHbEsL46wnsN29EXZppMbCD41BazWmiSBSrT1Py6dlgyKIcCHS
-	 OVicEUp5ML5dKY955l4P2YO1gip6iPbYv69qCOWvTSNtZRQCbSUE51oKOn29rBvUcCZpf
-	 yo7nTM5gCsLoS9gCu8+ul9sczhxQplEczwd7ibKEM4W0RafSJn0OFwnzjDzoAIg2MBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796905131;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=BevTxsHN3qvntSLiKyQw9pVQLdK+l8AbtDarqOYixXo=;
+	b=GlbcvFTy6TKfpIinK0TYdt7NdAEJ/6zOMudWYMsfg3fn7LRRYGGqH5KTkm89s+dP+TKc
+	 tF9aY/Qe/PuCJ8AAWOZXv64DXDlGZHF7Slt3SJ3ABTPwmFac9DxHR5uiOWuXKJtPFcRtB
+	 BKbW9VN+Ui6C4HrQZrO3ExXewyuKNHVHu6zCVM7R7QlUS9DzvHwrSYnvWqFwS9qb3uFXQ
+	 VtTLZZZRh061AIb8AFbuWUGmI60Lv0eSQ6iqyW/JeCbQ3RcKU1RCPiX/XL1U8Nrc+7I9/
+	 7zMZD2qLOgZl544LfoxH3txP6/cqONSCzg5v0Nk8ejUYvqqyQSn7Eq3q7Wzctolm4vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RRwhE8xH;
-	arc=none smtp.remote-ip=109.224.244.29
-Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ut5A/74C";
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D14C0606A323
-	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 12:01:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D14C0606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5661F606A32D
+	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 12:18:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5661F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=RRwhE8xH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796904091; x=1797163291;
-	bh=23TzQjEUw1837mN5t3vihyhTmfEMzeK5AUFy7gE4U90=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=RRwhE8xHze92prh1yOwkls6zzIlwBLdwP79En/JCGnFHFbsqu9jbD8qbV3+Bys/Tg
-	 UbAo0s3GWurzdmSlcYa9dif1KWJnQzmUXxG9HXkbqsBwX9FCfl5PnCEycMQoDrHyh8
-	 7iRmctOaLW21gaBTY4oAu7YQibSo4zu/0GNQNfKsHkP2paeHMVbKstsnpM9KwvHW41
-	 piWJR3JmRySSnok19cf9/268Kuf5fgDz6vb5o3fjZsrRgU9wcZd32AwOjJWdta5uRV
-	 NjjDKGpY1kzwSmuyK4z7d3jwp4N0lOoxKlM6PREoyCgAfgYzkGFC4RAFfjC3+u/lvl
-	 s+9i6MCPPX4mQ==
-Date: Thu, 10 Dec 2026 12:01:23 +0000
-To: Julian Anastasov <ja@ssi.bg>
-From: James Sawyer <jamessawyer@protonmail.com>
-Cc: James Sawyer <james@jamessawyer.co.uk>, Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Subject: Re: [PATCH nf-next] ipvs: use the forwarding path MTU for forwarded packets
-Message-ID: <iiUcJ8R98oat71GqiuPE0x7yI4D1VeU8mdjyeKtHRb1omnHvlTl9IaKR4xxE9x3M0WE0lnBCT650NnEkCr-GQESnJz7zxSZ56DeGrBetEO8=@protonmail.com>
-In-Reply-To: <a297e212-4b6c-b865-5ad3-42c8d732e5f3@ssi.bg>
-References: <20261204-ipvs-forwarding-mtu-v1-1-14146b72e2e5@jamessawyer.co.uk> <9f67048a-0af1-fa90-8425-3ec152b5bb68@ssi.bg> <8g_Jtu0ubvhDWkTcIl9BgNqNHqE5X7RQv7uxPwbzoX4LXbyK_ir2Z7YA0_cQAz8IdbGqGAKn9g4xv9a2oTMt8TxD7TFZwBzSnF-9gymKOcc=@protonmail.com> <a297e212-4b6c-b865-5ad3-42c8d732e5f3@ssi.bg>
-Feedback-ID: 659972:user:proton
-X-Pm-Message-ID: 7ebf1fb7efc80fdf348ed1411501eb88c9142a25
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ut5A/74C
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f5a5adso4434908c88.1
+        for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 04:18:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796905130; x=1797509930; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BevTxsHN3qvntSLiKyQw9pVQLdK+l8AbtDarqOYixXo=;
+        b=ut5A/74Ci1PuJJ68QE1cOENaznAfgFQM12GeKu9lr6QALVxTxRQCfEoV4OYeilLQ99
+         bsTVsrLbomhf0F6dXRzxk3MLiRk3BMCGBE+o+m3M9gg0ED4bOODWpHJgWdHYETcocSjB
+         alLnkqHsCzY3dt2Q6t4J9zEwO/K8MLIJVnD9w50WsaYxqNdnfQXUfKLlp8/HwRgxKpW6
+         QpNsBE0RxLi1nwC0C50doMWF7eG8UIWwaWx9uvL+I1dFFYxNvAvJU17/W+ST+yLJz3l0
+         npLm2e+Y6UPQZBUvYFexB5ArIqmtnepMZdZ3rP/0SIV3Yocp3xRFTQddGe8g1GM/xMDv
+         Xt3A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796905130; x=1797509930;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=BevTxsHN3qvntSLiKyQw9pVQLdK+l8AbtDarqOYixXo=;
+        b=RRELMF33UKMV7meXp9BLwQK24xcMAzFVsOfeNo2OmkwUvvcrBrxiiFHYJogK/KQg2U
+         Xc5nU4CfjAyBTd+54X9F8zsN8u5T8SjQr2/YQi+LST05HXXVkIJB5ZjAm47WwpREL4Sd
+         gZ6oUdd2EOZOy1YTuGugE1hRNkLGujcZ9TwUQqaka2Iryu3mMGZYdn8hHn2Sr8DqWbdZ
+         8Rs2GLOdmKOxTihBkna8m7Gu6xbOMS9lrne+rSpdHWYu5Jm6MD9enabapQxdogqfLlw6
+         PA4NlcO5GpiJbSYxdRAhaqI2emXYCZp0AVrN4fPru18ec64qQIh7evcQKpqPkzuXZVOq
+         gdTA==
+X-Gm-Message-State: APuU4Z/IhcsUez+dd/RF9cUPELt7ss8YD461Ri+8TBFiSLfeEFEU2FPg
+	wzvCnwwNmhGajYFBx3znx+SvU+XBqjsiDbqr723gkzRS58zFiyg4fb2ajmJT51qP
+X-Gm-Gg: AZFdTZda9TTvoVTU9tgYOH47GO52z/8UI0vJRRsYd5QRAn4L563nMWBP202in69bLFR
+	Qfx8r0vNG+9js9VpbmUoutYTjRl8JJOkRXhqH/mUByV+vtCGuwK+Y4zVGEljSd0/1VX85dmtZRy
+	CPdFqz2269pctaa7EQRsyeMBP8SdwBp33CO91IYx2b9g6/jPGxCElwyXvhtf77DTH9rZ7QDlA2a
+	lOFa90PM9zXtcshfxMut8xLrcdCn5kjGvrwNuM0gZToboLWBFJJADdtWH8LpqdVQ93j1IyxQm9v
+	o+7N8GDqMOVNied2ALrKNnav/fmEvFPNnuirQdLoaZKbCB373SnF41H8Sqvr17lcW7+JUu5XF9J
+	PuzVerP6zBpmQPPJTfTL9BQwkxh4PeaGZsZkY0+JVc7jmBI5IfKwewFuX9XNcqW2vUtE3smYMKM
+	ZCRLA2B0fRqqynvLOiv3xTFzZ/E6fzSvbP0kN3gedKVc20LNQxIzVM1dxOGH/vEI9DdVUvARlAS
+	ZZTBhMY2ZO5q5/ZYLK68YiqJXdDRxQVuGuH4tcRPSkAIgU84KJQPK8XKezEhiUxRNuuKGDdxxPY
+	3L9yOgKFukXxjQl9/l9SjByzgSD72FucE6xxrkxxqOmLyrztqhcYfbJSeNXYN0e+513A/o6sUR0
+	dMq4Ptm6vOk/8Qzr/knTz1w==
+X-Received: by 2002:a05:7023:cd9:10b0:1b5:ff03:a5d6 with SMTP id a92af1059eb24-1b609a759f4mr1711270c88.0.1796905130197;
+        Thu, 10 Dec 2026 04:18:50 -0800 (PST)
+Received: from pragnesh-TP14s5AMD.. ([2405:201:1007:22d6:1c55:12c1:2281:701d])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe689c7esm21998953c88.10.2026.12.10.04.18.46
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 04:18:49 -0800 (PST)
+From: Pragnesh Radadiya <pg.radadia@gmail.com>
+To: netfilter-devel@vger.kernel.org
+Cc: coreteam@netfilter.org,
+	pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	stable@vger.kernel.org,
+	Pragnesh Radadiya <pg.radadia@gmail.com>
+Subject: [PATCH nf v2 0/1] netfilter: xt_physdev: defer br_netfilter request to nft autoload
+Date: Thu, 10 Dec 2026 17:48:18 +0530
+Message-ID: <20261210121819.50452-1-pg.radadia@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axqCemVzNU6gMov2@strlen.de>
+References: <axqCemVzNU6gMov2@strlen.de>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -64,161 +101,38 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Julian,
+Hi Florian,
 
-Thanks. Taking your points in order:
+thanks for the hint.  v2 does what you suggested: it reuses the xt_LOG
+-ENOENT + nft_request_module() pattern instead of extending
+struct xt_mtchk_param.  The header change from v1 is gone.
 
-ip_vs_in_icmp(): agreed on the AF_INET check. One concern about relaying
-ip_dst_mtu_maybe_forward() there. This ICMP comes from a router on the
-tunnel path and has already matched a connection, so its MTU is the real
-one. Once the director stops enforcing the learned PMTU, this relay is the
-only way the client learns it. Relaying the route or device MTU would leave
-the client sending packets that the router keeps dropping. I would relay th=
-e
-reported value, bounded by the forwarding MTU:
+Changes since v1:
+- physdev_mt_check() returns -ENOENT for nft_compat when br_netfilter is
+  a module, and marks the probe as done first so that the replay lets the
+  rule through instead of aborting again.
+- __nft_match_init() maps "physdev" to "br_netfilter" and calls
+  nft_request_module(), like nft_target_init() does for LOG/NFLOG.
+- The legacy ip_tables/ip6_tables/ebtables paths keep the synchronous
+  request_module().
 
-=09if (dest) {
-=09=09if (dest->af !=3D AF_INET)
-=09=09=09goto ignore_tunnel;
-=09=09dest_dst =3D rcu_dereference(dest->dest_dst);
-=09=09if (dest_dst)
-=09=09=09mtu =3D min(mtu, ip_dst_mtu_maybe_forward(dest_dst->dst_cache,
-=09=09=09=09=09=09=09=09true));
-=09}
+Re-tested on nf.git 6902a2bb7 and on mainline 07aa4b02beee4a with the
+QEMU reproducer: the batch aborts, a concurrent netdevice rename takes
+RTNL while modprobe runs, br_netfilter becomes live and the batch replays
+and commits.  The legacy iptables path still inserts the rule on both, and
+CONFIG_MODULES=n compiles.  The changelog notes the existing one-shot
+probe semantics and the concurrent-batch load window.  Test details
+and the AI-assistance note are in the patch.
 
-with the reported value clamped to min_pmtu, as ipv4_update_pmtu() does.
-That ignores an exception created by an unrelated forged ICMP but keeps the
-value this router reported. Does that work for you?
+Thanks,
+Pragnesh
 
-xfrm: agreed. __ip_vs_get_out_rt() only uses ip_route_output_key(), so the
-forwarding MTU is fine there. __ip_vs_get_out_rt_v6() can return an xfrm
-dst, so in tunnel mode it would use dst_mtu() when dst->xfrm is set.
+Pragnesh Radadiya (1):
+  netfilter: xt_physdev: defer br_netfilter request to nft autoload
 
-The forwarded flag: this works for IPv4, because ip_skb_dst_mtu() checks
-IPSKB_FORWARDED. For IPv6 I don't think it does. ip6_skb_dst_mtu() returns
-dst_mtu() for an skb without a socket and does not look at IP6SKB_FORWARDED=
-.
-With ignore_df set, ip6_fragment() then fragments above the learned PMTU
-instead of failing with "too big". So on IPv6 the director would still
-fragment.
+ net/netfilter/nft_compat.c | 18 +++++++++++++++++-
+ net/netfilter/xt_physdev.c | 15 +++++++++++++++
+ 2 files changed, 32 insertions(+), 1 deletion(-)
 
-I checked how plain ip6_forward() behaves, in network namespaces on
-net-next: client -> router -> server, all links MTU 1500. 1400-byte
-packets went through (3/3). Then one ICMPv6 Packet Too Big (mtu 1280) was
-sent from the client side to the router, quoting a UDP packet from the
-router to the server. The router created an exception for the server
-("expires 598sec mtu 1280"). The next 1400-byte packet was not forwarded:
-the router answered "Packet too big: mtu=3D1280" (Ip6FragFails 1,
-Icmp6OutPktTooBigs 1), and the client then kept its later packets to
-1280 itself. So the ip6_forward() check passes, but ip6_fragment() fails
-the packet against dst_mtu() on output.
-
-So for IPv6 a forged PTB already changes what a plain router forwards. To
-match ip6_forward(), IPVS NAT/DR would have to send PTB rather than
-fragment. Doing better than that needs a change in the IPv6 output path
-for forwarded packets, which would be a separate netdev patch. For v2 I
-would make IPv6 behave like ip6_forward(): no ignore_df for forwarded
-IPv6 in NAT/DR, so the client gets the same PTB a router would send. Is
-that acceptable, or would you rather keep IPv6 as it is in this series?
-
-rp_filter: understood. It only helps DR/NAT with real servers on internal
-subnets, and it could tell an attacker which subnets are internal. I'll
-leave it out of this series.
-
-Plan for v2: forwarding MTU plus the forwarded flag for NAT/DR; the
-forwarding MTU for IPv4 tunnels and for IPv6 tunnels without xfrm; and the
-ip_vs_in_icmp() change above. IPv6 egress depends on the test.
-
-Regards,
-James
-
-
-
-
-Sent from ProtonMail, encrypted email based in Switzerland.
-
-On Wednesday, 9 December 2026 at 9:13 PM, Julian Anastasov <ja@ssi.bg> wrot=
-e:
-
->=20
-> =09Hi James,
->=20
-> On Wed, 9 Dec 2026, James Sawyer wrote:
->=20
-> > Hello Julian,
-> >
-> > Thanks for the review. I checked the Sashiko points against net-next an=
-d
-> > agree they are valid, so v1 should not be applied as it is:
-> >
-> > - ip_vs_in_icmp(): it records the router-reported MTU with
-> >   ipv4_update_pmtu() (ip_vs_core.c:1938) and reads it back with dst_mtu=
-()
-> >   (:1948) to relay a correct Fragmentation Needed to the client. The
-> >   forwarding MTU would relay the device MTU instead. And because
-> >   mixed-family destinations are allowed (mixed_address_family_dests),
-> >   dst_cache can hold an rt6_info there, which ip_dst_mtu_maybe_forward(=
-)
-> >   would read as an rtable. I'll drop this hunk.
->=20
-> =09We can still ensure the connection uses IPv4 destination:
->=20
-> =09if (dest) {
-> =09=09if (dest->af !=3D AF_INET)
-> =09=09=09goto ignore_tunnel;
-> =09=09mtu =3D ip_dst_mtu_maybe_forward(, true);
-> =09}
->=20
-> =09This should be the common case.
->=20
-> > - Egress: every transmitter sets skb->ignore_df without marking the skb
-> >   as forwarded, so output still uses the learned PMTU. v1 moves the
-> >   rejection into fragmentation by the director, which is wrong for IPv6
-> >   and for DF IPv4, and costs CPU for GSO traffic.
-> > - Tunnel and IPsec routes: the learned PMTU there is real (the outer
-> >   header is ours), and ip6_dst_mtu_maybe_forward() would also skip the
-> >   xfrm-adjusted RTAX_MTU, as you noted for xfrm_mtu().
->=20
-> =09Under CONFIG_XFRM we can check for dst->xfrm to decide if
-> to use dst_mtu when we have a xfrm route or ip6_dst_mtu_maybe_forward()
-> if not. This is for __ip_vs_get_out_rt_v6() and matters only for
-> IP_VS_RT_MODE_TUNNEL.
->=20
-> =09For __ip_vs_get_out_rt() we do not use xfrm, so
-> ip_dst_mtu_maybe_forward() should work. Note that the function variant
-> depends on the dest address family, so we can work on IPv6 packet while
-> accessing dst for AF_INET in __ip_vs_get_out_rt(). And the mixed-family
-> is only for TUNNEL modes.
->=20
-> > Proposed v2 shape, for your opinion before I respin:
-> >   a) keep ip_vs_in_icmp() and the tunnel paths on dst_mtu();
-> >   b) for NAT and DR only, use the forwarding MTU for the check AND mark
-> >      the skb forwarded (IPSKB_FORWARDED / IP6SKB_FORWARDED) so egress u=
-ses
-> >      the same MTU: no fragmentation by the director, and a real PMTU
-> >      problem is reported by the next router to the client.
->=20
-> =09Yep, we should set the flag, so that correct mtu is selected.
->=20
-> > Alternatively, your rp_filter remark may be the better place: validate
-> > that an ICMP error arrived on the interface we would use to reach the
-> > quoted destination before creating the exception. That decision depends
-> > only on routing, not on socket lookup, so it does not reopen the
-> > side channel that 4c3499f79f8c and ac76cab50e89 closed. It would cover
-> > IPVS and ip_forward() together. I'm happy to take that to netdev as an
-> > RFC with Ido Cc'd if you think it is the right direction.
->=20
-> =09The rp_filter check can help for IPVS DR and NAT if the real
-> servers are on internal subnet, not for TUNNEL mode with peer
-> reachable via external interface. You can try it, except if we open the
-> door the attackers to learn the internal subnets.
->=20
-> Regards
->=20
-> --
-> Julian Anastasov <ja@ssi.bg>
->=20
-> 
