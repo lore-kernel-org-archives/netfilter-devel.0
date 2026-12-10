@@ -1,61 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796891812;
-	b=1k6LYR4Yh84A+U5HgmaVYFmXSV7F+a2sa/MFWaypDXlAji3zdmGEQ9wUJ9QCpDEEfv7B
-	 +YJlZK2EWVq4nO8i1DeQus6HMKQykF81R5xAfieiMhXJoOL/nWihD4U3oVDkqE0dLZzXs
-	 Iw80VYICpp28xegQFWjQWF2ITR33iAzqNs8h0VryLM2WDoHiUfzfXFV4pwt37qzdO0zNY
-	 NUGhiQttRx2Q7IeDTqvwAXRgkF9LUzajFuR27qZQnDPjvhz8lhH0ATJwh7+A3DG/sS5Oi
-	 AzJkwnN+BEpnrtEzogxaQrjjhHQ6siVMoN+Hz1c36SZWAKa3CeBTVFK9NeHI0WuQvNA==
+	t=1796894296;
+	b=EkUwhubZgHdQXQlOw1XCq7XpOoroytocP6MGm6o6Hrk2PxHSGgWBiq0UE22yxj/8nZIh
+	 TCggqMJgXhuHTZ8Z1fGnQ5d36hiJPJOhQeuD5AvdzfPIXnvJjZFSbVeasNSdOOck84Ckz
+	 v8hybLrlt6zXwp6Horsov7Z2/xZ1V669iGMYw4lYkqy2CFESn+0twEMOtsjjX8lHxZfyT
+	 4nF0BFqpGZrmKoDpQyJjivVfeOlLHSQgAZl47c/oQnJWAtJ5K12ir9eKsP8Ggtr3dEdYS
+	 Gnf+VUbZ0DBDPips694U+6mAk5zsJ6jHZaeaFdMlCh6DymvMydF5u/5It2QPMI+UKoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796891812;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=WwU0KrIj2gyjnlM9Q9x2wgqEMImlTJc7aA4hV/iPJl8=;
-	b=NS3P6+5ztXXAPp6Rkmw90VntUq1/u8Tn5n/R3kErJC+NeP0yPT+3MzjoqkR9BITZOa+L
-	 UZ1Xse+40OA8jpjd11LgoJFvyNXaebST+VthmCjD6x07eow96oGTxNT0+0AWReKiqz1LL
-	 UdNJLZ7srTCP0EtsqBZ4ZTa8ARpIybIYoKz9n9rH/txl2qPnlo21sGq0JpErJJpTrwb2I
-	 GjQWqePBN2Nc0KCw2sLaWhiQPsyJfEV7i975vABnoA2rqSiHNvjDY6oNUwNMhjzilbNKq
-	 AxGFeO3VG0NHexChx7Cm7UR7wfY9VvGIMffdZ+O2S9L8xaWn3rlOcKuqA9J6NG3sNcw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796894296;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=Heu4xxSyVeIzM11HhccB0m/OTRgAK6XrSIfs3zVzNFc=;
+	b=OUciohIvMqzObx70Wyt8/EuocLOz/7e9uKN79oWfi/cYXWk8Z9ozzI4FMu3p2l10GuUz
+	 g8dg5PdlgFDk+hOGFVNk0t5HKwn9vcAlDnzC8KERuszNaQujePLTPKaW2otejR9kSUTDU
+	 kzIQ9OGxXkQl268rplR9tpKvdGlY/6DlZ3k4f7TYz93p5ERtYZ4SskTiQMe2BLJJFlg5M
+	 YYTxt7AgIQ02JYJU6rtmztS7nWvZiSq9hfzU2zieTGHjq96zc5f6l6kROYjcQjIUWe1bj
+	 5ZrdD1Y3S1VQcASvpUHfUmV928TtJuKYieVeNl/aOKc/02ayhxdWKQ2zqPL3ZQlof1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7LkVuaD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N3Q61XY4;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B413606A684;
-	Thu, 10 Dec 2026 08:36:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB23C606A325
+	for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 09:18:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB23C606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7LkVuaD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F26B61F00AC6;
-	Thu, 10 Dec 2026 08:36:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796891812;
-	bh=WwU0KrIj2gyjnlM9Q9x2wgqEMImlTJc7aA4hV/iPJl8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=T7LkVuaDjDQlV6K1ekYhmTNlpOo329Q61BOsZDMG+hI5xtsaGngW2lRZru+q/nJL+
-	 R2yG/Tj/8+iCkTQYsykQ2B/2yb3ocIkqiKPkfJmQwraNMIhdFyymE2PP39YnUSmyxv
-	 bAI4+crv6cQICDWQDHyWAkX6tNld6lnZLZllKXyaVmfdina/EYcMLFUKTCjnzE18xG
-	 zynx8wYVT00yfpxs7l5jBXBGiZhriHN3NGPHu9+USfBUcNCXnzZo7URFPqI9bFRqa7
-	 OO+5HcS7pB3Aa+ARpEu1B3V7bjfD0TgAkCmpzdEpHnzyaeODglcKPWGV/6b3fcSDTv
-	 eKBwvhSzV7R1Q==
-Subject: Re: [PATCH net 2/2] selftests: netfilter: cover IPv6 FIB throw routes
-From: netdev-bot+sashiko@kernel.org
-To: mathewkastrama@gmail.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, pablo@netfilter.org, fw@strlen.de,
- phil@nwl.cc, shuah@kernel.org, netfilter-devel@vger.kernel.org,
- coreteam@netfilter.org, linux-kselftest@vger.kernel.org, bpf@vger.kernel.org,
- leonard@lausen.nl
-Date: Thu, 10 Dec 2026 08:36:50 +0000
-Message-ID: <179689181053.3148.3383250916414761977@kernel.org>
-In-Reply-To: <20261207203438.433842-3-mathewkastrama@gmail.com>
-References: <20261207203438.433842-3-mathewkastrama@gmail.com>
-X-sashiko-severity: Low
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N3Q61XY4
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc20334795so2828735e9.3
+        for <netfilter-devel@vger.kernel.org>; Thu, 10 Dec 2026 01:18:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796894294; x=1797499094; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Heu4xxSyVeIzM11HhccB0m/OTRgAK6XrSIfs3zVzNFc=;
+        b=N3Q61XY4bvZRFM2ZI4n+ywa0CPbu5UuJ7KXdQvGacP9od/qu4hUXRbMkuSDtWBDyNX
+         YS8W2WfFoysnG0NGcF1metOsbbuvuv8SqxBgMABzqqSWpcLvqJn36xZR9p37plSv1t9f
+         qnMxrlrlgoEyIXb9VzQ7PUT93trfgnpDie1ADYdXdOwVsoWySgndHGQzye3nr1OfJmKI
+         l9dwXehxUtgEG2oR4gc1/Zj3Ug6L0Uz+HAprxHN+kRCql0nX+Ec9DYU6RnCNHpPRiix9
+         jsYDDAksvVmUxooz/iRxdQdG/MotLcGVuj19vAh/GhQJvTgyZktVt/wGR0UPYES+pQA3
+         UI+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796894294; x=1797499094;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Heu4xxSyVeIzM11HhccB0m/OTRgAK6XrSIfs3zVzNFc=;
+        b=B3TEQbpB0OG7d79JTm3PG6Yn9TFrZAoG/BAu3anANHt8x92jMamrv+/jL1dBU8Sldi
+         kU7lt3U5pWnoJ/SKcT3RFv0DTzbZXpJ9dAl+Mm90xIU5vq1UZYoy1J26ASlrgeLHPyN/
+         cODwFE+++IJTo3VubgC0oUgWI5qNOACS3VNF1ti5Ov9PWmmDvaKPZavr1XLN80G9Hnwm
+         VrdNjaTF0uTXFZna5kFyaGvCBYtsiPXV3R9ygKsj3GNDhdQFHty5nICAaqpXdZJybEaJ
+         qbyuLPHem8hkohLOC0xaiDkvLK7RJ6Lz4lZUKaen8jcgW89rFXX6RK0fg5gSkS6L6a1q
+         gtIA==
+X-Forwarded-Encrypted: i=1; AL+hErF9oZnO1A/ajFErgLhX3IwRFAYsnLMaJDK4H2Nkcheh7a+CVfWG1mFX/frWJzcUIOdCaIVx1r8kY+6eUQV3ww8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/yVrDiW2xjmYMJNDPDgdjh00+CZ5Qm3YG6mGhlGV2g8rXZbxSy
+	cCbWsyFTBjjS91MZu+Ry3xKTc4XRASbSxoKHjL7XCWoZkgrMpC0vaPvA
+X-Gm-Gg: AZFdTZcwVLUNmrqt9NuwHJH8JnGv2G1qdCeIKcQcfHNx//hIymcmH+mFCFNB+jXjPXc
+	C+hFmgRMqH1a7ZEiGsNWXVDNIyqMZcV2z9r8QvaU0rsektqaAImrnijS6aFx+ORFWfyjVMZGrIY
+	+DN19KinykJA5ol1/C2aKIsUiFn+/3FuyH40PINZb+KfpEqgGcaFuPKZCz7o3Rj5OsvFVTzJvdO
+	qv2sacRdnjDwgYU9CPUIvEvSG6Y9cIKzVOr2YnZg8sCJk1p5Ksv3Oh9yh3v2smFT6b8lhexKacr
+	Ttsd7VoqrAVx+uTncBohvOHjQsA7Hq0qZK48LTLGiIq1gvvWQUI54VKHsa9KB7CpLw0mCb30fqr
+	23q3v+gXz85RrPavlD7CdvzuIiGhcfh5gx8mQGZny2L0bOLcGA/twQkh3Nf56RuCovMihJnMkmx
+	zxtMm+ZnKVA4K4XrJmo9i5x7TSq8Z3d4UWgQoQEvW8HwzDHzUY0Mhl7wG3C5MmdWvlq9BNbhM6C
+	ao0zPZrBejTM+tKpJaIHCeKoXtuw3XJpgD1IN+3eZ9eBuTMHJo0Vbwa1+dU+0SPkjk9CunY80vG
+	NTg3/BNW8IgWnUwZZXzg297XqbM9iQFaqEPEISgI9unExwt3TEFRD6BOlkd2cq41UA==
+X-Received: by 2002:a05:600c:3b18:b0:4bb:6f77:1e35 with SMTP id 5b1f17b1804b1-4bc0ed2ed9bmr108066385e9.21.1796894294165;
+        Thu, 10 Dec 2026 01:18:14 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1ab0f803sm19173215e9.3.2026.12.10.01.18.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 01:18:13 -0800 (PST)
+Date: Thu, 10 Dec 2026 09:18:12 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
+ linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+ harry@kernel.org
+Subject: Re: [PATCH 3/3] seq_file: start with a 4K buffer regardless of
+ PAGE_SIZE
+Message-ID: <20261210091812.3323044b@pumpkin>
+In-Reply-To: <20261208222408.67218-4-usama.arif@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+	<20261208222408.67218-4-usama.arif@linux.dev>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -65,76 +108,66 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+On Tue,  8 Dec 2026 14:23:34 -0800
+Usama Arif <usama.arif@linux.dev> wrote:
 
-Low priority / nit picks for your consideration:
+> The first read of a seq_file allocates a PAGE_SIZE buffer: 64K with the
+> 64K pages of arm64 and powerpc, 16K with LoongArch's default.  With
+> init_on_alloc, all of it gets zeroed.
 
-- [Low] The new check "continue after throw route" in
-  tools/testing/selftests/net/netfilter/nft_fib.sh (lines 929-932)…
+The sysfs code may well zero it as well.
 
---
+>  Most seq files are far smaller:
+> on a 72-CPU arm64 host with 64K pages, 99.4% of the 125K seq files
+> closed in 10 seconds had returned less than 4K, mostly /proc/<pid>/stat,
+> status and cgroup files, yet nearly all of them had a 64K buffer.
+> 
+> Start with 4K, as kernels with 4K pages already do.  sysfs still gets
+> PAGE_SIZE, which sysfs_kf_seq_show() needs, from seq_set_initial_size().
+> A record that doesn't fit grows the buffer by doubling, running ->show()
+> again for each step, and a read() of a multi-record file returns about
+> 4K at a time.  Both already happen with 4K pages, where nothing changes.
 
-selftests: netfilter: cover IPv6 FIB throw routes
+I don't think you can change that copy of PAGE_SIZE unless you also change
+all of the other places that PAGE_SIZE is used in association with the
+sysfs_code.
+ISTR that sysfs_emit() relies on the same allocated buffer.
+So the PAGE_SIZE all need changing to (say) SYSFS_BUF_SZ before the value
+can be changed.
 
-This commit adds a throw route for dead:1::/64 in table 128 to the IPv6
-policy rule checks in nft_fib.sh. It expects the fib expression to skip
-the throw route and resolve the source through table 129 (via veth0).
+Even after changing all the snprintf() to sysfs_emit() there are a small
+number of files in drivers that need extra changes.
 
-> diff --git a/tools/testing/selftests/net/netfilter/nft_fib.sh b/tools/testing/selftests/net/netfilter/nft_fib.sh
-> index 25e13197f0578..a29596652da65 100755
-> --- a/tools/testing/selftests/net/netfilter/nft_fib.sh
-> +++ b/tools/testing/selftests/net/netfilter/nft_fib.sh
-> @@ -926,6 +926,11 @@ if ip -net "$nsrouter" -6 rule add pref 100 to dead:1::99 table 128 \
->  		ip -net "$nsrouter" -6 route del table 128 default
->  	fi
+David
+
+> 
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> ---
+>  fs/seq_file.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/seq_file.c b/fs/seq_file.c
+> index f4acbb8f9f2d35..d3fd283fc43043 100644
+> --- a/fs/seq_file.c
+> +++ b/fs/seq_file.c
+> @@ -18,6 +18,7 @@
+>  #include <linux/cred.h>
+>  #include <linux/mm.h>
+>  #include <linux/printk.h>
+> +#include <linux/sizes.h>
+>  #include <linux/string_helpers.h>
+>  #include <linux/uio.h>
 >  
-> +	ip -net "$nsrouter" -6 route add throw dead:1::/64 \
-> +		table 128 || exit 1
-> +	test_fib_suppress "continue after throw route" veth0 || ret=1
+> @@ -42,7 +43,7 @@ static void *seq_buf_alloc(unsigned long size)
+>  static char *seq_alloc_first_buf(struct seq_file *m)
+>  {
+>  	if (!m->size)
+> -		m->size = PAGE_SIZE;
+> +		m->size = SZ_4K;
+>  	m->buf = seq_buf_alloc(m->size);
+>  	return m->buf;
+>  }
 
-[Severity: Low]
-Can this check tell whether the source was resolved through table 129?
-The commit message says:
-
-  "The rule lookup must skip it and resolve the source through table
-  129, like "ip -6 route get" does."
-
-Table 129 is set up earlier with a veth0 route:
-
-	ip -net "$nsrouter" -6 route add table 129 dead:1::/64 \
-		dev veth0 || exit 1
-
-The IPv6 main table on nsrouter also has a connected route for
-dead:1::/64 on veth0. It comes from the initial address setup:
-
-	ip -net "$nsrouter" addr add dead:1::1/64 dev veth0 nodad
-
-That address is never removed; only dead:2::1 is removed from veth0.
-Also, only the IPv4 main rule is deleted earlier ("-4 rule delete table
-main"), so the IPv6 main rule at pref 32766 is still in place during
-this check.
-
-Since table 129 and main both resolve dead:1::99 to veth0, the check
-would also pass for a lookup that skips rule pref 101 after the throw
-route, or falls straight through to main. The only failure it can catch
-is the lookup stopping at the throw route.
-
-fib6_rule_action_alt() in net/ipv6/fib6_rules.c does return -EAGAIN for
-RTN_THROW, so the current kernel continues to pref 101. The test just
-can't prove that.
-
-Would pointing the table 129 route at a different device than main
-uses, or removing the IPv6 main rule for this check, let the test
-confirm the table 129 resolution the commit message describes?
-
-> +	ip -net "$nsrouter" -6 route del throw dead:1::/64 table 128
-> +
->  	ip -net "$nsrouter" -6 rule del pref 100
->  	ip -net "$nsrouter" -6 rule del pref 101
->  	ip -net "$nsrouter" -6 route flush table 129
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207203438.433842-1-mathewkastrama%40gmail.com
