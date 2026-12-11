@@ -1,69 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796951507;
-	b=Xy938E4JcF6hpSMgWIK2/rsci7i9jst/zcrPkAcn4c5TwmLjqN7X7F0Ij5xFntM2Zr8w
-	 /7k4CwdkDEbjgNBT+4K4OTx40+lGiZJ80XLiYZLF73Y7vqLSSW5SA02ECQhNV9Tbu0hmA
-	 UkXrPpvAD0WdXu2ikXPczYzQz2nbPv/22xYRUfV5dnMTt6PKoJKowZE/MkQ2DGbdW7VhE
-	 SDtOz/gRXPjbu0HLyEF2wpfQSHJOXjwBJO2mhvWwiOuaIpRI+XLweJADqsbdcSrQOMJTY
-	 PHXdl7PvrQ2vAu4R8WrxsFfFTGkRbDZATBMvX6EgYM8k+/8WnPD+5G+QSV56esU2drQ==
+	t=1796953382;
+	b=QZL2RU7NL1LVgax370RLG5wFu/Z1qVPmHttxYt61kGVXR0g918PG13LrndJVsoKmQIZd
+	 0+fcLoEjzUP89FPZp4V5ZBPI11gJJxUHYWz2RFKuwMs9OA3ldPJ46AmFFKj2SUS7Mu7cR
+	 a3dqwzHGTGyBD02nWJDs3gCKIm5HjtsRzh7ltYfoRiydaqjF1EXl2Rslkya4XzCh9xuoM
+	 Mxj93pbZHNTrJqqj8kcYfW9zBYunx20iKScVWS2JiRJvAPCLVMjkDs2LsOj1vueK8WhXh
+	 WHKxpY/uJQAk3zFVZFlNQGQRBrBB8YFAvyILvFOcrrk2pr8ZFPhC0kgRX2b7loGHzkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796951507;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=vEn2PEUBqWy25xogq/y/D6ZwGAnKYCRGZ8JmmOseNWs=;
-	b=4RcI9gZqV01/hHUhhDolsNBeTPwQRra53rJ5v/xzojiTuBuQiHP/THYcL0gn8uINA53V
-	 8ra7ijjViePI9TGEtxHSetnaMw9TzGcqfh0zcDVcKdwJ3omq05W92DTCAwmAalr2Jszs/
-	 3R/Q7xSwB7rDtgPKBzJ97wSJQrazAr0HBnBaKSytuAoZV2OixbZGFRu0w0fW7j+L20fp2
-	 RKofmaj7cuv++T+QZhRyr+MCAq+N4f8Z06u7GP94ra6vlgA3QxztGoujR95j0K5f4XZTg
-	 f28Efy/gh4WUa/YF7pXGTAUuKHWos5uZMF/r7P+6nJ2/pvO8d8zFXVxA6lLR/pla6qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796953382;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=Ihb2Cv32BoHkcB/C+v7T8ks0NQCkgjeOtXYDS2S8DLI=;
+	b=f6AAC8vRCV2QXZMvhCA8AdU/OjxpSdpqi+he+vUIJDVmm1W+eT95X7OgroIHCRPbSdHH
+	 mO5bwo2+skNTqQYzeAclx9IChHJEB0hygnZY5a25jepG6z5RelQJoeU4TDnETnaz9FX1m
+	 8xEIbtbpMN0XOjKMsJHhywSPvqHuSFClQAjoi/UkObwbspqUbtrADgOO8PunWONrpHXgl
+	 4wmqDXYaqSlSGGLxxktAAg8Dga76LcL+Bri1A0GwqrZtw5NbFCqLbY5zU1paac79yFbd5
+	 BoQgKLaMtKnXXwOEc2cO0+dVunxrvrxo7vB45pvp+RGYDagZ+9eFdfmSoqu4u9sdgUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=DWBGq1vR;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="Us/wDbZs";
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 94D6C606A31A;
-	Fri, 11 Dec 2026 01:11:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94D6C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC196606A31A
+	for <netfilter-devel@vger.kernel.org>; Fri, 11 Dec 2026 01:43:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC196606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=DWBGq1vR
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Us/wDbZs
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1796951497;
-	bh=vEn2PEUBqWy25xogq/y/D6ZwGAnKYCRGZ8JmmOseNWs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=DWBGq1vR6mw+KtP83oOaX1EHL82LLVI6X3XhpbD9BCnAA9Yj8nzSqzDTw45jrDDaC
-	 nhmt/qF7OtdHNjVXUT1RsaD+R4aiS7lxHgKycoS4fLtOPZPNGcP5/EYcUR9LkfyU7g
-	 qr8aJ9QbEMLRSKMD22GHImNFDO91kCJ1zgKFZhTeK2aZj4jj6pJafjF4Ls9rq/66R1
-	 HGWf1f893ieax6wguheYMaJ7vH6nb+M/QvTM4ygd/7oz5RbLUNfjSyOsxNPYUg2KE2
-	 wSgSCBSac987K3H3Ss9M4Ql6Ubv94tKFh6LUA5xPx0/V+PmZqPplI7wfT2ebs9U3l2
-	 XitOrdGRm0V1w==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 3457D60092;
-	Fri, 11 Dec 2026 02:11:37 +0100 (CET)
-Date: Fri, 11 Dec 2026 02:11:34 +0100
+	s=2025; t=1796953379;
+	bh=Ihb2Cv32BoHkcB/C+v7T8ks0NQCkgjeOtXYDS2S8DLI=;
+	h=From:To:Subject:Date:From;
+	b=Us/wDbZsyozlM5Di4WAgTnQ726x0xyDmUwn/BROiUX8oLumvVeuGoAetiRtrBDZTU
+	 /m1OR9bbaQgELiqqDMdZZuNww2lSRrot469tz/vPGppMuGC0KcEn2kN8uWhHCx4ko3
+	 30APt3W1jXKKH4dtF2x91mIiHl//12zd54y71uxSeQvwd/GfJ/DuovAJG6Nc4akitR
+	 sPo9zdfAO1ZUhwx3Z9cUywdD1zKrjbZkUyZnBVlb3oiHHxU4WKajgRGhasEave7FZ3
+	 WskPrzsI8VXQ4qA3HFvI4xQ7OkK5FBdC4m06Dy6nFEyHeEae422VkvtM7XgSTWxKEK
+	 DDHjxIXjHQzGA==
+Received: from localhost.localdomain (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with ESMTPSA id A3D316005A
+	for <netfilter-devel@vger.kernel.org>; Fri, 11 Dec 2026 02:42:59 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: ryosuke@ikotaslabs.com
-Cc: fw@strlen.de, phil@nwl.cc, netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org, stable@vger.kernel.org, n.fellner@logics.de,
-	yudai@ikotaslabs.com, satoki@ikotaslabs.com, yuichi@ikotaslabs.com
-Subject: Re: [PATCH v3 nf] netfilter: nf_conntrack_reasm: fix IPv6 transport
- header offset
-Message-ID: <axtNxp6WIfuV-BAi@chamomile>
-References: <d648a02b8a1928708125e07b.nf-v3-ryosuke@ikotaslabs.com>
- <axacyZjVlwiXcSE1@chamomile>
- <CAN2NGG71p+tjvaRpO30RrduiUTAn1-H14y-ufrWDgAyrjHJrtg@mail.gmail.com>
- <axcTvj2FjboxVP8A@chamomile>
- <axdAAx_O3td6Syw6@chamomile>
- <CAN2NGG5uWSPm1PmstPg2kpgtzyJyS4Ekvo4QWcS3ktsMf7FD9g@mail.gmail.com>
- <axiXHpAK8oAX9PTA@chamomile>
- <axiZTO_TLTLVof_x@chamomile>
- <CAN2NGG4zJG7t6VCUZM1UTYP_PFgbGQHoSOxrW8uJ-hoddRQERA@mail.gmail.com>
+To: netfilter-devel@vger.kernel.org
+Subject: [PATCH nf-next,v11 1/4] netfilter: flowtable: remove redundant ifidx field in tuple output union
+Date: Fri, 11 Dec 2026 02:42:53 +0100
+Message-ID: <20261211014256.2850970-1-pablo@netfilter.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -73,63 +61,73 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAN2NGG4zJG7t6VCUZM1UTYP_PFgbGQHoSOxrW8uJ-hoddRQERA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-Hi,
+The XMIT_NEIGH and XMIT_DIRECT types use an output ifidx field to
+determine the destination netdevice. Remove the redundant ifidx field in
+the flow_offload_tuple union that represents the output path, use the
+existing struct.
 
-On Wed, Dec 09, 2026 at 06:11:51PM -0600, ryosuke@ikotaslabs.com wrote:
-> Hi Pablo,
-> 
-> > Plain IPv6 -> Fragment -> UDP. In old code, the transport header
-> > equals the UDP header: Match. In new code, the transport_header equals
-> > the network_header: No match, but it now behaves like the
-> > Plain IPv6 -> UDP case.
-> 
-> That holds with RX GRO off, where unfragmented misses on both kernels.
-> With RX GRO on (guest default), though, unfragmented matches on both
-> kernels, while reassembled still matches on unpatched net and misses
-> with your Dec 7 v2. (Tested with ordinary UDP sockets; an equivalent
-> flower rule classified correctly in every case.)
-> 
-> > How popular is the combination of act_ct + ematch? I'm surveying LLMs,
-> > they claim this is rare.
-> 
-> To be honest, an LLM was what originally suggested fixing this case.
-> Checking again, I didn't see anyone using it in the public code and
-> configs I looked at, so it may well be rare. Sorry about that.
-> 
-> > I assume this is again an ematch coming after br_netfilter.
-> 
-> Yes: br_netfilter/IPv6 conntrack did the reassembly, with only basic
-> ematch at bridge egress. With dstopt, as you described, unfragmented
-> missed on both kernels while reassembled matched on unpatched net (and
-> missed with your v2).
+No functional change, this is just a preparation patch.
 
-You refer to the IPv6 + dstopt + fragment usecase that breaks for
-ematch.
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+---
+v11: no changes
 
-If you allow me make a suggestion, I'd follow a similar approach as in
-act_pedit to make ematch matching on layer 4 more robust:
+ include/net/netfilter/nf_flow_table.h | 3 ---
+ net/netfilter/nf_flow_table_core.c    | 2 +-
+ net/netfilter/nf_flow_table_ip.c      | 4 ++--
+ 3 files changed, 3 insertions(+), 6 deletions(-)
 
-commit 6c02568fd1ae53099b4ab86365c5be1ff15f586b
-Author: Max Tottenham <mtottenh@akamai.com>
-Date:   Wed Jun 7 12:23:54 2023 -0400
+diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
+index 5b22d31cb140..61ac43b17dc9 100644
+--- a/include/net/netfilter/nf_flow_table.h
++++ b/include/net/netfilter/nf_flow_table.h
+@@ -160,9 +160,6 @@ struct flow_offload_tuple {
+ 	struct dst_entry		*dst_cache;
+ 
+ 	union {
+-		struct {
+-			u32		ifidx;
+-		};
+ 		struct {
+ 			u32		ifidx;
+ 			u8		h_source[ETH_ALEN];
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index 2aa2647ed9df..a7b4fc5766a9 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -142,7 +142,7 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+ 		break;
+ 	case FLOW_OFFLOAD_XMIT_XFRM:
+ 	case FLOW_OFFLOAD_XMIT_NEIGH:
+-		flow_tuple->ifidx = route->tuple[dir].out.ifindex;
++		flow_tuple->out.ifidx = route->tuple[dir].out.ifindex;
+ 		flow_tuple->dst_cache = dst;
+ 		flow_tuple->dst_cookie = flow_offload_dst_cookie(flow_tuple);
+ 		break;
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index 19cafae748ab..115c54ad4633 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -867,7 +867,7 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
+ 	switch (tuplehash->tuple.xmit_type) {
+ 	case FLOW_OFFLOAD_XMIT_NEIGH:
+ 		rt = dst_rtable(tuplehash->tuple.dst_cache);
+-		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.ifidx);
++		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
+ 		if (!xmit.outdev) {
+ 			flow_offload_teardown(flow);
+ 			return NF_DROP;
+@@ -1196,7 +1196,7 @@ static int nf_flow_queue_xmit6(struct sk_buff *skb,
+ 	switch (tuplehash->tuple.xmit_type) {
+ 	case FLOW_OFFLOAD_XMIT_NEIGH:
+ 		rt = dst_rt6_info(tuplehash->tuple.dst_cache);
+-		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.ifidx);
++		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
+ 		if (!xmit.outdev) {
+ 			flow_offload_teardown(flow);
+ 			return NF_DROP;
+-- 
+2.47.3
 
-    net/sched: act_pedit: Parse L3 Header for L4 offset
-
-I would really prefer stop mingling with the transport_header from the
-conntrack IPv6 defrag infra. I think nf_conntrack_reasm should really
-do the minimal adjustment/update on the transport_header after the
-fragment header is removed, as Dec 7 v2 does.
-
-Adding a workaround to nf_conntrack_reasm so ematch transport_header
-works for packets with IPV6 extension header seems fragile to me.
-I think mingling too much with the transport_header as nf_conntrack_reasm
-used to do is not a good idea. The transport_header is too important
-for the local stack. Let this bug server as a proof of it.
-
-Let me know,
-
-Thanks.
