@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796969256;
-	b=WavVOmrX6ylry+PGsDjA5QxeHmLkz13tJVOHd4f4zyIP/e1pKcRa4gOmO6vUE8Bau/5S
-	 qrvrl7PreDhBXjZ5euPB+0iChdSKLlkTUj+Z0xkT2VT/I85WUmzcRTd/GagbsHTOP5i0F
-	 M41ndgZwLTSlaur5uekrpvwqDC21QBOSbJGR0rfovOEM2FtV8xpx8x5ziwcl/Cb3Kv+0s
-	 7PpxonZh93a49/yCf5ZaIa9U6a+wrWH9Y2J/BCUHulXnn+NWagiTneuXmLKHfpYRkcpuP
-	 as+d66pz79EELennqqGlPdaeI5+WBuhOCN1hoI6Xat7stjPMFnd1T5Z35aH0HDCCKkQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796969257;
+	b=kwYQtaBCArIB4lr0zrQ4KB+xTxmd9Lyz571FMaQs+bT0F5HvpgFuTPlY1eHcPrR1pFF5
+	 yZ8hOYVExsaPoeRPU/WRbQCAfTblwBrHtLq5dbw2q8dN8Exh06eXsc2DEqFwsXj9Brlbh
+	 /8OY08YQueOTr0vRNjstCONaaoCBNwyijXff3BA204ZTajaXHNaHkdO2B4MLukbZnmmbO
+	 sigUYGlW1LRi6OqbhqUjC81dAM6qFjWHen1iPRLm4gBSuUeZUaGEBNq6XvESkMPdNFZec
+	 W05SW5EwwvAIPk70589h4WOXpYy19WzctVQrGd990tz4B1u6P1C1kB6PvOvShX2CeYg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796969256;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796969257;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=AmviCZKH+s7ED1cvJgrkPBBglB9/Iv0cc9s1H1OvTWI=;
-	b=ZdJa5l2+1wuHRn8SfhSQ/6/u48CI5HQqfKU7PKyfSFljJLcO/zb1YKTVJsw06WQN6Qr3
-	 E5GZ81uvAtgYjiO15Krew4kbv4ZxmLD9i3soswihCWAKDGTQn/Fd9f082FVR6CPZVor1P
-	 i8uDJ5ynYGHI8w0wIXrA2KFeULAV8BUXjk+Feko+wlTx3jb+KeN9Q6zli6pp5h/2R2hYt
-	 N9f3OW51sbQ8a1GD/EZVK5WY8yYtN9r4lkuGCCMsXuyBjxlAWjklUeSrmIVFOYVAupgH2
-	 TvV13Uys93wqRDaVw3ODVObp4GKk69/X5W1XaAb9mciaNUpMI60B6cIZLH2uM68KHBA==
+	bh=rUYAsBHFUhF65EEwaIXhg4u4ZRE87gFd/UJO0Zhf8zg=;
+	b=YypgzlCrx5w5YlE4oZuqMk1Hd98MKoXjPqOR0QgW+gM3nUU6//asWlC3o12lsw/iRYro
+	 yEsJ0nPmX1w58gLo/6j9bzDY2cmYDxNu03xbXoQjgrwW8WkDZJNft9DoPRdam802/LExA
+	 UV6ENVokAd6m3VHnUi/iYfMi4i/T0uwJjQn45rk3x8JIlO3V7lS6fHADU7y0E347ueZax
+	 W83ire8YvX9Bu0Rc6VAo9bJiBd1GxdwsewXl6zGScAw+z/l7xj1yJgVePpcORr2znnUmf
+	 XdcSOJ/duFwVk4G5prOOvy6EydFaStVxTIMrtnpcR23IkOCbSwAJ44xMXQvfc1v+K4g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmEB0+ZZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imqh0EE8;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5D8606A68A;
-	Fri, 11 Dec 2026 06:07:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E510606A69C;
+	Fri, 11 Dec 2026 06:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hmEB0+ZZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=imqh0EE8
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796969256;
-	b=C98qoT9tENzUiDZImqqMjBh/SdnTByXBsykRX1JBvmA/7olhJI83ahnvrju9xhtpwo/K
-	 xFtrBf8KQzEYYOEEdWL3rrYADwZGAKPZMszHSwHNVzT3lpTXs2rkUFaQW1MaOnH0otgXu
-	 fQ67lA/H6phSyhzqUSp88r1tF2mZfMYr0vNzSH/g0Eo6r5zo/UA+6lzY3Hp6QySFYYT0X
-	 O59hs6+DsNGn8s1I5E/ISzZUEzvppxWjq91Ol2WWX7iwLRZpLdZyNF5UsXMAutUmMg/mx
-	 0pP/LkiZwF0y/lTubTj8RaXXvspnc9z8Yd32idFn1A5Kh7d9vRUTUJjVgUu1IYlraOQ==
+	t=1796969257;
+	b=Vn8E9Al60Xbb74g3OoVtsKxEOCEhvheFIk7ngxK29yZ22krHhAbXDi451q8BNTpJRo7H
+	 h/bzgdZSOzVM1/Fo1O2k5fLADukz6WbnI5HgRauG1LJi9egZVGeO+RBWV4+WOpeOKeya9
+	 WpnLY/wYg1bK+f2zKwgF/zPDsbBy0fLgfn5judQh3Tk/MpQJ0C6dlNCisW/GK98qZ86bb
+	 8VoHKDtJW21mQ8lyw67EqNiIdaPgkYg789RTsdGUYcfOOWSuG1AgqlMHVrHoAu1vbzsep
+	 X1Hp17pGjWzCPBEwObDFUViby9p5ogfu2WOGBB8xC5sjxd5VY6N/kOy22S+I18PtbDw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796969256;
+	c=relaxed/relaxed; t=1796969257;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To;
-	bh=AmviCZKH+s7ED1cvJgrkPBBglB9/Iv0cc9s1H1OvTWI=;
-	b=syr5NXmAvWvVilpxzp7pa5np1y4kw6h5IK2XaE2wjQNEL5YxELaoYVTGu/90UE5GjHAE
-	 XJuyCjiQ6OdsHmN8O1ls3VQ5/mRtFVHK79ejXdPRSt6E11D4SZktUOGDynhBvEC1ceu6Y
-	 zT40DB/Ea40OXyXQNb2eM6lHEce+vi36wJps10LTm2Z2Ydp54ecJ5LKHCx/ooVM/LTAQN
-	 9/by/rL6ZMzwo3o4EgjnFtE8JrBbukaOLY8miNamLtla8xM4ItvlEwsLean/52pC+u3Ox
-	 PHC1Hi1OpIUHH7+hdGPlbmBmNiCu2gdfu+W5z/j7pzxIEO6pYYZIg3MEYlqps/RiqcQ==
+	bh=rUYAsBHFUhF65EEwaIXhg4u4ZRE87gFd/UJO0Zhf8zg=;
+	b=o4Mh0snIVwTXqQGto6uXaPfh0ovWsJcHLnz2IHptMpmnTBstW8vfnlbxQBeL3+EiveMy
+	 X0w70xAy5YkFivAMlvfIQy7G6nI9feBNzCwIUIhAjZ3fIMOFLhPKfvluqhAVHlM0R2rqW
+	 XIY5uJihgPC5A5N2h/AE//4eZQ3YEt5IxWGQNKspvGm5+o1JquJK384b3FfCglZmp+AS5
+	 6ZWkWwUgxrK7/Yi843utWbWHdNY824YGCkBwqSiWUIfYyUcjgrP1avma3skbUtG6NwL1D
+	 JQBXTYDbamFNGWmy61rt+cAJZ4jzX1jCgE2ItXK1/iYKCaDDlpNzpT3V8828CB9V6pQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B27351F0092B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 7BE571F00A06;
 	Fri, 11 Dec 2026 06:07:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796969256;
-	bh=AmviCZKH+s7ED1cvJgrkPBBglB9/Iv0cc9s1H1OvTWI=;
+	s=k20260515; t=1796969257;
+	bh=rUYAsBHFUhF65EEwaIXhg4u4ZRE87gFd/UJO0Zhf8zg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hmEB0+ZZM9wxb0MYx7xu/gDuZ4vOC70LV6X1yHS2MTovkKjETnYsl6rs2W3GVAfY5
-	 6w/x5hav7ICFKvrJH/l2oPXLDK39PnyS6B4P4tUJkSMIkNXc8ipu7i3qzpwMorcCWC
-	 /7B+PGoL0qWxZyBoHatZ9MpIk5xD6ZT/b9szgoRxxXoII8c9DaNxSJYc/Nwlt5qtXh
-	 pF4brLLuFURIDInGdQcpfIaWDLWKwESo8MZtCn/J/zzzFCnnjYiL3R0xVZjmQnHg5n
-	 Lz1yd+/rRlvMLlHIMRkSgMzVXkgcgRCIo1XjCUJmNkLV0iTdSgaFKbRTUG4vNE0TWT
-	 yVIokOf95Mw5w==
+	b=imqh0EE88biPFss8ht8YYYmeYCM+SPTS+avuUmHUUbv+vr4+QAP9Blk9djNINnkui
+	 yjzl0etY/29xpeSnY57tVO0HmW4IDitHXk+EtfZ1PulAUvc7Hn0MVpktrC5DroSOmW
+	 XrU5qGhiddqak4c3B7iqrpTr86oRbTKbfi4vd1TZsnvybWogEXRGeYGHEIgpIepsiZ
+	 zG0NhNmq7F3Fs3+kL/J4OmbJ28ju9rAKzRArA1MFgwz6k1fq66OnCQPu3VjAK9PYCb
+	 aLYI2oezSlo6Pr3imY2D3xqSG+H4WqbFohduPW6aLv+QPxXk3Lp0tPMiqARs+I7EMS
+	 ABY5k4iiPldAg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3B3C552542;
+	by lkml.kernel.org (Postfix) with ESMTP id 0565B5253E;
 	Fri, 11 Dec 2026 06:07:35 +0000 (UTC)
 From: Dickson Wu via B4 Relay <devnull+dickson.wu.certik.com@kernel.org>
-Date: Fri, 11 Dec 2026 05:46:06 +0000
-Subject: [PATCH 6.12.y 3/5] net: bridge: vlan: fix bugs caused by switchdev
- deletion errors
+Date: Fri, 11 Dec 2026 05:46:05 +0000
+Subject: [PATCH 6.12.y 2/5] seg6: ensure packet data is writable before
+ modifying SRH and IPv6 DA
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -85,7 +85,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-net-612-v1-3-e8e468317c58@certik.com>
+Message-Id: <20261211-net-612-v1-2-e8e468317c58@certik.com>
 References: <20261211-net-612-v1-0-e8e468317c58@certik.com>
 In-Reply-To: <20261211-net-612-v1-0-e8e468317c58@certik.com>
 To: stable@vger.kernel.org
@@ -98,11 +98,11 @@ Cc: Alice Mikityanska <alice@isovalent.com>,
  bridge@lists.linux.dev, netfilter-devel@vger.kernel.org, 
  coreteam@netfilter.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796967964; l=4255;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796967964; l=11743;
  i=dickson.wu@certik.com; s=dickson-b4; h=from:subject:message-id;
- bh=st5nmdxgP7DAEdWLgKd2Zejrjft89yfhI8R774QJ5OU=;
- b=xrIgI8YO6QSqGVKHFTpwA2OIKGBvx1eZHaKuBQfpyA5LLD1CZOSPH+Fj6fFvHqDpGv8a5sDIT
- 3akTJdtWRRpA49TB9/s+kOoIcNMxK40a+CGcK4KXOQIbqxLeV7jD5T0
+ bh=HGAde8ioE43AFhp5bVUCNjtE2TFzbcaZdvl6NaLt1ZQ=;
+ b=gpSw4QGcBZayTfOpAielaKyx1i3aFmKvqqHJAOUKxVbVvNSIDeicEGmdyHVfhIjh54aGegE2a
+ 2gLnbd547iIC5zhX+a7RvLThREXNx8oubQGRmoVghkGdqHyfJGm0Xdz
 X-Developer-Key: i=dickson.wu@certik.com; a=ed25519;
  pk=fxH7FS4FdojeJSGLJzgKdfO51Rvr4EW30yinj2mc1vg=
 X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
@@ -110,135 +110,375 @@ X-Endpoint-Received: by B4 Relay for dickson.wu@certik.com/dickson-b4 with
 X-Original-From: Dickson Wu <dickson.wu@certik.com>
 Reply-To: dickson.wu@certik.com
 
-From: Nikolay Aleksandrov <razor@blackwall.org>
+From: Andrea Mayer <andrea.mayer@uniroma2.it>
 
-commit 2842ce397dd09882530b42f7fdb0c855767eb24e upstream.
+commit 8ae3f4067ba4ae3a15581392f6dac422e3d3def0 upstream.
 
-Allowing switchdev to prevent vlan deletion and error out in __vlan_del
-could cause multiple different issues - inconsistent state, memory leaks
-when flushing, NULL pointer dereference on bridge error when flushing.
-It doesn't make sense to allow it to stop __vlan_del, so log the error
-and continue with software vlan deletion. This is also consistent with
-8021q behaviour.
+advance_nextseg() modifies the SRH Segments Left field and the IPv6
+destination address without ensuring the packet data is writable.
+seg6_next_csid_advance_arg() has the same problem when it advances the
+NEXT-C-SID argument in the destination address.
 
-Suggested-by: Ido Schimmel <idosch@nvidia.com>
-Fixes: bf361ad38165 ("net: bridge: check __vlan_vid_del for error")
-Fixes: 5454f5c28eca ("net: bridge: vlan: check for errors from __vlan_del in __vlan_flush")
-Fixes: 2594e9064a57 ("bridge: vlan: add per-vlan struct and move to rhashtables")
-Fixes: 9c86ce2c1ae3 ("net: bridge: Notify about bridge VLANs")
-Signed-off-by: Nikolay Aleksandrov <razor@blackwall.org>
-Reviewed-by: Ido Schimmel <idosch@nvidia.com>
-Link: https://patch.msgid.link/20260914105258.3436918-1-razor@blackwall.org
+The skb may be cloned, for example by an AF_PACKET socket receiving on
+the ingress device. advance_nextseg() and seg6_next_csid_advance_arg()
+then write into the packet data shared with the clone. A read from that
+socket can return the modified packet instead of the received one. The
+simplified path below shows this for advance_nextseg():
+
+__netif_receive_skb_one_core
+  __netif_receive_skb_core
+    deliver_skb               [orig: users=2, cloned=0]
+      packet_rcv
+        skb_clone             clone queued to the AF_PACKET socket
+        consume_skb(orig)     [orig: users=1, cloned=1]
+  ipv6_rcv
+    ip6_rcv_core              skb_share_check: no-op [orig: users=1]
+    [...]
+      input_action_end_core
+        advance_nextseg       writes into the data shared with the clone
+
+Call skb_ensure_writable() in advance_nextseg() and in
+seg6_next_csid_advance_arg() before they modify the packet data.
+skb_ensure_writable() may reallocate skb->head, which invalidates the
+pointers into the packet data taken before the call.
+advance_nextseg() now returns a valid SRH pointer, or NULL if
+skb_ensure_writable() fails.
+seg6_next_csid_advance_arg() takes the pointer to the destination
+address from the skb after skb_ensure_writable().
+On failure, the callers drop the packet with SKB_DROP_REASON_NOMEM.
+
+Fixes: 140f04c33bbc ("ipv6: sr: implement several seg6local actions")
+Fixes: 848f3c0d4769 ("seg6: add NEXT-C-SID support for SRv6 End behavior")
+Signed-off-by: Andrea Mayer <andrea.mayer@uniroma2.it>
+Link: https://patch.msgid.link/20260925133807.32-1-andrea.mayer@uniroma2.it
 Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Dickson Wu <dickson.wu@certik.com>
 ---
 Clean cherry-pick.
 
 Tested on v6.12.121: x86_64 W=1 build, base vs patched, no new
-warnings; under QEMU/KVM the bridge IPv4/IPv6 and VLAN deletion
-checks pass on both kernels. A switchdev deletion failure was not
-forced.
+warnings; under QEMU/KVM the three SRv6 selftest suites pass on both
+kernels (16/16, 40/40, 40/40). The cloned-packet and ENOMEM paths
+were checked in the source, not exercised.
 
 The backport and the test runs were prepared with AI coding tools
 (OpenAI Codex agents, with review by Claude). I went over the result
 before signing off.
 
- net/bridge/br_vlan.c | 31 ++++++++++++++-----------------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+ net/ipv6/seg6_local.c | 140 +++++++++++++++++++++++++++++++++++++++++---------
+ 1 file changed, 117 insertions(+), 23 deletions(-)
 
-diff --git a/net/bridge/br_vlan.c b/net/bridge/br_vlan.c
-index 234d36ced4bc..8baad05f7dbc 100644
---- a/net/bridge/br_vlan.c
-+++ b/net/bridge/br_vlan.c
-@@ -385,12 +385,12 @@ static int __vlan_add(struct net_bridge_vlan *v, u16 flags,
- 	goto out;
+diff --git a/net/ipv6/seg6_local.c b/net/ipv6/seg6_local.c
+index 5ff02543fa34..11c70187f32c 100644
+--- a/net/ipv6/seg6_local.c
++++ b/net/ipv6/seg6_local.c
+@@ -292,13 +292,43 @@ static bool decap_and_validate(struct sk_buff *skb, int proto)
+ 	return true;
  }
  
--static int __vlan_del(struct net_bridge_vlan *v)
-+static void __vlan_del(struct net_bridge_vlan *v)
+-static void advance_nextseg(struct ipv6_sr_hdr *srh, struct in6_addr *daddr)
++/* advance the SRH to the next segment and set the IPv6 DA accordingly.
++ * skb pointers may change: after this call, the caller must evaluate again
++ * any pointer into the packet data.
++ *
++ * This function returns:
++ *  - the SRH on success;
++ *  - NULL when the skb cannot be made writable. In this case, the function
++ *    sets the drop reason to SKB_DROP_REASON_NOMEM.
++ */
++static struct ipv6_sr_hdr *advance_nextseg(struct sk_buff *skb,
++					   struct ipv6_sr_hdr *srh,
++					   enum skb_drop_reason *reason)
  {
- 	struct net_bridge_vlan *masterv = v;
- 	struct net_bridge_vlan_group *vg;
- 	struct net_bridge_port *p = NULL;
--	int err = 0;
-+	int err;
+ 	struct in6_addr *addr;
++	int srhoff;
++	int wlen;
++
++	srhoff = (unsigned char *)srh - skb->data;
++	/* we write only the Segment Left field and the IPv6 DA. The segment
++	 * list is only read, and seg6_get_srh() already pulled it into the
++	 * linear area.
++	 */
++	wlen = srhoff + sizeof(*srh);
++
++	if (unlikely(skb_ensure_writable(skb, wlen))) {
++		*reason = SKB_DROP_REASON_NOMEM;
++		return NULL;
++	}
++
++	/* skb_ensure_writable() may change skb pointers; evaluate srh again */
++	srh = (struct ipv6_sr_hdr *)(skb->data + srhoff);
  
- 	if (br_vlan_is_master(v)) {
- 		vg = br_vlan_group(v->br);
-@@ -404,12 +404,16 @@ static int __vlan_del(struct net_bridge_vlan *v)
- 	if (p) {
- 		err = __vlan_vid_del(p->dev, p->br, v);
- 		if (err)
--			goto out;
-+			br_warn(p->br,
-+				"port %u(%s) failed to delete vlan %u from switchdev: %pe\n",
-+				(unsigned int)p->port_no, p->dev->name,
-+				v->vid, ERR_PTR(err));
- 	} else {
- 		err = br_switchdev_port_vlan_del(v->br->dev, v->vid);
- 		if (err && err != -EOPNOTSUPP)
--			goto out;
--		err = 0;
-+			br_warn(v->br,
-+				"failed to delete bridge vlan %u from switchdev: %pe\n",
-+				v->vid, ERR_PTR(err));
- 	}
- 
- 	if (br_vlan_should_use(v)) {
-@@ -429,8 +433,6 @@ static int __vlan_del(struct net_bridge_vlan *v)
- 	}
- 
- 	br_vlan_put_master(masterv);
--out:
--	return err;
+ 	srh->segments_left--;
+ 	addr = srh->segments + srh->segments_left;
+-	*daddr = *addr;
++	ipv6_hdr(skb)->daddr = *addr;
++
++	return srh;
  }
  
- static void __vlan_group_free(struct net_bridge_vlan_group *vg)
-@@ -447,7 +449,6 @@ static void __vlan_flush(const struct net_bridge *br,
+ static int
+@@ -393,12 +423,26 @@ static bool seg6_next_csid_is_arg_zero(const struct in6_addr *addr,
+ 	return true;
+ }
+ 
+-/* assume that DA.Argument length > 0 */
+-static void seg6_next_csid_advance_arg(struct in6_addr *addr,
+-				       const struct seg6_flavors_info *finfo)
++/* assume that DA.Argument length > 0.
++ * skb pointers may change: after this call, the caller must evaluate again
++ * any pointer into the packet data.
++ *
++ * This function returns:
++ *  - SKB_NOT_DROPPED_YET on success;
++ *  - SKB_DROP_REASON_NOMEM when the skb cannot be made writable.
++ */
++static enum skb_drop_reason
++seg6_next_csid_advance_arg(struct sk_buff *skb,
++			   const struct seg6_flavors_info *finfo)
  {
- 	struct net_bridge_vlan *vlan, *tmp;
- 	u16 v_start = 0, v_end = 0;
--	int err;
+ 	__u8 fnc_octects = seg6_flv_lcnode_func_octects(finfo);
+ 	__u8 blk_octects = seg6_flv_lcblock_octects(finfo);
++	struct in6_addr *addr;
++
++	if (unlikely(skb_ensure_writable(skb, sizeof(struct ipv6hdr))))
++		return SKB_DROP_REASON_NOMEM;
++
++	addr = &ipv6_hdr(skb)->daddr;
  
- 	__vlan_delete_pvid(vg, vg->pvid);
- 	list_for_each_entry_safe(vlan, tmp, &vg->vlan_list, vlist) {
-@@ -461,13 +462,7 @@ static void __vlan_flush(const struct net_bridge *br,
- 		}
- 		v_end = vlan->vid;
+ 	/* advance DA.Argument */
+ 	memmove(&addr->s6_addr[blk_octects],
+@@ -406,6 +450,8 @@ static void seg6_next_csid_advance_arg(struct in6_addr *addr,
+ 		16 - blk_octects - fnc_octects);
  
--		err = __vlan_del(vlan);
--		if (err) {
--			br_err(br,
--			       "port %u(%s) failed to delete vlan %d: %pe\n",
--			       (unsigned int) p->port_no, p->dev->name,
--			       vlan->vid, ERR_PTR(err));
--		}
-+		__vlan_del(vlan);
+ 	memset(&addr->s6_addr[16 - fnc_octects], 0x00, fnc_octects);
++
++	return SKB_NOT_DROPPED_YET;
+ }
+ 
+ static int input_action_end_finish(struct sk_buff *skb,
+@@ -419,31 +465,42 @@ static int input_action_end_finish(struct sk_buff *skb,
+ static int input_action_end_core(struct sk_buff *skb,
+ 				 struct seg6_local_lwt *slwt)
+ {
++	enum skb_drop_reason reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	struct ipv6_sr_hdr *srh;
++	int err = -EINVAL;
+ 
+ 	srh = get_and_validate_srh(skb);
+ 	if (!srh)
+ 		goto drop;
+ 
+-	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++	srh = advance_nextseg(skb, srh, &reason);
++	if (!srh) {
++		err = -ENOMEM;
++		goto drop;
++	}
+ 
+ 	return input_action_end_finish(skb, slwt);
+ 
+ drop:
+-	kfree_skb(skb);
+-	return -EINVAL;
++	kfree_skb_reason(skb, reason);
++	return err;
+ }
+ 
+ static int end_next_csid_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ {
+ 	const struct seg6_flavors_info *finfo = &slwt->flv_info;
+ 	struct in6_addr *daddr = &ipv6_hdr(skb)->daddr;
++	enum skb_drop_reason reason;
+ 
+ 	if (seg6_next_csid_is_arg_zero(daddr, finfo))
+ 		return input_action_end_core(skb, slwt);
+ 
+ 	/* update DA */
+-	seg6_next_csid_advance_arg(daddr, finfo);
++	reason = seg6_next_csid_advance_arg(skb, finfo);
++	if (reason) {
++		kfree_skb_reason(skb, reason);
++		return -ENOMEM;
++	}
+ 
+ 	return input_action_end_finish(skb, slwt);
+ }
+@@ -459,19 +516,25 @@ static int input_action_end_x_finish(struct sk_buff *skb,
+ static int input_action_end_x_core(struct sk_buff *skb,
+ 				   struct seg6_local_lwt *slwt)
+ {
++	enum skb_drop_reason reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	struct ipv6_sr_hdr *srh;
++	int err = -EINVAL;
+ 
+ 	srh = get_and_validate_srh(skb);
+ 	if (!srh)
+ 		goto drop;
+ 
+-	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++	srh = advance_nextseg(skb, srh, &reason);
++	if (!srh) {
++		err = -ENOMEM;
++		goto drop;
++	}
+ 
+ 	return input_action_end_x_finish(skb, slwt);
+ 
+ drop:
+-	kfree_skb(skb);
+-	return -EINVAL;
++	kfree_skb_reason(skb, reason);
++	return err;
+ }
+ 
+ static int end_x_next_csid_core(struct sk_buff *skb,
+@@ -479,12 +542,17 @@ static int end_x_next_csid_core(struct sk_buff *skb,
+ {
+ 	const struct seg6_flavors_info *finfo = &slwt->flv_info;
+ 	struct in6_addr *daddr = &ipv6_hdr(skb)->daddr;
++	enum skb_drop_reason reason;
+ 
+ 	if (seg6_next_csid_is_arg_zero(daddr, finfo))
+ 		return input_action_end_x_core(skb, slwt);
+ 
+ 	/* update DA */
+-	seg6_next_csid_advance_arg(daddr, finfo);
++	reason = seg6_next_csid_advance_arg(skb, finfo);
++	if (reason) {
++		kfree_skb_reason(skb, reason);
++		return -ENOMEM;
++	}
+ 
+ 	return input_action_end_x_finish(skb, slwt);
+ }
+@@ -771,10 +839,12 @@ static bool seg6_pop_srh(struct sk_buff *skb, int srhoff)
+  */
+ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ {
++	enum skb_drop_reason reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	const struct seg6_flavors_info *finfo = &slwt->flv_info;
+ 	enum seg6_local_flv_action action;
+ 	enum seg6_local_pktinfo pinfo;
+ 	struct ipv6_sr_hdr *srh;
++	int err = -EINVAL;
+ 	__u32 flvmask;
+ 	int srhoff;
+ 
+@@ -798,10 +868,18 @@ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ 	switch (action) {
+ 	case SEG6_LOCAL_FLV_ACT_END:
+ 		/* process the packet as the "standard" End behavior */
+-		advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++		srh = advance_nextseg(skb, srh, &reason);
++		if (!srh) {
++			err = -ENOMEM;
++			goto drop;
++		}
+ 		break;
+ 	case SEG6_LOCAL_FLV_ACT_PSP:
+-		advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++		srh = advance_nextseg(skb, srh, &reason);
++		if (!srh) {
++			err = -ENOMEM;
++			goto drop;
++		}
+ 
+ 		if (unlikely(!seg6_pop_srh(skb, srhoff)))
+ 			goto drop;
+@@ -818,8 +896,8 @@ static int end_flv8986_core(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ 	return input_action_end_finish(skb, slwt);
+ 
+ drop:
+-	kfree_skb(skb);
+-	return -EINVAL;
++	kfree_skb_reason(skb, reason);
++	return err;
+ }
+ 
+ /* regular endpoint function */
+@@ -858,21 +936,27 @@ static int input_action_end_x(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ 
+ static int input_action_end_t(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ {
++	enum skb_drop_reason reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	struct ipv6_sr_hdr *srh;
++	int err = -EINVAL;
+ 
+ 	srh = get_and_validate_srh(skb);
+ 	if (!srh)
+ 		goto drop;
+ 
+-	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++	srh = advance_nextseg(skb, srh, &reason);
++	if (!srh) {
++		err = -ENOMEM;
++		goto drop;
++	}
+ 
+ 	seg6_lookup_nexthop(skb, NULL, slwt->table);
+ 
+ 	return dst_input(skb);
+ 
+ drop:
+-	kfree_skb(skb);
+-	return -EINVAL;
++	kfree_skb_reason(skb, reason);
++	return err;
+ }
+ 
+ /* decapsulate and forward inner L2 frame on specified interface */
+@@ -1447,6 +1531,7 @@ static int input_action_end_b6(struct sk_buff *skb, struct seg6_local_lwt *slwt)
+ static int input_action_end_b6_encap(struct sk_buff *skb,
+ 				     struct seg6_local_lwt *slwt)
+ {
++	enum skb_drop_reason reason = SKB_DROP_REASON_NOT_SPECIFIED;
+ 	struct ipv6_sr_hdr *srh;
+ 	int err = -EINVAL;
+ 
+@@ -1454,7 +1539,11 @@ static int input_action_end_b6_encap(struct sk_buff *skb,
+ 	if (!srh)
+ 		goto drop;
+ 
+-	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++	srh = advance_nextseg(skb, srh, &reason);
++	if (!srh) {
++		err = -ENOMEM;
++		goto drop;
++	}
+ 
+ 	skb_reset_inner_headers(skb);
+ 	skb->encapsulation = 1;
+@@ -1470,7 +1559,7 @@ static int input_action_end_b6_encap(struct sk_buff *skb,
+ 	return dst_input(skb);
+ 
+ drop:
+-	kfree_skb(skb);
++	kfree_skb_reason(skb, reason);
+ 	return err;
+ }
+ 
+@@ -1506,6 +1595,7 @@ static int input_action_end_bpf(struct sk_buff *skb,
+ 				struct seg6_local_lwt *slwt)
+ {
+ 	struct seg6_bpf_srh_state *srh_state;
++	enum skb_drop_reason reason;
+ 	struct ipv6_sr_hdr *srh;
+ 	int ret;
+ 
+@@ -1514,7 +1604,11 @@ static int input_action_end_bpf(struct sk_buff *skb,
+ 		kfree_skb(skb);
+ 		return -EINVAL;
  	}
+-	advance_nextseg(srh, &ipv6_hdr(skb)->daddr);
++	srh = advance_nextseg(skb, srh, &reason);
++	if (!srh) {
++		kfree_skb_reason(skb, reason);
++		return -ENOMEM;
++	}
  
- 	/* notify about the last/whole vlan range */
-@@ -835,8 +830,9 @@ int br_vlan_delete(struct net_bridge *br, u16 vid)
- 	br_fdb_delete_by_port(br, NULL, vid, 0);
- 
- 	vlan_tunnel_info_del(vg, v);
-+	__vlan_del(v);
- 
--	return __vlan_del(v);
-+	return 0;
- }
- 
- void br_vlan_flush(struct net_bridge *br)
-@@ -1366,8 +1362,9 @@ int nbp_vlan_delete(struct net_bridge_port *port, u16 vid)
- 		return -ENOENT;
- 	br_fdb_find_delete_local(port->br, port, port->dev->dev_addr, vid);
- 	br_fdb_delete_by_port(port->br, port, vid, 0);
-+	__vlan_del(v);
- 
--	return __vlan_del(v);
-+	return 0;
- }
- 
- void nbp_vlan_flush(struct net_bridge_port *port)
+ 	/* The access to the per-CPU buffer srh_state is protected by running
+ 	 * always in softirq context (with disabled BH). On PREEMPT_RT the
 
 -- 
 2.43.0
