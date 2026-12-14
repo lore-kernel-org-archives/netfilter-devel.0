@@ -1,121 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797171977;
-	b=hXpFW/HDUZpg2LpF5h1Yhwm6izGAkla1MyOBBmPGyIrt2U/4JSXzlVym54hUweiM7IOY
-	 37oEr2WBptLPcyv+KcIgqG5Nr6xSCOl3a7bqFiiuDZSHIwSjj0c7T57Izo4XRROr2I1bS
-	 9TiE26LRQQxkSGN7wLoDB5tPuQ/EXjYpn9UWhiVCaX5Rj6NsBQssXSCpR/Kpjia4p8xNi
-	 Bo/OVADxV6/ksYgnLYUcIlpCQV8yxrgjru8FDaUhFs+/gVxwC2iehPrmetgvc8Ev9zK0Z
-	 IpLmXUsKMUez9ViAeXZbRsy8841b217HME1iy1j009ytD5st4/hkcqC6h/mvG7ZpKTw==
+	t=1797213743;
+	b=a82t0ffPDnArGdkZETHqQ80FS3MhpJR272fc09fegwvZYals8s+jGr4DLJagpAU2JNVV
+	 uUejRZKQIK+5/lojSeOMKOgOLiVWN/xhQzxk1H5tJTZR67ug0C16dPNOFW37nefARTSeU
+	 rZIUDLNQrwx80Fd6ZwY4eQZbsUfyBU9lJeuQvCC+HekjzhhzYBx2y9LSgfI+WxUwqggkp
+	 fZ3TMmIQVsaWvsWLPk7u8gZGMcFiLghgjmv8q1ss0Gnn20eJTr/IMm7sqB9URi37akh7e
+	 pVnW+iQN0ABLFliqFYZFK4YzkRasnj4nt4lTD3UKvVeRCoAxPEwfDUT3QkqztRAzepg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797171977;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Rspamd-Action:
-	 X-Spam-Flag:X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=PG/5uCMCGDfimcyaOp1sPo3+8vLP+7N2c/96Q2ESu1M=;
-	b=vY7JHVEMAHcS9qiMh80vP1L2NQtb+V0VNwhhd1kPVsS/nM3tfrXqShK4nk6WS5Ws7MEQ
-	 Mtgn4131X27exue8skeXhlR8JRNdb6MEWx/VESvXUCbjGAWdBBcXeQBK3j4q2hFW2zDRg
-	 yUjExRAQRjQgAnI/R1AXLiXiw7FvkKcmI69ueQBwnTx/1POazJ5zJdiz4GgjmCjwzFB0P
-	 J979gG0Ngj7lpow65RPH92ev0O7pv3IFV6YR1Tt5I3hevFlXsnyTCovBJLd8kzIGlSP9I
-	 EKaaQtAVu3Ok0PYzFkcuQtPi/SGWd+Vu6wxlQQbAbGgx4YXPobyN1lMwKtYdK/9grhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797213743;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=rvWvB425bll8LxgRqLd2wJiHaiCMOZ++G3djFdoJ2jM=;
+	b=S+F+riHIEQt12CbTzLNHNYYPvGfxeKC+jGLvEYUzWhPNo2F+KY5I8wf/PSdMewsTynml
+	 BK2inliMEfsE7t+vRfjnCBhmiV5bMHogij7N48nN2XxASzriptIfjWRmUYWQkuZYULUtf
+	 JLJTGwFdu/Ve61y5TVPTZhmth0w4U1wzoSm+JarqfNsKQc9prsryHkyUsRVjyCb493nt6
+	 aIxXwEhHtfD98DCn/XKiTejbE25BT2DnJoTiDwej8ljar4nxxaP9JzYHrziLk/6cGyFc8
+	 0OvO4knj9STvyT5aP/Cbw/hZWAa4gzeIvHRPp9lzpSmZlPSsZ1yUq2+m+F0hn4lDxyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=E4rggext;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=E8R6SMDv;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=E4rggext;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=E8R6SMDv;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W2aA0RqG;
+	arc=none smtp.remote-ip=91.218.175.153
+Received: from mta0.migadu.com (out-153.mta0.migadu.com [91.218.175.153])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6DAE606A31D;
-	Sun, 13 Dec 2026 14:26:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6DAE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAEC6606A32D
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 02:02:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CAEC6606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=E4rggext;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=E8R6SMDv;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=E4rggext;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=E8R6SMDv
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id D5A0B22476;
-	Sun, 13 Dec 2026 14:26:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797171974; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PG/5uCMCGDfimcyaOp1sPo3+8vLP+7N2c/96Q2ESu1M=;
-	b=E4rggextYUGF6DtVA1D5pDs2iwFwKOy9pIPk4cXR7a2r+qmBkzzFTnzT8GkiUmZz6HRV2c
-	05ECjO0KyxTftsh+yK2XkmmHTyc1qRrsOIqAAODgIkJYarY8ovR+igQAlL530+5gdMIv9u
-	fmfajdr646jzeg9LH7+tDMWox26rGWA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797171974;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PG/5uCMCGDfimcyaOp1sPo3+8vLP+7N2c/96Q2ESu1M=;
-	b=E8R6SMDv6Zl/rvWfEV0DbSWF67EHFX0q9RgH4sPaRmFXs2wxuVo9mEmzbcmXIB9Zf0KUYD
-	gUIA9wILuF4S57AA==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=E4rggext;
-	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=E8R6SMDv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797171974; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PG/5uCMCGDfimcyaOp1sPo3+8vLP+7N2c/96Q2ESu1M=;
-	b=E4rggextYUGF6DtVA1D5pDs2iwFwKOy9pIPk4cXR7a2r+qmBkzzFTnzT8GkiUmZz6HRV2c
-	05ECjO0KyxTftsh+yK2XkmmHTyc1qRrsOIqAAODgIkJYarY8ovR+igQAlL530+5gdMIv9u
-	fmfajdr646jzeg9LH7+tDMWox26rGWA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797171974;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=PG/5uCMCGDfimcyaOp1sPo3+8vLP+7N2c/96Q2ESu1M=;
-	b=E8R6SMDv6Zl/rvWfEV0DbSWF67EHFX0q9RgH4sPaRmFXs2wxuVo9mEmzbcmXIB9Zf0KUYD
-	gUIA9wILuF4S57AA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id EE54F13353;
-	Sun, 13 Dec 2026 14:26:13 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id Df81GruqHmumKwAAD6G6ig:T13
-	(envelope-from <fmancera@suse.de>); Sun, 13 Dec 2026 14:26:13 +0000
-From: Fernando Fernandez Mancera <fmancera@suse.de>
-To: netdev@vger.kernel.org
-Cc: davem@davemloft.net,
-	kuba@kernel.org,
-	edumazet@kernel.org,
-	pabeni@redhat.com,
-	horms@kernel.org,
-	Fernando Fernandez Mancera <fmancera@suse.de>,
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=W2aA0RqG
+X-Envelope-To: netfilter-devel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=H4fV5prBW4flYJKuUoGb87Zw2kPFJBnlOsi8+qmlgVY=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797213740; v=1; x=1797818540;
+ b=W2aA0RqGUOJHCanmc+qNHVSAS6JR8s3ld/JHDYLOXRw0WxcZoVRaA1lCpiJLOSikel2sW3cx
+ jOEJlHcuHSpy2n8l42kfSmiRkHGMKiDbw4dpsxwc23hJ6vo1bgYpycBuSCj4bRJFi1sKblUUZrL
+ zM0zG97Y7W3U3AsZZRJYDYWk=
+X-Envelope-To: netfilter-devel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e2e2d4ae04c0b63e;
+	Mon, 14 Dec 2026 02:02:20 +0000
+X-Mizu-Trace-ID: e2e2d4ae04c0b63e
+X-Migadu-Flow: FLOW_OUT
+From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+To: netdev@vger.kernel.org,
+	Simon Horman <horms@kernel.org>,
+	David Laight <david.laight.linux@gmail.com>,
+	Gang Yan <gang.yan@linux.dev>
+Cc: "David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Matthieu Baerts <matttbe@kernel.org>,
+	Mat Martineau <martineau@kernel.org>,
+	Geliang Tang <geliang@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Neal Cardwell <ncardwell@google.com>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
 	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Florian Westphal <fw@strlen.de>,
 	Phil Sutter <phil@nwl.cc>,
-	Willem de Bruijn <willemb@google.com>,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	mptcp@lists.linux.dev,
 	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org
-Subject: [PATCH net-next v5 12/16] netfilter: ipv4: guard ip_route_me_harder() with CONFIG_IPV4
-Date: Sun, 13 Dec 2026 15:24:17 +0100
-Message-ID: <20261213142444.4623-13-fmancera@suse.de>
-X-Mailer: git-send-email 2.51.0
-In-Reply-To: <20261213142444.4623-1-fmancera@suse.de>
-References: <20261213142444.4623-1-fmancera@suse.de>
+	coreteam@netfilter.org,
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Subject: [PATCH net-next v2 0/6] net: avoid stack canaries in TCP/IPv4 fast paths
+Date: Mon, 14 Dec 2026 11:01:37 +0900
+Message-ID: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -126,62 +98,105 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: D5A0B22476
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-12.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	FROM_HAS_DN(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[13];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email,suse.de:dkim,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	RCVD_COUNT_TWO(0.00)[2];
-	R_RATELIMIT(0.00)[to_ip_from(RLjnappfs4fazzqxz8xagywz8p)];
-	DKIM_TRACE(0.00)[suse.de:+]
-X-Spam-Level: 
-X-Spam-Score: -12.01
 
-To enable compiling the network stack without IPv4, IPv4 specific packet
-rerouting logic inside netfilter must be bypassed. Therefore, guard
-ip_route_me_harder() with IS_ENABLED(CONFIG_IPV4) so it returns
--EPROTONOSUPPORT when IPv4 is disabled.
+From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
+With CONFIG_STACKPROTECTOR_STRONG=y, a function that has a local array or
+passes the address of one of its locals to another function needs a stack
+canary. The canary is set up and checked on every call, also when the
+local is only used on a path that almost never runs.
+
+This series removes the canary from functions of the TCP/IPv4 fast paths,
+by returning results by value, by using storage that is not on the stack,
+or by not calling a function that has nothing to do.
+
+Patch 1 returns the two mptcp_space() values in a structure, so that
+__tcp_select_window() no longer needs a canary.
+
+Patch 2 changes ip_neigh_gw4() to take a pointer to the address, like
+ip_neigh_gw6(), so that ip_finish_output2() no longer needs a canary.
+
+Patch 3 uses pskb_may_pull() in icmp_filter(), so that
+raw_local_deliver() no longer needs a canary.
+
+Patch 4 turns skb_try_coalesce() into an inline wrapper over a function
+returning its results by value, so that its callers no longer need a
+canary because of it.
+
+Patch 5 returns the result of the TCP receive coalescing by value, so
+that tcp_rcv_established() and tcp_data_queue() no longer need a canary.
+
+Patch 6 calls bpf_skops_write_hdr_opt(), which needs a canary, only if a
+BPF program reserved room for TCP options.
+
+The bloat-o-meter numbers are from gcc 16.2 on x86_64. The functions
+named in patches 1 to 5 also lose their canary with clang 23.1.6 on
+x86_64, with and without ThinLTO, and on arm64.
+
+On v1 (x86_64, gcc 12.3, CONFIG_STACKPROTECTOR_STRONG=y), single-CPU
+loopback 1-byte TCP_RR showed -151.8 instructions:k/tx (-0.45%, CV 0.01%)
+and -23.5 branches:k/tx (-0.31%), with bpf_skops_write_hdr_opt() dropping
+from 0.04-0.12% to 0.00% in perf profiles; wall-clock tps/cycles (~0.5%)
+were within code-alignment noise (details in the v1 thread).
+
 ---
- net/ipv4/netfilter.c | 3 +++
- 1 file changed, 3 insertions(+)
+Changes:
+v2:
+  - Rebase onto latest net-next and refresh bloat-o-meter numbers.
+  - Collect Reviewed-by from Simon Horman for the series.
+  - Summarize the v1 runtime perf measurements in the cover letter.
+    (Gang Yan)
 
-diff --git a/net/ipv4/netfilter.c b/net/ipv4/netfilter.c
-index ce9e1bfa4259..f2d9e0110b77 100644
---- a/net/ipv4/netfilter.c
-+++ b/net/ipv4/netfilter.c
-@@ -30,6 +30,9 @@ int ip_route_me_harder(struct net *net, struct sock *sk, struct sk_buff *skb, un
- 	struct flow_keys flkeys;
- 	unsigned int hh_len;
- 
-+	if (!IS_ENABLED(CONFIG_IPV4))
-+		return -EPROTONOSUPPORT;
-+
- 	sk = sk_to_full_sk(sk);
- 	flags = sk ? inet_sk_flowi_flags(sk) : 0;
- 
+  Patch 1:
+  - Document the ABI trade-off on architectures that return 8-byte
+    structures via a hidden stack return slot instead of registers.
+    (David Laight)
+
+  Patch 2:
+  - Pass a static const __be32 holding INADDR_ANY to the new
+    ip_neigh_gw4() call in bpf_out_neigh_v4() introduced by commit
+    c1b5decc7314 ("bpf: Take a neighbour of the L3 master in
+    bpf_redirect_neigh()"), and note static storage in the commit
+    message.
+
+  Patch 3:
+  - Move const struct iphdr *iph into the sk_for_each_rcu() loop scope
+    in raw_v4_input() to preserve reverse Christmas tree ordering.
+    (Simon Horman)
+
+  Patch 4:
+  - Adapt __skb_try_coalesce() to commit c4c0e59c6b75 ("net: skbuff:
+    limit folio refcount when rearranging skb frags").
+  - Document the ABI trade-off on architectures that return 8-byte
+    structures via a hidden stack return slot instead of registers.
+    (David Laight)
+
+v1: https://lore.kernel.org/all/20261124130631.1886963-1-xuanqiang.luo@linux.dev/
+
+Xuanqiang Luo (6):
+  tcp: avoid a stack canary in __tcp_select_window()
+  ipv4: avoid a stack canary in ip_finish_output2()
+  ipv4: raw: do not use skb_header_pointer() in icmp_filter()
+  net: avoid stack canaries in skb_try_coalesce() callers
+  tcp: avoid a stack canary in tcp_rcv_established()
+  tcp: do not call bpf_skops_write_hdr_opt() unless needed
+
+ include/linux/filter.h           |  2 +-
+ include/linux/skbuff.h           | 35 ++++++++++-
+ include/net/mptcp.h              | 13 ++++-
+ include/net/route.h              | 16 +++---
+ net/core/filter.c                |  6 +-
+ net/core/skbuff.c                | 52 +++++++++--------
+ net/ipv4/raw.c                   | 25 ++++----
+ net/ipv4/route.c                 | 15 +++--
+ net/ipv4/tcp_input.c             | 99 +++++++++++++++++---------------
+ net/ipv4/tcp_output.c            | 25 ++++----
+ net/mptcp/subflow.c              |  9 ++-
+ net/netfilter/nf_flow_table_ip.c |  4 +-
+ 12 files changed, 182 insertions(+), 119 deletions(-)
+
+
+base-commit: a53bed0517b24acc34c90244e81c675f9afa6056
 -- 
-2.56.1
+2.43.0
 
