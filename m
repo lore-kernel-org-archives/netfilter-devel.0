@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.94
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797226985;
-	b=lEhEzuDGIFbUEUYJyjS5rPFPwNg2/pitsIZ4KaA8bjI3G7ZBdcKkhb8ebPYTiyT5FXEY
-	 Z5xZdA8XCrccK/jOTg62c+SCSxshQXWHAHa4GmiccKUmvAT7Y2mJ9vMKsLqat7dG6QtJ8
-	 l6QFE3EnkkNHEqKlhQj7n8KrPOUHvUUWWn8884B2aXd0ymzF39D0Wqdyfqzk11OoxEzFA
-	 4b4Gf5mDIOtL5qk8hCSL1ytapvhKwA/4AuWIHZcARoUZeZAk/R1xZVUFCEI37CAp/zbxz
-	 oEnusOgLivD//nANZCafD8zZj5gzZkaeU+/lVq0UAj/qroIoJYnZlJSvPSqjJ+zRouA==
+	t=1797227556;
+	b=Y39b3uKO6RyLbvWFjJtvjSc2U6DXIQdLfIq3mTt03tBBaXgYAKBtu6nJyOQazEsjrfBL
+	 5b2uA83XAtvjkUk+uc4L9z1ft7JToPjAk/L6uINORpI092ICv8ttxZooeBg7cmZvj8jjA
+	 kKnLoXkb9q+/y/47e0zKlto3gBPUCf6LzI2qeat3hmffliHEqAitxXXHBibUYvh+GriFH
+	 pufxP+Xt2f1/kqikP2jwdVjm9B1zx7IbXhtOvZmhvekxZsxSMN2CZlmJbQHHoTr+gV5Mi
+	 RkHoHyoW4EAJNNsCTSUhjo0Ja3vbCArLJuP8BQd17CopQOMqJZZB9EZK0zshdqsnKqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797226985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797227556;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
 	 X-Mailer;
-	bh=r1+2+6m9oM7CPibnZPirFiG4Jkb+rnPoJYhbW9phltM=;
-	b=ncPoDkN3idrVV7dqJsrqT+81yg+UkDrtZcMk/GUoDoA45WrXJ9n2Mp0V5G+ork3Lfsfx
-	 sCw6KkhMUDD9TPxXxxNrRB4Wpwt/qDmcixgGDttebU2Lc8ENmre+Le2BhGt6le2gEQjIk
-	 H7G0l2X6kCTXSZ7Pl/pOolanTlXoH6EBDxWAXNPRe6p2jwX5fEltp27jbfSWNyAA9Y9Na
-	 BT3xQ0Xlf9c9seWtiqpswuZZjYBojroaUA2oqI428+aznWXvfxunto+T6tCt8BmDfj6AS
-	 xM9YybjohluG2WqYF+wZ9F/zH/+to5TnTMxrP2G5GOnJlsl50IjBRrDZ2ODupqgVP8A==
+	bh=CZgkkHlYXq9kDpRG2Smn9MU7ByJgj3yYTW9YVDCNgsU=;
+	b=JsW8C5WBwC6qvRZ1lIASYrXRTNf96RVvr3MnuOVvNCs0Monvr1N2DcOTzB9yiG7UcSCj
+	 Ghl8V+DFwhAT6r1nFhaTuRrVQunMNnqq3Jgy/A4pZLUtNjQNzidm7hY1ty6g/LmqwKE2i
+	 sJIfq+q5srRnlOgICKtGQyAXNpqH2+zfDgQeMasV9cQzOaz3H1njfh400kZIZI/e+UYXU
+	 ZwledvKS/oYPrcSMvbsZq+VwTqRU3ZPMHkBvxUfIUSuuTh64bI2VgCL+NOYMS6mI5VaGU
+	 ZghaggrhK4J1JImCXTVsLUeF2xQj2cSbsCFnyqXiC/D227898bCgED4/xcNnq8mbd+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oZr4Bjwv;
-	arc=none smtp.remote-ip=91.218.175.29
-Received: from mta0.migadu.com (out-29.mta0.migadu.com [91.218.175.29])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="F8NJ/8lk";
+	arc=none smtp.remote-ip=91.218.175.94
+Received: from mta0.migadu.com (out-94.mta0.migadu.com [91.218.175.94])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BAD606A31D
-	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 05:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94BAD606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D96606A31D
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 05:52:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5D96606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oZr4Bjwv
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F8NJ/8lk
 X-Envelope-To: netfilter-devel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=aqet/2jtowLS27DBDjJq4hKqSQxQ5uHLGXobo6wtvV0=;
+DKIM-Signature: a=rsa-sha256; bh=YMG34EN7M0DLd4/tlW5usyKG2Hd7LIc7xABmgQiZnAY=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797226982; v=1; x=1797831782;
- b=oZr4Bjwvjf9/xJCxnpeRrgtwFVd/uhAb5TcLQMzuUyYj5HevMgPXc6y9sYVAQ84ya0Chz6ok
- ZNAXIdkNDo6P0u/wST3Wzt8CnxuF9j50c6VYyZSINM0gdA0R2ymmTeTZ4aoKdrDFMMj15sCtgsC
- 4p5fZ/wE1xU2iDsMcOSpBjBU=
+ t=1797227553; v=1; x=1797832353;
+ b=F8NJ/8lkAcH19Pu5t3lXrlQnrUCidN3TcYJ/pIo54Vm5Kz3yS5IZe97XQmPdgoF31D/sLUfS
+ BKw23lvRF3atqsapM1k+tgxdGr7cYypjnRPLi/OHpBJurgqDUsR93hSGRS06BKih2PZ+DvfAnV9
+ ku3aayC96oLrOxgbib0ORuYA=
 X-Envelope-To: netfilter-devel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ef0174299133a81b;
-	Mon, 14 Dec 2026 05:43:02 +0000
-X-Mizu-Trace-ID: ef0174299133a81b
+Received: by smtp.migadu.com with ESMTPS id 1a0b90aad285ca81;
+	Mon, 14 Dec 2026 05:52:33 +0000
+X-Mizu-Trace-ID: 1a0b90aad285ca81
 X-Migadu-Flow: FLOW_OUT
 From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 14 Dec 2026 00:42:54 -0500
-Subject: [PATCH nf-next] netfilter: nf_tables: flush destroy work only for
- table owners
+Date: Mon, 14 Dec 2026 00:52:24 -0500
+Subject: [PATCH nf] selftests: netfilter: nft_fib.sh: disable forwarding in
+ ns2
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -62,86 +62,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-feat-nft-nl-release-flush-v1-1-ed4dc3b833f8@linux.dev>
-X-B4-Tracking: v=1; b=H4sIAN2BH2sC/x2MQQrCQAwAv1JyNtCNENSviIelm7SBJcqmSqH07
- y49zGEOMzuENJOAx7BDk5+Fvb1LugwwLdlnQSvdgUbiROmKKnlF107FJlVyCGr9xoLlzjcetTA
- RQ+8/TdS28/0EV3TZVngdxx/XNMETdAAAAA==
+Message-Id: <20261214-fix-selftests-nft-fib-host-forwarding-v1-1-cceb6bbd8a20@linux.dev>
+X-B4-Tracking: v=1; b=H4sIABeEH2sC/x2NwQrCQAxEf6XkbMBdrYi/Ih623aQNSFaSRYXSf
+ zd4mzfwZjZwMiGH27CB0VtcmgakwwDzWnQhlBoM+ZgvKaczsnzR6cmdvDsq92gmXJtHaPYpVkU
+ XnEs55TSO1zoxxNbLKMT/zx2U4bHvPwmDzap7AAAA
 To: Pablo Neira Ayuso <pablo@netfilter.org>, 
- Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>
+ Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
+ Shuah Khan <shuah@kernel.org>
 Cc: netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
- Qiliang Yuan <qiliang.yuan@linux.dev>
+ linux-kselftest@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
 X-Mailer: b4 0.13.0
 
-When a netfilter netlink socket is released, nft_rcv_nl_event() removes
-the tables owned by that socket (NFT_TABLE_F_OWNER). Before doing so it
-flushes the per-netns destroy work, so that the release cannot race with
-objects that pending transactions are still freeing.
+The VRF test in nft_fib.sh adds a default route via ns2 to nsrouter and
+expects pings to 10.9.9.2 to fail. It then checks that the dynamic sets
+fed by the fib rules hold no keys besides the expected ones.
 
-The flush runs for every released socket, although only sockets that
-own a table have anything to release. Every nft or iptables-nft
-command that commits a change queues the destroy work, which waits for
-an RCU grace period, and the command then waits for it when it exits.
-Tools such as kube-proxy, docker and firewalld run these commands in
-bulk and pay one grace period per invocation.
+ns2 is meant to be an end host, but with the default
+net.core.devconf_inherit_init_net=0 a new netns copies the IPv4 devconf
+of init_net. On a host with ip_forward=1, ns2 routes these pings back to
+nsrouter through its own default route, and they bounce between the two
+until the TTL runs out. The extra keys fail the test:
 
-Return early when the socket owns no table. The table list is stable
-under commit_mutex, which the notifier already takes.
+  FAIL: fibif4 not empty
+  ...
+  elements = { "veth1" . 10.0.1.99 . "veth0" counter packets 62 bytes 5208,
+               "veth1" . 10.9.9.1 . "veth1" counter packets 31 bytes 2604,
+               "veth1" . 10.9.9.2 . "veth1" counter packets 31 bytes 2604 }
+  ...
+  FAIL: fib expression address types match (iif not in vrf)
 
-Running each command sequence 40 times per round on a 32 vCPU VM,
-three rounds alternating both kernels, wall time per sequence (median
-of the round means, min-max in parentheses):
+Disable IPv4 forwarding in ns2.
 
-  commands                  before (ms)       after (ms)        change
-  iptables -A, -D           19.2 (18.6-19.4)  11.6 (11.2-12.1)    -40%
-  iptables-restore, -F, -X  27.5 (27.5-27.7)  14.3 (14.2-15.4)    -48%
-  nft add, delete table     26.3 (26.2-26.7)  19.5 (19.2-20.4)    -26%
-
+Fixes: 996d62ece0313 ("selftests: netfilter: nft_fib.sh: add type and oif tests with and without VRFs")
 Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- net/netfilter/nf_tables_api.c | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ tools/testing/selftests/net/netfilter/nft_fib.sh | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index b184c739cb67c..6105f15cb9dc7 100644
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -12134,6 +12134,19 @@ static void __nft_release_tables(struct net *net)
- 	}
- }
+diff --git a/tools/testing/selftests/net/netfilter/nft_fib.sh b/tools/testing/selftests/net/netfilter/nft_fib.sh
+index 25e13197f0578..80e0c07793223 100755
+--- a/tools/testing/selftests/net/netfilter/nft_fib.sh
++++ b/tools/testing/selftests/net/netfilter/nft_fib.sh
+@@ -277,6 +277,9 @@ ip -net "$ns2" addr add dead:2::99/64 dev eth0 nodad
+ ip -net "$ns2" route add default via 10.0.2.1
+ ip -net "$ns2" route add default via dead:2::1
  
-+static bool nft_portid_owns_table(const struct nftables_pernet *nft_net,
-+				  u32 portid)
-+{
-+	const struct nft_table *table;
++# Keep ns2 an end host, it may inherit ip_forward=1 from init_net.
++ip netns exec "$ns2" sysctl -q net.ipv4.ip_forward=0
 +
-+	list_for_each_entry(table, &nft_net->tables, list) {
-+		if (nft_table_has_owner(table) && table->nlpid == portid)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
- static int nft_rcv_nl_event(struct notifier_block *this, unsigned long event,
- 			    void *ptr)
- {
-@@ -12152,6 +12165,12 @@ static int nft_rcv_nl_event(struct notifier_block *this, unsigned long event,
- 	deleted = 0;
- 	mutex_lock(&nft_net->commit_mutex);
- 
-+	/* Skip sockets that own no table, they have nothing to release. */
-+	if (!nft_portid_owns_table(nft_net, n->portid)) {
-+		mutex_unlock(&nft_net->commit_mutex);
-+		return NOTIFY_DONE;
-+	}
-+
- 	gc_seq = nft_gc_seq_begin(nft_net);
- 
- 	nf_tables_trans_destroy_flush_work(net);
+ test_ping() {
+   local daddr4=$1
+   local daddr6=$2
 
 ---
 base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261213-feat-nft-nl-release-flush-d96860fd6226
+change-id: 20261214-fix-selftests-nft-fib-host-forwarding-caa321558dbf
 
 Best regards,
 -- 
