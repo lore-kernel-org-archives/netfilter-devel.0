@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270417;
-	b=GpBf0MlNWm8vRjZVQo/jc1V8TroJTs/rT1sgMfLL7YjBcGUdgNFN8WWQzKM4wwxZQrCU
-	 Gs0gTXq43NdY4wvu+jz9+y3IdYb4dOcWVpfvdyek72CGW6+m6yOAsMvRrGgVWWHeCY3qj
-	 oNSxWDihscOTE5NhEFHb/LOqcKY/fNNp9ZtAFhpqwHipqJCSi2eRVBUugVJDR0mZjecLK
-	 X5Gs+9EK1BAO1Dsg6NHaNSeDeDQAFM6GHivpSWfYzeOn84BD28U16n821uiRwShkMXvo2
-	 Z8pnNHElRHRewqgWX9D4TsAXIHNwQojgDuRN4NS12qZa1JI3tFketaq9QcbvR6QXZkg==
+	t=1797270422;
+	b=mcX6ZBogtS7093+5McLaI/Qq6lzG3BuMCTJIOY/mYl6UpK1i1uvNy9xp6o8spWA3RCrv
+	 mTYp1DEuGPjeOiho3E/Xz89b5P7HkL/oRBK8f4mYJv8G4SwdRamkSatMZhw6e+/islcZJ
+	 csEdjMy0rF4JSg0QyNNiUBaQ3Xq9MbZt8zhrTJ9V4OZsuKvhTGa+MPP1sMO2P8DxnB/4e
+	 47kadDlvmuvv4HJxh7qDaXbkgBYw9em/cxu/3klPyKO5owSScKq7YFZSOw9s3re6wWsHc
+	 s+VRJMF1c8+APePB4rm70aNyOBlHHPExhBAGI6dKomXkP1iLLHq8XnYOiH0OJi0M0Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270422;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xCRDc4OLsDfjCr4WU8Od0xTfigHgTyApBS4Uj4L/AsU=;
-	b=ZuFC+Ie/Lj93Fz7ghtsThQqYfQcPrfRmKZREfbqNbLpqRBA2ObEW7R39FQSQwkoLccui
-	 Kj3AS4n857+ERDQ8khNK2cwaaN6o4K4sztmdaFSR5Y4UXNy39iGrfRavBGNsNH2xXNzjI
-	 1g8S+fZzR1P6iEr/oCFDNC1pudsf1+t76H++gZw+vvzhz4LHu6/xvc8b5G9QYuW4W3nMM
-	 IBPkZ0vIMbEH6DtFgPqaOUqm9cKOyKnKZS8cWFYFxbtK1EFxcxLF4SIxN9tnD+S//A1xM
-	 A8xAy3hJfc/uBIuGUDSh2aNgl77ubRbxJUZOfE6STUiljNmEcs5E/qLIpVLTaXMLDMQ==
+	bh=98dBydXiTMGkB3Uy98VWDYdqL871GcO4o1nFJ/c4/R8=;
+	b=2026aHRuIk6V74JcQ+vYTdmF0yxjlgASE8lpNcdnvCyBkisD9neJfpn0+JfwpIbvsC3I
+	 9Kw2r6IhzZrxXdiJm6V1XoRwMtYswTMflbLdzc14PXWNjDb8UMhVH5ibmUn40+5+KPOZK
+	 douYFMxn1fe6lb0+GlnCNAwG/GnewLnQ3p8Ka9j1S5SDCNDSHOqWkLQAzAZHPkY/aGGVB
+	 GHMPdIlBF6GmHFT8x52HijMJjsvNyk3bweY0i14mtGcIumwS2W617h60WBBGIHCsusqhP
+	 EpO5hTkEbIHAe2tgpJa2qy8B9cuTUt/cpA4mJtgbIZWZsO+vou9YVs4jwwEpSlRBTDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DABE606A31D
-	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DABE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C33606A31D
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:47:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97C33606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id C3DDB60295; Mon, 14 Dec 2026 18:46:55 +0100 (CET)
+	id 14E9A6028B; Mon, 14 Dec 2026 18:47:00 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nft 13/15] fib: avoid out-of-bounds read with negative subscript
-Date: Mon, 14 Dec 2026 18:45:51 +0100
-Message-ID: <20261214174553.4796-14-fw@strlen.de>
+Subject: [PATCH nft 14/15] mnl: add BUG for unsupported etypes
+Date: Mon, 14 Dec 2026 18:45:52 +0100
+Message-ID: <20261214174553.4796-15-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214174553.4796-1-fw@strlen.de>
 References: <20261214174553.4796-1-fw@strlen.de>
@@ -52,28 +52,30 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 LLM finding:
- `fib_result_str` assigns a `uint32_t` field to a signed `enum nft_fib_result` (int),
- i  values >= 0x80000000 become negative and pass the `result <= NFT_FIB_RESULT_MAX`
- guard.
+ in release/NDEBUG builds it expands to a no-op, so execution falls through.
+
+Just use BUG(), its even better because it will also tell which
+etype we encountered here.
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/fib.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ src/mnl.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/src/fib.c b/src/fib.c
-index f39da9331654..4c7f632d1e81 100644
---- a/src/fib.c
-+++ b/src/fib.c
-@@ -64,7 +64,7 @@ const char *fib_result_str(const struct expr *expr, bool check)
- 	    flags & NFTA_FIB_F_PRESENT)
- 		return "check";
+diff --git a/src/mnl.c b/src/mnl.c
+index 0ee8306b4ed9..18c070a691cc 100644
+--- a/src/mnl.c
++++ b/src/mnl.c
+@@ -791,7 +791,8 @@ static struct nft_dev *nft_dev_array(const struct expr *dev_expr, int *num_devs)
+ 		i++;
+ 		break;
+ 	default:
+-		assert(0);
++		BUG("nft_dev_array: unsupported etype %d", dev_expr->etype);
++		return NULL;
+ 	}
  
--	if (result <= NFT_FIB_RESULT_MAX)
-+	if (result >= 0 && result <= NFT_FIB_RESULT_MAX)
- 		return fib_result[result];
- 
- 	return "unknown";
+ 	dev_array[i].ifname = NULL;
 -- 
 2.56.1
 
