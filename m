@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.94
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227556;
-	b=Y39b3uKO6RyLbvWFjJtvjSc2U6DXIQdLfIq3mTt03tBBaXgYAKBtu6nJyOQazEsjrfBL
-	 5b2uA83XAtvjkUk+uc4L9z1ft7JToPjAk/L6uINORpI092ICv8ttxZooeBg7cmZvj8jjA
-	 kKnLoXkb9q+/y/47e0zKlto3gBPUCf6LzI2qeat3hmffliHEqAitxXXHBibUYvh+GriFH
-	 pufxP+Xt2f1/kqikP2jwdVjm9B1zx7IbXhtOvZmhvekxZsxSMN2CZlmJbQHHoTr+gV5Mi
-	 RkHoHyoW4EAJNNsCTSUhjo0Ja3vbCArLJuP8BQd17CopQOMqJZZB9EZK0zshdqsnKqw==
+	t=1797233744;
+	b=Gq83YAzMREVv2YudSo03NFYXaPuZUNUmWlfl6zJ/nb3BooasgXtzc3TRBpYrUl+nU6FH
+	 ipylvB8lOpyDMc0vdwVvzbbZL0qIECEWvpNaOeOsjz9eUd730ii9EYX+oVPc10cCZ+u9Q
+	 PVv76A06hJAffs7dJ95z4Mhb8und0yFhjlV6jh5dkWqqL/W1oTDytH/k9zki4hA4r93hF
+	 eClSPmR1c++djV5+MxK1+i9F8wMh83X6Es9s5iEwwPM+CEyjJWnotEuZX2io3wRUWzP/B
+	 8Xcvg0u22w0h0wip64Gqqrn/GPmchLF0FD6GdFdPnRN4UZ+5Kkay5kjp7WiflN3r1zQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227556;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
-	 X-Mailer;
-	bh=CZgkkHlYXq9kDpRG2Smn9MU7ByJgj3yYTW9YVDCNgsU=;
-	b=JsW8C5WBwC6qvRZ1lIASYrXRTNf96RVvr3MnuOVvNCs0Monvr1N2DcOTzB9yiG7UcSCj
-	 Ghl8V+DFwhAT6r1nFhaTuRrVQunMNnqq3Jgy/A4pZLUtNjQNzidm7hY1ty6g/LmqwKE2i
-	 sJIfq+q5srRnlOgICKtGQyAXNpqH2+zfDgQeMasV9cQzOaz3H1njfh400kZIZI/e+UYXU
-	 ZwledvKS/oYPrcSMvbsZq+VwTqRU3ZPMHkBvxUfIUSuuTh64bI2VgCL+NOYMS6mI5VaGU
-	 ZghaggrhK4J1JImCXTVsLUeF2xQj2cSbsCFnyqXiC/D227898bCgED4/xcNnq8mbd+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797233744;
+	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:DKIM-Signature;
+	bh=/oUjhZYfpbohYKEmFdy6hsNeujVDOp+v83IV8kn7vtE=;
+	b=do2nYJ9MDt2+tpltIzHv8eNLHv+wx6sqvewm+h3zTCUFqWRvZUcRm9NudhN+IY4XD4yX
+	 H4o6LLQnbcElqRRPQMpth0IYKC7Z7mM8AXm4F8/4YYhWw5i+kr69zXtdBJJJH6vw4e5lp
+	 OR26D3z9wTMQHYFYCCSlfPfwBVPALKsgBxC1JndT7Q7lx41iK3jd0fZ6u04PuafeltLCM
+	 k+ZJKH1jk6dFLPaKyGjrVsvhGU1eJ1imG7qYtFt8EoErT/VlVAvQz438APIsei1bSnz4k
+	 WV6L2fLkcTdxElz8D4Fqtgd/NXbFxfBznECBzTG4zbhoJuEZNTTYm1oNNJ5ioV1YwDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="F8NJ/8lk";
-	arc=none smtp.remote-ip=91.218.175.94
-Received: from mta0.migadu.com (out-94.mta0.migadu.com [91.218.175.94])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5D96606A31D
-	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 05:52:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5D96606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=baidu.com;
+	spf=pass smtp.mailfrom=baidu.com;
+	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=CVZPRyaP;
+	arc=none smtp.remote-ip=180.76.5.236
+Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
+	by smtp.subspace.kernel.org (Postfix) with SMTP id 29CD7606A31D;
+	Mon, 14 Dec 2026 07:35:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29CD7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=F8NJ/8lk
-X-Envelope-To: netfilter-devel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=YMG34EN7M0DLd4/tlW5usyKG2Hd7LIc7xABmgQiZnAY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797227553; v=1; x=1797832353;
- b=F8NJ/8lkAcH19Pu5t3lXrlQnrUCidN3TcYJ/pIo54Vm5Kz3yS5IZe97XQmPdgoF31D/sLUfS
- BKw23lvRF3atqsapM1k+tgxdGr7cYypjnRPLi/OHpBJurgqDUsR93hSGRS06BKih2PZ+DvfAnV9
- ku3aayC96oLrOxgbib0ORuYA=
-X-Envelope-To: netfilter-devel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 1a0b90aad285ca81;
-	Mon, 14 Dec 2026 05:52:33 +0000
-X-Mizu-Trace-ID: 1a0b90aad285ca81
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Mon, 14 Dec 2026 00:52:24 -0500
-Subject: [PATCH nf] selftests: netfilter: nft_fib.sh: disable forwarding in
- ns2
+	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=CVZPRyaP
+X-MD-Sfrom: lirongqing@baidu.com
+X-MD-SrcIP: 172.31.50.47
+From: lirongqing <lirongqing@baidu.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>, "David S . Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
+	<horms@kernel.org>, <netfilter-devel@vger.kernel.org>,
+	<coreteam@netfilter.org>, <netdev@vger.kernel.org>
+CC: Li RongQing <lirongqing@baidu.com>
+Subject: [PATCH,net-next,v2] netfilter: conntrack: run the gc worker on a dedicated workqueue
+Date: Mon, 14 Dec 2026 15:35:15 +0800
+Message-ID: <20261214073515.2195-1-lirongqing@baidu.com>
+X-Mailer: git-send-email 2.17.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -60,65 +53,124 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-fix-selftests-nft-fib-host-forwarding-v1-1-cceb6bbd8a20@linux.dev>
-X-B4-Tracking: v=1; b=H4sIABeEH2sC/x2NwQrCQAxEf6XkbMBdrYi/Ih623aQNSFaSRYXSf
- zd4mzfwZjZwMiGH27CB0VtcmgakwwDzWnQhlBoM+ZgvKaczsnzR6cmdvDsq92gmXJtHaPYpVkU
- XnEs55TSO1zoxxNbLKMT/zx2U4bHvPwmDzap7AAAA
-To: Pablo Neira Ayuso <pablo@netfilter.org>, 
- Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
- Shuah Khan <shuah@kernel.org>
-Cc: netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
- linux-kselftest@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain
+X-ClientProxiedBy: bjkjy-exc3.internal.baidu.com (172.31.50.47) To
+ bjkjy-exc3.internal.baidu.com (172.31.50.47)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
+	s=selector1; t=1797233733;
+	bh=/oUjhZYfpbohYKEmFdy6hsNeujVDOp+v83IV8kn7vtE=;
+	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
+	b=CVZPRyaP9wh0TQVYwUzzUlW0m75x9bVnffWswngBmbXn+wR84UoUCCQQpmWW6bEp3
+	 GNfeCd8cL2ERIvNx439PADNC3oWUfqq1iAtF8bsmKAM4zV8NNqQZOKOGcwIwhta08a
+	 7ahvuz7k0E2Zn3fckgZSKtoWbpZGi/Rea61HtRtYI7m7oom7VAXs3HStRtYAyhAqGH
+	 jI4InNT76VFCo1vSp5QthDgoz2trKV9ljVYRwhMfTlvbIKIYOZZF2PKh9VJFgW+G0w
+	 5qRTeZ+4WyTAaMOj2mfF3IwphJxNffsa9WnqRGL5hmWtgTk/7H/uibd/DxiZ4VAIk3
+	 UQw7ailzFFxeA==
 
-The VRF test in nft_fib.sh adds a default route via ns2 to nsrouter and
-expects pings to 10.9.9.2 to fail. It then checks that the dynamic sets
-fed by the fib rules hold no keys besides the expected ones.
+From: Li RongQing <lirongqing@baidu.com>
 
-ns2 is meant to be an end host, but with the default
-net.core.devconf_inherit_init_net=0 a new netns copies the IPv4 devconf
-of init_net. On a host with ip_forward=1, ns2 routes these pings back to
-nsrouter through its own default route, and they bounce between the two
-until the TTL runs out. The extra keys fail the test:
+The conntrack GC scan runs on system_power_efficient_wq and shares that
+workqueue with all of its other users, so neither the dispatch latency
+nor the priority of its workers can be tuned independently.  This matters
+once the table is large: a pass is limited to GC_SCAN_MAX_DURATION, but
+the worker immediately re-queues itself until the whole scan is done, and
+the early-drop scans keep running while the table is full.
 
-  FAIL: fibif4 not empty
-  ...
-  elements = { "veth1" . 10.0.1.99 . "veth0" counter packets 62 bytes 5208,
-               "veth1" . 10.9.9.1 . "veth1" counter packets 31 bytes 2604,
-               "veth1" . 10.9.9.2 . "veth1" counter packets 31 bytes 2604 }
-  ...
-  FAIL: fib expression address types match (iif not in vrf)
+Give the scan its own unbound workqueue and expose it through sysfs, so
+that nice, cpumask, affinity_scope and max_active can be adjusted at
+runtime via /sys/bus/workqueue/devices/nf_conntrack_gc/.
 
-Disable IPv4 forwarding in ns2.
+With CONFIG_WQ_POWER_EFFICIENT_DEFAULT=y the shared workqueue is unbound
+with the default attributes as well, so the scan keeps running on the
+same generic unbound worker pool; only the per-workqueue max_active and
+the sysfs knobs differ.  With that option disabled the scan used to run
+on the per-CPU system_power_efficient_wq and now runs unbound; the scan
+does not depend on CPU affinity.
 
-Fixes: 996d62ece0313 ("selftests: netfilter: nft_fib.sh: add type and oif tests with and without VRFs")
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+The workqueue is allocated in nf_conntrack_init_start(), so failing to
+allocate it now fails nf_conntrack initialisation.  It is destroyed after
+the gc work has been cancelled, both in nf_conntrack_cleanup_end() and on
+the initialisation error path, and before the conntrack hash is freed.
+
+Signed-off-by: Li RongQing <lirongqing@baidu.com>
 ---
- tools/testing/selftests/net/netfilter/nft_fib.sh | 3 +++
- 1 file changed, 3 insertions(+)
+Diff with v1: Fix the error path in nf_conntrack_init_start()
 
-diff --git a/tools/testing/selftests/net/netfilter/nft_fib.sh b/tools/testing/selftests/net/netfilter/nft_fib.sh
-index 25e13197f0578..80e0c07793223 100755
---- a/tools/testing/selftests/net/netfilter/nft_fib.sh
-+++ b/tools/testing/selftests/net/netfilter/nft_fib.sh
-@@ -277,6 +277,9 @@ ip -net "$ns2" addr add dead:2::99/64 dev eth0 nodad
- ip -net "$ns2" route add default via 10.0.2.1
- ip -net "$ns2" route add default via dead:2::1
+ net/netfilter/nf_conntrack_core.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
+index 0cb5320..0941c44 100644
+--- a/net/netfilter/nf_conntrack_core.c
++++ b/net/netfilter/nf_conntrack_core.c
+@@ -100,6 +100,7 @@ static DEFINE_MUTEX(nf_conntrack_mutex);
+ #define MAX_CHAINLEN	(80u - MIN_CHAINLEN)
  
-+# Keep ns2 an end host, it may inherit ip_forward=1 from init_net.
-+ip netns exec "$ns2" sysctl -q net.ipv4.ip_forward=0
+ static struct conntrack_gc_work conntrack_gc_work;
++static struct workqueue_struct *conntrack_gc_wq;
+ 
+ void nf_conntrack_lock(spinlock_t *lock) __acquires(lock)
+ {
+@@ -1635,7 +1636,7 @@ static void gc_worker(struct work_struct *work)
+ 	if (next_run)
+ 		gc_work->early_drop = false;
+ 
+-	queue_delayed_work(system_power_efficient_wq, &gc_work->dwork, next_run);
++	queue_delayed_work(conntrack_gc_wq, &gc_work->dwork, next_run);
+ }
+ 
+ static void conntrack_gc_work_init(struct conntrack_gc_work *gc_work)
+@@ -1644,6 +1645,15 @@ static void conntrack_gc_work_init(struct conntrack_gc_work *gc_work)
+ 	gc_work->exiting = false;
+ }
+ 
++static void conntrack_gc_work_fini(void)
++{
++	conntrack_gc_work.exiting = true;
++	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
++	if (conntrack_gc_wq)
++		destroy_workqueue(conntrack_gc_wq);
++	conntrack_gc_wq = NULL;
++}
 +
- test_ping() {
-   local daddr4=$1
-   local daddr6=$2
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261214-fix-selftests-nft-fib-host-forwarding-caa321558dbf
-
-Best regards,
+ static struct nf_conn *
+ __nf_conntrack_alloc(struct net *net,
+ 		     const struct nf_conntrack_zone *zone,
+@@ -2455,7 +2465,7 @@ void nf_conntrack_cleanup_end(void)
+ {
+ 	RCU_INIT_POINTER(nf_ct_hook, NULL);
+ 	synchronize_rcu();
+-	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
++	conntrack_gc_work_fini();
+ 	kvfree(nf_conntrack_hash);
+ 
+ 	nf_conntrack_proto_fini();
+@@ -2687,7 +2697,14 @@ int nf_conntrack_init_start(void)
+ 		goto err_proto;
+ 
+ 	conntrack_gc_work_init(&conntrack_gc_work);
+-	queue_delayed_work(system_power_efficient_wq, &conntrack_gc_work.dwork, HZ);
++	conntrack_gc_wq = alloc_workqueue("nf_conntrack_gc",
++					  WQ_UNBOUND | WQ_SYSFS, 0);
++	if (!conntrack_gc_wq) {
++		ret = -ENOMEM;
++		goto err_gc_wq;
++	}
++
++	queue_delayed_work(conntrack_gc_wq, &conntrack_gc_work.dwork, HZ);
+ 
+ 	ret = register_nf_conntrack_bpf();
+ 	if (ret < 0)
+@@ -2696,7 +2713,8 @@ int nf_conntrack_init_start(void)
+ 	return 0;
+ 
+ err_kfunc:
+-	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
++	conntrack_gc_work_fini();
++err_gc_wq:
+ 	nf_conntrack_proto_fini();
+ err_proto:
+ 	nf_conntrack_helper_fini();
 -- 
-Qiliang Yuan <qiliang.yuan@linux.dev>
+2.9.4
 
