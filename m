@@ -1,21 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270392;
-	b=gSsanlN8wHLSjTPkHXvNCtcrDwzBaBjEL1Q7XPk3ulvYzprEBJmpEoHXne+VI0EsL4Vd
-	 b54bX5DL5T86sYh9jSXVzd+hfdy/daMm5GhhHGRcBtePEzrr907xCVLEz9TfIDzI6AcF6
-	 73R7jyvFhbZfIcaaAdvm444j57e6j/pV4WhQoZ5mMYslCe9fwMVjXBUWfBfDMRpmgpCod
-	 VOS1dpGuw0ln7Il0Bw8LGJK2n8Rxk1wt2amFVh13sElNbXYR1FazudL+W9KN8Xn0b/AN+
-	 UG5ey66Sc+bTmP8QAY1Xj/7YdOVEstxAQesJeRrEvgN5OgWbqFfvD6aL/Es2SYyUjVg==
+	t=1797270396;
+	b=ydA/KHTQXfml/ZvVCmjlgwc0jWlHMwCQY88aTFadgbSqcLBzgwnlYpXX30i0vmzWcDYB
+	 rjgxH0Fgf+JmrSz2aURvRMt7cbPA2s2W35EhgE9/rTkki9nww1M0vVTDjzmyw8oS5kLEi
+	 nHxdv9mc72bkyKohxzwsmRRe6FLXE5FDjNrZt35gcjqgGBG2QCviRvCzPsuG82r5EXU7W
+	 3JlgPgkxPJHGLzKDIWNMhvzZXeQjxqgCdrYS194Vps5vKoWRi2hn/Fd0Yq7ImCaVJJKlx
+	 7N6WddxDprJPkD4WJskiiQ47BFas5dTJu05uXWEZOyXJ9bruqBgCXEuyU1kbtHGlL/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270396;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=roDD5mcjVA/gOHz0pNraiNS/ksc3FITEIbPGZ15uyn4=;
-	b=qNlTbZ0gMY8HNPTg4Z3tzazVsXPD7OI+FoOJFX+9uOZMQ/YH4zRqqDz3RI4v6GPtwx94
-	 VvYPwQrkSkeFWUH2eP80deQsLQW56OXQgsJUEPWBnxHFv/NJeO9WkAPgqWy46YtQRTjTY
-	 iAebKnKdTVzwrWIXDktL6655OZXjx6xUaJmlSG1pVPKNI2CZBBD4mo+pr1QP6exJLwkLa
-	 qoYaznlHNiPirb6ir82HMwuWWFa1DsbxM76BufXozbOmcjILe5lHBvi2Pg+gIASkcJ0QL
-	 zjEddXRc4A1TfiJFmKoKxPYjmPiaPOSVznjgdsQsDMNbJGKYlgZ0hw9SPncwaSQn3Lw==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ZSQwNvtTxb1Hx0PR/wpIpiutpaZji2KQGv3XCPk6i4c=;
+	b=XoZ5w9Qi9QjjY5I6wThWgx/DC0OU6Ck3667asortrHauw7dLnPalZN6/H7ETsT4fTJox
+	 rBkhrnzFSswC6Jm+XLkvn71LhM7r3eZU/eP1rpxRXKKlOeknTLiguDLO/j5SMWfM0SPhg
+	 yYw3BsvYGnT63RI3CqilrR8iEw26QGGG+TpjKXhUgw1wsY6dLvkeXwoKAanRWBb0Xs9wW
+	 s4vYYa1+enOG32v23kEuwwUpQOluJ3sw/cguZMbeLDrQT4YnH3f7KVryxl/3nrv7EyAJq
+	 FDaXVJ6s7fLMc7tgxamMBAdSY+/xwmirMyAHH3jpDn4zwnR4BYwEb0w2z3XysAAzo7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +25,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA093606A31F
-	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA093606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 037C6606A31D
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:46:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 037C6606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 0B7AC6028B; Mon, 14 Dec 2026 18:46:30 +0100 (CET)
+	id 516CA60295; Mon, 14 Dec 2026 18:46:34 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nft 07/15] mnl: don't return uninitialised value
-Date: Mon, 14 Dec 2026 18:45:45 +0100
-Message-ID: <20261214174553.4796-8-fw@strlen.de>
+Subject: [PATCH nft 08/15] src: netlink: BUG on excess field length
+Date: Mon, 14 Dec 2026 18:45:46 +0100
+Message-ID: <20261214174553.4796-9-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214174553.4796-1-fw@strlen.de>
 References: <20261214174553.4796-1-fw@strlen.de>
@@ -49,35 +50,49 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 LLM finding:
-err` in `mnl_nft_dump_nf` is read without ever being initialized when every
-`__mnl_nft_dump_nf_hooks` call in the loop returns a non-zero error, causing
-the function to return an indeterminate (uninitialised) value.
+ set->desc.field_len is a uint8_t[NFT_REG32_COUNT] on the heap
+ data = nftnl_set_get_data(nls, NFTNL_SET_DESC_CONCAT, &len);
+  // nftnl_set_get_data sets *len to the ACTUAL
+  // data length in the netlink attribute;
+  // e.g. a 100-byte attribute → len = 100
 
-The function should return 0 when at least one family call returns 0, so
-pre-init to -1.
+  // BAD: writes len bytes into a
+  // NFT_REG32_COUNT-byte array
+  memcpy(set->desc.field_len, data, len);
 
-Fixes: 194dc496177a ("src: mnl: make family specification more strict when listing")
+Correct AND wrong. libnftnl refuses to build the result if
+kernel reply exceeds NFT_REG32_COUNT.
+
+However, in theory, there could be a time when NFT_REG32_COUNT
+gets bumped in the ABI.  An updated libnftnl might then accept
+a larger value than the nft binary linked against it.
+
+Don't bother to handle this, just BUG(), nftables
+and libnftl must agree on the ABI.
+
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/mnl.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ src/netlink.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/src/mnl.c b/src/mnl.c
-index a6d8d3d3ca08..0ee8306b4ed9 100644
---- a/src/mnl.c
-+++ b/src/mnl.c
-@@ -2851,7 +2851,7 @@ static void print_hooks(struct netlink_ctx *ctx, int family, struct list_head *h
- static int mnl_nft_dump_nf(struct netlink_ctx *ctx, int family,
- 			   const char *devname, struct list_head *hook_list)
- {
--	int i, err;
-+	int i, err = -1;
+diff --git a/src/netlink.c b/src/netlink.c
+index 452721ec0be9..059b18c61824 100644
+--- a/src/netlink.c
++++ b/src/netlink.c
+@@ -1288,6 +1288,9 @@ struct set *netlink_delinearize_set(struct netlink_ctx *ctx,
  
- 	for (i = 0; i <= NF_INET_POST_ROUTING; i++) {
- 		int tmp;
+ 		data = nftnl_set_get_data(nls, NFTNL_SET_DESC_CONCAT, &len);
+ 		if (data) {
++			if (len > sizeof(set->desc.field_len))
++				BUG("libnftnl returned excess field_len %d", len);
++
+ 			memcpy(set->desc.field_len, data, len);
+ 			set->desc.field_count = len;
+ 		}
 -- 
 2.56.1
 
