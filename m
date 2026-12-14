@@ -1,60 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245178;
-	b=ECRAjCbx8agUONzRn6Y2F6pHt2EGtIA/+OhHNrl6znlwj2ExWSI+Vth2SXlF2+NPI6U6
-	 WV6SSClF72mNi1TirHV4zmTCzx2t9Lwng0VGvXTBlWXzpHl7vrx/LdpCajzsZ75YkYmYH
-	 obPM9m0xRWbzb6ZWHIp8nfT4VARWQ7JUDVKNDLY6aeqpwE+TtUjEqyIoVp0k3bmzllMtn
-	 ASwaj5OyIqEqulezC0uXM7ivp3GI8hVX1DqjTMrYBHBpgQpN8Ub/+kbuhnO2rCBggeOzh
-	 HfOSSJ4SdiE7f2PcWf+nCGdspJiZsY5FlCEAlAMSAuwmxn8epiAhpp6Mj7kuwA/1ejQ==
+	t=1797246163;
+	b=RX2f0+Ny3NHIOYi8TwnGcDHeXY4x3WujCrjpZXYOG0yDcYRBfJV1MufrTBDdBbQE+Ppy
+	 veq4+ndKThYOtkA49xNzJwPj5ZHAT2WPrCnc1yDRxUGYzVLIhJzHM5OdZ21CvA/KMk7+x
+	 DyA0u6vfGinRsy+Ylh/O2UxFis9XZM+KDLUoB0Jquv7mTyQW6bm7dWEUOxU8lGB3KGuHH
+	 3lytxH/UEGUiXwT+35LrEGqU2eeOD+MVEnea7AuDNZ6eIXArlDLPLfXNFngodv3kuyliZ
+	 2Af6pbIXqY9Ia7268LE0qB/Z70Arhx4hg9+oYC9PE1veyeamPR2HLdH2lOOmtVEwNww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245178;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=bPzaGBFBfqXjom6W+3B3HOeQkQmKgKKbYPZkMb29KgM=;
-	b=hIwByLlmlwm087R59ksYfXwCogfowMWg1mPd4lXCmh6b/s9s+80bbkT82nQPENwQQmvp
-	 32SD5N7egBbUVVhZ5PWvlyLLMgkgTfuhYqfdXX5Om9+tyiCbcNjkjvju3292lkw/mB24j
-	 E76odxlAe8aNwFWpfl85hCWESW0naEf5z8w+3d5mTAvr5iVuopWEcMv6cVYb7711qoxVm
-	 CagVSAupO+dlGCp+pZzvVZ2TEyPOhkz0yVSGmlbQYHjNMcPl7QcGp4rPkTEyjsMUJZZKu
-	 A+ScXGYVYwe3CRNjGfwFGZmzFHzFiQPQVL2bTBgHxEe4b1Wde2nqbHhq4NtUBT0LRyw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246163;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PW2MwPC5fYBIfVYVhPtiGTWMZ9tXCu2B+VlzuG4oQaI=;
+	b=lwi/bzqPhC1i3nYor5vIG+XTOXtqWLoAl984+PMlQJ4UFNJxwjkHtSK16ALEG+vYMKF0
+	 5cy/eebYceCJUYjicZDP7IghiQxsvtKpvIYrqQPkcYdnd8kRmxFOZeyE+lO+YoK8SdDJt
+	 hsC+FUEetIs/PPkP9byJSUi79aATyB+9jN46IRGBAARUSodzZmCzJIJwWq62+/ED7unuu
+	 ouaR5VGpUlCdMZZnzpaHO5sy2DVR4eCJlvAxVzjR5/jhCfJ8ZftJk4sykGVrhmGiKpCE1
+	 j/91GAVxMJxKQY/i9z28EcU5+9AvHEen0N1cErrJt0EbnW2tte8esXknBeo/6vrrV6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b="KhSn/jOZ";
-	arc=none smtp.remote-ip=109.224.244.30
-Received: from mail-24430.protonmail.ch (mail-24430.protonmail.ch [109.224.244.30])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746AC60A2620
-	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 10:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746AC60A2620
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=RhtCO3FO;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id A3021606A31D;
+	Mon, 14 Dec 2026 11:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3021606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=KhSn/jOZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797245174; x=1797504374;
-	bh=bPzaGBFBfqXjom6W+3B3HOeQkQmKgKKbYPZkMb29KgM=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=KhSn/jOZ0jTJoyr22CHAzj0nEm+jNwbRrCWSdHFduCbvyWHEx3wrkn9OHlM7gUc7C
-	 kUPWyzwMgBkDvWjsJVIdH85c8BVyi7E0OpzsVqX0BlPHv79DqzKps8IpCGoCZHBhg0
-	 jzwSvbjEUEFK44qHxijngnzO7V276m2daIBOmCmgPFAQ54pUg2m+fM71/4JRswsuZe
-	 Gvvu6w98pnRFBihNVi9Gye40XkEqcKocKOcmsvt1sEmpAomSgHaQ2b3gD0qRODQFA8
-	 8T8jUzgdPMPaC2XqaUFa3KO7G86XKMaCJStxaCgJ0T61s3Lw67gu2Onj120qSm3LO2
-	 g1rxavUrttU4A==
-Date: Mon, 14 Dec 2026 10:46:06 +0000
-To: Julian Anastasov <ja@ssi.bg>
-From: James Sawyer <jamessawyer@protonmail.com>
-Cc: James Sawyer <james@jamessawyer.co.uk>, Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Subject: Re: [PATCH nf-next] ipvs: use the forwarding path MTU for forwarded packets
-Message-ID: <KH7C9O0oFuHqQNi2sIgI1H2AXmRKnSfdlXXi8RnpIOrLhFG4q2ID6o1P47BNVukevd-xQ9cfL5HObpjBb_Swce3cnB4kIyy7nVQQBSmfq7U=@protonmail.com>
-In-Reply-To: <4431e955-630e-3463-f9b4-09838f3f8c4d@ssi.bg>
-References: <20261204-ipvs-forwarding-mtu-v1-1-14146b72e2e5@jamessawyer.co.uk> <9f67048a-0af1-fa90-8425-3ec152b5bb68@ssi.bg> <8g_Jtu0ubvhDWkTcIl9BgNqNHqE5X7RQv7uxPwbzoX4LXbyK_ir2Z7YA0_cQAz8IdbGqGAKn9g4xv9a2oTMt8TxD7TFZwBzSnF-9gymKOcc=@protonmail.com> <a297e212-4b6c-b865-5ad3-42c8d732e5f3@ssi.bg> <iiUcJ8R98oat71GqiuPE0x7yI4D1VeU8mdjyeKtHRb1omnHvlTl9IaKR4xxE9x3M0WE0lnBCT650NnEkCr-GQESnJz7zxSZ56DeGrBetEO8=@protonmail.com> <4431e955-630e-3463-f9b4-09838f3f8c4d@ssi.bg>
-Feedback-ID: 659972:user:proton
-X-Pm-Message-ID: 1743db46fb754f6a71ce834dece510f531093ced
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=RhtCO3FO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=RhtCO3FOXOlL4M4qskw/LAMYxyGCR/NIyWr4PmJ4h4eA9G3G7ssDugXROlTD4LPoc6U+3/Zslt9ac
+	 wsYRdP4iK8aahBJHG2emNk61Ue2Uc0wZVFy4vSBviDmH2tmfOOb6NX8O+hvAXSP7gjB1Hs0DX6MDrO
+	 HUCFNROoK6HEF6z0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b1fcccd562-c97de;
+	Mon, 14 Dec 2026 19:02:38 +0800 (CST)
+X-RM-TRANSID:2ee66b1fcccd562-c97de
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b1fcccb310-2c5a9;
+	Mon, 14 Dec 2026 19:02:38 +0800 (CST)
+X-RM-TRANSID:2ee56b1fcccb310-2c5a9
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>
+Subject: Re: [PATCH v4 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Date: Mon, 14 Dec 2026 19:02:14 +0800
+Message-ID: <20261214110214.103002-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179637739377.3146.14147716671486576035@kernel.org>
+References: <179637739377.3146.14147716671486576035@kernel.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -64,224 +73,52 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+
+Hi,
+
+thanks for the review. All three findings are legitimate to some
+degree; here is how they are addressed in v5.
+
+[High] Root cause in the shared helpers, other callers affected:
+
+Confirmed. I verified the four call sites: the UDP case of
+tcf_nat_act() (inet_proto_csum_replace4(..., true)), the OVS
+update_ip_l4_checksum() / set_tp_port() paths, the IPVS
+udp_partial_csum_update() callers and nft_payload_l4csum_update()
+all make the same seed assumption under CHECKSUM_PARTIAL, and the
+lco state breaks them the same way.
+
+I would rather not change inet_proto_csum_replace*() in this
+series: the seed semantics is the documented CHECKSUM_PARTIAL
+contract (Documentation/networking/checksum-offloads.rst), the
+helpers are used across the whole stack, and tightening the
+PARTIAL branch to "sum is at the offload target" would also change
+behaviour for callers that rely on the current no-op, so it needs
+its own series and discussion.
+
+v5 states the scope in the commit message: this series fixes the
+conntrack NAT and flowtable paths, which are the ones covered by
+the reported repro. The other UDP rewriters (act_nat, OVS, IPVS,
+nft_payload) need separate fixes, which I plan to follow up with.
+
+[Low] Fixes trailer cites the refactoring commit:
+
+Correct, faec18dbb040 only moved __udp_manip_pkt() between files.
+v5 points Fixes at 179bc67f69b6 ("net: local checksum offload for
+encapsulation"), which introduced the lco state, and uses the
+12-character hash.
+
+[Low] Comment describes the offload-target test too narrowly:
+
+Agreed. v5 generalizes the comment and the commit message:
+whenever this check field is not the CHECKSUM_PARTIAL offload
+target it holds a complete checksum, including the ICMP-embedded
+UDP header case mentioned in the review.
+
+v5 incoming.
+
+pw-bot: cr
 
 
-Hi Julian,
 
-On Fri, 11 Dec 2026, Julian Anastasov wrote:
-> No, we should keep the ignore_df. We already have MTU checks
-> for the original packet and send ICMP error. With your patch we will
-> have correct MTU check for forwarding. Later, NAT or other hooks
-> can modify the payload and exceed the PMTU, even the wrong (for
-> forwarding) dst_mtu() value in __ip6_finish_output()->ip6_skb_dst_mtu()
-> and ip6_fragment()->ip6_skb_dst_mtu(). As we mangle and can create
-> expectations, we do not want to drop. May be we should set IP6SKB_FORWARD=
-ED
-> in ip6_forward()/IPVS and check it in ip6_skb_dst_mtu() instead?
-> This will match IPv4.
-
-Agreed, ignore_df stays. I have v2 as two patches on net-next plus your
-"ipvs: pass correct sk to update_pmtu and on tunneling":
-
-1/2 ipv6: set IP6SKB_FORWARDED in ip6_forward() and use the forwarding
-    MTU in ip6_skb_dst_mtu() when it is set:
-
-=09} else if ((IP6CB(skb)->flags & IP6SKB_FORWARDED) && !dst_xfrm(dst)) {
-=09=09mtu =3D ip6_dst_mtu_maybe_forward(dst, true);
-=09} else {
-=09=09mtu =3D dst_mtu(dst);
-=09}
-
-    ip6_skb_dst_mtu() moves below ip6_dst_mtu_maybe_forward(). The xfrm
-    case is excluded because __xfrm6_output() calls ip6_skb_dst_mtu() on
-    the bundle before xfrm_output() clears IP6CB, and the forwarding MTU
-    of the bundle has no IPsec overhead in it.
-
-2/2 ipvs: v1, plus:
-  - NAT/DR set IPSKB_FORWARDED / IP6SKB_FORWARDED.
-  - Local clients (NF_INET_LOCAL_OUT) keep dst_mtu(), as before v1, so
-    that maybe_update_pmtu() still passes the learned PMTU to the socket.
-  - Tunnels: only the inner check uses the forwarding MTU. The outer
-    header is not marked, like an IP tunnel device, so a learned PMTU
-    still applies to it and IPVS fragments the outer packet. I did this
-    because ip_vs_in_icmp_v6() does not relay a PTB from the tunnel path,
-    so for IPv6 fragmenting the outer packet is the only thing that keeps
-    the tunnel working when the path MTU really is lower.
-  - IPv6 xfrm dst keeps dst_mtu(), as you suggested.
-  - ip_vs_in_icmp(): AF_INET check, and relay
-    min(max(reported, ip_rt_min_pmtu), ip_dst_mtu_maybe_forward()).
-
-Tested on net-next (82560a7ce5dd) + your patch, KASAN, in network
-namespaces: base, base + 1/2, base + 1/2 + 2/2. The attacker is on
-another subnet and sends one ICMP quoting a made-up UDP datagram from the
-director to the real server. Client packets are DF UDP:
-
-                                      base       +1/2       +1/2+2/2
-  plain IPv6 router, PTB 1280         PTB 1280   3/3        3/3
-  IPv6 router -> ESP tunnel, 1440     PTB 1422   PTB 1422   PTB 1422
-  NAT v4 forged 1000 / v6 1300        rejected   rejected   3/3, no frags
-  DR v4 forged 1000 / v6 1300 (*)     rejected   rejected   3/3
-  TUN v4 forged 1000                  rejected   rejected   3/3, outer frag
-  TUN v6 forged 1380                  PTB 1340   PTB 1340   3/3, outer frag
-  TUN v4 real 1400 hop                relays 1480, then 1380  relays 1380
-  route "mtu 1100" (v4), "mtu lock 1300" (v6), real lower link
-  behind the director, local clients  unchanged in all three
-  KASAN reports                       0          0          0
-
-(*) For DR v4 only when the ICMP arrives before IPVS has cached the
-route to the real server. With a cached route the base kernel ignored a
-later exception (ip route get showed "cache expires 598sec mtu 1000",
-but 1200-byte packets still went through), so the cached dest_dst does
-not see a new exception for an on-link destination. I have not looked
-further at why.
-
-Two things from these tests:
-
-1. With a forged PTB below 1320, IPv6 TUN currently drops every client
-   packet without an error: the tunnel MTU drops below IPV6_MIN_MTU and
-   __ip_vs_get_out_rt_v6() goes to err_put. 2/2 fixes this for forwarded
-   packets, because the forwarding MTU is used.
-
-2. 1/2 changes one thing for plain IPv6 routers. An unlocked route MTU
-   ("ip -6 route add ... mtu 1300") is ignored by the ip6_forward()
-   check today but enforced on output; with 1/2 it is not enforced for
-   forwarded packets. "mtu lock 1300" still is. IPv6 keeps a learned
-   PMTU and a configured route MTU in the same metric, which is why
-   ip6_dst_mtu_maybe_forward() only trusts a locked one. Keeping the
-   unlocked route MTU would mean looking at the fib6_info for exception
-   routes. David, is this change acceptable, or should forwarded packets
-   keep an unlocked route MTU?
-
-Not addressed: a real lower MTU on the IPv6 tunnel path. The PTB quotes
-the ip6ip6 packet, IPVS does not relay it, and no tunnel device learns
-from it, so the client is never told. That is the same before and after
-these patches.
-
-How do you want to route this? 1/2 is net-next, 2/2 depends on it and on
-your patch. I can send both to netdev as one series, if Pablo and
-Florian agree, or 1/2 first.
-
-Regards,
-James
-
-
-Sent from ProtonMail, encrypted email based in Switzerland.
-
-On Friday, 11 December 2026 at 9:46 PM, Julian Anastasov <ja@ssi.bg> wrote:
-
->=20
-> =09Hi James,
->=20
-> On Thu, 10 Dec 2026, James Sawyer wrote:
->=20
-> > Hi Julian,
-> >
-> > Thanks. Taking your points in order:
-> >
-> > ip_vs_in_icmp(): agreed on the AF_INET check. One concern about relayin=
-g
-> > ip_dst_mtu_maybe_forward() there. This ICMP comes from a router on the
-> > tunnel path and has already matched a connection, so its MTU is the rea=
-l
-> > one. Once the director stops enforcing the learned PMTU, this relay is =
-the
-> > only way the client learns it. Relaying the route or device MTU would l=
-eave
-> > the client sending packets that the router keeps dropping. I would rela=
-y the
-> > reported value, bounded by the forwarding MTU:
-> >
-> > =09if (dest) {
-> > =09=09if (dest->af !=3D AF_INET)
-> > =09=09=09goto ignore_tunnel;
-> > =09=09dest_dst =3D rcu_dereference(dest->dest_dst);
-> > =09=09if (dest_dst)
-> > =09=09=09mtu =3D min(mtu, ip_dst_mtu_maybe_forward(dest_dst->dst_cache,
-> > =09=09=09=09=09=09=09=09true));
-> > =09}
-> >
-> > with the reported value clamped to min_pmtu, as ipv4_update_pmtu() does=
-.
-> > That ignores an exception created by an unrelated forged ICMP but keeps=
- the
-> > value this router reported. Does that work for you?
->=20
-> =09Agreed, ip_dst_mtu_maybe_forward() is a max value while
-> ipv4_update_pmtu() keep it not below ip_rt_min_pmtu.
->=20
-> >
-> > xfrm: agreed. __ip_vs_get_out_rt() only uses ip_route_output_key(), so =
-the
-> > forwarding MTU is fine there. __ip_vs_get_out_rt_v6() can return an xfr=
-m
-> > dst, so in tunnel mode it would use dst_mtu() when dst->xfrm is set.
-> >
-> > The forwarded flag: this works for IPv4, because ip_skb_dst_mtu() check=
-s
-> > IPSKB_FORWARDED. For IPv6 I don't think it does. ip6_skb_dst_mtu() retu=
-rns
-> > dst_mtu() for an skb without a socket and does not look at IP6SKB_FORWA=
-RDED.
-> > With ignore_df set, ip6_fragment() then fragments above the learned PMT=
-U
-> > instead of failing with "too big". So on IPv6 the director would still
-> > fragment.
->=20
-> =09Yep, this is bad...
->=20
-> >
-> > I checked how plain ip6_forward() behaves, in network namespaces on
-> > net-next: client -> router -> server, all links MTU 1500. 1400-byte
-> > packets went through (3/3). Then one ICMPv6 Packet Too Big (mtu 1280) w=
-as
-> > sent from the client side to the router, quoting a UDP packet from the
-> > router to the server. The router created an exception for the server
-> > ("expires 598sec mtu 1280"). The next 1400-byte packet was not forwarde=
-d:
-> > the router answered "Packet too big: mtu=3D1280" (Ip6FragFails 1,
-> > Icmp6OutPktTooBigs 1), and the client then kept its later packets to
-> > 1280 itself. So the ip6_forward() check passes, but ip6_fragment() fail=
-s
-> > the packet against dst_mtu() on output.
-> >
-> > So for IPv6 a forged PTB already changes what a plain router forwards. =
-To
-> > match ip6_forward(), IPVS NAT/DR would have to send PTB rather than
-> > fragment. Doing better than that needs a change in the IPv6 output path
-> > for forwarded packets, which would be a separate netdev patch. For v2 I
-> > would make IPv6 behave like ip6_forward(): no ignore_df for forwarded
-> > IPv6 in NAT/DR, so the client gets the same PTB a router would send. Is
-> > that acceptable, or would you rather keep IPv6 as it is in this series?
->=20
-> =09No, we should keep the ignore_df. We already have MTU checks
-> for the original packet and send ICMP error. With your patch we will
-> have correct MTU check for forwarding. Later, NAT or other hooks
-> can modify the payload and exceed the PMTU, even the wrong (for
-> forwarding) dst_mtu() value in __ip6_finish_output()->ip6_skb_dst_mtu()
-> and ip6_fragment()->ip6_skb_dst_mtu(). As we mangle and can create
-> expectations, we do not want to drop. May be we should set IP6SKB_FORWARD=
-ED
-> in ip6_forward()/IPVS and check it in ip6_skb_dst_mtu() instead?
-> This will match IPv4.
->=20
-> > rp_filter: understood. It only helps DR/NAT with real servers on intern=
-al
-> > subnets, and it could tell an attacker which subnets are internal. I'll
-> > leave it out of this series.
-> >
-> > Plan for v2: forwarding MTU plus the forwarded flag for NAT/DR; the
-> > forwarding MTU for IPv4 tunnels and for IPv6 tunnels without xfrm; and =
-the
-> > ip_vs_in_icmp() change above. IPv6 egress depends on the test.
-> >
-> > Regards,
-> > James
->=20
-> Regards
->=20
-> --
-> Julian Anastasov <ja@ssi.bg>
->=20
-> 
