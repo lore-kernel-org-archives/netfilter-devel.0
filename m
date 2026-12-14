@@ -1,22 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270370;
-	b=vMQbVwPBYpUnjN5nVCtkD6T051qSx+m3k8npBOnSW3Ymgo2VEMrasJFznNsyUHs6WUxD
-	 0z9lZv3qJm2YZvNVIQcD0hkfA+oMhOgtzVEQCxtftb9lS3i1EP/YxXfcY4/UZ0oKFKY8P
-	 SlXFB9n5upOtyQwWFCIOS0JzA0hjwfhIKzbhHLsJJBtNYatov19y1kj+fRcyjk80iv1TM
-	 l4DYrDhR+Ic7RS8V93lv6MyIpFZ1cPydb7bL11jiCvGb4pgeubdhkEyu6CrHbzS06/JEp
-	 +LFj+55/IFsS/bL/emhMTpPf64gwKuxlp2asyN6EQjYBePLSFihfA66pt0wR+jtiOew==
+	t=1797270373;
+	b=IcXuR3rNpIqxbEOtfIkwSP4Tp3Kd9oaggfBFyxWrCzXEv0uwHP7QSPmKnhA1vJ/rkqs/
+	 su4hXqx1qcVOD5KUVvmbXiwGN4RdBzqArVVM76K5sgX+ZFdmMQR4uLgqFBOAT7eJODUtk
+	 uuWfXU3i+ds7/Zu3VBfMs6PH9e9qfz5RI+3iBykHEZta3pquN2rTmvkHQ0H8ljJcWjWpD
+	 02CwAUc2fGlI0E/vVFn7O9Nk67C+AEBTi3Oguz5ShAT8BK0Hvvq8L84A1e+r3yL4ZtC9Q
+	 On65LSxDeDLFIJL8AiVhKU7+5EquB1x0LbSaqY282OmgVSfFXcYVOiLppt0Bx3+EB+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270370;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270373;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ali5HAAKMaA66P6K5JnCvbCI9pVbyghHjmzPHaZgdbo=;
-	b=LYKFXqtRt6VkhKNQQsSnkaUOvRzmGuL5eWoJxGLxYO2DXMrQPFpT6HdX6Vkc5MklN8V6
-	 sAwFn0M/Iwuw3M6bttC0bVW3kflhfkG0l5YmAs0Sg6DuB5CHw4xYuxjvFZdYAkOirn0+P
-	 T8lxmzt2p2d0Yl3VuEosrqF7C7h+NQuG2VwDSlfma33BHSe2K6SeK38rkcj9m891hzVBM
-	 vKyaJKVITE08dM/yIDlCxDDs4boH1rEFwY7CcQrUoWOEpc23fO2EOdLZhB/VZ2I6t3pul
-	 9Dw9NlVwk4JU1c8KbD5uWM9KJIfXkZndEUd4SYl8FndCVZzwGBMlbvbwDOEqnul2fKQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=xQXNOokKY9my3pCZqBDM8Z4p3xIXhE+GDpf7jYhG/Vc=;
+	b=YFyVFznu3dWEqWp+9BjuobGq/NzLDBoLNHURLFjPX829eJgm56aIVGgcSzjp4pF9P22X
+	 0f2UxJkusfPKq3Y1spcoAbJtYPeWzuwfHE+p1t2KlbV8JDa2iklBqfWJnN9gAzT8pNV0E
+	 vqQG8pnXE9vHcDC+MuW8BWYCB4F8jQX4lpxNpKsg9Tz6Z5yDpv8ys9ft2m+eSl0kjSToG
+	 pUQy6waKnwSJWwiE/Oi2iaPXDu5bqNdtlXIrjtYGIxh/305dPT4tDJUbRM1wdDV8dwMQS
+	 uoLCdLNQvKRZ9KhHPfPL4BJICr7Mf7WGPDutRdlVfMhBU/8z5mLBArL9SQ0pIfoUCRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -25,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 711B2606A33D
-	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:46:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 711B2606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E8CB606A687
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:46:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E8CB606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 9B0F1603C7; Mon, 14 Dec 2026 18:46:08 +0100 (CET)
+	id 535A960295; Mon, 14 Dec 2026 18:46:04 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nft 02/15] cache: don't truncate genid to 16bit
-Date: Mon, 14 Dec 2026 18:45:40 +0100
-Message-ID: <20261214174553.4796-3-fw@strlen.de>
+Subject: [PATCH nft 01/15] cache: re-add missing break
+Date: Mon, 14 Dec 2026 18:45:39 +0100
+Message-ID: <20261214174553.4796-2-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214174553.4796-1-fw@strlen.de>
 References: <20261214174553.4796-1-fw@strlen.de>
@@ -50,35 +49,29 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLM finding:
-  uint32_t genid = mnl_genid_get(&ctx);   // genid = 65537 (0x00010001)
-  nft_cache_is_updated(cache, genid)      // 32-bit arg implicitly narrowed to uint16_t → 0x0001
+Blamed commit inserted new cases into the switch without adding
+a break after prior cases.  LLM finding.
 
-ATM genid comes from a 16bit field (ntohs(nfh->res_id)), so its
-fine, but it looks buggy, so change it: everything else
-uses uint32_t.
-
+Fixes: 60ca762cda4d ("src: add connlimit stateful object support")
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/cache.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ src/cache.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/src/cache.c b/src/cache.c
-index 77408272fca1..aff39fa0d761 100644
+index 3fb952eb1952..77408272fca1 100644
 --- a/src/cache.c
 +++ b/src/cache.c
-@@ -1288,7 +1288,7 @@ static bool nft_cache_needs_refresh(struct nft_cache *cache, unsigned int flags)
- 	       (flags & NFT_CACHE_REFRESH);
- }
- 
--static bool nft_cache_is_updated(struct nft_cache *cache, uint16_t genid)
-+static bool nft_cache_is_updated(struct nft_cache *cache, uint32_t genid)
- {
- 	return genid && genid == cache->genid;
- }
+@@ -304,6 +304,7 @@ static unsigned int evaluate_cache_list(struct nft_ctx *nft, struct cmd *cmd,
+ 	case CMD_OBJ_TUNNEL:
+ 	case CMD_OBJ_TUNNELS:
+ 		obj_filter_setup(cmd, &flags, filter, NFT_OBJECT_TUNNEL);
++		break;
+ 	case CMD_OBJ_CONNLIMIT:
+ 	case CMD_OBJ_CONNLIMITS:
+ 		obj_filter_setup(cmd, &flags, filter, NFT_OBJECT_CONNLIMIT);
 -- 
 2.56.1
 
