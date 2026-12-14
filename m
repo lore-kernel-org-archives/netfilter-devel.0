@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270404;
-	b=WXexICfts3SnNOLvF7M7cSBy9Wje2VcuLoR4/Lx2K0Nqdj+egTnAcmFoU07quJZQCocE
-	 2nkNO/W/+4POjkOPuSdg1z8r7cEA0tGZTY0Sf47mz2uvGUlNZ6xlMKXneQLqzg2oc1JIW
-	 PeQ+R5xZhTUIMyfZiZtqAkvmzH3ztN965lFGLPrEeTSq0q1MAx56+M439z+1W4uH/hWAN
-	 m3zyARAd6orP9YZ1xjJEEj6DJkczO+3GbuzKvGU9zUpQNBTTsB/uCsGVGDfwTVbzIuf+V
-	 21NUKx4za9rM7bQiVt/EC0Uo0FfgMjC3cnBAUrHJtE7qFd5o8MY8uvzs/Lna49/E0UA==
+	t=1797270409;
+	b=r26JOLTA1/slu5eh6N2wr9GKPlgGeL0yn9+oPR4SBa5C1goEUweH+hUMKUqkOC3iZhfV
+	 EPgJ6zz0uxAbCCH5z+s9nX1IEahIW0cUNn2ZAAy/Gbh83+XjjBPAyyxOBw/vBNfrXpWsE
+	 LaG9MTxrmVl6DrFxasVVpsVFQOp2eTmm0SjtsC1lCiAFhku+2ZLf+sK+jvaziTeSs6PMQ
+	 VvVk9agZvKBVZtRgAP+BBTOB3AhOpxf3lUywqM8ihGR0GGruYxSxPttb69iJvB08pMgwf
+	 temW5zud95XuK9RRZi+QdeemKf8d+sE40bMZmxTFKLr64pkhxLQZdou1I87JgTBlQLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270404;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270409;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Sa8+7WxEy9YnIlax0S+yXfNvuG0dOtotIDzphOosabw=;
-	b=NBncW89byyJbzDl4KFq8hWDUzVXwhm/8nIG7RK9De40MSOGc1bF74/3EcqlMqD7BsjGD
-	 flMjYJeCLh/nSzGOlNRYCaKoz9i3J7n4P+4Xd7vygy3OCiBvLxMZLE8dJG4nuMwJRFUE/
-	 iIC0/4BiO3kKAYcoLQxXbvx0meDPA8X1H9i0ZxrlyaAyqJCzUVWznxx9dNBViIGVl9fH2
-	 Rarli+FcwDQen0dGAYIkHPdbo4rtu7up+wVrc8mGh6kjP9pXVy/a6ACy5b8LDO4mYZyvy
-	 xfhIiHkXJqCx8g9D0avlRSuBgTDBqs0dBiOm1wa/eqVtW6nZy+ZtXEPppIZBiZ3ah0w==
+	bh=gnJjzNBhcQ1EDoc1GGUDAis01EY/32+lpqU3wUFeUhs=;
+	b=PoLW517kyOqUu3HCeUfHFD+7DNFwR5pJIKHPHYRQy57Al05e04Bf5oTskgdaz2cZcTs5
+	 fnuqV/vF95JJ3Ir4XHFuP7KD3CLf1BGGFq6coaRgX9ySbCeTPy2YuJkB7/qn+TyHq4Qs6
+	 I25UOO0aDk1VDcsTztXOIOGJm6wXmuR0SOcXWhsjllEFtvyzsDkJCWs37iOyFkI5UwSqe
+	 dfdNyxSr1wJdez1HUN4rEAYcDqVyH9UgSG28EL6qKKTRua7h/GvOO5B+1t9K3Sxn/LR25
+	 4tVN6k3YkQ1GXug8RjsMPanJZzLIBHIi3HRBYpLiqXpb3WuIQAVxMB9/t7QCK1Trbyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73756606A31D
-	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:46:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73756606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8078606A31D
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:46:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8078606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id DCE316028B; Mon, 14 Dec 2026 18:46:42 +0100 (CET)
+	id 2DBD56028B; Mon, 14 Dec 2026 18:46:47 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nft 10/15] rule: release stray rg_cache element
-Date: Mon, 14 Dec 2026 18:45:48 +0100
-Message-ID: <20261214174553.4796-11-fw@strlen.de>
+Subject: [PATCH nft 11/15] datatype: assertion should consider rounded value
+Date: Mon, 14 Dec 2026 18:45:49 +0100
+Message-ID: <20261214174553.4796-12-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214174553.4796-1-fw@strlen.de>
 References: <20261214174553.4796-1-fw@strlen.de>
@@ -52,27 +52,26 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 LLM finding:
- set_free()` never releases `set->rg_cache` (a heap-allocated `struct expr *`),
- causing a memory leak on every set that has a non-NULL range-cache expression.
+ For `expr->len = 65`: guard says 8 <= 8 (pass), write is 9 bytes into 8 bytes.
 
-Fixes: 504439a02da3 ("monitor: Fix printing of range elements in named sets")
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/rule.c | 1 +
- 1 file changed, 1 insertion(+)
+ src/datatype.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/src/rule.c b/src/rule.c
-index d232582b6080..beed76f2f681 100644
---- a/src/rule.c
-+++ b/src/rule.c
-@@ -214,6 +214,7 @@ void set_free(struct set *set)
- 		return;
+diff --git a/src/datatype.c b/src/datatype.c
+index b772870f40d3..269b4ed97e04 100644
+--- a/src/datatype.c
++++ b/src/datatype.c
+@@ -250,7 +250,7 @@ void symbolic_constant_print(const struct symbol_table *tbl,
+ 	uint64_t val = 0;
  
- 	expr_free(set->init);
-+	expr_free(set->rg_cache);
- 	if (set->comment)
- 		free_const(set->comment);
- 	handle_free(&set->handle);
+ 	/* Export the data in the correct byteorder for comparison */
+-	assert(expr->len / BITS_PER_BYTE <= sizeof(val));
++	assert(len <= sizeof(val));
+ 	mpz_export_data(constant_data_ptr(val, expr->len), expr->value,
+ 			expr->byteorder, len);
+ 
 -- 
 2.56.1
 
