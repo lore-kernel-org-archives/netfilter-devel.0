@@ -1,84 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276240;
-	b=wCVM4HZzTlc+y5nHZJJzWxWXeqe0wRJ3HR6O4O8n4Gton7RyhymKZghPNvo3OI+iShwh
-	 NbWw8JfYiSjQbSLxp9rfJOrmuQcZuINvzERMYAh1EDCgL6FgAcFe/mFL2n2wZ6OoWa9Ex
-	 34YsfB8o/TRAlQ7M9sndmPKZX88QcOAhfvDWj1xjCGRe6+lReAAe/v8RL7xN6/LP5jIbY
-	 tVpVsnC6asWg8OSbU8EaI9BCSZaqxzSZ0hCyShqWEJJGqQxhQX9bbdJLUczlABHzbbTMa
-	 14RDrvzdCMVzhbUBPNvSp15mqgSb++fBLJMwUiyLC5vRp1BDdxdLvOl1VCmLuwa6rVw==
+	t=1797283223;
+	b=KtfIHAfEzZ8j6HbsbpORx8TtdWAYmYTo0OeTI9pfRfkEcjNoGaEdEdhe7KLuaRxUTDkf
+	 oppAzqh2ArqUVPWbP1aMnhduQlsK1O2O+mJbPEh1138/9RAVM7LYML6PURK3ho9xSMW/Y
+	 IJmGgGbzyWCwf5PtyVnjAvb4JDZrG0azcy7IJMVu4btsQQ/Wyu5NJiu0CMigBZWIltWOj
+	 z8NmZAQI8nrGKxkrOW6A75GKvy3RnJ3XVorwh+77JzJQuFajhvrcjVOxyxVh0GpwiagHZ
+	 26DxS8lvVVW8oJhMv8Hc1Yg75DABbUY5qUVXDTE+H5KiXQwzmhakKEjDb7qu1xkW1ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276240;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=EZQRruVvgK+JZxwL3rdNwR7eyvBjlWZvcAKR5ovSir8=;
-	b=O52VowYiwukPsLHPH9VoIQ/uVCtAMv8/S1MtyE2doyTd5wW0TkPqQmqXFTvUiA4Pl7Ps
-	 w9HY+xo+uTnZztFPZmxWVoGRv4lrBYYMOqHi0e/WPPswbp2cH659cRueeMw51hyaVWdwU
-	 Y7rxeenEu4hT2OrdwOxNlS3mR1gZepkLso9bIfAoT3cVOJu9eAAi1/L0pwObE8q7rXDg1
-	 YOz4UbQw1CmGS53XJeot5rkfgJ+2XG7gXBM2z99plN2vpA+tkSQTnUXUMtg8yUkUoDcw3
-	 KI3DBnpKfxoKGBLbKZaS/yUz6frat6tOPIYCo5aojxizd1f+bA3lGL5cKNsqfm8NlOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283223;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
+	b=Ph+j9U1lv4r8lJSgCzDA4gFQJiIDe1T9RQrCuPwFecr6V9/Xqg2Z1iwn3Sri78eERri+
+	 V5XcgO7IkW+iH0ax0VbJPuqmS3Bygj+DuitcS/7PCty/Jt1XfBZMAjFGqMSGjfkYh3ah8
+	 aFeL/YPGbtA56f1GIMIYSVg6112n8rP7Vm/C1iuWZYw9I9qAmFupSIUnujp9ymZmLBK4P
+	 kEO2kFj8x/t191Suc7ldmdVgjuIs+kRL7PGxrA4tzxqEUCx3tu8wYiVPhjceuGZld0bza
+	 LLSjiKEijNbIqQ+108GJZFDt9R8vD97DlRjwgN4F0bIs6+GID2sJEFSjA6oLP8WXN2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=pAgj6uc8;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=egX6U13n;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD1C606A31D;
-	Mon, 14 Dec 2026 19:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD1C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4514F606A322
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 21:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4514F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=pAgj6uc8
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 7AA6C21051;
-	Mon, 14 Dec 2026 21:23:50 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=EZQRruVvgK+JZxwL3rdNwR7eyvBjlWZvcAKR5ovSir8=; b=pAgj6uc8ic0a
-	url8YZeH+KUOsm1ft7j6DCK+yNjVEZgXAnfm0hexNrgGkGP5q38KVM2/UOMw28Qj
-	pevu5PVEpW5BNVhRnV/vIQDmBQXJlg/ZY0jUxpfV/f0BHWalykTclajBLUx7XBHR
-	oi0Yzl0my9eGtdgQEzgB/1k75tlxjA+VecYacYP5piV9zIjkEKAmkBaBrpSL8eEr
-	MYCBm4txAPtXfRKCuTHNPMlqWSEAw4auT9AVb3QMT1Xnu8su60KwNJlLLVYfz4X3
-	lWehUGsv5VNWMOE6C0XzOxpM9P/+oIa9AHGSv1kX9D6UHpHkigJktug/xxrvGyq5
-	ANV6xY+ATgCloWw0Q4POu/fHqq6yPr4SY/qTC6PEcAXMXV2AdXEUuWzFlcZ3qRcq
-	1G4/6BdjyUKWdz/HaH6g/movxtt5nn52tfmzp9PxFSSDV8aUztZ6gFLtLwHlJx9P
-	5EC3RH0Dbj19AOObVtzGfONAWEZknWQPHEisJby4PmN72VEZSEImjIjFFSabCvad
-	OgdPyrT4/FCz3W23hE2KfwZ/Bu0ReI6unOZZXwz3hQg4NglD6ykIU0ywBDV63F+w
-	rB+GJjYItpkenYR+DTfdFGYni8USkTyRSrVJZcxk6uCo+OUt6b0Ne5J7/VbX84c+
-	M0EeP0iehGsXedFcwJxxN/f06D242Jg=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Mon, 14 Dec 2026 21:23:50 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id DC53B60A46;
-	Mon, 14 Dec 2026 21:23:49 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BEJNdLA100521;
-	Mon, 14 Dec 2026 21:23:40 +0200
-Date: Mon, 14 Dec 2026 21:23:39 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: James Sawyer <jamessawyer@protonmail.com>
-cc: James Sawyer <james@jamessawyer.co.uk>,
-        Pablo Neira Ayuso <pablo@netfilter.org>,
-        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-        lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org,
-        coreteam@netfilter.org
-Subject: Re: [PATCH nf-next] ipvs: use the forwarding path MTU for forwarded
- packets
-In-Reply-To: <KH7C9O0oFuHqQNi2sIgI1H2AXmRKnSfdlXXi8RnpIOrLhFG4q2ID6o1P47BNVukevd-xQ9cfL5HObpjBb_Swce3cnB4kIyy7nVQQBSmfq7U=@protonmail.com>
-Message-ID: <49e6508a-d080-3b52-a8c1-ee83b634e255@ssi.bg>
-References: <20261204-ipvs-forwarding-mtu-v1-1-14146b72e2e5@jamessawyer.co.uk> <9f67048a-0af1-fa90-8425-3ec152b5bb68@ssi.bg> <8g_Jtu0ubvhDWkTcIl9BgNqNHqE5X7RQv7uxPwbzoX4LXbyK_ir2Z7YA0_cQAz8IdbGqGAKn9g4xv9a2oTMt8TxD7TFZwBzSnF-9gymKOcc=@protonmail.com>
- <a297e212-4b6c-b865-5ad3-42c8d732e5f3@ssi.bg> <iiUcJ8R98oat71GqiuPE0x7yI4D1VeU8mdjyeKtHRb1omnHvlTl9IaKR4xxE9x3M0WE0lnBCT650NnEkCr-GQESnJz7zxSZ56DeGrBetEO8=@protonmail.com> <4431e955-630e-3463-f9b4-09838f3f8c4d@ssi.bg>
- <KH7C9O0oFuHqQNi2sIgI1H2AXmRKnSfdlXXi8RnpIOrLhFG4q2ID6o1P47BNVukevd-xQ9cfL5HObpjBb_Swce3cnB4kIyy7nVQQBSmfq7U=@protonmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=egX6U13n
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so868675e9.1
+        for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 13:20:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797283222; x=1797888022; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
+        b=egX6U13n0oCXxl2jgV1XGzUrKCHRs3w2Ra+f/QsIck1uSZIwdLnloYsIUAwii3+Vn4
+         LwESUuUT2jwTiEsBLHFP0TsN/t9nMc83Mb96ELPxTMJkWrUztfFs+1aMKlQ2Cj3K0oev
+         GfMTw42Z4TA1BhSAHVJanlyVjt9mjoBSQRZ7SoJMAoOgwx8w9Ah+qCdM0bOx7VLqEG6x
+         OCXnVZwyPTB22vkTIEEWM9FPvLwTS/iOfTLsh0k8Sb5T4KHaFAILpzxzT35nl2t+zpGL
+         1oHEQrwU7qS5U1yxeMWaniXYZQj8wnBGzAS2dmI7xRFH20X2R4WzuY5wuNYLf4fQQjI0
+         tYOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797283222; x=1797888022;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hghI5v5ABICHb1cTi92t3mzvTDh6K/Btyr2oMu20bzM=;
+        b=wDmSDQSomYy2qz8MCbKlMBZ7WQ3GFwOgv4m/D5nPYaOLvDxE1R2KYEy3TVyPdLExX8
+         JYbr2+oA0KhlMZnPMQmGbW6CXxnGFXVdTc327Q2ihAeEyE1sIfwBg97NF/RMyXuCfbcb
+         SsuA/3ewn0iDWplKSHS/+LCzer3bYl2hNHiqxSthVVp2HgEaBn1y8ncjeLq+5mPZshMv
+         ZlgHXLik1Bz+FfVa4qsQDrftAbpaFKfMvbnScj5Nkav4R4r0CwG5sJ1//XGjA7JroiBu
+         /+tCph/o+1VYtufo9iRocuRY25fpZRsbsMeHcu5y69OalMU7BF3fp1DYjVT7bMaO5R35
+         PomQ==
+X-Forwarded-Encrypted: i=1; AL+hErEqwTzo8mnSXicHMks5pRZj3VlfXa+CXKfRlQT0EJLhK6tvowMoP/lvJ3+Jdrxi5KPiGAOMxfq9NKt7eBx6smU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+y7ZQzP3fH0F0PWIIVKT+JX/M81QRTrtLAb+QRcN0dQvM7zeXA
+	IzYyQ5d1mkBXHcfTrJJ3N/siVxikjVTdlYGmL92PG6CJ40o+aOA4njYQ
+X-Gm-Gg: AZFdTZfKuChtlHL1fcGwQGPkWGvTbl3AxdzQ2d2nnMRHk06QvV/jPA+M1OdXgVoEmCg
+	7MUUxzET8p8b58nvV4/mATv5ABSdlPB5+GyQ2mHGA+/DbnNZXnkx0geQVETCsOhWupuzbHc+krD
+	ZZCEsttqcNjhizY8h6pQFX3Ct0fXjiC385/+IGbdWyurWs+bZQXeiuxiOARb7WsC0hzz53UqQAB
+	2YRLlMnzpX4jk/9V59ObGpbPkj1RBfXiDQ56ErnkJAWc8FJVffDISuznEREEvFpiBGiE2usHSDQ
+	K0lyvgaYaeclZA6gN9m+XVjBrkMmR/vOrEZflciIDs6J/d/vza9XO9wFuUOHuFfrivQL5Tnybrh
+	aIT+4RcX3r7rxQKBllcsgRINAzUQp/poWzoMA+n+gI8THhhwRbXKrYLe+IqFzbGfc1hc1bCN6Q/
+	e3og7tLlxCSnNAJaekxmdDMYZ36DwUO2m04sx1VnuMWBttCZo17AjmG468g2qXNi2/N0luSA5Nc
+	kD/JYY15L1B94tcXqMsclEIA4AHqFs0B13N4IVEke5itw3TGW+lmBt2nmfNBKEr+5a2kkQzgIve
+	b4OgeS7S1VzxH9Qlk0Lbgod3hbhNmyDQ6P0dMUO9t+l6B4RqJMIYJMmXdbvhMru+Dg==
+X-Received: by 2002:a05:600c:4f83:b0:4bc:1aec:987e with SMTP id 5b1f17b1804b1-4bc368b45f7mr125804635e9.20.1797283221198;
+        Mon, 14 Dec 2026 13:20:21 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897903dasm24967075e9.6.2026.12.14.13.20.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 13:20:20 -0800 (PST)
+Date: Mon, 14 Dec 2026 21:20:19 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Al Viro <viro@zeniv.linux.org.uk>, brauner@kernel.org, jack@suse.cz,
+ gregkh@linuxfoundation.org, rafael@kernel.org, dakr@kernel.org,
+ johan@kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, willemb@google.com, horms@kernel.org, hawk@kernel.org,
+ linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, riel@surriel.com,
+ shakeel.butt@linux.dev, kernel-team@meta.com, kas@kernel.org,
+ harry@kernel.org
+Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer
+ size
+Message-ID: <20261214212019.596f77d8@pumpkin>
+In-Reply-To: <20261214165931.3288986-1-usama.arif@linux.dev>
+References: <20261208222408.67218-1-usama.arif@linux.dev>
+	<20261208222408.67218-3-usama.arif@linux.dev>
+	<20261209112535.1abd1229@pumpkin>
+	<20261214165931.3288986-1-usama.arif@linux.dev>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -89,115 +111,70 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
+On Mon, 14 Dec 2026 08:58:50 -0800
+Usama Arif <usama.arif@linux.dev> wrote:
 
-	Hi James,
+> On Wed, 9 Dec 2026 11:25:35 +0000, David Laight wrote:
+> > On Tue,  8 Dec 2026 14:23:33 -0800
+> > Usama Arif <usama.arif@linux.dev> wrote:
+> >  
+> > > Let the opener set the size of the first buffer and have sysfs ask for
+> > > PAGE_SIZE, so that the default can shrink without every sysfs read on
+> > > 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
+> > > seq_preallocate(), the buffer is still allocated by the first read or
+> > > seek, so sysfs files that are opened only for writing, or never read,
+> > > don't pay for it.
+> > >
+> > > [...]  
+> >
+> > If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
+> > code can go away for readers.
+> > That would let a whole lot of 'slightly dubious' duplicated code
+> > be deleted.  
+> 
+> seq_set_initial_size() doesn't allocate, on purpose.  kernfs calls
+> ->open for every open, including O_WRONLY ones, so an "echo foo >" to  
+> most sysfs attributes goes through sysfs_kf_seq_open().  If it
+> allocated, each of those opens would also allocate a PAGE_SIZE read
+> buffer it never uses (64K on 64K pages, zeroed with init_on_alloc).
+> Today those opens allocate no read buffer.  Checking FMODE_READ would
+> avoid that, but for readers it only moves the same single allocation
+> from the first read to open, which is what seq_preallocate() does.
+> 
+> seq_preallocate() is in next, from Christian's procfs work.  Moving
+> kernfs's ->prealloc reads over to seq_file would be a separate cleanup.
+> ->prealloc was added so md's userspace metadata handler can write its  
+> sysfs files without allocating.  Reads share that buffer only for
+> consistency, so the write side stays either way.
 
-On Mon, 14 Dec 2026, James Sawyer wrote:
+Wasn't the write-side buffer size and allocate added earlier.
+I thought the pre-alloc was done for reads and always (currently) uses
+the default buffer size (probably explicitly).
 
-> Hi Julian,
-> 
-> On Fri, 11 Dec 2026, Julian Anastasov wrote:
-> > No, we should keep the ignore_df. We already have MTU checks
-> > for the original packet and send ICMP error. With your patch we will
-> > have correct MTU check for forwarding. Later, NAT or other hooks
-> > can modify the payload and exceed the PMTU, even the wrong (for
-> > forwarding) dst_mtu() value in __ip6_finish_output()->ip6_skb_dst_mtu()
-> > and ip6_fragment()->ip6_skb_dst_mtu(). As we mangle and can create
-> > expectations, we do not want to drop. May be we should set IP6SKB_FORWARDED
-> > in ip6_forward()/IPVS and check it in ip6_skb_dst_mtu() instead?
-> > This will match IPv4.
-> 
-> Agreed, ignore_df stays. I have v2 as two patches on net-next plus your
-> "ipvs: pass correct sk to update_pmtu and on tunneling":
-> 
-> 1/2 ipv6: set IP6SKB_FORWARDED in ip6_forward() and use the forwarding
->     MTU in ip6_skb_dst_mtu() when it is set:
-> 
-> 	} else if ((IP6CB(skb)->flags & IP6SKB_FORWARDED) && !dst_xfrm(dst)) {
-> 		mtu = ip6_dst_mtu_maybe_forward(dst, true);
-> 	} else {
-> 		mtu = dst_mtu(dst);
-> 	}
-> 
->     ip6_skb_dst_mtu() moves below ip6_dst_mtu_maybe_forward(). The xfrm
->     case is excluded because __xfrm6_output() calls ip6_skb_dst_mtu() on
->     the bundle before xfrm_output() clears IP6CB, and the forwarding MTU
->     of the bundle has no IPsec overhead in it.
-> 
-> 2/2 ipvs: v1, plus:
->   - NAT/DR set IPSKB_FORWARDED / IP6SKB_FORWARDED.
->   - Local clients (NF_INET_LOCAL_OUT) keep dst_mtu(), as before v1, so
->     that maybe_update_pmtu() still passes the learned PMTU to the socket.
->   - Tunnels: only the inner check uses the forwarding MTU. The outer
->     header is not marked, like an IP tunnel device, so a learned PMTU
->     still applies to it and IPVS fragments the outer packet. I did this
->     because ip_vs_in_icmp_v6() does not relay a PTB from the tunnel path,
->     so for IPv6 fragmenting the outer packet is the only thing that keeps
->     the tunnel working when the path MTU really is lower.
->   - IPv6 xfrm dst keeps dst_mtu(), as you suggested.
->   - ip_vs_in_icmp(): AF_INET check, and relay
->     min(max(reported, ip_rt_min_pmtu), ip_dst_mtu_maybe_forward()).
-> 
-> Tested on net-next (82560a7ce5dd) + your patch, KASAN, in network
-> namespaces: base, base + 1/2, base + 1/2 + 2/2. The attacker is on
-> another subnet and sends one ICMP quoting a made-up UDP datagram from the
-> director to the real server. Client packets are DF UDP:
-> 
->                                       base       +1/2       +1/2+2/2
->   plain IPv6 router, PTB 1280         PTB 1280   3/3        3/3
->   IPv6 router -> ESP tunnel, 1440     PTB 1422   PTB 1422   PTB 1422
->   NAT v4 forged 1000 / v6 1300        rejected   rejected   3/3, no frags
->   DR v4 forged 1000 / v6 1300 (*)     rejected   rejected   3/3
->   TUN v4 forged 1000                  rejected   rejected   3/3, outer frag
->   TUN v6 forged 1380                  PTB 1340   PTB 1340   3/3, outer frag
->   TUN v4 real 1400 hop                relays 1480, then 1380  relays 1380
->   route "mtu 1100" (v4), "mtu lock 1300" (v6), real lower link
->   behind the director, local clients  unchanged in all three
->   KASAN reports                       0          0          0
-> 
-> (*) For DR v4 only when the ICMP arrives before IPVS has cached the
-> route to the real server. With a cached route the base kernel ignored a
-> later exception (ip route get showed "cache expires 598sec mtu 1000",
-> but 1200-byte packets still went through), so the cached dest_dst does
-> not see a new exception for an on-link destination. I have not looked
-> further at why.
-> 
-> Two things from these tests:
-> 
-> 1. With a forged PTB below 1320, IPv6 TUN currently drops every client
->    packet without an error: the tunnel MTU drops below IPV6_MIN_MTU and
->    __ip_vs_get_out_rt_v6() goes to err_put. 2/2 fixes this for forwarded
->    packets, because the forwarding MTU is used.
-> 
-> 2. 1/2 changes one thing for plain IPv6 routers. An unlocked route MTU
->    ("ip -6 route add ... mtu 1300") is ignored by the ip6_forward()
->    check today but enforced on output; with 1/2 it is not enforced for
->    forwarded packets. "mtu lock 1300" still is. IPv6 keeps a learned
->    PMTU and a configured route MTU in the same metric, which is why
->    ip6_dst_mtu_maybe_forward() only trusts a locked one. Keeping the
->    unlocked route MTU would mean looking at the fib6_info for exception
->    routes. David, is this change acceptable, or should forwarded packets
->    keep an unlocked route MTU?
-> 
-> Not addressed: a real lower MTU on the IPv6 tunnel path. The PTB quotes
-> the ip6ip6 packet, IPVS does not relay it, and no tunnel device learns
-> from it, so the client is never told. That is the same before and after
-> these patches.
-> 
-> How do you want to route this? 1/2 is net-next, 2/2 depends on it and on
-> your patch. I can send both to netdev as one series, if Pablo and
-> Florian agree, or 1/2 first.
+In any case being able to request the buffer be allocated would solve
+the problem the prealloc code fixed without requiring a separate interface.
+(But I haven't tried to code it.) 
 
-	The changes sound good.
+Maybe I need to re-read the code - especially if there are changes in 'next'.
+I had some ideas to make it all a bit more 'driver friendly'.
+It particular auto-removing trailing list separators and adding a final '\n'.
+But annoyingly I found one place that puts binary data through path that
+usually uses sysfs_emit().
 
-	Currently we have many pending patches for IPVS and
-I'm about to open two ipvs trees to speedup the processing.
-If you prefer, you can send your net-next patch but I'll take
-any IPVS patch(es) when I'm ready.
+David 
 
-Regards
-
---
-Julian Anastasov <ja@ssi.bg>
+> 
+> > Once the buffer is allocated (by open for pre-alloc, or the first read
+> > otherwise) it isn't freed until close - so it doesn't really make much
+> > difference to the amount of kernel memory a user process can keep allocated.  
+> 
+> Right, the series doesn't try to change that bound.  What it changes
+> is the cost of each open and read: 64K allocated, and zeroed with
+> init_on_alloc, for files like /proc/<pid>/stat that return a few
+> hundred bytes. 
+> 
+> Thanks,
+> Usama
 
