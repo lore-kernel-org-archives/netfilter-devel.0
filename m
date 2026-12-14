@@ -1,96 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797213901;
-	b=vAk0hNzNJB9o9ebqLSToZpXdLHXx+dATxmcJbVXtvlvydwjhOhC/9LtJfTmDxndcj+l1
-	 1ebH6YGHqQcRneyQhShiNF4bbG878JH6TLL10ACZq2bzLhjrVR7EI3OTKnNWCWd6aWbjm
-	 gxSpln45Xm62MSYzkhEELj50gBnWNNwysJxHUYFyXKYrQ4HvmZKQF9mVeSFkptB3Agn9o
-	 SSbTJUARIfY/DBotOTkwHqmiaw1SqoX+7ijApmNhsJuXESOYqU/zXfYuxAFZ4/yGfzNlL
-	 dbDWNmshqGyIKrIqBagouTTjeUPHRbPeamn1VPsFTkGJ59P6J6y9U5nZQ4GAc9fRnLA==
+	t=1797226985;
+	b=lEhEzuDGIFbUEUYJyjS5rPFPwNg2/pitsIZ4KaA8bjI3G7ZBdcKkhb8ebPYTiyT5FXEY
+	 Z5xZdA8XCrccK/jOTg62c+SCSxshQXWHAHa4GmiccKUmvAT7Y2mJ9vMKsLqat7dG6QtJ8
+	 l6QFE3EnkkNHEqKlhQj7n8KrPOUHvUUWWn8884B2aXd0ymzF39D0Wqdyfqzk11OoxEzFA
+	 4b4Gf5mDIOtL5qk8hCSL1ytapvhKwA/4AuWIHZcARoUZeZAk/R1xZVUFCEI37CAp/zbxz
+	 oEnusOgLivD//nANZCafD8zZj5gzZkaeU+/lVq0UAj/qroIoJYnZlJSvPSqjJ+zRouA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797213901;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797226985;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lD+8vFJA0n7BOxHmkY166pGfmrPHb+z+IW96mHrHTpQ=;
-	b=3k+irA9suVbKL6dS0Gv6nl45ix2LNzVDcxtZ9W4lODstRXsDgx284i87YZ0zqdzLIVQu
-	 4zOKef0xvt1Yt8femAdxUwIRvbaTVLrwoj6EbLUPVRuMxpkxvRHkAQW8Xd0vJKFLUKF5I
-	 75K4vd1alKULGs0qii+m+6/UFtVwqGUyQC0bwU7bGFcMtEgWrH5n6324lXMOe2h4DSasL
-	 EV6m3N4mCkGqu9j4fHPb280xxP40QmVeWyKsR9xAb9VPzJAWvUJSnsIx746c05mrsRRhh
-	 WY9xlkWBg1lo5/93vVRhnH5Dab7Osw3GgYe2s5cIgsFgqkgvCeMCBIHR3/8UdUoaX5g==
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:To:Cc:
+	 X-Mailer;
+	bh=r1+2+6m9oM7CPibnZPirFiG4Jkb+rnPoJYhbW9phltM=;
+	b=ncPoDkN3idrVV7dqJsrqT+81yg+UkDrtZcMk/GUoDoA45WrXJ9n2Mp0V5G+ork3Lfsfx
+	 sCw6KkhMUDD9TPxXxxNrRB4Wpwt/qDmcixgGDttebU2Lc8ENmre+Le2BhGt6le2gEQjIk
+	 H7G0l2X6kCTXSZ7Pl/pOolanTlXoH6EBDxWAXNPRe6p2jwX5fEltp27jbfSWNyAA9Y9Na
+	 BT3xQ0Xlf9c9seWtiqpswuZZjYBojroaUA2oqI428+aznWXvfxunto+T6tCt8BmDfj6AS
+	 xM9YybjohluG2WqYF+wZ9F/zH/+to5TnTMxrP2G5GOnJlsl50IjBRrDZ2ODupqgVP8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ys8LZzsM;
-	arc=none smtp.remote-ip=95.215.58.149
-Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oZr4Bjwv;
+	arc=none smtp.remote-ip=91.218.175.29
+Received: from mta0.migadu.com (out-29.mta0.migadu.com [91.218.175.29])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FBF4606A32C
-	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 02:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FBF4606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94BAD606A31D
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 05:43:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94BAD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ys8LZzsM
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oZr4Bjwv
 X-Envelope-To: netfilter-devel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=P8gSXIDAJOuG/+bSCOWstConusA838I2nd5yYRA4NkY=;
+DKIM-Signature: a=rsa-sha256; bh=aqet/2jtowLS27DBDjJq4hKqSQxQ5uHLGXobo6wtvV0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797213898; v=1; x=1797818698;
- b=Ys8LZzsMl4qE+frq4P7DlmZMrTOSYPyhLUMvoiJjLGi2mpQ5iQb2cN7wQzf6+pizmh9u24bl
- QyVLO/AWvN2SyF65lD1/HdYCUfiP+PTbBVPQB+Ym14ZoC5bpNP+qZyCAiWzlolwCQZcRg9AICs9
- J472yfMarb2QMxzI2pE03FGg=
+ t=1797226982; v=1; x=1797831782;
+ b=oZr4Bjwvjf9/xJCxnpeRrgtwFVd/uhAb5TcLQMzuUyYj5HevMgPXc6y9sYVAQ84ya0Chz6ok
+ ZNAXIdkNDo6P0u/wST3Wzt8CnxuF9j50c6VYyZSINM0gdA0R2ymmTeTZ4aoKdrDFMMj15sCtgsC
+ 4p5fZ/wE1xU2iDsMcOSpBjBU=
 X-Envelope-To: netfilter-devel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5c066ebafb78a642;
-	Mon, 14 Dec 2026 02:04:57 +0000
-X-Mizu-Trace-ID: 5c066ebafb78a642
+Received: by smtp.migadu.com with ESMTPS id ef0174299133a81b;
+	Mon, 14 Dec 2026 05:43:02 +0000
+X-Mizu-Trace-ID: ef0174299133a81b
 X-Migadu-Flow: FLOW_OUT
-From: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-To: netdev@vger.kernel.org,
-	Simon Horman <horms@kernel.org>,
-	David Laight <david.laight.linux@gmail.com>,
-	Gang Yan <gang.yan@linux.dev>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Matthieu Baerts <matttbe@kernel.org>,
-	Mat Martineau <martineau@kernel.org>,
-	Geliang Tang <geliang@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Neal Cardwell <ncardwell@google.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mptcp@lists.linux.dev,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Subject: [PATCH net-next v2 6/6] tcp: do not call bpf_skops_write_hdr_opt() unless needed
-Date: Mon, 14 Dec 2026 11:01:43 +0900
-Message-ID: <20261214020143.1677305-7-xuanqiang.luo@linux.dev>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
-References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Mon, 14 Dec 2026 00:42:54 -0500
+Subject: [PATCH nf-next] netfilter: nf_tables: flush destroy work only for
+ table owners
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -100,71 +60,90 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261214-feat-nft-nl-release-flush-v1-1-ed4dc3b833f8@linux.dev>
+X-B4-Tracking: v=1; b=H4sIAN2BH2sC/x2MQQrCQAwAv1JyNtCNENSviIelm7SBJcqmSqH07
+ y49zGEOMzuENJOAx7BDk5+Fvb1LugwwLdlnQSvdgUbiROmKKnlF107FJlVyCGr9xoLlzjcetTA
+ RQ+8/TdS28/0EV3TZVngdxx/XNMETdAAAAA==
+To: Pablo Neira Ayuso <pablo@netfilter.org>, 
+ Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>
+Cc: netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
+ Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+When a netfilter netlink socket is released, nft_rcv_nl_event() removes
+the tables owned by that socket (NFT_TABLE_F_OWNER). Before doing so it
+flushes the per-netns destroy work, so that the release cannot race with
+objects that pending transactions are still freeing.
 
-__tcp_transmit_skb() calls bpf_skops_write_hdr_opt() for every skb. The
-function returns at once if no BPF program reserved room for TCP options
-(opts->bpf_opt_len == 0), which is the common case.
+The flush runs for every released socket, although only sockets that
+own a table have anything to release. Every nft or iptables-nft
+command that commits a change queues the destroy work, which waits for
+an RCU grace period, and the command then waits for it when it exits.
+Tools such as kube-proxy, docker and firewalld run these commands in
+bulk and pay one grace period per invocation.
 
-It has a struct bpf_sock_ops_kern on its stack. With
-CONFIG_STACKPROTECTOR_STRONG=y, its stack canary is set up and checked
-even when it has nothing to do.
+Return early when the socket owns no table. The table list is stable
+under commit_mutex, which the notifier already takes.
 
-Test opts.bpf_opt_len in its callers instead.
+Running each command sequence 40 times per round on a 32 vCPU VM,
+three rounds alternating both kernels, wall time per sequence (median
+of the round means, min-max in parentheses):
 
-$ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
-add/remove: 0/0 grow/shrink: 2/2 up/down: 28/-196 (-168)
-Function                                     old     new   delta
-tcp_make_synack                             2006    2020     +14
-__tcp_transmit_skb                          4114    4128     +14
-tcp_options_write.isra                      1699    1651     -48
-bpf_skops_write_hdr_opt.isra                1206    1058    -148
-Total: Before=24076294, After=24076126, chg -0.00%
+  commands                  before (ms)       after (ms)        change
+  iptables -A, -D           19.2 (18.6-19.4)  11.6 (11.2-12.1)    -40%
+  iptables-restore, -F, -X  27.5 (27.5-27.7)  14.3 (14.2-15.4)    -48%
+  nft add, delete table     26.3 (26.2-26.7)  19.5 (19.2-20.4)    -26%
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- net/ipv4/tcp_output.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ net/netfilter/nf_tables_api.c | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/net/ipv4/tcp_output.c b/net/ipv4/tcp_output.c
-index fda3a25f540c..872b1e3658e0 100644
---- a/net/ipv4/tcp_output.c
-+++ b/net/ipv4/tcp_output.c
-@@ -538,9 +538,6 @@ static void bpf_skops_write_hdr_opt(struct sock *sk, struct sk_buff *skb,
- {
- 	u8 first_opt_off, nr_written = 0, max_opt_len = opts->bpf_opt_len;
- 
--	if (likely(!max_opt_len))
--		return;
--
- 	first_opt_off = tcp_hdrlen(skb) - max_opt_len;
- 
- 	if (cgroup_bpf_enabled(CGROUP_SOCK_OPS) &&
-@@ -1731,7 +1728,8 @@ static int __tcp_transmit_skb(struct sock *sk, struct sk_buff *skb,
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+index b184c739cb67c..6105f15cb9dc7 100644
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -12134,6 +12134,19 @@ static void __nft_release_tables(struct net *net)
  	}
+ }
  
- 	/* BPF prog is the last one writing header option */
--	bpf_skops_write_hdr_opt(sk, skb, NULL, NULL, 0, &opts);
-+	if (unlikely(opts.bpf_opt_len))
-+		bpf_skops_write_hdr_opt(sk, skb, NULL, NULL, 0, &opts);
++static bool nft_portid_owns_table(const struct nftables_pernet *nft_net,
++				  u32 portid)
++{
++	const struct nft_table *table;
++
++	list_for_each_entry(table, &nft_net->tables, list) {
++		if (nft_table_has_owner(table) && table->nlpid == portid)
++			return true;
++	}
++
++	return false;
++}
++
+ static int nft_rcv_nl_event(struct notifier_block *this, unsigned long event,
+ 			    void *ptr)
+ {
+@@ -12152,6 +12165,12 @@ static int nft_rcv_nl_event(struct notifier_block *this, unsigned long event,
+ 	deleted = 0;
+ 	mutex_lock(&nft_net->commit_mutex);
  
- #if IS_ENABLED(CONFIG_IPV6)
- 	if (likely(icsk->icsk_af_ops->net_header_len == sizeof(struct ipv6hdr)))
-@@ -4148,8 +4146,9 @@ struct sk_buff *tcp_make_synack(const struct sock *sk, struct dst_entry *dst,
- 	rcu_read_unlock();
- #endif
++	/* Skip sockets that own no table, they have nothing to release. */
++	if (!nft_portid_owns_table(nft_net, n->portid)) {
++		mutex_unlock(&nft_net->commit_mutex);
++		return NOTIFY_DONE;
++	}
++
+ 	gc_seq = nft_gc_seq_begin(nft_net);
  
--	bpf_skops_write_hdr_opt((struct sock *)sk, skb, req, syn_skb,
--				synack_type, &opts);
-+	if (unlikely(opts.bpf_opt_len))
-+		bpf_skops_write_hdr_opt((struct sock *)sk, skb, req, syn_skb,
-+					synack_type, &opts);
- 
- 	skb_set_delivery_time(skb, now, SKB_CLOCK_MONOTONIC);
- 	tcp_add_tx_delay(skb, tp);
+ 	nf_tables_trans_destroy_flush_work(net);
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261213-feat-nft-nl-release-flush-d96860fd6226
+
+Best regards,
 -- 
-2.43.0
+Qiliang Yuan <qiliang.yuan@linux.dev>
 
