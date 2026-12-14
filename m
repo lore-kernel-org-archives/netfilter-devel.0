@@ -1,70 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246224;
-	b=HczaBdNYVyraRtHaXmQoeWYZTCP3ePK3JEiA33Obwl+jFUIomMGGjhhkyuOqgbOzg84O
-	 YlXJQJpq+JPoOSCdYZkzFig5rYF8HEq5qoCv49JHBx/fTaJt+3/2rB4bOK7xqTDKqZI+c
-	 Egy5RrP2wn8WRc8U605YIP4xIFBUkCLMXQNZiwIlgHSjxUTROFwF3Hwoqb9PhBrfM5VJ5
-	 NAP5l4UHPbgXJLTS6o6opBgMNbWUdA/NH6eflCvq5y/sDRl4VvvmFqfT1CJ8y4XM5M4YM
-	 KVNtkF9db3uUAOBLAFibVAW2g67CrZGGQJWhEVaowhKHTrfnp/j3AleZxqlnt9VFHVg==
+	t=1797267173;
+	b=456UfEjXB5XGc28x/YzLmM+bvlR7XOcmY4zasbz4ob0YPSed/6Wff8faEP6ADigDV+na
+	 tyuhgpwdYaz8MRqMXB00JrINbbwiCG2DWiLR9lqft3/wJ0QqLiNe/d+LMUuSl7xZqPn8p
+	 MXXo6QJ+7gue9gHYYhl8SDHurKYmEvKqJ4omTfxf+PjDpsGWmMw/5/NmGhCv/+DHsSJsA
+	 xMtzbZVRcBdkcUJXfk4vcF7OwK7YIbnrJjfauWxkn//o0D0aOZvCgzgkGV1h1nBU55wSn
+	 Wr93VCSe6xnqHy6oDF26pNsHQY8IQGBKu/gwtXGDAOjAdn0h91AQDJTJqgGwoQ0SfKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246224;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jetXGUG1GpMZRkr2fLJXUx8z/pkX3G3GYNFed4VehgY=;
-	b=om8EGbNFiSSoSegW9HS326qnR6W6Lw4dwqxPeyfi6VBGC2hT0iqVsvyS1c6ufRJCxiAt
-	 M+zmkGK7Na7gnrvWAcWy7oVGbwqnL0hltyCUVnAXqXi8eg5swrfr3n0+k6Gr7DlS1ZnIe
-	 IG+dk69djIgs8F1WelFO6ovfmFInDXhsiUBsG+V4kQOnZL6GAlegk9bYaikSothOxJdsO
-	 9YiZ8Ozxnhp/LJTMQ6S3giITxWhGbDztUvG6K0cvbJNSWMhTHrtfrGFiQGP8CCGiw0RMD
-	 iUYYB8zi7BPxsVZRg+XxcdXZ+BWKnqIypb8SLBlItqXNT8ebULsSZ+Tboqh+D1xiQMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267173;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mYusrD3uElio2dQu11/wCGVTTFlxva9+zKvDTH6oNMM=;
+	b=ixhT+3uSkZJFND0dcYSQBIToVj8zrSJGCQW5/gxxOWRVfsk7HLdB3Jl2A/jdEseJ5izu
+	 JT8F1dIkrvRPcFJmlmYg+3lNoMxhEsn5TSpzUbOe2qxuVdr1As4S40T0lx1YeO6gXc192
+	 9O7mgSxr8NmC4qXi9rfUUOWo8P6LTumN+RQ6fuUnEuub0fgdP5DMhudccwAuLoMmV03ZG
+	 Z3hJ+pUNhwHT5He9AUY5nn6bFpeRajVqJBzO2Za9+AXMmKxV3Wn06x5IDi3owbBcSyEJT
+	 N++0weq2sIdOqP+vbjDZO/E5UBjO/GMRuzLTC6q60N5h8wNpywk9THfBAZJG6Xe2ggQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nMweouk8;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B0F7F606A31D;
-	Mon, 14 Dec 2026 11:03:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0F7F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=nMweouk8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=nMweouk8Qf5wDM898oTjNzyHqalr7ug7jq4ImPjwExEuwBNmfNXRHxNw9GbPNfLorpwNN5W908rrl
-	 SFtccSqbaP7fyLqHyNiPzMEvWj6QGztMvSyr3nJmz4Dp5V6sQsH+6UkGJ0Imls5JhJcH/VkUkeSKuU
-	 ZuOYpEJdhlBTpQ78=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b1fcd096b0-03027;
-	Mon, 14 Dec 2026 19:03:40 +0800 (CST)
-X-RM-TRANSID:2ee96b1fcd096b0-03027
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b1fccf365a-2b6cf;
-	Mon, 14 Dec 2026 19:03:40 +0800 (CST)
-X-RM-TRANSID:2ee96b1fccf365a-2b6cf
-From: lvjunyu <lvjunyu@cmss.chinamobile.com>
-To: pablo@netfilter.org
-Cc: fw@strlen.de,
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	arc=none smtp.remote-ip=91.218.175.20
+Received: from mta0.migadu.com (out-20.mta0.migadu.com [91.218.175.20])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3105606A31D
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 16:52:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3105606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+X-Envelope-To: netfilter-devel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Mt9q1BhYpmiZ9Rx+iBLi4dZL2Pzbh6OWqA7v6tczAlE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797267166; v=1; x=1797871966;
+ b=sTGY47XhC1tus6Jk1OEYAN/2QknzD5ecelFqL1kwDF8DbYn78ZZee/xDqsGCOhdGCSkM1385
+ /OReRr9ILyrIBef3RGWQqMWj9YEfInA6G19WoFdx2BHEfvYFvBzm9COxlRR/7zpqADGDF1patNN
+ G/4+yqsRoS8P+NdmnRv3xENk=
+X-Envelope-To: netfilter-devel@vger.kernel.org
+Received: by mta12.migadu.com with ESMTPS id 43c03d95c99d6902;
+	Mon, 14 Dec 2026 16:52:45 +0000
+X-Mizu-Trace-ID: 43c03d95c99d6902
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Greg KH <gregkh@linuxfoundation.org>
+Cc: David Laight <david.laight.linux@gmail.com>,
+	Al Viro <viro@zeniv.linux.org.uk>,
+	brauner@kernel.org,
+	jack@suse.cz,
+	rafael@kernel.org,
+	dakr@kernel.org,
+	johan@kernel.org,
+	pablo@netfilter.org,
+	fw@strlen.de,
 	phil@nwl.cc,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	willemb@google.com,
+	horms@kernel.org,
+	hawk@kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	driver-core@lists.linux.dev,
 	netfilter-devel@vger.kernel.org,
-	netdev@vger.kernel.org,
 	coreteam@netfilter.org,
-	lvjunyu <lvjunyu@cmss.chinamobile.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v5 2/2] netfilter: nf_flow_table: Fix stale outer UDP checksum in the fastpath
-Date: Mon, 14 Dec 2026 19:02:55 +0800
-Message-ID: <20261214110255.103097-3-lvjunyu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214110255.103097-1-lvjunyu@cmss.chinamobile.com>
-References: <20261214110255.103097-1-lvjunyu@cmss.chinamobile.com>
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	kas@kernel.org,
+	harry@kernel.org
+Subject: Re: [PATCH 3/3] seq_file: start with a 4K buffer regardless of PAGE_SIZE
+Date: Mon, 14 Dec 2026 08:52:40 -0800
+Message-ID: <20261214165242.3180345-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <2026121025-yield-irritable-e7ea@gregkh>
+References: <20261208222408.67218-1-usama.arif@linux.dev> <20261208222408.67218-4-usama.arif@linux.dev> <20261210091812.3323044b@pumpkin> <2026121025-yield-irritable-e7ea@gregkh>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -76,199 +91,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The flowtable software fastpath has the same LCO (Local Checksum
-Offload) defect that was fixed in __udp_manip_pkt() for the classic
-conntrack NAT path.
+On Thu, Dec 10, 2026 at 11:11:11AM +0100, Greg KH wrote:
+> On Thu, Dec 10, 2026 at 09:18:12AM +0000, David Laight wrote:
+> > On Tue,  8 Dec 2026 14:23:34 -0800
+> > Usama Arif <usama.arif@linux.dev> wrote:
+> >
+> > > The first read of a seq_file allocates a PAGE_SIZE buffer: 64K with the
+> > > 64K pages of arm64 and powerpc, 16K with LoongArch's default.  With
+> > > init_on_alloc, all of it gets zeroed.
+> >
+> > The sysfs code may well zero it as well.
 
-Once the conntrack entry of a VXLAN/Geneve flow is offloaded,
-subsequent packets of the outer flow bypass __udp_manip_pkt() and
-are NATed by the flowtable helpers instead:
+It does, and that stays: sysfs_kf_seq_show() still clears the whole
+PAGE_SIZE buffer before calling ->show().  The timings in the cover
+letter are for /proc/self/stat, /proc/self/status and cgroup.stat,
+none of which go through sysfs.
 
-  nf_flow_nat_ip() -> nf_flow_nat_ip_udp()
-  nf_flow_nat_ipv6() -> nf_flow_nat_ipv6_udp()
-  nf_flow_snat_port()/nf_flow_dnat_port() -> nf_flow_nat_port_udp()
+> >
+> > [...]
+> >
+> > > Start with 4K, as kernels with 4K pages already do.  sysfs still gets
+> > > PAGE_SIZE, which sysfs_kf_seq_show() needs, from seq_set_initial_size().
+> > > A record that doesn't fit grows the buffer by doubling, running ->show()
+> > > again for each step, and a read() of a multi-record file returns about
+> > > 4K at a time.  Both already happen with 4K pages, where nothing changes.
+> >
+> > I don't think you can change that copy of PAGE_SIZE unless you also change
+> > all of the other places that PAGE_SIZE is used in association with the
+> > sysfs_code.
+> > ISTR that sysfs_emit() relies on the same allocated buffer.
+> > So the PAGE_SIZE all need changing to (say) SYSFS_BUF_SZ before the value
+> > can be changed.
 
-For locally generated encapsulated packets in the LCO state
-(CHECKSUM_PARTIAL, non-GSO, a complete folded checksum in
-uh->check while csum_start points at the inner transport header):
+sysfs keeps its PAGE_SIZE buffer, so none of that changes.
+sysfs_kf_seq_show() refuses any buffer smaller than PAGE_SIZE before
+it calls the attribute's ->show(), so no ->show() or sysfs_emit() can
+see less than PAGE_SIZE, whatever the seq_file default is.  The
+fs/sysfs/file.c hunk in patch 2 keeps sysfs reads at the single
+PAGE_SIZE allocation they do today.  Without it, a sysfs read on 64K
+pages would first go through 4K, 8K, 16K and 32K buffers.  Outside
+sysfs, nothing passes a seq_file buffer to sysfs_emit().
 
-  - inet_proto_csum_replace4/16(pseudohdr=true) takes the seed
-    branch and applies the address delta with the wrong sign.
-  - inet_proto_csum_replace2(pseudohdr=false) is a no-op, so the
-    port delta is lost.
+> Yeah, let's not go there please.  sysfs files are tied to PAGE_SIZE
+> implicitly.  Let's not change that unless there is a real problem here
+> that this is causing, which I don't see happening here.
 
-Locally generated VXLAN packets keep CHECKSUM_PARTIAL across a veth
-pair, so in a netns/container VXLAN deployment where the flowtable
-hook sits at the ingress of the receiving netns these helpers are
-reached with LCO packets.  Packets before the flow is offloaded are
-fixed up by the __udp_manip_pkt() change, but every packet after
-offload corrupts the outer UDP checksum again, the peer drops it
-and the inner TCP flow stalls.
+Agreed, and the series isn't meant to change that.
 
-Mirror the __udp_manip_pkt() fix: the three helpers share a
-nf_flow_skb_lco() predicate that detects the LCO state via the
-offload target (csum_start + csum_offset does not point at this
-udphdr->check) and temporarily flips ip_summed to CHECKSUM_NONE so
-both the address and port updates use the csum_replace*() complete
-checksum path.
+What patch 3 changes is the default first buffer of the other seq
+files: procfs, cgroup, debugfs and so on.  They already start at 4K on
+x86 and on 4K-page arm64, and the buffer doubles when a record doesn't
+fit.  A ->show() that can't cope with that is already broken on 4K
+pages; patch 1 fixes xt_hashlimit's.
 
-Tunnels with the outer UDP checksum disabled (Geneve over IPv4 by
-default, VXLAN created with noudpcsum, IPv6 tunnels using
-udp6zerocsumtx) leave uh->check zero while ip_summed stays
-CHECKSUM_PARTIAL and csum_start still points at the inner transport
-header.  The classic path never rewrites a zero checksum (the
-!!hdr->check gate in udp_manip_pkt()), so the LCO update is skipped
-in that case too and the zero checksum is kept after offload.
+The point is the cost outside sysfs.  With 64K pages, every open and
+read of /proc/<pid>/stat, status or a cgroup file allocates 64K, zeroed
+with init_on_alloc, for a few hundred bytes of output, where a 4K-page
+kernel allocates 4K.
 
-GSO skbs keep the current behaviour; the checksum handling of the
-UDP tunnel GSO segmentation path needs its own validation.
+Greg, would you be OK with the fs/sysfs/file.c hunk in patch 2 going
+through the VFS tree?
 
-Fixes: 97add9f0d66d ("netfilter: flow table support for IPv4")
-Fixes: 0995210753a2 ("netfilter: flow table support for IPv6")
-Fixes: ac2a66665e23 ("netfilter: add generic flow table infrastructure")
-Cc: stable@vger.kernel.org
-Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
-
----
-
-Changes in v5:
-- Skip the checksum update when lco is set and uh->check is 0, so
-  tunnels with the outer UDP checksum disabled keep a zero checksum
-  after offload, mirroring the !!hdr->check gate in
-  udp_manip_pkt(), as suggested by Sashiko AI review
-- Factor the lco detection into nf_flow_skb_lco() built on
-  skb_checksum_start(), shared by the three helpers
-- Reword the comment in nf_flow_nat_ip_udp(): __udp_manip_pkt() is
-  used at every NAT hook, not only OUTPUT
-- State that GSO skbs keep the current behaviour
-
-v4: https://lore.kernel.org/netfilter-devel/20261203090554.158077-1-lvjunyu@cmss.chinamobile.com/
----
- include/net/netfilter/nf_flow_table.h | 13 +++++++++
- net/netfilter/nf_flow_table_core.c    | 19 +++++++++++++
- net/netfilter/nf_flow_table_ip.c      | 40 +++++++++++++++++++++++++++
- 3 files changed, 72 insertions(+)
-
-diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-index 5b22d31cb140..2c326cbb48f1 100644
---- a/include/net/netfilter/nf_flow_table.h
-+++ b/include/net/netfilter/nf_flow_table.h
-@@ -216,6 +216,19 @@ static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
- 	return (__s32)(timeout - nf_flowtable_time_stamp);
- }
- 
-+/* A UDP checksum field that is not the CHECKSUM_PARTIAL offload
-+ * target holds a complete checksum, as left by the LCO branch of
-+ * udp_set_csum() on locally generated encapsulated packets.
-+ */
-+static inline bool nf_flow_skb_lco(struct sk_buff *skb,
-+				     const __sum16 *check)
-+{
-+	return skb->ip_summed == CHECKSUM_PARTIAL &&
-+	       !skb_is_gso(skb) &&
-+	       skb_checksum_start(skb) + skb->csum_offset !=
-+		(unsigned char *)check;
-+}
-+
- struct nf_flow_route {
- 	struct {
- 		struct dst_entry		*dst;
-diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index 2aa2647ed9df..978b1dadc0ef 100644
---- a/net/netfilter/nf_flow_table_core.c
-+++ b/net/netfilter/nf_flow_table_core.c
-@@ -642,8 +642,27 @@ static void nf_flow_nat_port_udp(struct sk_buff *skb, unsigned int thoff,
- 
- 	udph = (void *)(skb_network_header(skb) + thoff);
- 	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-+		/* With pseudohdr=false, inet_proto_csum_replace2() is
-+		 * a no-op under CHECKSUM_PARTIAL, so the port delta
-+		 * would be lost for the same LCO packets that
-+		 * nf_flow_nat_ip_udp() fixes up.
-+		 */
-+		bool lco = nf_flow_skb_lco(skb, &udph->check);
-+
-+		/* nocheck tunnels keep a zero outer checksum, mirror
-+		 * the !!hdr->check gate in udp_manip_pkt().
-+		 */
-+		if (lco && !udph->check)
-+			return;
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_NONE;
-+
- 		inet_proto_csum_replace2(&udph->check, skb, port,
- 					 new_port, false);
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_PARTIAL;
- 		if (!udph->check)
- 			udph->check = CSUM_MANGLED_0;
- 	}
-diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
-index 19cafae748ab..6468bfcd4fe3 100644
---- a/net/netfilter/nf_flow_table_ip.c
-+++ b/net/netfilter/nf_flow_table_ip.c
-@@ -59,8 +59,31 @@ static void nf_flow_nat_ip_udp(struct sk_buff *skb, unsigned int thoff,
- 
- 	udph = (void *)(skb_network_header(skb) + thoff);
- 	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-+		/* Same LCO state as __udp_manip_pkt() in the conntrack
-+		 * NAT path: for encapsulated CHECKSUM_PARTIAL,
-+		 * non-GSO packets, udp_set_csum() writes a complete
-+		 * checksum into uh->check while csum_start points at
-+		 * the inner transport header.  inet_proto_csum_replace4()
-+		 * would take the pseudohdr seed branch and apply the
-+		 * address delta with the wrong sign.  Temporarily flip
-+		 * ip_summed so the complete-checksum path is used.
-+		 */
-+		bool lco = nf_flow_skb_lco(skb, &udph->check);
-+
-+		/* nocheck tunnels keep a zero outer checksum, mirror
-+		 * the !!hdr->check gate in udp_manip_pkt().
-+		 */
-+		if (lco && !udph->check)
-+			return;
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_NONE;
-+
- 		inet_proto_csum_replace4(&udph->check, skb, addr,
- 					 new_addr, true);
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_PARTIAL;
- 		if (!udph->check)
- 			udph->check = CSUM_MANGLED_0;
- 	}
-@@ -951,8 +974,25 @@ static void nf_flow_nat_ipv6_udp(struct sk_buff *skb, unsigned int thoff,
- 
- 	udph = (void *)(skb_network_header(skb) + thoff);
- 	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-+		/* Same LCO fixup as nf_flow_nat_ip_udp(), with the
-+		 * IPv6 address delta (inet_proto_csum_replace16()).
-+		 */
-+		bool lco = nf_flow_skb_lco(skb, &udph->check);
-+
-+		/* nocheck tunnels keep a zero outer checksum, mirror
-+		 * the !!hdr->check gate in udp_manip_pkt().
-+		 */
-+		if (lco && !udph->check)
-+			return;
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_NONE;
-+
- 		inet_proto_csum_replace16(&udph->check, skb, addr->s6_addr32,
- 					  new_addr->s6_addr32, true);
-+
-+		if (lco)
-+			skb->ip_summed = CHECKSUM_PARTIAL;
- 		if (!udph->check)
- 			udph->check = CSUM_MANGLED_0;
- 	}
--- 
-2.43.0
-
-
-
+Thanks,
+Usama
