@@ -1,49 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.76.5.236
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797233744;
-	b=Gq83YAzMREVv2YudSo03NFYXaPuZUNUmWlfl6zJ/nb3BooasgXtzc3TRBpYrUl+nU6FH
-	 ipylvB8lOpyDMc0vdwVvzbbZL0qIECEWvpNaOeOsjz9eUd730ii9EYX+oVPc10cCZ+u9Q
-	 PVv76A06hJAffs7dJ95z4Mhb8und0yFhjlV6jh5dkWqqL/W1oTDytH/k9zki4hA4r93hF
-	 eClSPmR1c++djV5+MxK1+i9F8wMh83X6Es9s5iEwwPM+CEyjJWnotEuZX2io3wRUWzP/B
-	 8Xcvg0u22w0h0wip64Gqqrn/GPmchLF0FD6GdFdPnRN4UZ+5Kkay5kjp7WiflN3r1zQ==
+	t=1797242206;
+	b=ODE5AeuijdwWdsVL20C1aapZeVn5KhPj53rUyLUNOnxc2NMKwlwQGynWqa2PODcE6i7C
+	 QKcupAczH3fYSTmPGkgk0DkYYx+9crHEEprXytLds+DNpxBbRm7ogmh0eVi2YKUjv756V
+	 IUbWVJL2yedzUAXht/aghy58QFXRx7wa5P21+DPTSNNuoI6cu/0qkGn6erHc86SLdtwI4
+	 VEqPPKO+G5l73Ep4Id2GBuLEGNAfYM5NAAmglGJkDOdSEJCu4slEX4c3gyyfHsl8rM6BV
+	 CCElxOUsKKhVG6lvtYZbrLbXekFyLYFovbt1csxRmrw7Qo1UzOKnkjA5flgyx1Q7/ug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797233744;
-	h=DMARC-Filter:X-MD-Sfrom:X-MD-SrcIP:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:DKIM-Signature;
-	bh=/oUjhZYfpbohYKEmFdy6hsNeujVDOp+v83IV8kn7vtE=;
-	b=do2nYJ9MDt2+tpltIzHv8eNLHv+wx6sqvewm+h3zTCUFqWRvZUcRm9NudhN+IY4XD4yX
-	 H4o6LLQnbcElqRRPQMpth0IYKC7Z7mM8AXm4F8/4YYhWw5i+kr69zXtdBJJJH6vw4e5lp
-	 OR26D3z9wTMQHYFYCCSlfPfwBVPALKsgBxC1JndT7Q7lx41iK3jd0fZ6u04PuafeltLCM
-	 k+ZJKH1jk6dFLPaKyGjrVsvhGU1eJ1imG7qYtFt8EoErT/VlVAvQz438APIsei1bSnz4k
-	 WV6L2fLkcTdxElz8D4Fqtgd/NXbFxfBznECBzTG4zbhoJuEZNTTYm1oNNJ5ioV1YwDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242206;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=2RvLm02GDi1ZdMmeQBV71GIzWAfU5W4DOOJ6akM1liI=;
+	b=B30hrGK+s9oM+Sy/CWmj9t94zMbaTcUzPhMVXCbAUtmoPv2J61vjQRs89fazHcsdM9e5
+	 +ggWC1AqKGMWTC0zFfWyAcYvpKDOXGbJ5oJMuFZmEuk1O9GQmEWLg5qJWmUvH0pqDePf9
+	 yP3uWPEvInmKgGbKRpe8oZbghdtnIdkr8EboDa6tLIJJZOrmFzQJmQoJwyHfNHTBi4Iud
+	 kHWktetXE2z0zDby3VRjcfVhlFvd5C5wYjL9MFBaXhRQPvi3CLjw0yvVWcYSr7PGU7Woz
+	 uKiuU+nw40UNg6bjsPCmQ/Ab67sNQtgb0ZnSn2Nhwpvv2o6ZkrUchEISn7F2Yzti8tA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baidu.com;
-	spf=pass smtp.mailfrom=baidu.com;
-	dkim=pass header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=CVZPRyaP;
-	arc=none smtp.remote-ip=180.76.5.236
-Received: from outbound.baidu.com (outbound.baidu.com [180.76.5.236])
-	by smtp.subspace.kernel.org (Postfix) with SMTP id 29CD7606A31D;
-	Mon, 14 Dec 2026 07:35:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29CD7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=baidu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baidu.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J12ZoALq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64540606A31D;
+	Mon, 14 Dec 2026 09:56:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=baidu.com header.i=@baidu.com header.a=rsa-sha256 header.s=selector1 header.b=CVZPRyaP
-X-MD-Sfrom: lirongqing@baidu.com
-X-MD-SrcIP: 172.31.50.47
-From: lirongqing <lirongqing@baidu.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>, "David S . Miller" <davem@davemloft.net>, Eric
- Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, Simon Horman
-	<horms@kernel.org>, <netfilter-devel@vger.kernel.org>,
-	<coreteam@netfilter.org>, <netdev@vger.kernel.org>
-CC: Li RongQing <lirongqing@baidu.com>
-Subject: [PATCH,net-next,v2] netfilter: conntrack: run the gc worker on a dedicated workqueue
-Date: Mon, 14 Dec 2026 15:35:15 +0800
-Message-ID: <20261214073515.2195-1-lirongqing@baidu.com>
-X-Mailer: git-send-email 2.17.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J12ZoALq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57FA1F00936;
+	Mon, 14 Dec 2026 09:56:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797242206;
+	bh=2RvLm02GDi1ZdMmeQBV71GIzWAfU5W4DOOJ6akM1liI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=J12ZoALqOQtJ66Idl7yQwZqRR1bWOTgwlbtPA+nBPYMgttsWh1TBZGXWeXLQj0uRd
+	 2dsEeIXZzOxcmP+QN2zUJ73wyqseSGownwFHVlXyOgJGIVEnZCJoxesv9wdaeIsp+6
+	 ZuGd+otR6WSNU0I0V7n+NeDJ8GpNuQUgg3Caks3S8/LYfquWpkBjLUzsSTDwHpnePs
+	 lL8wABAiMs91DIvVdfjQ1qJnksHno+8XiPqYZoUL4tQ4kCtwqnHvYXmLlMutyON+0r
+	 BQloaMyrLGT7JUp773ynoL/skOsxrZ9lNWPjFWOC6FEoEVllyZkxr5GPjdxeG+AK0o
+	 c0APZDtg3lSKQ==
+Message-ID: <457550bc-0a19-4250-a58b-69c8b07daa45@kernel.org>
+Date: Mon, 14 Dec 2026 10:56:32 +0100
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -53,124 +51,107 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-ClientProxiedBy: bjkjy-exc3.internal.baidu.com (172.31.50.47) To
- bjkjy-exc3.internal.baidu.com (172.31.50.47)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=baidu.com;
-	s=selector1; t=1797233733;
-	bh=/oUjhZYfpbohYKEmFdy6hsNeujVDOp+v83IV8kn7vtE=;
-	h=From:To:CC:Subject:Date:Message-ID:Content-Type;
-	b=CVZPRyaP9wh0TQVYwUzzUlW0m75x9bVnffWswngBmbXn+wR84UoUCCQQpmWW6bEp3
-	 GNfeCd8cL2ERIvNx439PADNC3oWUfqq1iAtF8bsmKAM4zV8NNqQZOKOGcwIwhta08a
-	 7ahvuz7k0E2Zn3fckgZSKtoWbpZGi/Rea61HtRtYI7m7oom7VAXs3HStRtYAyhAqGH
-	 jI4InNT76VFCo1vSp5QthDgoz2trKV9ljVYRwhMfTlvbIKIYOZZF2PKh9VJFgW+G0w
-	 5qRTeZ+4WyTAaMOj2mfF3IwphJxNffsa9WnqRGL5hmWtgTk/7H/uibd/DxiZ4VAIk3
-	 UQw7ailzFFxeA==
+User-Agent: Mozilla Thunderbird Beta
+Subject: Re: [PATCH net-next v2 1/6] tcp: avoid a stack canary in
+ __tcp_select_window()
+Content-Language: fr
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>,
+ David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>,
+ "David S . Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>,
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
+ Emil Tsalapatis <emil@etsalapatis.com>,
+ Ihor Solodrai <ihor.solodrai@linux.dev>, Mat Martineau
+ <martineau@kernel.org>, Geliang Tang <geliang@kernel.org>,
+ David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>,
+ Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+ Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mptcp@lists.linux.dev,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+ Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev>
+ <20261214020143.1677305-2-xuanqiang.luo@linux.dev>
+From: Matthieu Baerts <matttbe@kernel.org>
+Autocrypt: addr=matttbe@kernel.org; keydata=
+ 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
+ lzVbFe7fduHbABmYz9cefQpO7wDE/Q==
+Organization: NGI0 Core
+In-Reply-To: <20261214020143.1677305-2-xuanqiang.luo@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-From: Li RongQing <lirongqing@baidu.com>
+Hi Xuanqiang,
 
-The conntrack GC scan runs on system_power_efficient_wq and shares that
-workqueue with all of its other users, so neither the dispatch latency
-nor the priority of its workers can be tuned independently.  This matters
-once the table is large: a pass is limited to GC_SCAN_MAX_DURATION, but
-the worker immediately re-queues itself until the whole scan is done, and
-the early-drop scans keep running while the table is full.
+On 14/12/2026 03:01, Xuanqiang Luo wrote:
+> __tcp_select_window() passes the address of two locals to
+> mptcp_space(), but only for MPTCP subflows.
+> 
+> With CONFIG_STACKPROTECTOR_STRONG=y, this forces a stack canary in
+> __tcp_select_window() for all TCP sockets.
+> 
+> Return both values in a small structure instead, following commit
+> 7a4cd71fa451 ("net: add vlan_get_protocol_offset_inline() helper"). On
+> ABIs that do not return 8-byte structures in registers, the compiler
+> uses a hidden stack return slot instead of passing two out-pointers.
+> 
+> While we are at it, do not compute tcp_space() and tcp_full_space()
+> for MPTCP subflows, their values were overwritten.
 
-Give the scan its own unbound workqueue and expose it through sysfs, so
-that nice, cpumask, affinity_scope and max_active can be adjusted at
-runtime via /sys/bus/workqueue/devices/nf_conntrack_gc/.
+Thank you for looking at that!
 
-With CONFIG_WQ_POWER_EFFICIENT_DEFAULT=y the shared workqueue is unbound
-with the default attributes as well, so the scan keeps running on the
-same generic unbound worker pool; only the per-workqueue max_active and
-the sysfs knobs differ.  With that option disabled the scan used to run
-on the per-CPU system_power_efficient_wq and now runs unbound; the scan
-does not depend on CPU affinity.
+Acked-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
 
-The workqueue is allocated in nf_conntrack_init_start(), so failing to
-allocate it now fails nf_conntrack initialisation.  It is destroyed after
-the gc work has been cancelled, both in nf_conntrack_cleanup_end() and on
-the initialisation error path, and before the conntrack hash is freed.
-
-Signed-off-by: Li RongQing <lirongqing@baidu.com>
----
-Diff with v1: Fix the error path in nf_conntrack_init_start()
-
- net/netfilter/nf_conntrack_core.c | 26 ++++++++++++++++++++++----
- 1 file changed, 22 insertions(+), 4 deletions(-)
-
-diff --git a/net/netfilter/nf_conntrack_core.c b/net/netfilter/nf_conntrack_core.c
-index 0cb5320..0941c44 100644
---- a/net/netfilter/nf_conntrack_core.c
-+++ b/net/netfilter/nf_conntrack_core.c
-@@ -100,6 +100,7 @@ static DEFINE_MUTEX(nf_conntrack_mutex);
- #define MAX_CHAINLEN	(80u - MIN_CHAINLEN)
- 
- static struct conntrack_gc_work conntrack_gc_work;
-+static struct workqueue_struct *conntrack_gc_wq;
- 
- void nf_conntrack_lock(spinlock_t *lock) __acquires(lock)
- {
-@@ -1635,7 +1636,7 @@ static void gc_worker(struct work_struct *work)
- 	if (next_run)
- 		gc_work->early_drop = false;
- 
--	queue_delayed_work(system_power_efficient_wq, &gc_work->dwork, next_run);
-+	queue_delayed_work(conntrack_gc_wq, &gc_work->dwork, next_run);
- }
- 
- static void conntrack_gc_work_init(struct conntrack_gc_work *gc_work)
-@@ -1644,6 +1645,15 @@ static void conntrack_gc_work_init(struct conntrack_gc_work *gc_work)
- 	gc_work->exiting = false;
- }
- 
-+static void conntrack_gc_work_fini(void)
-+{
-+	conntrack_gc_work.exiting = true;
-+	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
-+	if (conntrack_gc_wq)
-+		destroy_workqueue(conntrack_gc_wq);
-+	conntrack_gc_wq = NULL;
-+}
-+
- static struct nf_conn *
- __nf_conntrack_alloc(struct net *net,
- 		     const struct nf_conntrack_zone *zone,
-@@ -2455,7 +2465,7 @@ void nf_conntrack_cleanup_end(void)
- {
- 	RCU_INIT_POINTER(nf_ct_hook, NULL);
- 	synchronize_rcu();
--	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
-+	conntrack_gc_work_fini();
- 	kvfree(nf_conntrack_hash);
- 
- 	nf_conntrack_proto_fini();
-@@ -2687,7 +2697,14 @@ int nf_conntrack_init_start(void)
- 		goto err_proto;
- 
- 	conntrack_gc_work_init(&conntrack_gc_work);
--	queue_delayed_work(system_power_efficient_wq, &conntrack_gc_work.dwork, HZ);
-+	conntrack_gc_wq = alloc_workqueue("nf_conntrack_gc",
-+					  WQ_UNBOUND | WQ_SYSFS, 0);
-+	if (!conntrack_gc_wq) {
-+		ret = -ENOMEM;
-+		goto err_gc_wq;
-+	}
-+
-+	queue_delayed_work(conntrack_gc_wq, &conntrack_gc_work.dwork, HZ);
- 
- 	ret = register_nf_conntrack_bpf();
- 	if (ret < 0)
-@@ -2696,7 +2713,8 @@ int nf_conntrack_init_start(void)
- 	return 0;
- 
- err_kfunc:
--	cancel_delayed_work_sync(&conntrack_gc_work.dwork);
-+	conntrack_gc_work_fini();
-+err_gc_wq:
- 	nf_conntrack_proto_fini();
- err_proto:
- 	nf_conntrack_helper_fini();
+Cheers,
+Matt
 -- 
-2.9.4
+Sponsored by the NGI0 Core fund.
 
