@@ -1,55 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797267173;
-	b=456UfEjXB5XGc28x/YzLmM+bvlR7XOcmY4zasbz4ob0YPSed/6Wff8faEP6ADigDV+na
-	 tyuhgpwdYaz8MRqMXB00JrINbbwiCG2DWiLR9lqft3/wJ0QqLiNe/d+LMUuSl7xZqPn8p
-	 MXXo6QJ+7gue9gHYYhl8SDHurKYmEvKqJ4omTfxf+PjDpsGWmMw/5/NmGhCv/+DHsSJsA
-	 xMtzbZVRcBdkcUJXfk4vcF7OwK7YIbnrJjfauWxkn//o0D0aOZvCgzgkGV1h1nBU55wSn
-	 Wr93VCSe6xnqHy6oDF26pNsHQY8IQGBKu/gwtXGDAOjAdn0h91AQDJTJqgGwoQ0SfKQ==
+	t=1797267576;
+	b=WM4/9Zt+wZigz1jHghCQrI33HeDwTSfSHkZuesWuT506Z1m2ELB+zEZTKd37idVWQVFA
+	 qw1uHp8tZFIBZq+LWkZswXnwFx1PuvPbNyPFbY1ZwEqxX8LldZz8UVDOgfS3HaIglljrg
+	 ye7CwYf2eQAadFJsckMZlktJPY2m4WqMhR5HR98rqtqJ8bp7CMVNOWktVe+Kndgmm3e5E
+	 SLPcaUXATIvx4zggGW0TFERJK17WnvgRaHeqimJW2tU6G/DyYOotzyp6WUfORdfcdChAk
+	 JoasUs13HPtxdfYsAZZKPAr0eZhlmoS9JLGqyMzf3nmJefczvksIVm2i34PtK+owCWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797267173;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797267576;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mYusrD3uElio2dQu11/wCGVTTFlxva9+zKvDTH6oNMM=;
-	b=ixhT+3uSkZJFND0dcYSQBIToVj8zrSJGCQW5/gxxOWRVfsk7HLdB3Jl2A/jdEseJ5izu
-	 JT8F1dIkrvRPcFJmlmYg+3lNoMxhEsn5TSpzUbOe2qxuVdr1As4S40T0lx1YeO6gXc192
-	 9O7mgSxr8NmC4qXi9rfUUOWo8P6LTumN+RQ6fuUnEuub0fgdP5DMhudccwAuLoMmV03ZG
-	 Z3hJ+pUNhwHT5He9AUY5nn6bFpeRajVqJBzO2Za9+AXMmKxV3Wn06x5IDi3owbBcSyEJT
-	 N++0weq2sIdOqP+vbjDZO/E5UBjO/GMRuzLTC6q60N5h8wNpywk9THfBAZJG6Xe2ggQ==
+	bh=cj4QDY2Jg2H1QmU/6dQToyKy3TeTDqB17kYkmf76TEk=;
+	b=122wWvf94Q7ClEz72l+yTPvGbPuhh5DHJtHUkJN81WUP2RXJ/oQtDzIcpv21l3uoJYl9
+	 BrpFrQmelDJYERQq8AuBbvNrXcRb+G5U1frjTv5uxseDJApy90M+5gS/QhvqozkoKmcBa
+	 lk4iiZ8NzCjMHS3MYACFjBEiGS54w3GcZ9HUtjv6IlbPCffqCUhSLATgAsvtjgLITMOKv
+	 Z4+KrcnfQueNVZMcS53EWT5i1TWliPUtbhy3whw4LZW16guck4JZGAZpw/45OMp4sbuNy
+	 He5sDKqE4//FaAdG444/yFi+JAoTwnPoVjg8m/wwwvVhEpSQoB4dD0FA5A6qQZqoZXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	arc=none smtp.remote-ip=91.218.175.20
-Received: from mta0.migadu.com (out-20.mta0.migadu.com [91.218.175.20])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="SjgL83/y";
+	arc=none smtp.remote-ip=91.218.175.171
+Received: from mta0.migadu.com (out-171.mta0.migadu.com [91.218.175.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3105606A31D
-	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 16:52:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3105606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D009F606A33E
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 16:59:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D009F606A33E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SjgL83/y
 X-Envelope-To: netfilter-devel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Mt9q1BhYpmiZ9Rx+iBLi4dZL2Pzbh6OWqA7v6tczAlE=;
+DKIM-Signature: a=rsa-sha256; bh=m+tCJSGB353VtoqA+/FBS5XBsCX8J9FTCq3GsE3kvWU=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797267166; v=1; x=1797871966;
- b=sTGY47XhC1tus6Jk1OEYAN/2QknzD5ecelFqL1kwDF8DbYn78ZZee/xDqsGCOhdGCSkM1385
- /OReRr9ILyrIBef3RGWQqMWj9YEfInA6G19WoFdx2BHEfvYFvBzm9COxlRR/7zpqADGDF1patNN
- G/4+yqsRoS8P+NdmnRv3xENk=
+ t=1797267574; v=1; x=1797872374;
+ b=SjgL83/yGb6WXkEBZiFzAKoJJgJtBn+VlOtE7bjSBTT9pVkbz3Lv6f5Cb8anUD0eQn9k4eON
+ QKCSDFl8Dk5M+6RL/zAjKOxqy8wgm5MDhXOkrODJMrH1JLyZYiuu7/ezZGQLCF8DEV9BD/YcoPy
+ klNVMlyv+iNWRA72E59k6x/c=
 X-Envelope-To: netfilter-devel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id 43c03d95c99d6902;
-	Mon, 14 Dec 2026 16:52:45 +0000
-X-Mizu-Trace-ID: 43c03d95c99d6902
+Received: by mta11.migadu.com with ESMTPS id 3bd7935c75656fb6;
+	Mon, 14 Dec 2026 16:59:33 +0000
+X-Mizu-Trace-ID: 3bd7935c75656fb6
 X-Migadu-Flow: FLOW_OUT
 From: Usama Arif <usama.arif@linux.dev>
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: David Laight <david.laight.linux@gmail.com>,
-	Al Viro <viro@zeniv.linux.org.uk>,
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Al Viro <viro@zeniv.linux.org.uk>,
 	brauner@kernel.org,
 	jack@suse.cz,
+	gregkh@linuxfoundation.org,
 	rafael@kernel.org,
 	dakr@kernel.org,
 	johan@kernel.org,
@@ -74,12 +77,12 @@ Cc: David Laight <david.laight.linux@gmail.com>,
 	kernel-team@meta.com,
 	kas@kernel.org,
 	harry@kernel.org
-Subject: Re: [PATCH 3/3] seq_file: start with a 4K buffer regardless of PAGE_SIZE
-Date: Mon, 14 Dec 2026 08:52:40 -0800
-Message-ID: <20261214165242.3180345-1-usama.arif@linux.dev>
+Subject: Re: [PATCH 2/3] seq_file: let the opener choose the first buffer size
+Date: Mon, 14 Dec 2026 08:58:50 -0800
+Message-ID: <20261214165931.3288986-1-usama.arif@linux.dev>
 X-Mailer: git-send-email 2.53.1
-In-Reply-To: <2026121025-yield-irritable-e7ea@gregkh>
-References: <20261208222408.67218-1-usama.arif@linux.dev> <20261208222408.67218-4-usama.arif@linux.dev> <20261210091812.3323044b@pumpkin> <2026121025-yield-irritable-e7ea@gregkh>
+In-Reply-To: <20261209112535.1abd1229@pumpkin>
+References: <20261208222408.67218-1-usama.arif@linux.dev> <20261208222408.67218-3-usama.arif@linux.dev> <20261209112535.1abd1229@pumpkin>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -91,66 +94,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 11:11:11AM +0100, Greg KH wrote:
-> On Thu, Dec 10, 2026 at 09:18:12AM +0000, David Laight wrote:
-> > On Tue,  8 Dec 2026 14:23:34 -0800
-> > Usama Arif <usama.arif@linux.dev> wrote:
-> >
-> > > The first read of a seq_file allocates a PAGE_SIZE buffer: 64K with the
-> > > 64K pages of arm64 and powerpc, 16K with LoongArch's default.  With
-> > > init_on_alloc, all of it gets zeroed.
-> >
-> > The sysfs code may well zero it as well.
-
-It does, and that stays: sysfs_kf_seq_show() still clears the whole
-PAGE_SIZE buffer before calling ->show().  The timings in the cover
-letter are for /proc/self/stat, /proc/self/status and cgroup.stat,
-none of which go through sysfs.
-
+On Wed, 9 Dec 2026 11:25:35 +0000, David Laight wrote:
+> On Tue,  8 Dec 2026 14:23:33 -0800
+> Usama Arif <usama.arif@linux.dev> wrote:
+>
+> > Let the opener set the size of the first buffer and have sysfs ask for
+> > PAGE_SIZE, so that the default can shrink without every sysfs read on
+> > 64K pages going through 4K, 8K, 16K, 32K and 64K buffers.  Unlike with
+> > seq_preallocate(), the buffer is still allocated by the first read or
+> > seek, so sysfs files that are opened only for writing, or never read,
+> > don't pay for it.
 > >
 > > [...]
-> >
-> > > Start with 4K, as kernels with 4K pages already do.  sysfs still gets
-> > > PAGE_SIZE, which sysfs_kf_seq_show() needs, from seq_set_initial_size().
-> > > A record that doesn't fit grows the buffer by doubling, running ->show()
-> > > again for each step, and a read() of a multi-record file returns about
-> > > 4K at a time.  Both already happen with 4K pages, where nothing changes.
-> >
-> > I don't think you can change that copy of PAGE_SIZE unless you also change
-> > all of the other places that PAGE_SIZE is used in association with the
-> > sysfs_code.
-> > ISTR that sysfs_emit() relies on the same allocated buffer.
-> > So the PAGE_SIZE all need changing to (say) SYSFS_BUF_SZ before the value
-> > can be changed.
+>
+> If you make the function allocate the buffer then, IIRC, all the 'pre-alloc'
+> code can go away for readers.
+> That would let a whole lot of 'slightly dubious' duplicated code
+> be deleted.
 
-sysfs keeps its PAGE_SIZE buffer, so none of that changes.
-sysfs_kf_seq_show() refuses any buffer smaller than PAGE_SIZE before
-it calls the attribute's ->show(), so no ->show() or sysfs_emit() can
-see less than PAGE_SIZE, whatever the seq_file default is.  The
-fs/sysfs/file.c hunk in patch 2 keeps sysfs reads at the single
-PAGE_SIZE allocation they do today.  Without it, a sysfs read on 64K
-pages would first go through 4K, 8K, 16K and 32K buffers.  Outside
-sysfs, nothing passes a seq_file buffer to sysfs_emit().
+seq_set_initial_size() doesn't allocate, on purpose.  kernfs calls
+->open for every open, including O_WRONLY ones, so an "echo foo >" to
+most sysfs attributes goes through sysfs_kf_seq_open().  If it
+allocated, each of those opens would also allocate a PAGE_SIZE read
+buffer it never uses (64K on 64K pages, zeroed with init_on_alloc).
+Today those opens allocate no read buffer.  Checking FMODE_READ would
+avoid that, but for readers it only moves the same single allocation
+from the first read to open, which is what seq_preallocate() does.
 
-> Yeah, let's not go there please.  sysfs files are tied to PAGE_SIZE
-> implicitly.  Let's not change that unless there is a real problem here
-> that this is causing, which I don't see happening here.
+seq_preallocate() is in next, from Christian's procfs work.  Moving
+kernfs's ->prealloc reads over to seq_file would be a separate cleanup.
+->prealloc was added so md's userspace metadata handler can write its
+sysfs files without allocating.  Reads share that buffer only for
+consistency, so the write side stays either way.
 
-Agreed, and the series isn't meant to change that.
+> Once the buffer is allocated (by open for pre-alloc, or the first read
+> otherwise) it isn't freed until close - so it doesn't really make much
+> difference to the amount of kernel memory a user process can keep allocated.
 
-What patch 3 changes is the default first buffer of the other seq
-files: procfs, cgroup, debugfs and so on.  They already start at 4K on
-x86 and on 4K-page arm64, and the buffer doubles when a record doesn't
-fit.  A ->show() that can't cope with that is already broken on 4K
-pages; patch 1 fixes xt_hashlimit's.
-
-The point is the cost outside sysfs.  With 64K pages, every open and
-read of /proc/<pid>/stat, status or a cgroup file allocates 64K, zeroed
-with init_on_alloc, for a few hundred bytes of output, where a 4K-page
-kernel allocates 4K.
-
-Greg, would you be OK with the fs/sysfs/file.c hunk in patch 2 going
-through the VFS tree?
+Right, the series doesn't try to change that bound.  What it changes
+is the cost of each open and read: 64K allocated, and zeroed with
+init_on_alloc, for files like /proc/<pid>/stat that return a few
+hundred bytes. 
 
 Thanks,
 Usama
