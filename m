@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797270413;
-	b=mdHaqhYGltW5hVK7BWPsGru+Pk3QBMomnbnecTjPo+MwmyfYJaqG28GsGEAgPX7/kMpY
-	 EgsG/KVC9XfSVyfbxdEaFND0k01U+bnZuhhPqeMuTiL1tJEIUnjONGXPfAjEPIqX9Ckx9
-	 0xedPyRL+rD9XdVLOy6eGSfmBeAxYHJ/vpmiXzGzIb/sL3t1WduJEVlD+dtB5VZXVAtDT
-	 g2Psa+wi1sBzhw/RE22eN+NGIqbg1kSF0+BInU/fyEimp6fcMAmiDnxYVkXXrNuiLeFlk
-	 TWCw4dvqTWVhigCzGQsLFoo7a0WFDFT+jv73Nwr7qyV6fYa1sbFG1IDqG3IAU2nQivQ==
+	t=1797270417;
+	b=GpBf0MlNWm8vRjZVQo/jc1V8TroJTs/rT1sgMfLL7YjBcGUdgNFN8WWQzKM4wwxZQrCU
+	 Gs0gTXq43NdY4wvu+jz9+y3IdYb4dOcWVpfvdyek72CGW6+m6yOAsMvRrGgVWWHeCY3qj
+	 oNSxWDihscOTE5NhEFHb/LOqcKY/fNNp9ZtAFhpqwHipqJCSi2eRVBUugVJDR0mZjecLK
+	 X5Gs+9EK1BAO1Dsg6NHaNSeDeDQAFM6GHivpSWfYzeOn84BD28U16n821uiRwShkMXvo2
+	 Z8pnNHElRHRewqgWX9D4TsAXIHNwQojgDuRN4NS12qZa1JI3tFketaq9QcbvR6QXZkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797270413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797270417;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=69obX0LcuqLmWs7q33p9m7VMTmHHrgTpr7j75wGh094=;
-	b=vgb11KFXsSdcEGTXctMpcKGJHGKO+pEVPJEhathQrFEprCE20fJfF1IldUOxzKZywY0f
-	 ahLUpy4aIBtDUEFXVvwURdK8/uGVFoZeChUrUXZUk662CBumC6z1li3rxFGbp3TyQa0M8
-	 AzhcHLsw78cuVO9tb7GnGqMkPw+vS7xsMv9bb71/XPq9D1ml4cWDGtnyBAezboLyJAFIk
-	 4hXXtuOmRcTLkYS5I1cUQ4wXSwLAk8NMXXvVJm1lGUMBAMcc3M7UvFAbZoEopyA31Y4TQ
-	 4fOSuvN729LBPnSPSe5JyW+HT7oMN3fYmHBavCwgX3aXg5OQ1uxryoA4shnSxPHEuWA==
+	bh=xCRDc4OLsDfjCr4WU8Od0xTfigHgTyApBS4Uj4L/AsU=;
+	b=ZuFC+Ie/Lj93Fz7ghtsThQqYfQcPrfRmKZREfbqNbLpqRBA2ObEW7R39FQSQwkoLccui
+	 Kj3AS4n857+ERDQ8khNK2cwaaN6o4K4sztmdaFSR5Y4UXNy39iGrfRavBGNsNH2xXNzjI
+	 1g8S+fZzR1P6iEr/oCFDNC1pudsf1+t76H++gZw+vvzhz4LHu6/xvc8b5G9QYuW4W3nMM
+	 IBPkZ0vIMbEH6DtFgPqaOUqm9cKOyKnKZS8cWFYFxbtK1EFxcxLF4SIxN9tnD+S//A1xM
+	 A8xAy3hJfc/uBIuGUDSh2aNgl77ubRbxJUZOfE6STUiljNmEcs5E/qLIpVLTaXMLDMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56094606A31D
-	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56094606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DABE606A31D
+	for <netfilter-devel@vger.kernel.org>; Mon, 14 Dec 2026 17:46:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DABE606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 7F17360295; Mon, 14 Dec 2026 18:46:51 +0100 (CET)
+	id C3DDB60295; Mon, 14 Dec 2026 18:46:55 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nft 12/15] datatype: BUG when value is too large
-Date: Mon, 14 Dec 2026 18:45:50 +0100
-Message-ID: <20261214174553.4796-13-fw@strlen.de>
+Subject: [PATCH nft 13/15] fib: avoid out-of-bounds read with negative subscript
+Date: Mon, 14 Dec 2026 18:45:51 +0100
+Message-ID: <20261214174553.4796-14-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261214174553.4796-1-fw@strlen.de>
 References: <20261214174553.4796-1-fw@strlen.de>
@@ -52,30 +52,28 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 LLM finding:
-  `value` is a local stack variable of type `uint64_t` (8 bytes). If `len > 8`, `switch_byteorder` reads/writes beyond the 8-byte object
-
-I don't think this can happen, but add a BUG()
-for this.
+ `fib_result_str` assigns a `uint32_t` field to a signed `enum nft_fib_result` (int),
+ i  values >= 0x80000000 become negative and pass the `result <= NFT_FIB_RESULT_MAX`
+ guard.
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/datatype.c | 3 +++
- 1 file changed, 3 insertions(+)
+ src/fib.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/src/datatype.c b/src/datatype.c
-index 269b4ed97e04..592df3c368c0 100644
---- a/src/datatype.c
-+++ b/src/datatype.c
-@@ -288,6 +288,9 @@ void symbol_table_print(const struct symbol_table *tbl,
- 	const struct symbolic_constant *s;
- 	uint64_t value;
+diff --git a/src/fib.c b/src/fib.c
+index f39da9331654..4c7f632d1e81 100644
+--- a/src/fib.c
++++ b/src/fib.c
+@@ -64,7 +64,7 @@ const char *fib_result_str(const struct expr *expr, bool check)
+ 	    flags & NFTA_FIB_F_PRESENT)
+ 		return "check";
  
-+	if (len > sizeof(value))
-+		BUG("symbolic value len %u too large", len);
-+
- 	for (s = tbl->symbols; s->identifier != NULL; s++) {
- 		value = s->value;
+-	if (result <= NFT_FIB_RESULT_MAX)
++	if (result >= 0 && result <= NFT_FIB_RESULT_MAX)
+ 		return fib_result[result];
  
+ 	return "unknown";
 -- 
 2.56.1
 
