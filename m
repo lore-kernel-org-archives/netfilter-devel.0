@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797376682;
-	b=mxhHc8QbALTRpkYA98iKh062P+PrFLEJrgWI/sxp8L3tYwrUbDLr8ZUhylJPu5RhQFyZ
-	 RRpeUZFsU3dWjznSopZhwqweICLWZhJmXToSIsFM06fctpoJDt3gdn0VFdk3mqdqIPhVV
-	 aN80LE9ZSSp430/yCsw/6RRxrJdnzvNKfgjJb11uQyF/HBM7hBj8J9hBHpmnBOswk420t
-	 V3K662lRcIiUOhwpZVP78A5grSS9XjxUX8OdE4yNNgyYxZxwZR3FhkAOrPmzPiE8XlP0p
-	 hYcRRpsgMM+jhsWCDbgINXQWXNVNmeWzW8rzdWjmXNUFvUMr4HbPtSKQYIYXKZHn7mg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376682;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nDhs877Gh90hNAJbNzk4XDktVJLvh+FPGu2/HxXZatw=;
-	b=FDpmKHAiy6bGO4PrazF4uy26VDU9VAgkqtZme6qRzANX/b/MdiVrd7E1DC5qQHQtJRRx
-	 aPB2nq/hpSXTQDAwC2SrDH5BGDEVdVF47seOVSdbae7YTUtl/1+s/BehyhESTItSlkDfn
-	 F4R6tiTbe/+r6anoUjfnKGp99Sc8jh0iJ2tUmJTsThJqxNhqiTI47LrOBr8yghZSFMFEp
-	 1zdKU1tqpFIFbixr6xb4g1/ul5mTNbP31721Kfej4qcV7m0beKKJFfTfNHoww0wrCMJuT
-	 n5SBwd3XLKTkyKjiMhtSz/OeeFwVw1rwm/jwl8YQDMekCf9XbJP7YEBsIg3OHUGvS9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uo4etmHM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D790B606A327
-	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 23:18:02 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uo4etmHM
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797376682;
-	b=Pp8kb0TVHDu2UFS642T73UapFbQp4FzDSMVpr6N4tbi1WiYJjWfCnZDepDqQypokzZ4q
-	 poP8z1NGF8nGXAEeIHHaRA+rrdjHYjzMRwO18pYKUjT8/ylMNrE4KXD7uGycjFXBp4TCy
-	 w1/zsNx9isNE+uzwNugGt7gjwHeQS9J+FZ8rjZSe7/xbz3P2F7Od/s+I1TQt4fAjEub4n
-	 99wU5q2vD975nk/Iy8t/5yyoyHFMQEn4fUJ5OmeU2rY5MT2r7NAMwc4fIcydKdDdL+IoK
-	 2CT4fO3cWVHTmkzgnUPh+nMn+uVyRVLeLz3XXEWCZ8HTrziuiBnL+OJZQvjCM454YaA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797376682;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=nDhs877Gh90hNAJbNzk4XDktVJLvh+FPGu2/HxXZatw=;
-	b=vRTM/vGj/EMblMWtcwqU2w5Jyrn38wp83r5455QlE7h/UWrjt4IAbIei/Tw9tMENmSOD
-	 wQBTKJ+CgULb+KLwU7zuxruwUjMq9WIMFf7YzYyH9bxt8i1hyxWeqZTOoEzSXUW3kuvGN
-	 9uHWEpFNt3+1zmktRRHAr8frosBLaLDLsWKnnS6Y9bbofamRkmIMAbed/QC0qMikH6D4O
-	 pLXsD+m6lsKSJQHt83Mf3bYF5AQB8/0kbBf/4eZvoJUYsGk0nsbRbNN16w0IbhRikEDl3
-	 fTkidSGXDPVQ2oA+ISgfNOWxDWmSl5rXWIZUpQMk3/LzpJ79ltuiMJfA79jk8T2MTiw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.167
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797377319;
+	b=uovnTTTi6sMJFPRwSdvL76ed/NUu+FS6B8F/9GJhQLW2BIs/Ywv3BqCKbHK5d/Eu2VbE
+	 T9BiRJMviQB1j153hU/pGSl+MKWuPFARKDRhbH7b+C7sgc+hv1m0EFnXQEVyYZXVfsrkD
+	 UycRbbVYZK3b80//RwNnZyvJzpVaDzo4/yJVEKXj43fSJWWjlKahO0JrVVDQRUDlmRzo6
+	 lRN68vyOq3eKosro0zxBX9HFpz6oH1KQ3DqIPjZWcvnmpOlRBFTU84TNOx15iQDHh62a+
+	 kU7SdPeSzi4G7w2tj8ZB0/0cPkkeW5JMPFkFNthOtPoZfIk/lZVSMrnMV0fjTL0cEXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377319;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Ew4NZ06vAhoPY2cVYK+seXhOm8KL36soaKjWrN+B5M4=;
+	b=FxUKLZNv0NxW5uYhhFx46pCATtTvAIUmZxcq2eopJ1eepmE2gPkbwD8tNbDLM9JDBsZh
+	 T6EHKxdx858sTvnfibMjHld/YZI2gukusop7kuVbe1OF6ijSmClLUL3O9RKOoCNU9FNMA
+	 goOzWsoxFEIw3Es3hHOR9RIncoEoweg8fnfD61IxtUCVrqjx9ToBUqWgLJsswdz7HbltK
+	 crBLemhbC67iNP33+v2jwMs5Z9WKs2VNU3VnZC2+RzQqkaV6rGejvS26N/RAqSP/2rmUA
+	 bG7U0AQ/gGybw0HPcZCrS/WHJp6CBTVY+CR5fnL1EAQUh4zUxshkVnFVcIi8mbfNMCA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=hY476hb5;
+	arc=none smtp.remote-ip=185.70.43.167
+Received: from mail-43167.protonmail.ch (mail-43167.protonmail.ch [185.70.43.167])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9E2241F01565;
-	Tue, 15 Dec 2026 23:18:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797376682;
-	bh=nDhs877Gh90hNAJbNzk4XDktVJLvh+FPGu2/HxXZatw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Uo4etmHMls2dSCeeNCjeY6M+R6eH9GvcvEFE9SIJT2yGzY1KA/R6S6Rnnfabc75JB
-	 K+iwHFkdRUVCoyq78blR4DR6iw00MgbzhmO9DRUVq2aCz6/2x2tm1QnDho/BGo/SA6
-	 3p6ZZaxK6PdZk8ccWcGmDJQYkboWtD0g/DHeUZJFkr/10TziHmk1bQkD0P3oliRExP
-	 yyZb52PndGr1XjFRF+Kgh8HxmQCpFKNkt4ySmxnxOdIiBgCfyVGcAl8UNvjHVqWJcw
-	 mfgA666VnSkGsd7LTZaPagPrsXQmhLqDHmuR45yPjHXzhGTYR+CdX3/KiOSXUM8/Vo
-	 T2Dc0OUFLjiVQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2AE14543BE;
-	Tue, 15 Dec 2026 23:18:01 +0000 (UTC)
-From: sppmaster via B4 Relay <devnull+sppmaster.proton.me@kernel.org>
-Date: Wed, 16 Dec 2026 01:17:26 +0200
-Subject: [PATCH nft v2 2/2] tests: shell: verify set element cache
- filtering
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C96606A31D
+	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 23:28:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9C96606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=hY476hb5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797377315; x=1797636515;
+	bh=Ew4NZ06vAhoPY2cVYK+seXhOm8KL36soaKjWrN+B5M4=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=hY476hb5Iik4r/6KzHJL8vV+KuZChMPR6hbsEaWd9Gu1t0qWzWat4BKiJdSlxT5aN
+	 1GI96o/iYC/64eLmWZsuH/R6qiz3kleh7yq0gxHGSkfEJ/T/+H9+VQYe0+Fxlo++UK
+	 N2XZVC+efbDWwOkJm556eHQJy4BPAATez5WkqgoMW594DcU5hDSqritpuNPnk0FJa4
+	 9b4P4hpAgc11v0T0xT6HY1CDBN9gbB2IrixoiJJO54gE5VV5Abd6RhAtcB9xOBPmNB
+	 wTlwSRXyKNp7jscGJE1j0vWVeX8q9PvQzheuz4/MoS8Zc8XhFdw0/SJ4iAadIhcnM0
+	 7wRb3GEiQcmYQ==
+Date: Tue, 15 Dec 2026 23:28:32 +0000
+To: Thomas Coward <thomas01155@gmail.com>
+From: SP <sppmaster@proton.me>
+Cc: netfilter-devel@vger.kernel.org, Phil Sutter <phil@nwl.cc>, Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>
+Subject: Re: [PATCH nft 1/2] cache: filter set element fetching to target sets
+Message-ID: <HOkmJ8JAw9_mdtu_96PMjD1S0ZMo6fosS9x3EjuSeOz3UBAEE2fdSV3tVZp8_dxbJTw4_pLeK7d-iyZnWmky9PPINvmlrw98RDuhmq65K-U=@proton.me>
+In-Reply-To: <2136787B-A3C5-4E1E-A8FA-C4A41DD4A7CE@gmail.com>
+References: <20261211-b4-setelem-cache-filter-v1-0-c0f3b49782e1@proton.me> <20261211-b4-setelem-cache-filter-v1-1-c0f3b49782e1@proton.me> <2136787B-A3C5-4E1E-A8FA-C4A41DD4A7CE@gmail.com>
+Feedback-ID: 119952476:user:proton
+X-Pm-Message-ID: 45070ef408147b03da18d85f96a5ed6d8d6ba907
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -83,474 +64,424 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-b4-setelem-cache-filter-v2-2-d63d6f9238ef@proton.me>
-References: <20261216-b4-setelem-cache-filter-v2-0-d63d6f9238ef@proton.me>
-In-Reply-To: <20261216-b4-setelem-cache-filter-v2-0-d63d6f9238ef@proton.me>
-To: netfilter-devel@vger.kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>, 
- Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
- Thomas Coward <thomas01155@gmail.com>, sppmaster <sppmaster@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797376679; l=11417;
- i=sppmaster@proton.me; s=20261211; h=from:subject:message-id;
- bh=O7+yMNvd4UOitGjeyce5VL7vUmJODy5wGVvuAD3LdCw=;
- b=QNUdZlvrHvX1/FIEYdBTZPeoliZEwd7eq2kk6B4tsVisAzvhjbhSb8I78KjIfuczM6v8e2+gh
- skWs0//S6syCd7vNfCSVYOR01ZeHdp+g5bTdx6iFWt8cb+e2cXTwp6V
-X-Developer-Key: i=sppmaster@proton.me; a=ed25519;
- pk=XVJ1Y0g274AUzpivO9JvYwMyZIK+PqrOOJQMZguIdn0=
-X-Endpoint-Received: by B4 Relay for sppmaster@proton.me/20261211 with
- auth_id=1838
-X-Original-From: sppmaster <sppmaster@proton.me>
-Reply-To: sppmaster@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: sppmaster <sppmaster@proton.me>
+Hi Tom,
 
-Add a cache test using --debug=netlink to verify that set element
-operations (single add on interval and non-interval sets, multi-set
-element batches, flush+add batches, table declarations with auto-merge
-sets, mixed add-set + add-element batches for both auto-merge and
-interval overlap checking, and persistent interactive contexts) only
-fetch elements for the required target set(s) and skip unrelated
-interval sets.
+Thanks for testing v1 on OpenWrt and for the clear reproducer.
 
-Closes: https://bugzilla.netfilter.org/show_bug.cgi?id=1735
-Signed-off-by: sppmaster <sppmaster@proton.me>
----
- tests/shell/testcases/cache/0012_setelem_filter_0  | 152 ++++++++++++++++
- .../cache/dumps/0012_setelem_filter_0.json-nft     | 195 +++++++++++++++++++++
- .../cache/dumps/0012_setelem_filter_0.nft          |  61 +++++++
- 3 files changed, 408 insertions(+)
+You nailed the cause: evaluate_cache_add() does not set
+NFT_CACHE_SETELEM_MAYBE for CMD_OBJ_SET, so v1 never recorded `a` in
+filter->obj, even though nft_cmd_expand() later turns set declarations
+with initial elements into CMD_OBJ_SETELEMS -> elems_evaluate() ->
+interval_set_eval().
 
-diff --git a/tests/shell/testcases/cache/0012_setelem_filter_0 b/tests/shell/testcases/cache/0012_setelem_filter_0
-new file mode 100755
-index 0000000..baebda7
---- /dev/null
-+++ b/tests/shell/testcases/cache/0012_setelem_filter_0
-@@ -0,0 +1,152 @@
-+#!/bin/bash
-+
-+set -e
-+
-+fail() {
-+	echo "$*"
-+	exit 1
-+}
-+
-+$NFT -f - <<EOF
-+table inet t_other {
-+	set s_big {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 10.1.0.0/24, 10.2.0.0/24 }
-+	}
-+}
-+table inet t_work {
-+	set s_ival1 {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 198.51.100.1 }
-+	}
-+	set s_ival2 {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 198.51.100.2 }
-+	}
-+	set s_unrelated {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 192.0.2.99 }
-+	}
-+	set s_hash {
-+		type ipv4_addr
-+		elements = { 203.0.113.1 }
-+	}
-+}
-+EOF
-+
-+# 1. Single add element on interval set: fetch ONLY s_ival1, never s_unrelated or t_other
-+out=$($NFT --debug=netlink add element inet t_work s_ival1 '{ 198.51.100.10 }' 2>&1)
-+echo "$out" | grep -q 'c6336401' || fail "missing target set element in cache"
-+echo "$out" | grep -qE '0a010000|0a020000|c0000263' && fail "fetched unrelated interval set on single add"
-+
-+# 2. Single add element on non-interval hash set: fetch ZERO existing elements
-+out=$($NFT --debug=netlink add element inet t_work s_hash '{ 203.0.113.2 }' 2>&1)
-+echo "$out" | grep -qE '0a010000|0a020000|c0000263|c6336401|cb007101' && fail "fetched elements for non-interval hash set"
-+
-+# 3. Multi-set element batch in one table: fetch ONLY s_ival1 & s_ival2, never s_unrelated or t_other
-+out=$($NFT --debug=netlink -f - <<EOF 2>&1
-+add element inet t_work s_ival1 { 198.51.100.11 }
-+add element inet t_work s_ival2 { 198.51.100.20 }
-+EOF
-+)
-+echo "$out" | grep -q 'c6336401' || fail "missing s_ival1 in multi-set batch"
-+echo "$out" | grep -q 'c6336402' || fail "missing s_ival2 in multi-set batch"
-+echo "$out" | grep -qE '0a010000|0a020000|c0000263' && fail "fetched unrelated interval set in multi-set batch"
-+
-+# 4. flush set + add element in same batch: fetch ZERO elements
-+out=$($NFT --debug=netlink -f - <<EOF 2>&1
-+flush set inet t_work s_ival1
-+add element inet t_work s_ival1 { 198.51.100.55 }
-+EOF
-+)
-+echo "$out" | grep -qE '0a010000|0a020000|c0000263|c6336401' && fail "fetched elements on flush+add batch"
-+
-+# 5. Table block adding a new auto-merge set: must not dump t_other or unrelated sets
-+out=$($NFT --debug=netlink -f - <<EOF 2>&1
-+table inet t_work {
-+	set s_new {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 198.51.100.100 }
-+	}
-+}
-+EOF
-+)
-+echo "$out" | grep -qE '0a010000|0a020000|c0000263' && fail "fetched unrelated sets on table auto-merge add"
-+
-+# 6. Persistent context (-i): get -> add -> get must refresh cleanly across sets
-+out=$($NFT -i <<EOF
-+get element inet t_work s_ival1 { 198.51.100.55 }
-+add element inet t_work s_ival2 { 198.51.100.21 }
-+get element inet t_work s_ival2 { 198.51.100.21 }
-+EOF
-+)
-+echo "$out" | grep -q '198.51.100.20/31' || fail "persistent context auto-merge failed"
-+
-+# 7. Mixed batch: add set (auto-merge with initial elements) + add element on another set:
-+#    must fetch target auto-merge set 'a' without dumping s_big or s_unrelated
-+$NFT -f - <<EOF
-+table inet t_mixed {
-+	set a {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 192.0.2.0/25 }
-+	}
-+	set b {
-+		type ipv4_addr
-+	}
-+}
-+EOF
-+out=$($NFT --debug=netlink -f - <<EOF 2>&1
-+add set inet t_mixed a {
-+	type ipv4_addr
-+	flags interval
-+	auto-merge
-+	elements = { 192.0.2.0/24 }
-+}
-+add element inet t_mixed b { 198.51.100.1 }
-+EOF
-+)
-+echo "$out" | grep -q 'c0000200' || fail "missing auto-merge set a in mixed batch cache"
-+echo "$out" | grep -qE '0a010000|0a020000|c0000263' && fail "fetched unrelated interval set in mixed add-set batch"
-+$NFT list set inet t_mixed a | grep -q '192.0.2.0/24' || fail "mixed batch auto-merge did not grow set a to /24"
-+$NFT list set inet t_mixed b | grep -q '198.51.100.1' || fail "mixed batch did not add element to set b"
-+
-+# 8. Mixed batch: non-auto-merge interval set with overlapping elements + add element:
-+#    must fetch 'c' for userspace overlap check without dumping s_big or s_unrelated
-+$NFT -f - <<EOF
-+table inet t_mixed {
-+	set c {
-+		type ipv4_addr
-+		flags interval
-+		elements = { 192.0.2.0/25 }
-+	}
-+}
-+EOF
-+set +e
-+out=$($NFT --debug=netlink -f - <<EOF 2>&1
-+add set inet t_mixed c {
-+	type ipv4_addr
-+	flags interval
-+	elements = { 192.0.2.0/24 }
-+}
-+add element inet t_mixed b { 198.51.100.2 }
-+EOF
-+)
-+rc=$?
-+set -e
-+[ "$rc" -ne 0 ] || fail "overlapping non-auto-merge set in mixed batch unexpectedly succeeded"
-+echo "$out" | grep -q 'interval overlaps with an existing one' || fail "missing userspace overlap error in mixed batch"
-+echo "$out" | grep -qE '0a010000|0a020000|c0000263' && fail "fetched unrelated interval set in mixed overlap batch"
-+
-+exit 0
-diff --git a/tests/shell/testcases/cache/dumps/0012_setelem_filter_0.json-nft b/tests/shell/testcases/cache/dumps/0012_setelem_filter_0.json-nft
-new file mode 100644
-index 0000000..11e1148
---- /dev/null
-+++ b/tests/shell/testcases/cache/dumps/0012_setelem_filter_0.json-nft
-@@ -0,0 +1,195 @@
-+{
-+  "nftables": [
-+    {
-+      "metainfo": {
-+        "version": "VERSION",
-+        "release_name": "RELEASE_NAME",
-+        "json_schema_version": 1
-+      }
-+    },
-+    {
-+      "table": {
-+        "family": "inet",
-+        "name": "t_other",
-+        "handle": 0
-+      }
-+    },
-+    {
-+      "set": {
-+        "family": "inet",
-+        "name": "s_big",
-+        "table": "t_other",
-+        "type": "ipv4_addr",
-+        "handle": 0,
-+        "flags": [
-+          "interval"
-+        ],
-+        "auto-merge": true,
-+        "elem": [
-+          {
-+            "prefix": {
-+              "addr": "10.1.0.0",
-+              "len": 24
-+            }
-+          },
-+          {
-+            "prefix": {
-+              "addr": "10.2.0.0",
-+              "len": 24
-+            }
-+          }
-+        ]
-+      }
-+    },
-+    {
-+      "table": {
-+        "family": "inet",
-+        "name": "t_work",
-+        "handle": 0
-+      }
-+    },
-+    {
-+      "set": {
-+        "family": "inet",
-+        "name": "s_ival1",
-+        "table": "t_work",
-+        "type": "ipv4_addr",
-+        "handle": 0,
-+        "flags": [
-+          "interval"
-+        ],
-+        "auto-merge": true,
-+        "elem": [
-+          "198.51.100.55"
-+        ]
-+      }
-+    },
-+    {
-+      "set": {
-+        "family": "inet",
-+        "name": "s_ival2",
-+        "table": "t_work",
-+        "type": "ipv4_addr",
-+        "handle": 0,
-+        "flags": [
-+          "interval"
-+        ],
-+        "auto-merge": true,
-+        "elem": [
-+          "198.51.100.2",
-+          {
-+            "prefix": {
-+              "addr": "198.51.100.20",
-+              "len": 31
-+            }
-+          }
-+        ]
-+      }
-+    },
-+    {
-+      "set": {
-+        "family": "inet",
-+        "name": "s_unrelated",
-+        "table": "t_work",
-+        "type": "ipv4_addr",
-+        "handle": 0,
-+        "flags": [
-+          "interval"
-+        ],
-+        "auto-merge": true,
-+        "elem": [
-+          "192.0.2.99"
-+        ]
-+      }
-+    },
-+    {
-+      "set": {
-+        "family": "inet",
-+        "name": "s_hash",
-+        "table": "t_work",
-+        "type": "ipv4_addr",
-+        "handle": 0,
-+        "elem": [
-+          "203.0.113.1",
-+          "203.0.113.2"
-+        ]
-+      }
-+    },
-+    {
-+      "set": {
-+        "family": "inet",
-+        "name": "s_new",
-+        "table": "t_work",
-+        "type": "ipv4_addr",
-+        "handle": 0,
-+        "flags": [
-+          "interval"
-+        ],
-+        "auto-merge": true,
-+        "elem": [
-+          "198.51.100.100"
-+        ]
-+      }
-+    },
-+    {
-+      "table": {
-+        "family": "inet",
-+        "name": "t_mixed",
-+        "handle": 0
-+      }
-+    },
-+    {
-+      "set": {
-+        "family": "inet",
-+        "name": "a",
-+        "table": "t_mixed",
-+        "type": "ipv4_addr",
-+        "handle": 0,
-+        "flags": [
-+          "interval"
-+        ],
-+        "auto-merge": true,
-+        "elem": [
-+          {
-+            "prefix": {
-+              "addr": "192.0.2.0",
-+              "len": 24
-+            }
-+          }
-+        ]
-+      }
-+    },
-+    {
-+      "set": {
-+        "family": "inet",
-+        "name": "b",
-+        "table": "t_mixed",
-+        "type": "ipv4_addr",
-+        "handle": 0,
-+        "elem": [
-+          "198.51.100.1"
-+        ]
-+      }
-+    },
-+    {
-+      "set": {
-+        "family": "inet",
-+        "name": "c",
-+        "table": "t_mixed",
-+        "type": "ipv4_addr",
-+        "handle": 0,
-+        "flags": [
-+          "interval"
-+        ],
-+        "elem": [
-+          {
-+            "prefix": {
-+              "addr": "192.0.2.0",
-+              "len": 25
-+            }
-+          }
-+        ]
-+      }
-+    }
-+  ]
-+}
-diff --git a/tests/shell/testcases/cache/dumps/0012_setelem_filter_0.nft b/tests/shell/testcases/cache/dumps/0012_setelem_filter_0.nft
-new file mode 100644
-index 0000000..3fc47b9
---- /dev/null
-+++ b/tests/shell/testcases/cache/dumps/0012_setelem_filter_0.nft
-@@ -0,0 +1,61 @@
-+table inet t_other {
-+	set s_big {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 10.1.0.0/24, 10.2.0.0/24 }
-+	}
-+}
-+table inet t_work {
-+	set s_ival1 {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 198.51.100.55 }
-+	}
-+
-+	set s_ival2 {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 198.51.100.2, 198.51.100.20/31 }
-+	}
-+
-+	set s_unrelated {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 192.0.2.99 }
-+	}
-+
-+	set s_hash {
-+		type ipv4_addr
-+		elements = { 203.0.113.1, 203.0.113.2 }
-+	}
-+
-+	set s_new {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 198.51.100.100 }
-+	}
-+}
-+table inet t_mixed {
-+	set a {
-+		type ipv4_addr
-+		flags interval
-+		auto-merge
-+		elements = { 192.0.2.0/24 }
-+	}
-+
-+	set b {
-+		type ipv4_addr
-+		elements = { 198.51.100.1 }
-+	}
-+
-+	set c {
-+		type ipv4_addr
-+		flags interval
-+		elements = { 192.0.2.0/25 }
-+	}
-+}
+While auditing the rest of src/cache.c and src/evaluate.c, the same
+mixed-batch issue also applies to non-auto-merge interval sets with
+initial elements (both `add set` and `table` declarations), since
+interval_set_eval() runs set_overlap() against existing_set->init when
+another command requests the element cache.
 
--- 
-2.53.0
+I just sent v2 (Cc'd you) which:
+- collects non-concat interval sets with initial elements from
+  add/create set/map and table commands in setelem_filter_add(), while
+  keeping standalone `add set` cache flags unchanged;
+- adds both your auto-merge mixed-batch case and the non-auto-merge
+  interval-overlap mixed-batch case to
+  tests/shell/testcases/cache/0012_setelem_filter_0.
+
+Thanks again for catching this!
+
+Best regards,
+sppmaster
 
 
+
+Sent with Proton Mail secure email.
+
+On Tuesday, December 15th, 2026 at 23:12, Thomas Coward <thomas01155@gmail.=
+com> wrote:
+
+> > [...] enable setelem_only filtering whenever
+> > every command requiring set elements specifies its target set(s).
+>=20
+> Thanks for working on this. The patch avoided fetching 100,000
+> unrelated elements in my OpenWrt tests. In one mixed batch, v1
+> also skips a set needed for auto-merge.
+>=20
+> This reproduces on nftables 1.1.7 with patch 1/2 applied, in an
+> arm64 OpenWrt VM running Linux 6.12.121. A backport to 1.1.6 gave
+> the same result. Run the two batches separately in a fresh network
+> namespace.
+>=20
+> nft -f - <<'EOF'
+> table inet t {
+>     set a {
+>         type ipv4_addr; flags interval; auto-merge
+>         elements =3D { 192.0.2.0/25 }
+>     }
+>     set b { type ipv4_addr; }
+> }
+> EOF
+>=20
+> nft -d netlink -f - <<'EOF'
+> add set inet t a {
+>     type ipv4_addr; flags interval; auto-merge
+>     elements =3D { 192.0.2.0/24 }
+> }
+> add element inet t b { 198.51.100.1 }
+> EOF
+>=20
+> nft list table inet t
+>=20
+> With stock 1.1.7, set a grows to 192.0.2.0/24 and set b contains
+> 198.51.100.1. With v1, the second batch fails with "File exists"
+> on the add set command. Set a keeps its /25 and b stays empty.
+>=20
+> The stock debug output shows "inet t @a" before the update. That
+> line is missing with v1. The add element command for b requests
+> NFT_CACHE_SETELEM_MAYBE, but the separate CMD_OBJ_SET for a
+> doesn't set that flag itself, so the filter only records b.
+>=20
+> Omitting the command for b makes the update fail on stock too.
+> Using add element for both sets works with and without v1.
+>=20
+> Could the filter also collect auto-merge set declarations with
+> initial elements when another command requests the element cache?
+> Would it make sense to add this case to the test in 2/2?
+>=20
+> Cheers,
+> Tom
+>=20
+> > On 11 Dec 2026, at 13:08, sppmaster <sppmaster@proton.me> wrote:
+> >
+> > For add/create/delete/destroy/get element commands and table declaratio=
+ns
+> > containing auto-merge interval sets, nft_cache_evaluate() requests
+> > NFT_CACHE_SETELEM_MAYBE or NFT_CACHE_SETELEM without narrowing the cach=
+e
+> > filter to the affected set(s).
+> >
+> > In cache_init_objects(), this causes libnftables to dump every non-conc=
+at
+> > interval set across every table in the kernel (for example large blockl=
+ist
+> > sets containing tens of thousands of elements) on every element update,
+> > even when targeting a single small set or a non-interval hash set.
+> >
+> > Track required sets in filter->obj alongside flush exclusions (with flu=
+sh
+> > exclusions taking precedence) and enable setelem_only filtering wheneve=
+r
+> > every command requiring set elements specifies its target set(s). When =
+all
+> > commands in a batch are set-element operations on a single table (or a
+> > single set), also narrow filter->list accordingly. Set NFT_CACHE_REFRES=
+H
+> > whenever either filter is active so persistent nft_ctx users never reus=
+e a
+> > partially populated cache.
+> >
+> > Closes: https://bugzilla.netfilter.org/show_bug.cgi?id=3D1735
+> > Signed-off-by: sppmaster <sppmaster@proton.me>
+> > ---
+> > include/cache.h |   8 +++
+> > src/cache.c     | 148 +++++++++++++++++++++++++++++++++++++++++++++++++=
+++-----
+> > 2 files changed, 143 insertions(+), 13 deletions(-)
+> >
+> > diff --git a/include/cache.h b/include/cache.h
+> > index c969534..81fcdf0 100644
+> > --- a/include/cache.h
+> > +++ b/include/cache.h
+> > @@ -40,11 +40,17 @@ enum cache_level_flags {
+> > NFT_CACHE_FLUSHED =3D (1 << 31),
+> > };
+> >
+> > +enum nft_filter_obj_flags {
+> > + NFT_FILTER_SETELEM_SKIP =3D (1 << 0),
+> > + NFT_FILTER_SETELEM_NEED =3D (1 << 1),
+> > +};
+> > +
+> > struct nft_filter_obj {
+> > struct list_head list;
+> > uint32_t family;
+> > const char *table;
+> > const char *set;
+> > + unsigned int flags;
+> > };
+> >
+> > #define NFT_CACHE_HSIZE 8192
+> > @@ -70,6 +76,8 @@ struct nft_cache_filter {
+> > bool rule;
+> > bool elem;
+> > } reset;
+> > +
+> > + bool setelem_only;
+> > };
+> >
+> > struct nft_cache;
+> > diff --git a/src/cache.c b/src/cache.c
+> > index 3fb952e..ea20e64 100644
+> > --- a/src/cache.c
+> > +++ b/src/cache.c
+> > @@ -125,36 +125,62 @@ void nft_cache_filter_fini(struct nft_cache_filte=
+r *filter)
+> > free(filter);
+> > }
+> >
+> > -static void cache_filter_add(struct nft_cache_filter *filter,
+> > -     const struct cmd *cmd)
+> > +static void cache_filter_add(struct nft_cache_filter *filter, uint32_t=
+ family,
+> > +     const char *table, const char *set,
+> > +     unsigned int flags)
+> > {
+> > struct nft_filter_obj *obj;
+> > uint32_t hash;
+> >
+> > + if (!table || !set)
+> > + return;
+> > +
+> > + hash =3D djb_hash(set) % NFT_CACHE_HSIZE;
+> > + list_for_each_entry(obj, &filter->obj[hash].head, list) {
+> > + if (obj->family =3D=3D family &&
+> > +    !strcmp(obj->table, table) &&
+> > +    !strcmp(obj->set, set)) {
+> > + obj->flags |=3D flags;
+> > + return;
+> > + }
+> > + }
+> > +
+> > obj =3D xmalloc(sizeof(struct nft_filter_obj));
+> > - obj->family =3D cmd->handle.family;
+> > - obj->table =3D cmd->handle.table.name;
+> > - obj->set =3D cmd->handle.set.name;
+> > + obj->family =3D family;
+> > + obj->table =3D table;
+> > + obj->set =3D set;
+> > + obj->flags =3D flags;
+> >
+> > - hash =3D djb_hash(cmd->handle.set.name) % NFT_CACHE_HSIZE;
+> > list_add_tail(&obj->list, &filter->obj[hash].head);
+> > }
+> >
+> > -static bool cache_filter_find(const struct nft_cache_filter *filter,
+> > -      const struct handle *handle)
+> > +static bool cache_filter_skip_setelem(const struct nft_cache_filter *f=
+ilter,
+> > +      const struct handle *handle)
+> > {
+> > struct nft_filter_obj *obj;
+> > + unsigned int flags =3D 0;
+> > uint32_t hash;
+> >
+> > + if (!filter)
+> > + return false;
+> > +
+> > hash =3D djb_hash(handle->set.name) % NFT_CACHE_HSIZE;
+> >
+> > list_for_each_entry(obj, &filter->obj[hash].head, list) {
+> > if (obj->family =3D=3D handle->family &&
+> >    !strcmp(obj->table, handle->table.name) &&
+> > -    !strcmp(obj->set, handle->set.name))
+> > - return true;
+> > +    !strcmp(obj->set, handle->set.name)) {
+> > + flags =3D obj->flags;
+> > + break;
+> > + }
+> > }
+> >
+> > + if (flags & NFT_FILTER_SETELEM_SKIP)
+> > + return true;
+> > +
+> > + if (filter->setelem_only && !(flags & NFT_FILTER_SETELEM_NEED))
+> > + return true;
+> > +
+> > return false;
+> > }
+> >
+> > @@ -166,7 +192,9 @@ static unsigned int evaluate_cache_flush(struct cmd=
+ *cmd, unsigned int flags,
+> > case CMD_OBJ_MAP:
+> > case CMD_OBJ_METER:
+> > flags |=3D NFT_CACHE_SET;
+> > - cache_filter_add(filter, cmd);
+> > + cache_filter_add(filter, cmd->handle.family,
+> > + cmd->handle.table.name, cmd->handle.set.name,
+> > + NFT_FILTER_SETELEM_SKIP);
+> > break;
+> > case CMD_OBJ_RULESET:
+> > flags |=3D NFT_CACHE_FLUSHED;
+> > @@ -483,6 +511,43 @@ err_name_too_long:
+> > return -1;
+> > }
+> >
+> > +static bool setelem_filter_add(const struct cmd *cmd,
+> > +       struct nft_cache_filter *filter)
+> > +{
+> > + struct set *set;
+> > +
+> > + switch (cmd->obj) {
+> > + case CMD_OBJ_ELEMENTS:
+> > + if (!cmd->handle.table.name || !cmd->handle.set.name)
+> > + return false;
+> > +
+> > + cache_filter_add(filter, cmd->handle.family,
+> > + cmd->handle.table.name, cmd->handle.set.name,
+> > + NFT_FILTER_SETELEM_NEED);
+> > + return true;
+> > + case CMD_OBJ_TABLE:
+> > + if (!cmd->table)
+> > + return true;
+> > + if (!cmd->handle.table.name)
+> > + return false;
+> > +
+> > + list_for_each_entry(set, &cmd->table->sets, list) {
+> > + if (!set->automerge)
+> > + continue;
+> > + if (!set->handle.set.name)
+> > + return false;
+> > +
+> > + cache_filter_add(filter, cmd->handle.family,
+> > + cmd->handle.table.name,
+> > + set->handle.set.name,
+> > + NFT_FILTER_SETELEM_NEED);
+> > + }
+> > + return true;
+> > + default:
+> > + return false;
+> > + }
+> > +}
+> > +
+> > static void reset_filter(struct nft_cache_filter *filter)
+> > {
+> > memset(&filter->list, 0, sizeof(filter->list));
+> > @@ -494,11 +559,19 @@ int nft_cache_evaluate(struct nft_ctx *nft, struc=
+t list_head *cmds,
+> >       unsigned int *pflags)
+> > {
+> > unsigned int flags, batch_flags =3D NFT_CACHE_EMPTY;
+> > + bool only_setelems =3D !list_empty(cmds);
+> > + bool same_table =3D true, same_set =3D true;
+> > + bool setelem_only =3D true;
+> > + uint32_t elem_family =3D NFPROTO_UNSPEC;
+> > + const char *elem_table =3D NULL;
+> > + const char *elem_set =3D NULL;
+> > struct cmd *cmd;
+> >
+> > assert(filter);
+> >
+> > list_for_each_entry(cmd, cmds, list) {
+> > + bool handled_setelem =3D false;
+> > +
+> > if (nft_handle_validate(cmd, msgs) < 0)
+> > return -1;
+> >
+> > @@ -510,6 +583,8 @@ int nft_cache_evaluate(struct nft_ctx *nft, struct =
+list_head *cmds,
+> > case CMD_INSERT:
+> > case CMD_CREATE:
+> > flags =3D evaluate_cache_add(cmd, flags);
+> > + if (flags & NFT_CACHE_SETELEM_MAYBE)
+> > + handled_setelem =3D setelem_filter_add(cmd, filter);
+> > break;
+> > case CMD_REPLACE: /* only for rule */
+> > flags =3D NFT_CACHE_TABLE | NFT_CACHE_SET;
+> > @@ -517,9 +592,13 @@ int nft_cache_evaluate(struct nft_ctx *nft, struct=
+ list_head *cmds,
+> > case CMD_DELETE:
+> > case CMD_DESTROY:
+> > flags =3D evaluate_cache_del(cmd, flags);
+> > + if (flags & NFT_CACHE_SETELEM_MAYBE)
+> > + handled_setelem =3D setelem_filter_add(cmd, filter);
+> > break;
+> > case CMD_GET:
+> > flags =3D evaluate_cache_get(cmd, flags);
+> > + if (flags & NFT_CACHE_SETELEM_BIT)
+> > + handled_setelem =3D setelem_filter_add(cmd, filter);
+> > break;
+> > case CMD_RESET:
+> > if (nft->check)
+> > @@ -546,8 +625,51 @@ int nft_cache_evaluate(struct nft_ctx *nft, struct=
+ list_head *cmds,
+> > default:
+> > break;
+> > }
+> > +
+> > + if ((flags & (NFT_CACHE_SETELEM_BIT | NFT_CACHE_SETELEM_MAYBE)) &&
+> > +    !handled_setelem)
+> > + setelem_only =3D false;
+> > +
+> > + if (only_setelems) {
+> > + if ((cmd->op =3D=3D CMD_ADD || cmd->op =3D=3D CMD_CREATE ||
+> > +     cmd->op =3D=3D CMD_DELETE || cmd->op =3D=3D CMD_DESTROY ||
+> > +     cmd->op =3D=3D CMD_GET) &&
+> > +    cmd->obj =3D=3D CMD_OBJ_ELEMENTS &&
+> > +    cmd->handle.table.name && cmd->handle.set.name) {
+> > + if (!elem_table) {
+> > + elem_family =3D cmd->handle.family;
+> > + elem_table =3D cmd->handle.table.name;
+> > + elem_set =3D cmd->handle.set.name;
+> > + } else if (cmd->handle.family !=3D elem_family ||
+> > +   strcmp(cmd->handle.table.name, elem_table)) {
+> > + same_table =3D false;
+> > + same_set =3D false;
+> > + } else if (same_set &&
+> > +   strcmp(cmd->handle.set.name, elem_set)) {
+> > + same_set =3D false;
+> > + }
+> > + } else {
+> > + only_setelems =3D false;
+> > + }
+> > + }
+> > +
+> > batch_flags |=3D flags;
+> > }
+> > +
+> > + if (only_setelems && same_table) {
+> > + filter->list.family =3D elem_family;
+> > + filter->list.table =3D elem_table;
+> > + if (same_set)
+> > + filter->list.set =3D elem_set;
+> > + batch_flags |=3D NFT_CACHE_REFRESH;
+> > + }
+> > +
+> > + if (setelem_only &&
+> > +    (batch_flags & (NFT_CACHE_SETELEM_BIT | NFT_CACHE_SETELEM_MAYBE)))=
+ {
+> > + filter->setelem_only =3D true;
+> > + batch_flags |=3D NFT_CACHE_REFRESH;
+> > + }
+> > +
+> > *pflags =3D batch_flags;
+> >
+> > return 0;
+> > @@ -1186,7 +1308,7 @@ static int cache_init_objects(struct netlink_ctx =
+*ctx, unsigned int flags,
+> > }
+> > if (flags & NFT_CACHE_SETELEM_BIT) {
+> > list_for_each_entry(set, &table->set_cache.list, cache.list) {
+> > - if (cache_filter_find(filter, &set->handle))
+> > + if (cache_filter_skip_setelem(filter, &set->handle))
+> > continue;
+> > if (!set_is_anonymous(set->flags) &&
+> >    flags & NFT_CACHE_TERSE)
+> > @@ -1199,7 +1321,7 @@ static int cache_init_objects(struct netlink_ctx =
+*ctx, unsigned int flags,
+> > }
+> > } else if (flags & NFT_CACHE_SETELEM_MAYBE) {
+> > list_for_each_entry(set, &table->set_cache.list, cache.list) {
+> > - if (cache_filter_find(filter, &set->handle))
+> > + if (cache_filter_skip_setelem(filter, &set->handle))
+> > continue;
+> >
+> > if (!set_is_non_concat_range(set))
+> >
+> > --
+> > 2.53.0
+> >
+> >
+>=20
+> 
