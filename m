@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354329;
-	b=Mx1bGUIKUb5sDQ3oh7+YAp5DzatczWDM6zxqtq4F/D5v+dr4CN6axN3ZCrCpb9STYf0M
-	 0bPFDmsV5mucerAwbmk6+RIpDFH6gdHu7rd5SotyfmBsx3a3Z+KO8ODV8ll19WIgYEjcn
-	 MRBcjlQDRahvfSt6Nus1ytBfbkVaNae5E/jh6ULHlE5K7PIL/FXkCHN4VgJK/q2hZMPFq
-	 cX6eptFDCFhLRSzyLXUnyJKEAaXdQKpI6PF9YhBK7EVwwItv3pyatl0Q/HXJUv/JLeNsk
-	 h+cZ556U6jHynYUij+YsfFBnM7GVpRjIq59CmWrmcCgCccu70SMFOVINtQPl6MMBqCQ==
+	t=1797354333;
+	b=yVHFwxMV1NeVHG4vl6rGOpu94CKLdHufV2uxJrPVSVVj25uYMVzM2hEfaoMIFVIiLn6A
+	 VdcYPDNXpe89L0DBUcniA4UivwP2wL9nyJBSNzsJ8MX22qk+QdwmTegJSIwx4PXJXw38W
+	 fodEHDrP5/Gg59CPMy/adufKzBYa/HB1dq8lkVahoX+fPOcF2N8DC4b38dZgmWCOXGtPC
+	 RTRlXB74DDHq0NjQ+kJvrF4zoIqGcop0NdpM1K4Z/gQRk1kqMc5h03N/bBlBh47FIqOa2
+	 T1FvRfWBhwluCpA52S8qLv9AcnJBVNGfKiiC58g/GdreO48zALniqgkis0TnQZyDuaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354329;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354333;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=EGUWZOkP1fg98Vt2Kh6Yf1MlwW/mduo0XWwWn9w6CKs=;
-	b=nIi2jEMSc7gsciB6cMIChOrSZXhVyzZNiKXXJCbpelg8kO6F6gfNusKUu3wTyGRqGseO
-	 LFKfRr7S1b6qYHAMnHUsjQs5EOmyn4tmkyRR3xZNgiCuChJWPtqoPJGn1n8D3RFDc9Mix
-	 lbPL2GWlq3CIcvHX/iR8gm78UfdbexHvz0sGm7TXgxNid6bTCImSWoY5fzbEwjA59Yd7s
-	 EZZhI9WnpmMRaazeTf8duNLsM4UTtkBwjQ82KIQTTrRwY4e5YeA811YtAuf/UWknvIsBi
-	 2226nc42rAl4ZD7lG0r9MkyI3p6XvOUBJDhSX9h90Ks8Fmv0xxyD0EjKPev84rErKkg==
+	bh=YGM2XjdPOaS1W5VavEfUKhULX0aCIXtdtZMd0GDuEYQ=;
+	b=yvcGeYJ0WsfJAwMnrOVt5reWUo4kqKGFsKEHsEjiobfi2kMRNXyhaUourDBT1jwfuCjA
+	 0dcxUCYhQvpd6Jl2EkUgiHJ1Bpn8+xgaKz4HKYNQaJZEWs0X7KgB3XfNPdC/mgjUD4VQK
+	 jhwwFRYhlRR5ej2lrV0rGTX6o12i5Y9fPJpT71zxSi1mUtML93Clhy0P1SPf+DP6LOBX6
+	 oobIGnLFN8U9LxOT0YQxgEZcX85p+2erNifWwENtfKX8L4VRGEpQ+0hYjmosoYqPf5ZoT
+	 m4OkA59vvzqx8dJbjWy59YVky85FifCqKhY+crF96DzEaU1pWApM4vPEV+eFC0ic9dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,20 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195A6606A31D
-	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 17:05:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 195A6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35457606A31D
+	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 17:05:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35457606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 2A21360844; Tue, 15 Dec 2026 18:05:27 +0100 (CET)
+	id 6E881608D6; Tue, 15 Dec 2026 18:05:31 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
-Cc: Florian Westphal <fwestpha@redhat.com>,
-	Claude Code <noreply@anthropic.com>
-Subject: [PATCH nft 1/2] tests: shell: check IPv4 DF-bit removal in packetpath/payload
-Date: Tue, 15 Dec 2026 18:05:15 +0100
-Message-ID: <20261215170516.11064-2-fw@strlen.de>
+Cc: Florian Westphal <fw@strlen.de>
+Subject: [PATCH nft 2/2] tests: shell: improve payload test failure diagnostics
+Date: Tue, 15 Dec 2026 18:05:16 +0100
+Message-ID: <20261215170516.11064-3-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215170516.11064-1-fw@strlen.de>
 References: <20261215170516.11064-1-fw@strlen.de>
@@ -52,239 +51,226 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Florian Westphal <fwestpha@redhat.com>
+Replace the silent "list counter | grep -q 'packets 0' && exit 1"
+checks with a check_counter helper that reports the failing mode,
+stage and counter, and dumps all counters of the affected table so
+it is visible where the packet flow stopped.
 
-Extend the payload packetpath test to cover removing the IPv4 DF bit
-from TCP packets and verify that the bit is actually gone after the
-payload mangle.
+A counter that cannot be listed is now a failure too, instead of
+silently passing because grep finds no match.  Also report errors
+with context when setting up namespaces/links or loading the ruleset,
+and make the bogus-mode arm exit non-zero (it used to exit 0).
 
-The new tcp-df mode forces the sender to set DF (socat
-mtudiscover=2), counts packets matching the mangled flow with DF set
-before the mangle, and makes the post-mangle match require the DF bit
-to be clear.  This is done for the netdev ingress/egress, inet
-input/output and bridge in/out stages.
-
-Co-Authored-By: Claude Code <noreply@anthropic.com>
+Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- tests/shell/testcases/packetpath/payload | 99 ++++++++++++++++++------
- 1 file changed, 75 insertions(+), 24 deletions(-)
+ tests/shell/testcases/packetpath/payload | 122 ++++++++++++++++-------
+ 1 file changed, 84 insertions(+), 38 deletions(-)
 
 diff --git a/tests/shell/testcases/packetpath/payload b/tests/shell/testcases/packetpath/payload
-index 7c1fd43b1a48..7d7027ea0795 100755
+index 7d7027ea0795..723beff2a791 100755
 --- a/tests/shell/testcases/packetpath/payload
 +++ b/tests/shell/testcases/packetpath/payload
-@@ -22,6 +22,14 @@ run_test()
+@@ -15,6 +15,35 @@ cleanup()
+ 
+ trap cleanup EXIT
+ 
++fail()
++{
++	echo "FAIL: $*" >&2
++	exit 1
++}
++
++# check_counter <family> <table> <counter>
++#
++# Fail with a message that identifies the counter (and dump all counters of
++# the table) if it did not see any packets.  A counter that cannot be listed
++# is also a failure.
++check_counter()
++{
++	local family="$1"
++	local table="$2"
++	local name="$3"
++	local out
++
++	out=$(ip netns exec "$ns1" $NFT list counter "$family" "$table" "$name" 2>&1) ||
++		{ echo "$out" >&2; fail "$test_name, $stage: cannot list counter $family/$table/$name"; }
++
++	if echo "$out" | grep -q "packets 0"; then
++		echo "$out" >&2
++		echo "---- counters in table $family $table ----" >&2
++		ip netns exec "$ns1" $NFT list table "$family" "$table" >&2
++		fail "$test_name, $stage: counter $family/$table/$name did not see any packets"
++	fi
++}
++
+ run_test()
+ {
+ 	ns1_addr=$2
+@@ -22,6 +51,10 @@ run_test()
  	cidr=$4
  	mode=$5
  
-+	df_mangle=""
-+	df_clear=""
-+	df_set_ingress=""
-+	df_set_egress=""
-+	df_set_input=""
-+	df_set_output=""
-+	tcp_extra_opts=""
++	test_name="mode $mode, IPv$1"
++	echo "=== $test_name, $ns1_addr -> $ns2_addr ==="
++	stage="setup"
 +
- 	case $mode in
- 	"udp")
- 		l4proto="udp"
-@@ -38,6 +46,19 @@ run_test()
- 		udp_checksum=""
- 		udp_zero_checksum=""
+ 	df_mangle=""
+ 	df_clear=""
+ 	df_set_ingress=""
+@@ -60,8 +93,7 @@ run_test()
+ 		df_set_output="tcp dport 8881 ip frag-off & 0x4000 != 0 counter name df_set_output"
  		;;
-+	"tcp-df")
-+		l4proto="tcp"
-+		udp_checksum=""
-+		udp_zero_checksum=""
-+		# make sure the sender sets DF, then check nftables clears it
-+		tcp_extra_opts=",mtudiscover=2"
-+		df_mangle="ip frag-off set ip frag-off & 0xbfff"
-+		df_clear="ip frag-off & 0x4000 == 0"
-+		df_set_ingress="tcp dport 7778 ip frag-off & 0x4000 != 0 counter name df_set_ingress"
-+		df_set_egress="tcp dport 8888 ip frag-off & 0x4000 != 0 counter name df_set_egress"
-+		df_set_input="tcp dport 7771 ip frag-off & 0x4000 != 0 counter name df_set_input"
-+		df_set_output="tcp dport 8881 ip frag-off & 0x4000 != 0 counter name df_set_output"
-+		;;
  	*)
- 		echo "unexpected, incorrect mode"
- 		exit 0
-@@ -74,21 +95,25 @@ RULESET="table netdev payload_netdev {
-        counter mangle_egress {}
-        counter mangle_ingress_match {}
-        counter mangle_egress_match {}
-+       counter df_set_ingress {}
-+       counter df_set_egress {}
+-		echo "unexpected, incorrect mode"
+-		exit 0
++		fail "$test_name: unexpected mode \"$mode\""
+ 	esac
  
-        chain ingress {
-                type filter hook ingress device veth0 priority 0;
-                $udp_zero_checksum
-                $l4proto dport 7777 counter name ingress
--               $l4proto dport 7778 $l4proto dport set 7779 $udp_checksum counter name mangle_ingress
--               $l4proto dport 7779 counter name mangle_ingress_match
-+               $df_set_ingress
-+               $l4proto dport 7778 $l4proto dport set 7779 $udp_checksum $df_mangle counter name mangle_ingress
-+               $l4proto dport 7779 $df_clear counter name mangle_ingress_match
-        }
+ 	# socat needs square brackets, ie. [abcd::2]
+@@ -75,18 +107,24 @@ run_test()
+ 		addropt=
+ 	fi
  
-        chain egress {
-                type filter hook egress device veth0 priority 0;
-                $udp_zero_checksum
-                $l4proto dport 8887 counter name egress
--               $l4proto dport 8888 $l4proto dport set 8889 $udp_checksum counter name mangle_egress
--               $l4proto dport 8889 counter name mangle_egress_match
-+               $df_set_egress
-+               $l4proto dport 8888 $l4proto dport set 8889 $udp_checksum $df_mangle counter name mangle_egress
-+               $l4proto dport 8889 $df_clear counter name mangle_egress_match
-        }
- }
+-	ip netns add "$ns1" || exit 111
+-	ip netns add "$ns2" || exit 111
++	ip netns add "$ns1" || fail "$test_name: cannot create netns $ns1"
++	ip netns add "$ns2" || fail "$test_name: cannot create netns $ns2"
  
-@@ -99,21 +124,25 @@ table inet payload_inet {
-        counter mangle_output {}
-        counter mangle_input_match {}
-        counter mangle_output_match {}
-+       counter df_set_input {}
-+       counter df_set_output {}
+ 	ip -net "$ns1" link set lo up
+ 	ip -net "$ns2" link set lo up
  
-        chain in {
-                type filter hook input priority 0;
-                $udp_zero_checksum
-                $l4proto dport 7770 counter name input
--               $l4proto dport 7771 $l4proto dport set 7772 $udp_checksum counter name mangle_input
--               $l4proto dport 7772 counter name mangle_input_match
-+               $df_set_input
-+               $l4proto dport 7771 $l4proto dport set 7772 $udp_checksum $df_mangle counter name mangle_input
-+               $l4proto dport 7772 $df_clear counter name mangle_input_match
-        }
+-	ip link add veth0 netns $ns1 type veth peer name veth0 netns $ns2
++	ip link add veth0 netns $ns1 type veth peer name veth0 netns $ns2 ||
++		fail "$test_name, $stage: cannot create veth pair"
  
-        chain out {
-                type filter hook output priority 0;
-                $udp_zero_checksum
-                $l4proto dport 8880 counter name output
--               $l4proto dport 8881 $l4proto dport set 8882 $udp_checksum counter name mangle_output
--               $l4proto dport 8882 counter name mangle_output_match
-+               $df_set_output
-+               $l4proto dport 8881 $l4proto dport set 8882 $udp_checksum $df_mangle counter name mangle_output
-+               $l4proto dport 8882 $df_clear counter name mangle_output_match
+ 	ip -net "$ns1" link set veth0 up
+ 	ip -net "$ns2" link set veth0 up
+-	ip -net "$ns1" addr add $ns1_addr/$cidr $addropt dev veth0
+-	ip -net "$ns2" addr add $ns2_addr/$cidr $addropt dev veth0
++	ip -net "$ns1" addr add $ns1_addr/$cidr $addropt dev veth0 ||
++		fail "$test_name, $stage: cannot add $ns1_addr/$cidr to $ns1 veth0"
++	ip -net "$ns2" addr add $ns2_addr/$cidr $addropt dev veth0 ||
++		fail "$test_name, $stage: cannot add $ns2_addr/$cidr to $ns2 veth0"
++
++	stage="netdev/inet"
++	echo "=== stage: netdev ingress/egress + inet input/output ==="
+ 
+ RULESET="table netdev payload_netdev {
+        counter ingress {}
+@@ -146,7 +184,8 @@ table inet payload_inet {
          }
  }"
  
-@@ -121,17 +150,17 @@ table inet payload_inet {
+-	ip netns exec "$ns1" $NFT -f - <<< "$RULESET" || exit 1
++	ip netns exec "$ns1" $NFT -f - <<< "$RULESET" ||
++		fail "$test_name, $stage: cannot load netdev/inet ruleset"
  
  	case $l4proto in
  	"tcp")
--		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8887,connect-timeout=0.1 < /dev/null > /dev/null
--		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8888,connect-timeout=0.1 < /dev/null > /dev/null
-+		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8887,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
-+		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8888,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
+@@ -179,28 +218,28 @@ table inet payload_inet {
  
--		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8880,connect-timeout=0.1 < /dev/null > /dev/null
--		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8881,connect-timeout=0.1 < /dev/null > /dev/null
-+		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8880,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
-+		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8881,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
+ 	ip netns exec "$ns1" $NFT list ruleset
  
--		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7777,connect-timeout=0.1 < /dev/null > /dev/null
--		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7778,connect-timeout=0.1 < /dev/null > /dev/null
-+		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7777,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
-+		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7778,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
+-	ip netns exec "$ns1" $NFT list counter netdev payload_netdev ingress | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter netdev payload_netdev mangle_ingress | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter netdev payload_netdev mangle_ingress_match | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter netdev payload_netdev egress | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter netdev payload_netdev mangle_egress | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter netdev payload_netdev mangle_egress_match | grep -q "packets 0" && exit 1
++	check_counter netdev payload_netdev ingress
++	check_counter netdev payload_netdev mangle_ingress
++	check_counter netdev payload_netdev mangle_ingress_match
++	check_counter netdev payload_netdev egress
++	check_counter netdev payload_netdev mangle_egress
++	check_counter netdev payload_netdev mangle_egress_match
  
--		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7770,connect-timeout=0.1 < /dev/null > /dev/null
--		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7771,connect-timeout=0.1 < /dev/null > /dev/null
-+		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7770,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
-+		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7771,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
- 		;;
- 	"udp")
- 		ip netns exec "$ns1" bash -c "echo 'AA' | socat -u STDIN UDP:$nsx2_addr:8887 > /dev/null"
-@@ -157,6 +186,11 @@ table inet payload_inet {
- 	ip netns exec "$ns1" $NFT list counter netdev payload_netdev mangle_egress | grep -q "packets 0" && exit 1
- 	ip netns exec "$ns1" $NFT list counter netdev payload_netdev mangle_egress_match | grep -q "packets 0" && exit 1
+ 	if [ -n "$df_set_ingress" ]; then
+-		ip netns exec "$ns1" $NFT list counter netdev payload_netdev df_set_ingress | grep -q "packets 0" && exit 1
+-		ip netns exec "$ns1" $NFT list counter netdev payload_netdev df_set_egress | grep -q "packets 0" && exit 1
++		check_counter netdev payload_netdev df_set_ingress
++		check_counter netdev payload_netdev df_set_egress
+ 	fi
  
-+	if [ -n "$df_set_ingress" ]; then
-+		ip netns exec "$ns1" $NFT list counter netdev payload_netdev df_set_ingress | grep -q "packets 0" && exit 1
-+		ip netns exec "$ns1" $NFT list counter netdev payload_netdev df_set_egress | grep -q "packets 0" && exit 1
-+	fi
-+
- 	ip netns exec "$ns1" $NFT list counter inet payload_inet input | grep -q "packets 0" && exit 1
- 	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_input | grep -q "packets 0" && exit 1
- 	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_input_match | grep -q "packets 0" && exit 1
-@@ -164,6 +198,11 @@ table inet payload_inet {
- 	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_output | grep -q "packets 0" && exit 1
- 	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_output_match | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter inet payload_inet input | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_input | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_input_match | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter inet payload_inet output | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_output | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_output_match | grep -q "packets 0" && exit 1
++	check_counter inet payload_inet input
++	check_counter inet payload_inet mangle_input
++	check_counter inet payload_inet mangle_input_match
++	check_counter inet payload_inet output
++	check_counter inet payload_inet mangle_output
++	check_counter inet payload_inet mangle_output_match
  
-+	if [ -n "$df_set_input" ]; then
-+		ip netns exec "$ns1" $NFT list counter inet payload_inet df_set_input | grep -q "packets 0" && exit 1
-+		ip netns exec "$ns1" $NFT list counter inet payload_inet df_set_output | grep -q "packets 0" && exit 1
-+	fi
-+
+ 	if [ -n "$df_set_input" ]; then
+-		ip netns exec "$ns1" $NFT list counter inet payload_inet df_set_input | grep -q "packets 0" && exit 1
+-		ip netns exec "$ns1" $NFT list counter inet payload_inet df_set_output | grep -q "packets 0" && exit 1
++		check_counter inet payload_inet df_set_input
++		check_counter inet payload_inet df_set_output
+ 	fi
+ 
  	#
- 	# ... next stage
+@@ -213,12 +252,18 @@ table inet payload_inet {
+ 	# bridge
  	#
-@@ -188,21 +227,25 @@ RULESET="table bridge payload_bridge {
-        counter mangle_output {}
-        counter mangle_input_match {}
-        counter mangle_output_match {}
-+       counter df_set_input {}
-+       counter df_set_output {}
  
-        chain in {
-                type filter hook input priority 0;
-                $udp_zero_checksum
-                $l4proto dport 7770 counter name input
--               $l4proto dport 7771 $l4proto dport set 7772 $udp_checksum counter name mangle_input
--               $l4proto dport 7772 counter name mangle_input_match
-+               $df_set_input
-+               $l4proto dport 7771 $l4proto dport set 7772 $udp_checksum $df_mangle counter name mangle_input
-+               $l4proto dport 7772 $df_clear counter name mangle_input_match
-        }
+-	ip -net "$ns1" addr del $ns1_addr/$cidr dev veth0
++	ip -net "$ns1" addr del $ns1_addr/$cidr dev veth0 ||
++		fail "$test_name, $stage: cannot delete $ns1_addr/$cidr from $ns1 veth0"
++
++	ip -net "$ns1" link add name br0 type bridge forward_delay 0 stp_state 0 ||
++		fail "$test_name, $stage: cannot create bridge br0"
++	ip -net "$ns1" link set veth0 master br0 || fail "$test_name, $stage: cannot enslave veth0 to br0"
++	ip -net "$ns1" addr add $ns1_addr/$cidr $addropt dev br0 ||
++		fail "$test_name, $stage: cannot add $ns1_addr/$cidr to $ns1 br0"
++	ip -net "$ns1" link set up dev br0 || fail "$test_name, $stage: cannot bring up br0"
  
-        chain out {
-                type filter hook output priority 0;
-                $udp_zero_checksum
-                $l4proto dport 8880 counter name output
--               $l4proto dport 8881 $l4proto dport set 8882 $udp_checksum counter name mangle_output
--               $l4proto dport 8882 counter name mangle_output_match
-+               $df_set_output
-+               $l4proto dport 8881 $l4proto dport set 8882 $udp_checksum $df_mangle counter name mangle_output
-+               $l4proto dport 8882 $df_clear counter name mangle_output_match
+-	ip -net "$ns1" link add name br0 type bridge forward_delay 0 stp_state 0
+-	ip -net "$ns1" link set veth0 master br0
+-	ip -net "$ns1" addr add $ns1_addr/$cidr $addropt dev br0
+-	ip -net "$ns1" link set up dev br0
++	stage="bridge"
++	echo "=== stage: bridge input/output ==="
+ 
+ RULESET="table bridge payload_bridge {
+        counter input {}
+@@ -249,7 +294,8 @@ RULESET="table bridge payload_bridge {
          }
  }"
  
-@@ -210,11 +253,11 @@ RULESET="table bridge payload_bridge {
+-	ip netns exec "$ns1" $NFT -f - <<< "$RULESET" || exit 1
++	ip netns exec "$ns1" $NFT -f - <<< "$RULESET" ||
++		fail "$test_name, $stage: cannot load bridge ruleset"
  
  	case $l4proto in
  	"tcp")
--		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8880,connect-timeout=0.1 < /dev/null > /dev/null
--		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8881,connect-timeout=0.1 < /dev/null > /dev/null
-+		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8880,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
-+		ip netns exec "$ns1" socat -u STDIN TCP:$nsx2_addr:8881,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
+@@ -270,16 +316,16 @@ RULESET="table bridge payload_bridge {
  
--		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7770,connect-timeout=0.1 < /dev/null > /dev/null
--		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7771,connect-timeout=0.1 < /dev/null > /dev/null
-+		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7770,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
-+		ip netns exec "$ns2" socat -u STDIN TCP:$nsx1_addr:7771,connect-timeout=0.1$tcp_extra_opts < /dev/null > /dev/null
- 		;;
- 	"udp")
- 		ip netns exec "$ns1" bash -c "echo 'AA' | socat -u STDIN UDP:$nsx2_addr:8880 > /dev/null"
-@@ -233,12 +276,20 @@ RULESET="table bridge payload_bridge {
- 	ip netns exec "$ns1" $NFT list counter bridge payload_bridge output | grep -q "packets 0" && exit 1
- 	ip netns exec "$ns1" $NFT list counter bridge payload_bridge mangle_output | grep -q "packets 0" && exit 1
- 	ip netns exec "$ns1" $NFT list counter bridge payload_bridge mangle_output_match | grep -q "packets 0" && exit 1
-+
-+	if [ -n "$df_set_input" ]; then
-+		ip netns exec "$ns1" $NFT list counter bridge payload_bridge df_set_input | grep -q "packets 0" && exit 1
-+		ip netns exec "$ns1" $NFT list counter bridge payload_bridge df_set_output | grep -q "packets 0" && exit 1
-+	fi
+ 	ip netns exec "$ns1" $NFT list ruleset
+ 
+-	ip netns exec "$ns1" $NFT list counter bridge payload_bridge input | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter bridge payload_bridge mangle_input | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter bridge payload_bridge mangle_input_match | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter bridge payload_bridge output | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter bridge payload_bridge mangle_output | grep -q "packets 0" && exit 1
+-	ip netns exec "$ns1" $NFT list counter bridge payload_bridge mangle_output_match | grep -q "packets 0" && exit 1
++	check_counter bridge payload_bridge input
++	check_counter bridge payload_bridge mangle_input
++	check_counter bridge payload_bridge mangle_input_match
++	check_counter bridge payload_bridge output
++	check_counter bridge payload_bridge mangle_output
++	check_counter bridge payload_bridge mangle_output_match
+ 
+ 	if [ -n "$df_set_input" ]; then
+-		ip netns exec "$ns1" $NFT list counter bridge payload_bridge df_set_input | grep -q "packets 0" && exit 1
+-		ip netns exec "$ns1" $NFT list counter bridge payload_bridge df_set_output | grep -q "packets 0" && exit 1
++		check_counter bridge payload_bridge df_set_input
++		check_counter bridge payload_bridge df_set_output
+ 	fi
  }
  
- run_test "4" "10.141.10.2" "10.141.10.3" "24" "tcp"
- cleanup
- run_test 6 "abcd::2" "abcd::3" "64" "tcp"
- cleanup
-+# ipv4 only: sender sets DF, check that nftables removes it
-+run_test "4" "10.141.10.2" "10.141.10.3" "24" "tcp-df"
-+cleanup
- run_test "4" "10.141.10.2" "10.141.10.3" "24" "udp"
- cleanup
- run_test 6 "abcd::2" "abcd::3" "64" "udp"
 -- 
 2.56.1
 
