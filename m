@@ -1,45 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354333;
-	b=yVHFwxMV1NeVHG4vl6rGOpu94CKLdHufV2uxJrPVSVVj25uYMVzM2hEfaoMIFVIiLn6A
-	 VdcYPDNXpe89L0DBUcniA4UivwP2wL9nyJBSNzsJ8MX22qk+QdwmTegJSIwx4PXJXw38W
-	 fodEHDrP5/Gg59CPMy/adufKzBYa/HB1dq8lkVahoX+fPOcF2N8DC4b38dZgmWCOXGtPC
-	 RTRlXB74DDHq0NjQ+kJvrF4zoIqGcop0NdpM1K4Z/gQRk1kqMc5h03N/bBlBh47FIqOa2
-	 T1FvRfWBhwluCpA52S8qLv9AcnJBVNGfKiiC58g/GdreO48zALniqgkis0TnQZyDuaw==
+	t=1797357039;
+	b=pCq5ukRSKZoxc7GH+zNAz8Kkg0LlwmRqLvtT7bVkkUhnTymGAO7sxBh1L+9Eru3u8AZi
+	 1QPNDeuska428UFoNA3eo+rNJ/ORUNppGih3VyAv6KDRl9entMmMio3HuSikNnuf0HJ2X
+	 s7YDJ04YQ6BiPPxpwtku2om4BOFolw//DqjEh7Befaj//U4VziE2LROvk0R3fnIe5roO7
+	 GaetmxLTi2Tq8IaVs3GLUHYW3XBiPzFlsPENTzHLXSqw/LfFdJAVTRPazkFv2NMvWHX0c
+	 Fze5MzaISmIyYQPLiph7hLjzH52NfHLVLaz0uXTucqZf30v/6LrAZXA2dkMlQNnbgZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354333;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=YGM2XjdPOaS1W5VavEfUKhULX0aCIXtdtZMd0GDuEYQ=;
-	b=yvcGeYJ0WsfJAwMnrOVt5reWUo4kqKGFsKEHsEjiobfi2kMRNXyhaUourDBT1jwfuCjA
-	 0dcxUCYhQvpd6Jl2EkUgiHJ1Bpn8+xgaKz4HKYNQaJZEWs0X7KgB3XfNPdC/mgjUD4VQK
-	 jhwwFRYhlRR5ej2lrV0rGTX6o12i5Y9fPJpT71zxSi1mUtML93Clhy0P1SPf+DP6LOBX6
-	 oobIGnLFN8U9LxOT0YQxgEZcX85p+2erNifWwENtfKX8L4VRGEpQ+0hYjmosoYqPf5ZoT
-	 m4OkA59vvzqx8dJbjWy59YVky85FifCqKhY+crF96DzEaU1pWApM4vPEV+eFC0ic9dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357039;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=dBBZqbk9+mAITd7TOi513TEcFws+KmiBG7+u73ssfIo=;
+	b=ef636ZnrG9lVRegM6+Kj84eFMxT2NYB8ivX57VT9DogIBg+IyYdcuyK5w8Is8+B4aH9q
+	 LjYVRmrLIYKjXpcELtVwvIMY9lXIcYD5yFi5rgfucEimPGmO0rpGJe3O2oQ9XXhbLyBgp
+	 zwDmh7kACU1GpOnaoBN1Epfm1MO0bakrcyqd9dXmXw5n8kO0NC4nuMf7YpWgGT/bTfFzO
+	 mcTE/C74kOVIOORlsrqwlYWwig3tD5qk/w7B8OT+jR3nU9PaVaAvn/0AzTs+LOpiRUyre
+	 +PbGN5hJ6WQndc9ffKXibBux86Q564FzE0cum7Wv/RX69I1TF5eHBot/rftx9KwGivw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=strlen.de;
-	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
-	arc=none smtp.remote-ip=91.216.245.30
-Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=HLIF0XCD;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35457606A31D
-	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 17:05:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35457606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
-Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 6E881608D6; Tue, 15 Dec 2026 18:05:31 +0100 (CET)
-From: Florian Westphal <fw@strlen.de>
-To: <netfilter-devel@vger.kernel.org>
-Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nft 2/2] tests: shell: improve payload test failure diagnostics
-Date: Tue, 15 Dec 2026 18:05:16 +0100
-Message-ID: <20261215170516.11064-3-fw@strlen.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215170516.11064-1-fw@strlen.de>
-References: <20261215170516.11064-1-fw@strlen.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F67606A31D
+	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 17:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82F67606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=HLIF0XCD
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1797357036;
+	bh=dBBZqbk9+mAITd7TOi513TEcFws+KmiBG7+u73ssfIo=;
+	h=From:To:Subject:Date:From;
+	b=HLIF0XCDPg7jJnxs9T8vVcyaZq8vH02nMFlj/hb5nF6VqsX7EZNfDxAKumI1EHm0c
+	 LEKyYo98+yIzn6cUCjBqsKUbTQVtlrXlo0P79l8RbBwBCOatgJNnlffcH1fAqBxrPE
+	 BS5SxcAiUD3SlPs7aXYtS60twflffJQQCvFlXgXZgx3BFFaV7tpdtBZB7vFT0W6PaN
+	 o2octpjcJbKgYLGvwga8hNT8TEJiKDVX+eMzrKKw0iaMT7HmoyrXfaz/eZvAm3klPF
+	 xoxPGHS2t3PEtP8XbMslC8G3YcQ+izqbwTcxFR4z9wZzAaF4t72vmR4sAXv17/A6qU
+	 5doBNi7QFvhcA==
+Received: from localhost.localdomain (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with ESMTPSA id 0E4826008C
+	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 18:50:35 +0100 (CET)
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: netfilter-devel@vger.kernel.org
+Subject: [PATCH nf-next,v12 1/4] netfilter: flowtable: remove redundant ifidx field in tuple output union
+Date: Tue, 15 Dec 2026 18:50:29 +0100
+Message-ID: <20261215175032.3054656-1-pablo@netfilter.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -51,226 +63,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace the silent "list counter | grep -q 'packets 0' && exit 1"
-checks with a check_counter helper that reports the failing mode,
-stage and counter, and dumps all counters of the affected table so
-it is visible where the packet flow stopped.
+The XMIT_NEIGH and XMIT_DIRECT types use an output ifidx field to
+determine the destination netdevice. Remove the redundant ifidx field in
+the flow_offload_tuple union that represents the output path, use the
+existing struct.
 
-A counter that cannot be listed is now a failure too, instead of
-silently passing because grep finds no match.  Also report errors
-with context when setting up namespaces/links or loading the ruleset,
-and make the bogus-mode arm exit non-zero (it used to exit 0).
+No functional change, this is just a preparation patch.
 
-Signed-off-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- tests/shell/testcases/packetpath/payload | 122 ++++++++++++++++-------
- 1 file changed, 84 insertions(+), 38 deletions(-)
+v12: no changes
 
-diff --git a/tests/shell/testcases/packetpath/payload b/tests/shell/testcases/packetpath/payload
-index 7d7027ea0795..723beff2a791 100755
---- a/tests/shell/testcases/packetpath/payload
-+++ b/tests/shell/testcases/packetpath/payload
-@@ -15,6 +15,35 @@ cleanup()
+ include/net/netfilter/nf_flow_table.h | 3 ---
+ net/netfilter/nf_flow_table_core.c    | 2 +-
+ net/netfilter/nf_flow_table_ip.c      | 4 ++--
+ 3 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
+index 5b22d31cb140..61ac43b17dc9 100644
+--- a/include/net/netfilter/nf_flow_table.h
++++ b/include/net/netfilter/nf_flow_table.h
+@@ -160,9 +160,6 @@ struct flow_offload_tuple {
+ 	struct dst_entry		*dst_cache;
  
- trap cleanup EXIT
- 
-+fail()
-+{
-+	echo "FAIL: $*" >&2
-+	exit 1
-+}
-+
-+# check_counter <family> <table> <counter>
-+#
-+# Fail with a message that identifies the counter (and dump all counters of
-+# the table) if it did not see any packets.  A counter that cannot be listed
-+# is also a failure.
-+check_counter()
-+{
-+	local family="$1"
-+	local table="$2"
-+	local name="$3"
-+	local out
-+
-+	out=$(ip netns exec "$ns1" $NFT list counter "$family" "$table" "$name" 2>&1) ||
-+		{ echo "$out" >&2; fail "$test_name, $stage: cannot list counter $family/$table/$name"; }
-+
-+	if echo "$out" | grep -q "packets 0"; then
-+		echo "$out" >&2
-+		echo "---- counters in table $family $table ----" >&2
-+		ip netns exec "$ns1" $NFT list table "$family" "$table" >&2
-+		fail "$test_name, $stage: counter $family/$table/$name did not see any packets"
-+	fi
-+}
-+
- run_test()
- {
- 	ns1_addr=$2
-@@ -22,6 +51,10 @@ run_test()
- 	cidr=$4
- 	mode=$5
- 
-+	test_name="mode $mode, IPv$1"
-+	echo "=== $test_name, $ns1_addr -> $ns2_addr ==="
-+	stage="setup"
-+
- 	df_mangle=""
- 	df_clear=""
- 	df_set_ingress=""
-@@ -60,8 +93,7 @@ run_test()
- 		df_set_output="tcp dport 8881 ip frag-off & 0x4000 != 0 counter name df_set_output"
- 		;;
- 	*)
--		echo "unexpected, incorrect mode"
--		exit 0
-+		fail "$test_name: unexpected mode \"$mode\""
- 	esac
- 
- 	# socat needs square brackets, ie. [abcd::2]
-@@ -75,18 +107,24 @@ run_test()
- 		addropt=
- 	fi
- 
--	ip netns add "$ns1" || exit 111
--	ip netns add "$ns2" || exit 111
-+	ip netns add "$ns1" || fail "$test_name: cannot create netns $ns1"
-+	ip netns add "$ns2" || fail "$test_name: cannot create netns $ns2"
- 
- 	ip -net "$ns1" link set lo up
- 	ip -net "$ns2" link set lo up
- 
--	ip link add veth0 netns $ns1 type veth peer name veth0 netns $ns2
-+	ip link add veth0 netns $ns1 type veth peer name veth0 netns $ns2 ||
-+		fail "$test_name, $stage: cannot create veth pair"
- 
- 	ip -net "$ns1" link set veth0 up
- 	ip -net "$ns2" link set veth0 up
--	ip -net "$ns1" addr add $ns1_addr/$cidr $addropt dev veth0
--	ip -net "$ns2" addr add $ns2_addr/$cidr $addropt dev veth0
-+	ip -net "$ns1" addr add $ns1_addr/$cidr $addropt dev veth0 ||
-+		fail "$test_name, $stage: cannot add $ns1_addr/$cidr to $ns1 veth0"
-+	ip -net "$ns2" addr add $ns2_addr/$cidr $addropt dev veth0 ||
-+		fail "$test_name, $stage: cannot add $ns2_addr/$cidr to $ns2 veth0"
-+
-+	stage="netdev/inet"
-+	echo "=== stage: netdev ingress/egress + inet input/output ==="
- 
- RULESET="table netdev payload_netdev {
-        counter ingress {}
-@@ -146,7 +184,8 @@ table inet payload_inet {
-         }
- }"
- 
--	ip netns exec "$ns1" $NFT -f - <<< "$RULESET" || exit 1
-+	ip netns exec "$ns1" $NFT -f - <<< "$RULESET" ||
-+		fail "$test_name, $stage: cannot load netdev/inet ruleset"
- 
- 	case $l4proto in
- 	"tcp")
-@@ -179,28 +218,28 @@ table inet payload_inet {
- 
- 	ip netns exec "$ns1" $NFT list ruleset
- 
--	ip netns exec "$ns1" $NFT list counter netdev payload_netdev ingress | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter netdev payload_netdev mangle_ingress | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter netdev payload_netdev mangle_ingress_match | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter netdev payload_netdev egress | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter netdev payload_netdev mangle_egress | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter netdev payload_netdev mangle_egress_match | grep -q "packets 0" && exit 1
-+	check_counter netdev payload_netdev ingress
-+	check_counter netdev payload_netdev mangle_ingress
-+	check_counter netdev payload_netdev mangle_ingress_match
-+	check_counter netdev payload_netdev egress
-+	check_counter netdev payload_netdev mangle_egress
-+	check_counter netdev payload_netdev mangle_egress_match
- 
- 	if [ -n "$df_set_ingress" ]; then
--		ip netns exec "$ns1" $NFT list counter netdev payload_netdev df_set_ingress | grep -q "packets 0" && exit 1
--		ip netns exec "$ns1" $NFT list counter netdev payload_netdev df_set_egress | grep -q "packets 0" && exit 1
-+		check_counter netdev payload_netdev df_set_ingress
-+		check_counter netdev payload_netdev df_set_egress
- 	fi
- 
--	ip netns exec "$ns1" $NFT list counter inet payload_inet input | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_input | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_input_match | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter inet payload_inet output | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_output | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter inet payload_inet mangle_output_match | grep -q "packets 0" && exit 1
-+	check_counter inet payload_inet input
-+	check_counter inet payload_inet mangle_input
-+	check_counter inet payload_inet mangle_input_match
-+	check_counter inet payload_inet output
-+	check_counter inet payload_inet mangle_output
-+	check_counter inet payload_inet mangle_output_match
- 
- 	if [ -n "$df_set_input" ]; then
--		ip netns exec "$ns1" $NFT list counter inet payload_inet df_set_input | grep -q "packets 0" && exit 1
--		ip netns exec "$ns1" $NFT list counter inet payload_inet df_set_output | grep -q "packets 0" && exit 1
-+		check_counter inet payload_inet df_set_input
-+		check_counter inet payload_inet df_set_output
- 	fi
- 
- 	#
-@@ -213,12 +252,18 @@ table inet payload_inet {
- 	# bridge
- 	#
- 
--	ip -net "$ns1" addr del $ns1_addr/$cidr dev veth0
-+	ip -net "$ns1" addr del $ns1_addr/$cidr dev veth0 ||
-+		fail "$test_name, $stage: cannot delete $ns1_addr/$cidr from $ns1 veth0"
-+
-+	ip -net "$ns1" link add name br0 type bridge forward_delay 0 stp_state 0 ||
-+		fail "$test_name, $stage: cannot create bridge br0"
-+	ip -net "$ns1" link set veth0 master br0 || fail "$test_name, $stage: cannot enslave veth0 to br0"
-+	ip -net "$ns1" addr add $ns1_addr/$cidr $addropt dev br0 ||
-+		fail "$test_name, $stage: cannot add $ns1_addr/$cidr to $ns1 br0"
-+	ip -net "$ns1" link set up dev br0 || fail "$test_name, $stage: cannot bring up br0"
- 
--	ip -net "$ns1" link add name br0 type bridge forward_delay 0 stp_state 0
--	ip -net "$ns1" link set veth0 master br0
--	ip -net "$ns1" addr add $ns1_addr/$cidr $addropt dev br0
--	ip -net "$ns1" link set up dev br0
-+	stage="bridge"
-+	echo "=== stage: bridge input/output ==="
- 
- RULESET="table bridge payload_bridge {
-        counter input {}
-@@ -249,7 +294,8 @@ RULESET="table bridge payload_bridge {
-         }
- }"
- 
--	ip netns exec "$ns1" $NFT -f - <<< "$RULESET" || exit 1
-+	ip netns exec "$ns1" $NFT -f - <<< "$RULESET" ||
-+		fail "$test_name, $stage: cannot load bridge ruleset"
- 
- 	case $l4proto in
- 	"tcp")
-@@ -270,16 +316,16 @@ RULESET="table bridge payload_bridge {
- 
- 	ip netns exec "$ns1" $NFT list ruleset
- 
--	ip netns exec "$ns1" $NFT list counter bridge payload_bridge input | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter bridge payload_bridge mangle_input | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter bridge payload_bridge mangle_input_match | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter bridge payload_bridge output | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter bridge payload_bridge mangle_output | grep -q "packets 0" && exit 1
--	ip netns exec "$ns1" $NFT list counter bridge payload_bridge mangle_output_match | grep -q "packets 0" && exit 1
-+	check_counter bridge payload_bridge input
-+	check_counter bridge payload_bridge mangle_input
-+	check_counter bridge payload_bridge mangle_input_match
-+	check_counter bridge payload_bridge output
-+	check_counter bridge payload_bridge mangle_output
-+	check_counter bridge payload_bridge mangle_output_match
- 
- 	if [ -n "$df_set_input" ]; then
--		ip netns exec "$ns1" $NFT list counter bridge payload_bridge df_set_input | grep -q "packets 0" && exit 1
--		ip netns exec "$ns1" $NFT list counter bridge payload_bridge df_set_output | grep -q "packets 0" && exit 1
-+		check_counter bridge payload_bridge df_set_input
-+		check_counter bridge payload_bridge df_set_output
- 	fi
- }
- 
+ 	union {
+-		struct {
+-			u32		ifidx;
+-		};
+ 		struct {
+ 			u32		ifidx;
+ 			u8		h_source[ETH_ALEN];
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index 2aa2647ed9df..a7b4fc5766a9 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -142,7 +142,7 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+ 		break;
+ 	case FLOW_OFFLOAD_XMIT_XFRM:
+ 	case FLOW_OFFLOAD_XMIT_NEIGH:
+-		flow_tuple->ifidx = route->tuple[dir].out.ifindex;
++		flow_tuple->out.ifidx = route->tuple[dir].out.ifindex;
+ 		flow_tuple->dst_cache = dst;
+ 		flow_tuple->dst_cookie = flow_offload_dst_cookie(flow_tuple);
+ 		break;
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index 19cafae748ab..115c54ad4633 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -867,7 +867,7 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
+ 	switch (tuplehash->tuple.xmit_type) {
+ 	case FLOW_OFFLOAD_XMIT_NEIGH:
+ 		rt = dst_rtable(tuplehash->tuple.dst_cache);
+-		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.ifidx);
++		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
+ 		if (!xmit.outdev) {
+ 			flow_offload_teardown(flow);
+ 			return NF_DROP;
+@@ -1196,7 +1196,7 @@ static int nf_flow_queue_xmit6(struct sk_buff *skb,
+ 	switch (tuplehash->tuple.xmit_type) {
+ 	case FLOW_OFFLOAD_XMIT_NEIGH:
+ 		rt = dst_rt6_info(tuplehash->tuple.dst_cache);
+-		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.ifidx);
++		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
+ 		if (!xmit.outdev) {
+ 			flow_offload_teardown(flow);
+ 			return NF_DROP;
 -- 
-2.56.1
+2.47.3
 
