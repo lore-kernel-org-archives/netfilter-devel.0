@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333713;
-	b=G+ZXE+dpqTLPOjtIuiP1KPVfCcxGxSK/ZAf3tm6ZBROXZ9Vi4H8cw9RFkc9B1j5E4bWh
-	 XXUWaMgnlap84hTQUb9mHxOLQuyDRd+rmRbDpiKO8zLlb8lmQXHiXRQejcujwRwYZfAIr
-	 UD2IOHxs/HQ7x+Qt3dEUNIQfO6TFGqdXyNVJ4Ryvz6pLcICLNCEHEsEOM0iDOjEbp7FsN
-	 ntHD4OjhNCpZSLP42Z3kGjJsJ/a9q0uWotnJn9fIp1WgHY3sjgGaSxhWaiFaUihwFgLlc
-	 MZ2VfQMAU4W4w2L8qx6iKZEZEGy1v2j3ZZO2fuAkIa9Q+YZPAvNBEn3tyChOC1Agpog==
+	t=1797334083;
+	b=A6/9/tBidiEQZ65Gl07col/iy0l0fmj5RkbBRij+HVPsdxBjVWrLTvm1AVkNCsz2qMqN
+	 BJrMvgGHh+qJg+7MZtPI8ECUFC04H8TBWb/EL+Ayh+WK3IVURN9XbELmPgrQTDmkBZnZJ
+	 pt0RL40VnZODpihaWYWzOQXDImCMzSQ/ra7qXikSYDD5iSaoOocbuVOq/zCDzrrUi7BAl
+	 DnVqT611//BeYGuEKwcTwNTWQ/hC74b7qHP7F51PQ6tEe/SlV9SNjD0hiYQu5Qq/VG6Sn
+	 X9YPI4j70uwhC88+tPhv4cNrKnao9Rw1ODXApOiXQ9eT1hAQEWIbrAn+orxubOSu51g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333713;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334083;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
 	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=IKzwbacLO7tJw6kZaVmtPN9m39/KUMYMKl1+6RERurI=;
-	b=GJOO4Q5ihH/TnjDJt1NyAtI4m6wbkUGL77ZSc+vdyjeGcVABrCDDcqzXEz/KHZXR7pQG
-	 7PBlxVyFRV1Q/ed9bDJYA/IvPQJbLxwZl1tTOCfBsY+uxAK5b7af2LE6kjdx3npqQogtb
-	 SabXb0jUXjMOeW6yQgB5GHyCPIkkauAXXJJs/YdgxElvjmEfeC5B348XlHyg+NsJlshnB
-	 rCNeMErNuaRdnQiIFDY9nzgyv+YCo1RoLIcvCOdtvU8y+SEShKlCN0RcFQM5Bs84QyMUK
-	 vVeGYcuFY3P2N/hThxEU7sUaOBXJKoah9M32V6hCed2TKdN+KysgaeKWVFQL2tnz0WQ==
+	bh=lHTgxEikH0Gw1bBNamvdw1oicY6YVl+qpFZZh5wyK0I=;
+	b=0VnDVu6A+yTDLPtHtxHvPoxYewMzppXPPT+mdqGAS9IGCv8v/ey7aunQr8PRUmec5J6N
+	 B0p0CQSQwEkVgmbLAsVeefQLJox+5We7qHXfnL4URTDUK7oR0RtqETVR79lX5zv3tEx03
+	 Ko7yGXdgf5iSS0/4z0kRdVmeiGQMWVAG56Xl87c4ghJDkWkCFApTUfAqusH/guxkbBqgu
+	 tvk9QWvJICk6nOShRMp+/WlVtx+Dp6dz+nsMjQxFKIbu0iUwU3boDRReWs94kDSB+NNYN
+	 rLJ0ShFwIzYs0GSjDR3cNgYYs2CncBOYwQBfn4WGkZE4Wu585636TWhohNfJbKmKX0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=LdSj2aFH;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=SufZUDaa;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id BF2EF606A31D
-	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 11:21:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF2EF606A31D
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id AFA54606A31D
+	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 11:28:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA54606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=LdSj2aFH
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=SufZUDaa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797333704;
-	bh=IKzwbacLO7tJw6kZaVmtPN9m39/KUMYMKl1+6RERurI=;
+	s=2025; t=1797334080;
+	bh=lHTgxEikH0Gw1bBNamvdw1oicY6YVl+qpFZZh5wyK0I=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=LdSj2aFHuNVlJV2o3Etnhwzt1JrA4anC/2MEIMQPTgZtIfSR54HeHOsptd4NJZxaq
-	 ttxA33/Ok8xemxsbFIJF/rYJW/OiVvxMPwUgSlirXKkkLs1ukQCCWUxRMsOtbC2mXG
-	 EgrOhITshZTUPNJ5PNahDeNB0b+Sss//N/r8K07+DydeUWXmy+fjq2KgeaRCXZFmMS
-	 GmWpfOQCyNZmNqPGwxSq8q1mY2MyrWm2ZMpi8erMQDk/chTyAk5oCFijJvzSarYAwJ
-	 w+YvmTLruAREmIwWAOe4FgVK5luSv+IkTU+0SawF+3yui0/OHAl/RGv03AP0RvBSEM
-	 VMR0RGo9K38rQ==
+	b=SufZUDaa8Pn3qdxirYEdazmLQt1KpxDw0UCfC61bS8zkAQJCU6HQLg5O2MfIhlc/9
+	 /HEmQaxP3I0Lt0tp5bR3BUVBou2Sko7AUdpncsyZHvt4Ub8FhTZIGNCe9k/bVLi8df
+	 p+SW/CgRmq144Dj7jqe3/E0cDAuiLrur6MzztwnhhoWAq3yZc9osvPWMUWksh24sMe
+	 7hf7QvC7PdwFJowrtDMq2r6EzTSXglzWJumjjNSyhMWUJ53VeZXA+UuNtJEQ2mgk4Y
+	 37QO3Eom6B2vTPyhCtNZAIygtpKvbXNHhdf3UFHUiPeXrlhiOKs1NK7plw4OavFWgp
+	 uAxHg1HAmU0ig==
 Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id BFD2B6005C;
-	Tue, 15 Dec 2026 12:21:44 +0100 (CET)
-Date: Tue, 15 Dec 2026 12:21:41 +0100
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 419B36007E;
+	Tue, 15 Dec 2026 12:28:00 +0100 (CET)
+Date: Tue, 15 Dec 2026 12:27:57 +0100
 From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: Alexander Nguyen Nhat Quan <quan.nn24022000@gmail.com>
-Cc: netfilter-devel@vger.kernel.org, fw@strlen.de, phil@nwl.cc,
-	coreteam@netfilter.org, katrina.xiaorz@gmail.com
-Subject: Re: [PATCH nf v2] netfilter: nf_nat_sip: try the next port pair on
- -EALREADY
-Message-ID: <ayEixfohr8fMmCCc@chamomile>
-References: <20261215083850.2124079-1-quan.nn24022000@gmail.com>
+To: Dangel <sid753855@gmail.com>
+Cc: fw@strlen.de, netfilter-devel@vger.kernel.org, coreteam@netfilter.org
+Subject: Re: [PATCH nf] netfilter: nft_immediate: fix chain->use double
+ decrement on PREPARE_ERROR
+Message-ID: <ayEkPZ26NuvDS81Y@chamomile>
+References: <20261215084506.1325-1-sid753855@gmail.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -66,67 +65,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215083850.2124079-1-quan.nn24022000@gmail.com>
+In-Reply-To: <20261215084506.1325-1-sid753855@gmail.com>
 
-Hi,
+On Tue, Dec 15, 2026 at 05:45:06PM +0900, Dangel wrote:
+> nft_immediate_deactivate() for NFT_TRANS_PREPARE_ERROR unbinds the chain
+> and marks it inactive, but then falls through to nft_data_release() which
+> calls nft_verdict_uninit() and decrements chain->use.  Later,
+> nft_immediate_destroy() also decrements chain->use because chain->bound
+> is still set (nf_tables_unbind_chain() only clears the transaction's bound
+> flags, not chain->bound itself).
+> 
+> This results in chain->use being decremented twice for a single
+> nf_tables_bind_chain() increment, causing an underflow that triggers
+> WARN_ON_ONCE in nft_use_dec().
+> 
+> Fix this by returning early from nft_immediate_deactivate() for
+> NFT_TRANS_PREPARE_ERROR, so that nft_data_release() is not called.
+> nft_immediate_destroy() will handle the single chain->use decrement
+> via the chain->bound check.
+> 
+> Fixes: 0a771f7b266b ("netfilter: nf_tables: skip immediate deactivate in _PREPARE_ERROR")
+> Signed-off-by: Dangel <sid753855@gmail.com>
 
-This is all theoretical, right?
+We need real names in Signed-off-by tags.
 
-Are you running a SIP server in production or your LLM is just telling
-you this is wrong?
-
-On Tue, Dec 15, 2026 at 03:38:50PM +0700, Alexander Nguyen Nhat Quan wrote:
-> nf_nat_sdp_media() looks for a free pair of ports for the RTP and RTCP
-> expectations. It moves on to the next pair on -EBUSY and gives up on any
-> other error, in which case the packet is dropped.
-> 
-> Since commit 3c00fb0bf0e0 ("netfilter: nf_conntrack_sip: fix expectation
-> clash"), __nf_ct_expect_check() returns -EALREADY instead of -EBUSY if an
-> identical expectation exists for a different master conntrack. This is
-> what happens if two phones behind the same NAT use the same RTP port and
-> talk to the same server:
-> 
->   phone A  INVITE, m=audio 4000  -> expect 4000/4001, forwarded
->   phone B  INVITE, m=audio 4000  -> -EALREADY, dropped
-> 
-> The second phone cannot make the call, although port 4002 is free.
-> 
-> The same happens if a single SDP message uses one port for two media
-> types, e.g. m=audio and m=image. This case returns -EALREADY since
-> commit 876c27314ce5 ("netfilter: nf_conntrack_sip: allow duplicate SDP
-> expectations"), which only handled it for connections without NAT.
-> 
-> The existing expectation belongs to another media stream, so it cannot be
-> shared here. Treat -EALREADY like -EBUSY and try the next pair of ports.
-> 
-> Reproduced with SIP traffic through masquerading on User Mode Linux:
-> without this change the INVITE of the second phone is dropped, with it
-> all phones receive their own RTP and RTCP.
-> 
-> Fixes: 876c27314ce5 ("netfilter: nf_conntrack_sip: allow duplicate SDP expectations")
-> Fixes: 3c00fb0bf0e0 ("netfilter: nf_conntrack_sip: fix expectation clash")
-> Signed-off-by: Alexander Nguyen Nhat Quan <quan.nn24022000@gmail.com>
 > ---
-> v2: fix the email address in the Signed-off-by line, no code change
+>  net/netfilter/nft_immediate.c | 3 ++-
+>  1 file changed, 2 insertions(+), 1 deletion(-)
 > 
->  net/netfilter/nf_nat_sip.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/net/netfilter/nft_immediate.c b/net/netfilter/nft_immediate.c
+> index XXXXXXX..YYYYYYY 100644
+> --- a/net/netfilter/nft_immediate.c
+> +++ b/net/netfilter/nft_immediate.c
+> @@ -177,7 +177,8 @@ static void nft_immediate_deactivate(const struct nft_ctx *ctx,
+>  		}
+>  	}
 > 
-> diff --git a/net/netfilter/nf_nat_sip.c b/net/netfilter/nf_nat_sip.c
-> index 8c412bcf6cff..b8f51fb4305c 100644
-> --- a/net/netfilter/nf_nat_sip.c
-> +++ b/net/netfilter/nf_nat_sip.c
-> @@ -634,7 +634,7 @@ static unsigned int nf_nat_sdp_media(struct sk_buff *skb, unsigned int protoff,
->  						NF_CT_EXP_F_SKIP_MASTER);
->  		if (ret == 0)
->  			break;
-> -		else if (ret == -EBUSY)
-> +		else if (ret == -EBUSY || ret == -EALREADY)
->  			continue;
->  		else if (ret < 0) {
->  			port = 0;
+> -	if (phase == NFT_TRANS_COMMIT)
+> +	if (phase == NFT_TRANS_COMMIT ||
+> +	    phase == NFT_TRANS_PREPARE_ERROR)
+>  		return;
 > 
-> base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
-> -- 
-> 2.25.1
-> 
+>  	return nft_data_release(&priv->data, nft_dreg_to_type(priv->dreg));
+> --
+> 2.43.0
