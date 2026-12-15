@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797357039;
-	b=pCq5ukRSKZoxc7GH+zNAz8Kkg0LlwmRqLvtT7bVkkUhnTymGAO7sxBh1L+9Eru3u8AZi
-	 1QPNDeuska428UFoNA3eo+rNJ/ORUNppGih3VyAv6KDRl9entMmMio3HuSikNnuf0HJ2X
-	 s7YDJ04YQ6BiPPxpwtku2om4BOFolw//DqjEh7Befaj//U4VziE2LROvk0R3fnIe5roO7
-	 GaetmxLTi2Tq8IaVs3GLUHYW3XBiPzFlsPENTzHLXSqw/LfFdJAVTRPazkFv2NMvWHX0c
-	 Fze5MzaISmIyYQPLiph7hLjzH52NfHLVLaz0uXTucqZf30v/6LrAZXA2dkMlQNnbgZg==
+	b=bWtfongZCm1rrSRbOmYin76Cn8TefAYCLg1VfJdBXmunJTS/POyb0mHHgqvCmCaXzXkM
+	 QWaApTRX5RTwyg7pEpYETQuNsBTvgSnjpgYoo+DBehtcOBXNogh3+XwdL1DcuCjpWPBHs
+	 C5vPzKa+LobTqWgkgWahW1yo8kpqfJO2muMSvn74E6e2HdXdLmm0NhzA6z52jMZaovXjz
+	 EzYBlyhYfIU0w+J74rEXSbiao8+H9nX5Ce6kyv+wUYTmd81LEmKJdKqWToB31ck+oUL+Y
+	 iMyqSqFLbMTZgPr2MNFK5zhCAZ5RppXXDaGdIaZxLYCFk4PBYvfU/CZwhJVOrPt7aUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797357039;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=dBBZqbk9+mAITd7TOi513TEcFws+KmiBG7+u73ssfIo=;
-	b=ef636ZnrG9lVRegM6+Kj84eFMxT2NYB8ivX57VT9DogIBg+IyYdcuyK5w8Is8+B4aH9q
-	 LjYVRmrLIYKjXpcELtVwvIMY9lXIcYD5yFi5rgfucEimPGmO0rpGJe3O2oQ9XXhbLyBgp
-	 zwDmh7kACU1GpOnaoBN1Epfm1MO0bakrcyqd9dXmXw5n8kO0NC4nuMf7YpWgGT/bTfFzO
-	 mcTE/C74kOVIOORlsrqwlYWwig3tD5qk/w7B8OT+jR3nU9PaVaAvn/0AzTs+LOpiRUyre
-	 +PbGN5hJ6WQndc9ffKXibBux86Q564FzE0cum7Wv/RX69I1TF5eHBot/rftx9KwGivw==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
+	bh=gWxTIWzkRR2dA5s5ij+7Q6tsosbAlp1tYLsmvguklkc=;
+	b=iESin+Pr2OHUK94BnX2ZuB0W6W6vJ6/LEloOu7XOxBrfg00b8V5BqSB2Gxd91wpIywCY
+	 xXCRyC+Z3jDH/siUT+qLgIV3QSh/J5P9SrLiCCYGeqoZcci0vYuTqWWfjmG3vBC4oSw7v
+	 SKGmQA60gPRteSPWhwracMdtFGGdsNr7KR/nsXbdll9L8tzI46U7HTDNVL/JES8pI1Kzb
+	 OVmxYVV+0zfbp+96fbOYkpGf4/vnEUUDs9CuuAmDdTwA6GO7C7CycDX1B5bUg3bYWfjo1
+	 5ZsRQ2IGgkGbJe7XDT619ND3G3UUL30SmD9a4gD40pRpo8wmVtVGwRRblDTg2EBdONA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=HLIF0XCD;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=JcMAzPMx;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F67606A31D
-	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 17:50:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82F67606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456D2606A31F
+	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 17:50:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 456D2606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=HLIF0XCD
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=JcMAzPMx
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797357036;
-	bh=dBBZqbk9+mAITd7TOi513TEcFws+KmiBG7+u73ssfIo=;
-	h=From:To:Subject:Date:From;
-	b=HLIF0XCDPg7jJnxs9T8vVcyaZq8vH02nMFlj/hb5nF6VqsX7EZNfDxAKumI1EHm0c
-	 LEKyYo98+yIzn6cUCjBqsKUbTQVtlrXlo0P79l8RbBwBCOatgJNnlffcH1fAqBxrPE
-	 BS5SxcAiUD3SlPs7aXYtS60twflffJQQCvFlXgXZgx3BFFaV7tpdtBZB7vFT0W6PaN
-	 o2octpjcJbKgYLGvwga8hNT8TEJiKDVX+eMzrKKw0iaMT7HmoyrXfaz/eZvAm3klPF
-	 xoxPGHS2t3PEtP8XbMslC8G3YcQ+izqbwTcxFR4z9wZzAaF4t72vmR4sAXv17/A6qU
-	 5doBNi7QFvhcA==
+	s=2025; t=1797357037;
+	bh=gWxTIWzkRR2dA5s5ij+7Q6tsosbAlp1tYLsmvguklkc=;
+	h=From:To:Subject:Date:In-Reply-To:References:From;
+	b=JcMAzPMxnpDvi89eNJnUumBoqnBPBXfd1utMpgYRNJ/q+Hx8Yh6qiaZZopcaL7DLH
+	 mpNA+tpKUbf9vHRVqEYsbkl8QZKjI2NkMsiylX7jsU4t9WXKIjr/Ep8OKQr0JTzaTk
+	 sKmczIjXdCBkPtNG6TtNOu/zV1vM+RV8BZyaJtI+IU9ti6FiPO2KJAymOHKSLTWKAL
+	 Fsjlzi8p+7HeqZ9t0y4SnEQFBJVw06p608h9R+ZEoc6jJv/ozs/+Nvse43+9ZVA1Jx
+	 Kd1wvfVYHX4yv0xddoYk/39MlMgY9cjCenRdDIkTCQugDakab3LhjycgnjIAlotR5J
+	 VmKXgTrJPyqcQ==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 0E4826008C
-	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 18:50:35 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id 5896560092
+	for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 18:50:37 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
-Subject: [PATCH nf-next,v12 1/4] netfilter: flowtable: remove redundant ifidx field in tuple output union
-Date: Tue, 15 Dec 2026 18:50:29 +0100
-Message-ID: <20261215175032.3054656-1-pablo@netfilter.org>
+Subject: [PATCH nf-next,v12 2/4] netfilter: flowtable: GC skips dst check for flows in teardown state
+Date: Tue, 15 Dec 2026 18:50:30 +0100
+Message-ID: <20261215175032.3054656-2-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261215175032.3054656-1-pablo@netfilter.org>
+References: <20261215175032.3054656-1-pablo@netfilter.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -63,71 +65,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The XMIT_NEIGH and XMIT_DIRECT types use an output ifidx field to
-determine the destination netdevice. Remove the redundant ifidx field in
-the flow_offload_tuple union that represents the output path, use the
-existing struct.
-
-No functional change, this is just a preparation patch.
+If the flow is already in teardown state, skip unnecessary checks since
+this flow is already going away.
 
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
 v12: no changes
 
- include/net/netfilter/nf_flow_table.h | 3 ---
- net/netfilter/nf_flow_table_core.c    | 2 +-
- net/netfilter/nf_flow_table_ip.c      | 4 ++--
- 3 files changed, 3 insertions(+), 6 deletions(-)
+ net/netfilter/nf_flow_table_core.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
 
-diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-index 5b22d31cb140..61ac43b17dc9 100644
---- a/include/net/netfilter/nf_flow_table.h
-+++ b/include/net/netfilter/nf_flow_table.h
-@@ -160,9 +160,6 @@ struct flow_offload_tuple {
- 	struct dst_entry		*dst_cache;
- 
- 	union {
--		struct {
--			u32		ifidx;
--		};
- 		struct {
- 			u32		ifidx;
- 			u8		h_source[ETH_ALEN];
 diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index 2aa2647ed9df..a7b4fc5766a9 100644
+index a7b4fc5766a9..141ab0a7769c 100644
 --- a/net/netfilter/nf_flow_table_core.c
 +++ b/net/netfilter/nf_flow_table_core.c
-@@ -142,7 +142,7 @@ static int flow_offload_fill_route(struct flow_offload *flow,
- 		break;
- 	case FLOW_OFFLOAD_XMIT_XFRM:
- 	case FLOW_OFFLOAD_XMIT_NEIGH:
--		flow_tuple->ifidx = route->tuple[dir].out.ifindex;
-+		flow_tuple->out.ifidx = route->tuple[dir].out.ifindex;
- 		flow_tuple->dst_cache = dst;
- 		flow_tuple->dst_cookie = flow_offload_dst_cookie(flow_tuple);
- 		break;
-diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
-index 19cafae748ab..115c54ad4633 100644
---- a/net/netfilter/nf_flow_table_ip.c
-+++ b/net/netfilter/nf_flow_table_ip.c
-@@ -867,7 +867,7 @@ static int nf_flow_queue_xmit4(struct sk_buff *skb,
- 	switch (tuplehash->tuple.xmit_type) {
- 	case FLOW_OFFLOAD_XMIT_NEIGH:
- 		rt = dst_rtable(tuplehash->tuple.dst_cache);
--		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.ifidx);
-+		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
- 		if (!xmit.outdev) {
- 			flow_offload_teardown(flow);
- 			return NF_DROP;
-@@ -1196,7 +1196,7 @@ static int nf_flow_queue_xmit6(struct sk_buff *skb,
- 	switch (tuplehash->tuple.xmit_type) {
- 	case FLOW_OFFLOAD_XMIT_NEIGH:
- 		rt = dst_rt6_info(tuplehash->tuple.dst_cache);
--		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.ifidx);
-+		xmit.outdev = dev_get_by_index_rcu(state->net, tuplehash->tuple.out.ifidx);
- 		if (!xmit.outdev) {
- 			flow_offload_teardown(flow);
- 			return NF_DROP;
+@@ -582,16 +582,17 @@ static void nf_flow_offload_gc_step(struct nf_flowtable *flow_table,
+ 		return;
+ 
+ 	teardown = test_bit(NF_FLOW_TEARDOWN, &flow->flags);
+-
+-	if (nf_flow_has_expired(flow) ||
+-	    nf_ct_is_dying(flow->ct) ||
+-	    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_ORIGINAL].tuple) ||
+-	    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_REPLY].tuple) ||
+-	    nf_flow_custom_gc(flow_table, flow)) {
+-		flow_offload_teardown(flow);
+-		teardown = true;
+-	} else if (!teardown) {
+-		nf_flow_table_extend_ct_timeout(flow->ct);
++	if (!teardown) {
++		if (nf_flow_has_expired(flow) ||
++		    nf_ct_is_dying(flow->ct) ||
++		    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_ORIGINAL].tuple) ||
++		    !nf_flow_dst_check(&flow->tuplehash[FLOW_OFFLOAD_DIR_REPLY].tuple) ||
++		    nf_flow_custom_gc(flow_table, flow)) {
++			flow_offload_teardown(flow);
++			teardown = true;
++		} else {
++			nf_flow_table_extend_ct_timeout(flow->ct);
++		}
+ 	}
+ 
+ 	if (teardown) {
 -- 
 2.47.3
 
