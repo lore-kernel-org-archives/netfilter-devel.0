@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444151;
-	b=CfJJomsipSge3E0/Fm3faXrBn2DZ3T+jhd0h43z3C7cOrWgxvhAfkDjgY0AYlu/mf825
-	 fFCDicsF9z8SflRBdujAA8fUlVpcb4ADay8v35/cp1RfxbtkDZKQDx/r5zmV0Mh7p2Q7f
-	 QSbSiYKtWEfsJrAGLwIJEWzAOtJ8wZPj8TIxoCndHG6bWYgj9g6TDTklXS5HcEEwaFd3K
-	 yJJV2/7ZPeisKW7b2VhykNx7bdyavjg24egpthSLrlF/EvzgEAacF3SoL0AnbpFXclepY
-	 wjEEmgZWqPbGWSrfBRfIbGjZibv0IZSzh6N6CWT123vvIoUPr8pnQDwmdSZxUSZCy6w==
+	t=1797444722;
+	b=NcSIldqdvlfuWDMvPC2SGWiAEA6R1w4JLt5PoVd5XvUHSxs8krBVaxu2CT3uxDV+lJps
+	 ozTf7X++8mMGe1Z6MXvAeyTeKDiP2AzvZZxy64BSozbDBy4FgCLOosZ8vzF4YWgex28Zc
+	 pwGi5Ecg4AcoQzUr8QJgUEM8goFEr7/cYvIWZpk81XhxFoD5v7Ap06dMIg2pgRbbymDnS
+	 uvRRtkmZQ+mPLGeIn1rHGR57i/xGecr55R6LpAkuUJZCzpXNS50GYA0znxNj4WSPgR4GV
+	 hJj0okdGbu/SWNRgBPE0goQDoLkwdp+qL/NXkeMBpQ5LaFNQ2MsduQsqYHpXW5Nk1eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444151;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=l29NRayuKZebn92XHgD3SnfG3m03tiKhKbSQ3njNG3E=;
-	b=hx81vKGP883xl+8FLzSJlhHvWUt+C0yhx7oxc2j53DTqToB20E2K5l98bhWKMANn86yX
-	 yMZ+EmpZzvVdgwvwp5qIFMYIqxY8xdV1uYXf7ougnqmhOkx9t+0BgMH8P33dr9yej6lYV
-	 xz0Lsd+Mv/9VisB1ONApi8Wr/Q4tsYQzWnI4TauFjKps6DD5WMo/x4VGLg0QpX1IuBpRs
-	 LSgWeBtWGUoCzCnOICnNQVjFBsWlPqu6mspU4kQwBCkVqhXOuWOagDcRFgzHICAG6mEqP
-	 lBMvVc2snvI7koxvE+SUVQ7V5jfYNifb6Ad4KWodcLJM2HV2Jjq75F85nLUJWYBw/gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797444722;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=D5/VSz1bcX4hj2RilbisY4yZ01jN6+L2Q1BvUvKkE6Q=;
+	b=q4EhKnOfX7Ey8P9Q08t3yMesv+u8cHhCMjHEBKStmfVP8iX/wx99hmN+dkEWbV82Gact
+	 RsOdsdcXj26WTg1+m78X9EyzlZ6sFKu3ip+uorB8m2LFYVk/kBR3rknUzfJAXl4OTLE4N
+	 l3x5ZfHHfavPMsO7CYgdaXiBB4RR1y4d+9hHv00MGg9Y3d+g2O0+AeOvuNxJ2XLa3cbj7
+	 G9ZTcE806d1RcWY2SNTb64IsXAuEDUoltPvIwnlLhQO8jzNihQP5Av3t1Xtj0G0xgVE8u
+	 6oYWztoIm24NsgIRNBBpmYqSsC+kkC2dfRUUGXQ3hykA1Khah3Su231TdW09FSMDz6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=upKti0OE;
-	arc=none smtp.remote-ip=195.10.208.55
-Received: from mout-b-110.mailbox.org (mout-b-110.mailbox.org [195.10.208.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMd3sd2n;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9D8606A31D;
-	Wed, 16 Dec 2026 18:02:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9D8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96225606A6A7
+	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 18:12:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=upKti0OE
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-110.mailbox.org (Postfix) with ESMTPS id 4jqMFZ6FbczNkN3;
-	Wed, 16 Dec 2026 19:02:26 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797444146;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=l29NRayuKZebn92XHgD3SnfG3m03tiKhKbSQ3njNG3E=;
-	b=upKti0OETEy+C7Zif8jKgN0J0RKGXZsZJ5u4x9HMeyA4Rd2+1/rei6GUCJZhTpTdtKRSHo
-	ROVUdZdetebOIIRu8x8JVxP/lSGh8zzbL4L5Q08BgtN6or/eneYLmwdLaSOlSBp7LhHEYp
-	ZYfkrJLwobbBxekhJKGN3WP/+8KcPhkzNkrcK606AdV+Vd3l6euqyKMIXvnjL9a03hPTFf
-	2/r5RWF374I1ANvsWza2+6CzFELk5PPgjiNSHo16MpRZeVwCaxMynQ1voxBLzM1Rq0Udib
-	syhpp3XoIeU9TL4z9PPI836N41H85vInIPP3ZNmz0e50kTVSRbyYVIAubrZqoA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: pablo@netfilter.org,
-	fw@strlen.de,
-	phil@nwl.cc,
-	netfilter-devel@vger.kernel.org,
-	netdev@vger.kernel.org,
-	coreteam@netfilter.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v5 2/2] netfilter: nf_flow_table: Fix stale outer UDP checksum in the fastpath
-Date: Wed, 16 Dec 2026 19:02:16 +0100
-Message-ID: <20261216180216.937044-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261214110255.103097-3-lvjunyu@cmss.chinamobile.com>
-References: <20261214110255.103097-1-lvjunyu@cmss.chinamobile.com> <20261214110255.103097-3-lvjunyu@cmss.chinamobile.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMd3sd2n
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35CD31F01570
+	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 18:12:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797444722;
+	bh=D5/VSz1bcX4hj2RilbisY4yZ01jN6+L2Q1BvUvKkE6Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=QMd3sd2nwgUOiMkp+GWhyBI1NtrRHFwQshtXLNhaQHYHkvu3M/3BTWpl/1XmOsdDU
+	 ZbMPVoVJ1X+i8mnVySreZWy5kEGQYzKRmPla8n/eU8q+GU8W5R4FYTeTaiyjTlJS25
+	 mowY2ZKC1QdRbKa5M2ZUMJs+6BMbM3wLfwSoQODavQZiSnuAqLN/pJOQ22BQjfqUMM
+	 AX5A09FVEA4SqXMUoQcE5O0zoqSAhpeaIB7ctTuc1hlNyaueE9pmplbJHL8QeULGhB
+	 ebnRuMR6YiAhXPC1Gd0MV/d8FUgOc9Kwp3Nrg6ddSZelpCTM2wdRXMln0DcEAvojmN
+	 c7ET/V4FJUAbA==
+Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8629ef8613aso907813a34.3
+        for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 10:12:02 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHLolUWwtY1DXkNwlKuNn97qaK+IY6Rk6ca1iJFIjZfAoFWjyuc/wyc14PcPsQ4k0WrdYB/Ns6bpTRTnl4jN7E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG9CZ4ovxuqM+CrWPiHNDfx9OzJuQg9p9UqLYvXrYTTsoE2Xcdx
+	KrcxwToeYbPg3eaTibHDAaDvGtxxL9ofh2bZUS3iaNlhbNZv1jePaqYZ6M3qYH7C2lbiEeLTOol
+	CAJAzhwtRqF7ZqgeWrISoISSvJylYzbs=
+X-Received: by 2002:a05:6820:1f13:b0:71c:b9ea:632a with SMTP id
+ 006d021491bc7-71f6bd185bamr2646755eaf.71.1797444721389; Wed, 16 Dec 2026
+ 10:12:01 -0800 (PST)
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -78,71 +59,182 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jqMFZ6FbczNkN3
+References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev> <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
+In-Reply-To: <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
+From: Eric Dumazet <edumazet@kernel.org>
+Date: Wed, 16 Dec 2026 19:11:50 +0100
+X-Gmail-Original-Message-ID: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pHcshdPOBDUhrcnqNDTjuy7FwB7moN3ZHEUQIGaAXchKh-exRt_LV7YkI
+Message-ID: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in ip_finish_output2()
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
+Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>, 
+	David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>, 
+	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
+	Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>, 
+	Ido Schimmel <idosch@nvidia.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mptcp@lists.linux.dev, 
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
+	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 14 Dec 2026 19:02:55 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
-> diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
-> index 19cafae748ab..6468bfcd4fe3 100644
-> --- a/net/netfilter/nf_flow_table_ip.c
-> +++ b/net/netfilter/nf_flow_table_ip.c
-> @@ -59,8 +59,31 @@ static void nf_flow_nat_ip_udp(struct sk_buff *skb, unsigned int thoff,
->  
->  	udph = (void *)(skb_network_header(skb) + thoff);
->  	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-> +		/* Same LCO state as __udp_manip_pkt() in the conntrack
-> +		 * NAT path: for encapsulated CHECKSUM_PARTIAL,
-> +		 * non-GSO packets, udp_set_csum() writes a complete
-> +		 * checksum into uh->check while csum_start points at
-> +		 * the inner transport header.  inet_proto_csum_replace4()
-> +		 * would take the pseudohdr seed branch and apply the
-> +		 * address delta with the wrong sign.  Temporarily flip
-> +		 * ip_summed so the complete-checksum path is used.
-> +		 */
-> +		bool lco = nf_flow_skb_lco(skb, &udph->check);
-> +
-> +		/* nocheck tunnels keep a zero outer checksum, mirror
-> +		 * the !!hdr->check gate in udp_manip_pkt().
-> +		 */
-> +		if (lco && !udph->check)
-> +			return;
-> +
-> +		if (lco)
-> +			skb->ip_summed = CHECKSUM_NONE;
-> +
->  		inet_proto_csum_replace4(&udph->check, skb, addr,
->  					 new_addr, true);
-> +
-> +		if (lco)
-> +			skb->ip_summed = CHECKSUM_PARTIAL;
->  		if (!udph->check)
->  			udph->check = CSUM_MANGLED_0;
->  	}
+Le lun. 14 d=C3=A9c. 2026 =C3=A0 03:03, Xuanqiang Luo <xuanqiang.luo@linux.=
+dev> a =C3=A9crit :
+>
+> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+>
+> ip_neigh_gw4() passes the address of its by-value @daddr argument to
+> __neigh_create() when the lockless lookup finds no neighbour.
+>
+> Once inlined, this forces a stack canary (CONFIG_STACKPROTECTOR_STRONG=3D=
+y)
+> into its callers, ip_finish_output2() being the one in the transmit path
+> of every IPv4 packet, although creating a neighbour is rare compared to
+> finding one.
+>
+> Change ip_neigh_gw4() to take a pointer to the address, like
+> ip_neigh_gw6(). All callers have the address in the route, in the packet,
+> in static storage or in another object that is not on their stack.
+>
+> Call it only once in ip_neigh_for_gw() and ipv4_dst_neigh_lookup(), so
+> that the lookup and the creation are no longer inlined twice there.
+>
+> Change the type of ipv4_nh in struct bpf_nh_params to __be32, since its
+> address is now given to ip_neigh_gw4().
+>
+> Note that skb_do_redirect() and nf_flow_offload_ip_hook() still need a
+> canary for other reasons.
+>
+> $ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
+> add/remove: 0/0 grow/shrink: 1/5 up/down: 3/-769 (-766)
+> Function                                     old     new   delta
+> nf_flow_offload_ip_hook                     2065    2068      +3
+> ip_do_fragment                              1441    1425     -16
+> skb_do_redirect                             4529    4446     -83
+> ipv4_dst_neigh_lookup                        684     587     -97
+> vrf_finish_output                           1614    1345    -269
+> ip_finish_output2                           1775    1471    -304
+> Total: Before=3D24077656, After=3D24076890, chg -0.00%
+>
+> Reviewed-by: Simon Horman <horms@kernel.org>
+> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
+> ---
+>  include/linux/filter.h           |  2 +-
+>  include/net/route.h              | 16 ++++++++--------
+>  net/core/filter.c                |  6 ++++--
+>  net/ipv4/route.c                 | 15 +++++++--------
+>  net/netfilter/nf_flow_table_ip.c |  4 +++-
+>  5 files changed, 23 insertions(+), 20 deletions(-)
+>
+> diff --git a/include/linux/filter.h b/include/linux/filter.h
+> index 84d770aea722..71002d80b91d 100644
+> --- a/include/linux/filter.h
+> +++ b/include/linux/filter.h
+> @@ -871,7 +871,7 @@ struct bpf_skb_data_end {
+>  struct bpf_nh_params {
+>         u32 nh_family;
+>         union {
+> -               u32 ipv4_nh;
+> +               __be32 ipv4_nh;
+>                 struct in6_addr ipv6_nh;
+>         };
+>  };
+> diff --git a/include/net/route.h b/include/net/route.h
+> index 3fccd31eb74d..1571e1c6082c 100644
+> --- a/include/net/route.h
+> +++ b/include/net/route.h
+> @@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst=
+_entry *dst)
+>  }
+>
+>  static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
+> -                                            __be32 daddr)
+> +                                            const __be32 *daddr)
+>  {
+>         struct neighbour *neigh;
+>
+> -       neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
+> +       neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
+>         if (unlikely(!neigh)) {
+>                 struct neigh_table *tbl =3D arp_table(dev_net(dev));
+>
+> -               neigh =3D __neigh_create(tbl, &daddr, dev, false);
+> +               neigh =3D __neigh_create(tbl, daddr, dev, false);
+>         }
 
-If the LCO handling is moved into inet_proto_csum_replace* (see 1/2),
-nf_flow_skb_lco and the temporary ip_summed flips in all three
-nf_flow_nat_*_udp helpers can be dropped.
+I think Sashiko is right on this one [1].
 
-That said, this patch fixes the non-GSO lco case but gating the
-zero-checksum check on lco only still leaves GSO nocheck packets broken
-(which is a pre-existing issue in nf_flow_table): for a GSO packet over
-a nocheck tunnel (e.g. default IPv4 VXLAN with noudpcsum, or Geneve
-carrying inner TCP TSO), udp_set_csum sets uh->check = 0 while
-skb->ip_summed stays CHECKSUM_PARTIAL and skb_is_gso(skb) is true.
-inet_proto_csum_replace4 then ends up overwriting udph->check from 0
-with the IP address delta and, and the receiver drops them.
+rt->rt_gw4 can be changed while we only hold rcu_read_lock():
+when an ICMP redirect is received, update_or_create_fnhe() calls
+fill_route_from_fnhe() on the cached fnhe_rth_input / fnhe_rth_output
+routes, and rt->rt_gw4 is overwritten in place, under fnhe_lock.
 
-Rather than checking if (lco && !udph->check), couldn't we simply
-change if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) to just
-if (udph->check) in nf_flow_nat_{ip,ipv6,port}_udp, mirroring the
-!!hdr->check gate in udp_manip_pkt? For a valid CHECKSUM_PARTIAL UDP
-packet, the uncomplemented pseudo-header seed can never be 0 anyway
-(proto=17 and len >= 8 guarantee a non-zero 1's-complement sum), so
-if (udph->check) should fix both non-GSO and GSO nocheck tunnels
-cleanly.
+Before this patch, rt->rt_gw4 was read once, and both the lookup and
+___neigh_create() were using this private copy.
 
-Regards,
+After it, ___neigh_create() reads rt->rt_gw4 again, in
+trace_neigh_create() and more importantly in
 
--- 
-Ralf Lici
-Mandelbit Srl
+memcpy(n->primary_key, pkey, key_len);
+
+key_len is not a constant, so nothing guarantees a single 4-byte load
+here. In theory we could insert in arp_tbl a neighbour for an address
+that is neither the old gateway nor the new one.
+
+The window is tiny, but there is no good reason to add this, and a much
+smaller patch avoids both the canary and the issue.
+
+Please keep the current ip_neigh_gw4(dev, __be32 daddr) prototype, and
+only move the slow path out of line, something like (untested):
+
+/* net/ipv4/arp.c */
+struct neighbour *ip_neigh_gw4_create(struct net_device *dev, __be32 daddr)
+{
+return __neigh_create(arp_table(dev_net(dev)), &daddr, dev, false);
+}
+EXPORT_SYMBOL(ip_neigh_gw4_create);
+
+/* include/net/route.h */
+static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
+    __be32 daddr)
+{
+struct neighbour *neigh;
+
+neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
+if (unlikely(!neigh))
+neigh =3D ip_neigh_gw4_create(dev, daddr);
+
+return neigh;
+}
+
+(The export is needed, ip_neigh_gw4() and ip_neigh_for_gw() are used
+from modules.)
+
+The address of @daddr is only taken in the out of line helper, so
+ip_finish_output2() and friends no longer need a canary, and the
+creation path is no longer duplicated in each caller.
+
+Then there is no need for:
+
+- the static const __be32 in bpf_out_neigh_v4()
+- the bpf_nh_params.ipv4_nh type change
+- open-coding rt_nexthop() in nf_flow_queue_xmit4()
+- the changes in ipv4_dst_neigh_lookup()
+
+Calling ip_neigh_gw4() once in ip_neigh_for_gw() is still fine if this
+helps the generated code, but this could be a separate patch.
+
+[1] https://lore.kernel.org/netdev/179744053738.3136.4752608148687368101@ke=
+rnel.org/
+
+pw-bot: cr
