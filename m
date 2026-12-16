@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797386048;
-	b=jf5LwnLzKiVv4TOZXpnhzB4aLXGRQWV6H3XQcXnakZ/OwhIo1MUZLfOHUKJnS95BO9Dj
-	 kumKh2BZBEtZjaF6MHMgPYszzz5KMXSi2dAeyBe3L/Y8G2TE3bqI3cHnR3YrIFNTq7yBk
-	 GZQEoCNywgXgyr8XBX9nBtk5N7BJRZsz19EFOcnaAOquHEuMqCkFkNRlR/I/udvpjVwTa
-	 pfSSlsrKMVZUXnL1c7RKv9rwlSu1ZT5ngnPC9IYqPH5OcZoXHeyM4nomM9VgxJSlhyD8/
-	 y+jhVFMSjcOdQh+H3brdb9BlW3xESeu0t84a7NyQ8XRl+p9Wx7g/UEmL0iDGSqzxZ6Q==
+	b=JifqgMEdz43NOrnP7WIu/xsTQuh3xdqOJfCUjGPG/mG9jPtiCLjSfdztPrhroRM+RJ5r
+	 84DblZq2dSe5TJX8uGn4ETh+PiJDpSVcn9L83TruMtkadfqJCOf4BsYU3GJuxLHhqggNG
+	 In6n4UEPjIbkrBMwhDEHf2M0Ay4G6BMVNOGFyI1D6uot1Ygy+MvJgDWG2XTYMSHc4sBu6
+	 S69tUxDQrY3m0EnOZAa4tOE/JFKrQF0WSXcokFwOV/1WcLvI6Vet5Eysu2BUem3T992Kg
+	 5nngFLqu98f9w1dwaV5KIcQVzLLQBxKn1H9bHwlxFj9A1qBOi3Z6IBa4RPsgOmcFzfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797386048;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=2x9c19FWGZFqm+yALQetsE92Iy3UCmYtHD4HELcCFJw=;
-	b=leOnDp6JyQREwb/ZkklqVIQY2Q5NotIhFisKzo6JVHw3VEWloJjVJh5+G5rcJ7QA+3Tr
-	 Zyc8JB1s25sWyhfwvyZ2xc/j0IxO4/DOSEqOLaZk3wTIXvd55A9rKcmoAJZH5QJvsYsjE
-	 Rln+W5clabhdCMbg1q+owX3ZUdHAFSCo0KReAOZL7AAhvJ9keFkEC3uoNi4gOxymyfKXo
-	 gRY+ZDor0l8znwD3LBfgn+kFfay5n9frXR8dJOBaA+RJpmrUudNWL/U1kkff5xP/uxT4U
-	 RklIcaNSKwGbTlBx8/BZflTt2E8meUoyYAEXPmFuHUJPq1jJqDwRVKkLr5ei+auHpRA==
+	bh=KacmAAGCqFZbBmX3uoEscHJPeG4X/EFIrZJxw4i1GVM=;
+	b=N3k7FxmQ8htCZ+7w0cI4Cmf8rPJSz/BChZe8wO9qwlGN0WLESWq20l5Ztb2ost+ih3Lr
+	 NNR4miZxCnxJDCUPcXKjldedhv6arzbMgDlqIDjTvCOARD1SCj7WEP1OnQbYd5gYCsyyb
+	 XJVSCEyCq4oL62f/PSXkiOKQysrW8+AiOd4t4ZwM1mrXWE8DHf03wdiYxD1eyq39cQoUV
+	 MNyhQ3QWGn+Xqq1fB2KCKtAUIrJO+GWDSUWQR2r6YYR4sWpQiSyl75RuVo7NS9OQQ0ICA
+	 86fF/LYQ/llK7E45Vi2vAirsULrFCeOgbiZSdYPehTa8ujz9gTFB3k1oH/n8czmdGHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=QbOvo1Sf;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=fpNq1pY3;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB4C4606A326;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE1FF606A327;
 	Wed, 16 Dec 2026 01:54:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB4C4606A326
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE1FF606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=QbOvo1Sf
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=fpNq1pY3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797386045;
-	bh=2x9c19FWGZFqm+yALQetsE92Iy3UCmYtHD4HELcCFJw=;
+	s=2025; t=1797386044;
+	bh=KacmAAGCqFZbBmX3uoEscHJPeG4X/EFIrZJxw4i1GVM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=QbOvo1SfXN3LX4JcHRTNpG1wrmWCoV0JybFJus+HjGULlVqzp2hmtoTh4KeJ3pXir
-	 nWaUI1ouRzjXQVtqgiPvjy07QQE3V6LFfPZjW1F634NKEJg+YM/Lv9RAWLgHZig0D+
-	 vDt7bhdxCvJbIOiPglixIf9bbtc7Iyhf0qcnhdSa3qK+hvgxvYD4RxgEy025QNr8HS
-	 PXEEwhlujSq5OhYIex1+C1DSl/JiUmGcFp/67qzyh8aroPB0GWLOyGSeWLRsdPivcA
-	 r7FLl0P8oJ6HNJiQlRYOR5XfcbWIG1wHyAbYmiclYkiGG/8yNQOpS3OojqcLEDpjTc
-	 DnFPVDS+uRusg==
+	b=fpNq1pY34L15C9OIbOBqBzyhwLTvm4jG9EvFDz09qN5rtrcS9Y0qYzrAMn/k872+R
+	 IexaCi7UKyz7G1CzgrazSyqCnNR7JvdCAH+3bO4rTu57Xr+KjkkQrOGVqkz2uWb9yo
+	 GnODRqJ/sXMefnP1gtVXGoApZE9MU/gbxTGGFOTzxTayOPj/TcI3pa95k0Cjc1DOLh
+	 ifO3b7qbhyWa5qT0KuC6MR8aAUw68bdNAyvOEykQ4p6/hEWIC9kdxnsYSOjqPCvUpz
+	 nKR9xanA9dOF30ayE3ohH4os+tsNbHO/nbHrE0gwyqColFooLzeLMEdlqYzYEQKy8n
+	 2ir1c6j4vs6dQ==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 517BE6009C;
-	Wed, 16 Dec 2026 02:54:05 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id C0F796005E;
+	Wed, 16 Dec 2026 02:54:03 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net 2/2] MAINTAINERS: Retire as IPVS maintainer
-Date: Wed, 16 Dec 2026 02:53:55 +0100
-Message-ID: <20261216015355.3183366-3-pablo@netfilter.org>
+Subject: [PATCH net 1/2] netfilter: ipv6: stop the conntrack fragment search at AH
+Date: Wed, 16 Dec 2026 02:53:54 +0100
+Message-ID: <20261216015355.3183366-2-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216015355.3183366-1-pablo@netfilter.org>
 References: <20261216015355.3183366-1-pablo@netfilter.org>
@@ -73,57 +73,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Simon Horman <horms@kernel.org>
+From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
 
-In practice it has been some time since I've been actively working on IPVS.
-And likewise, IPVS is maintained in nf/nf-next rather than ipvs/ipvs-next
-for some time now. So this is somewhat overdue.
+find_prev_fhdr() looks beyond an IPv6 Authentication Header (AH) for a
+Fragment header. Reassembly there can change data covered by AH before
+IPv6 input processes AH.
 
-- Remove myself as IPVS maintainer
-- Romeve ipvs and ipvs-net tree
+Stop the search at AH. Conntrack still reassembles fragments when the
+Fragment header precedes AH.
 
-As verge.net.au has, unfortunately, expired with little prospect of
-recovery, also:
+[ Replace ipv6_ext_hdr() by explicit checks for HOP, ROUTING and DEST,
+  and remove redundant existing checks. --pablo ]
 
-- Add mailmap entry for horms@verge.net.au
-
-Signed-off-by: Simon Horman <horms@kernel.org>
+Fixes: 6aafeef03b9d ("netfilter: push reasm skb through instead of original frag skbs")
+Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- .mailmap    | 1 +
- MAINTAINERS | 3 ---
- 2 files changed, 1 insertion(+), 3 deletions(-)
+ net/ipv6/netfilter/nf_conntrack_reasm.c | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/.mailmap b/.mailmap
-index 3b79640629dd..aaeed11e57e9 100644
---- a/.mailmap
-+++ b/.mailmap
-@@ -910,6 +910,7 @@ Simona Vetter <simona.vetter@ffwll.ch> <daniel.vetter@ffwll.ch>
- Simona Vetter <simona.vetter@ffwll.ch> <daniel.vetter@intel.com>
- Simona Vetter <simona.vetter@ffwll.ch> <daniel@ffwll.ch>
- Simona Vetter <simona.vetter@ffwll.ch> <daniel@biene.ffwll.ch>
-+Simon Horman <horms@kernel.org> <horms@verge.net.au>
- Simon Horman <horms@kernel.org> <simon.horman@corigine.com>
- Simon Horman <horms@kernel.org> <simon.horman@netronome.com>
- Simon Kelley <simon@thekelleys.org.uk>
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e5b343638106..02f21eedaf3f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14104,13 +14104,10 @@ W:	http://www.adaptec.com/
- F:	drivers/scsi/ips*
+diff --git a/net/ipv6/netfilter/nf_conntrack_reasm.c b/net/ipv6/netfilter/nf_conntrack_reasm.c
+index e8830a5d6bb8..5910596727d1 100644
+--- a/net/ipv6/netfilter/nf_conntrack_reasm.c
++++ b/net/ipv6/netfilter/nf_conntrack_reasm.c
+@@ -417,13 +417,11 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
+ 		struct ipv6_opt_hdr hdr;
+ 		int hdrlen;
  
- IPVS
--M:	Simon Horman <horms@verge.net.au>
- M:	Julian Anastasov <ja@ssi.bg>
- L:	netdev@vger.kernel.org
- L:	lvs-devel@vger.kernel.org
- S:	Maintained
--T:	git git://git.kernel.org/pub/scm/linux/kernel/git/horms/ipvs-next.git
--T:	git git://git.kernel.org/pub/scm/linux/kernel/git/horms/ipvs.git
- F:	Documentation/networking/ipvs-sysctl.rst
- F:	include/net/ip_vs.h
- F:	include/uapi/linux/ip_vs.h
+-		if (!ipv6_ext_hdr(nexthdr)) {
++		if (nexthdr != NEXTHDR_HOP &&
++		    nexthdr != NEXTHDR_ROUTING &&
++		    nexthdr != NEXTHDR_DEST)
+ 			return -1;
+-		}
+-		if (nexthdr == NEXTHDR_NONE) {
+-			pr_debug("next header is none\n");
+-			return -1;
+-		}
++
+ 		if (unlikely(exthdr_cnt++ >= IP6_MAX_EXT_HDRS_CNT))
+ 			return -1;
+ 
+@@ -433,11 +431,8 @@ find_prev_fhdr(struct sk_buff *skb, u8 *prevhdrp, int *prevhoff, int *fhoff)
+ 		}
+ 		if (skb_copy_bits(skb, start, &hdr, sizeof(hdr)))
+ 			return -1;
+-		if (nexthdr == NEXTHDR_AUTH)
+-			hdrlen = ipv6_authlen(&hdr);
+-		else
+-			hdrlen = ipv6_optlen(&hdr);
+ 
++		hdrlen = ipv6_optlen(&hdr);
+ 		prevhdr = nexthdr;
+ 		prev_nhoff = start;
+ 
 -- 
 2.47.3
 
