@@ -1,92 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797388417;
-	b=DqUx0DAw3E+GIvcC2O9Ca87tdMzn7jrzLIwYHf51BkGAm2lyDwWRuKiv1ou/gnh4Xvsr
-	 VBCUeACdNingk39KrUmiAou6rHEX3V4kSp8tp6DbPk4JPQTr9c1Y/UOeQqYGjz2iV2gkV
-	 WcNnynb3KVCAMxKau6FxckFjWt8IS/roRSxBjQYfYJSMBbMv/p+2951mtZsGxd0lyVLsb
-	 RfjQmab64jwtDSvYhyHjQYq3wFtuowKtPYm4liNtp2os2YtlFIKsjCueH/cmv62/lL8ok
-	 D16XE6fFEnTRDG4Z2LpFjihxkXCzddufd35zX1fMjiT3le7UmXVaXtjFPdYt1Vgqneg==
+	t=1797388421;
+	b=eGB/Sv2RVEpW5KUMEmUBM6qEH6tZUPP2t7BhCe3z/ueZhxgiLaf/zjWoJuw+4UWwxW5m
+	 JA78tGOvtFZAY5BeNkNwLSC5wHPznv04wKq8xvYD0dVYMgXRtUZ4alhsn+UVgP+D828XH
+	 gC+oPnLbs9irk8BtdtvuxqqPBjzXnurP5mqZKbT6tSx23sh9EUcHbgHpMSCnYY26W1xzM
+	 Zk6o9fMel90XUHpDyxqCEnju9WhZVAEaxpylJFI5km7NeHoVmuSxs/MbHsSVm19M2yA5U
+	 Grx766m9FjMrApzVb5FeWtAfPdbxh/PRnqGCgIuWdx4p91w4isO/dsO5lFRvakyfqVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797388421;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qAGewCcNVpax+eUt+Akyt47w0Wz3qPJrDSjoa6di3fk=;
-	b=eT8D1TVJvYpoAt9Iy0zcmws+m3iNBIsH3WMapHM4ytvxd5ONS+suC4uQFtglUA7xMzul
-	 p6n6Us6DwO7YvR/wbPYSkhYB4MWFPl6EHTiNA7r7nRhJUa1C7zYGMgdgjN1s/4wnpmHK+
-	 bbbNgC4lN8H69nnXAvRK7OgSYdMx18cB/Hq8gR06rUsNZ6Ra+bssIfoAegf7ZAzEMpP9u
-	 K19c2FFTmGJHeHrLjnzkSA87tUuXtLCar48tlXAj6nDQrFZq9F3FmsJcpBcWe6IxZvT/o
-	 oGx3p7L8bGB/PIy4et2Ux50nk0pUAGH2jjzwtj9vLGYMdXX7kByy4pjotiwgHnoWJlg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=UYNJMmcGbY2Zi4TCQ4OeBECYyJlCTg7taBVwpHoAExM=;
+	b=1o3XU1MlRbdEJ51RttcK0DZ6L4NSUE9zEUBMIVLsQIK1SGer7TrkencBnD0i/5SXurSY
+	 KjULFxrFLpuxtz7ecc+n0tistBPOLJPyfb4CJjq4vwNJl6lj0Ft1mjLUD8FnhDWKAgtXq
+	 yGeAC5Pfi+gQCeRsgq3+WoY3cuItvAB2iAILBFqVagNNeIFVC9XDL8BGEQvrZvwZjAiCu
+	 XkqIA+Uvz+4F2K/Wh3EpcPRS03q/uTlKJ8SnszF11H8QWI8YGp6PsuQd3ShuMxvklBdZf
+	 7fDV48jaU2NORVy0tQeK3FzNgtdO+CPM0DpkPvOXnk+IwShu2izwXsMa1RUAOv0zOMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1uBLYDJ;
-	arc=none smtp.remote-ip=209.85.218.42
-Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUVY0cu2;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85A6B606A681
-	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 02:33:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85A6B606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9496F606A69B
+	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 02:33:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9496F606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1uBLYDJ
-Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c566eb60272so90152066b.1
-        for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 18:33:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUVY0cu2
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so239849666b.1
+        for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 18:33:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797388409; x=1797993209; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qAGewCcNVpax+eUt+Akyt47w0Wz3qPJrDSjoa6di3fk=;
-        b=T1uBLYDJm3yM78m0BzcYS+B6bZfJ6+9gePa7acYKsnUFw+swlsgGj2aFQE0tyFKxHU
-         4+QL97xapvlkQzkPtwxXysB3ygMCiXikn2DlxJtB982FmBTWJG8QYEZ7SbDvyjigjLSM
-         Lk3FiNWdbQTZjPV88CedLo8uvS3LdSJ4MkWnCyhc7WTver0IXwbToP/xbGUge8H4rkFG
-         QyUpd65ypLwXMbFLfDgXVd2Wh6zFgw2tZOGhs/Z9QGuM0YEwymHAWMaeVXfTWzVLqOsw
-         ebuAb3qThnApuHAzoC3n5V8uNEtR4lLYnYWcvzdgdUqcZrft5MPYNRnI2D7rBHbO/lg1
-         vlZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797388409; x=1797993209;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797388410; x=1797993210; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qAGewCcNVpax+eUt+Akyt47w0Wz3qPJrDSjoa6di3fk=;
-        b=s3b/jetRw+7ODzN4TzHHj5+V/6E1DKGv2gu0isI0FvpEf1Zt/ipvz+nx4EtmL3YYsl
-         dohmuEd2WT/PIkIVu7N52/9ZloxYMpdW/MbLC4arUHJ0caTHczQs82/46oJFmLmXt0sO
-         l4gHh8ceNKdslERMtbyShEoUJc4Pcv40yHQL4FVDl/77adseZRamJg3ZW4IhLX1vjXly
-         8Wso0wRT7AsY1Db7H1jvXailggdLU+LBv/s+rBOnPwCyheh/qN4Pk16PW/nMPnJ/bE0l
-         ERsztEBmFnLcmdI8G07hVM/c89vh4WKJvltMcXj2BkciYXRsJ0FmzwpWuvHja5jIbhQa
-         Y7xw==
-X-Gm-Message-State: AB4q+uEvxSNfAJNsa9fYRV7sL84OSGHMI0CtglUo23LZqSTpklfx5kqq
-	tinL4fWkfZjuSdgLf95KsKGUY+5At6PWtbsxwa+sLyBWcmJOG1bb29ft/Yvtpn5weeY=
-X-Gm-Gg: AZFdTZfk73r3+1+MiEU7ooUs4+Y7ZJSEdatUtjYEXZ8BNCalV3XZ8nOVTKRdkz1XQV1
-	nSjNyUKOsaojfjiJgXytxQaWbhQs4/ZAZZrR9EsUI7Kbqv4v3flJZCU/kgiCCUlEnOr0gWoJniw
-	a6AHT5fNhqb0sEzIaUSZZpNw8dl9TYa0014jpHZI1wxzx+IaNy/U4lV2i9efDVRSb2xCNPx9dTd
-	9p/PzwWnW3HtiwCVxCctZFeDqUr54vEnFt2fCoNd/5AlJ8qRnLXJgKLvlCuVuNH2WoQnxmggt7c
-	ojLEIp53Dz5XIEj2u2zXcZARIkOKqpeqjtGlcxJYO6YcrlpNv463sXchBcwpTms9XpugrGm03rM
-	RV1NToZgt+ecJ4iznRjcRuwTcjlENwsey/A8kyU2JC2h2jfCQ+j6D3tfg93i/eL+yMQ+Vy2O7yq
-	mzg3pgkhVOIBbZXhLGPReZ9CGHlgAOAqZDj9CPBH1QIZg2cRE9BX88HPl+AfBiua++MiOEK3l89
-	JKshZjhbzlR9s8Nv446AY7QsFkXMxNf7kzr9LP+usfM6U1X5t91ziWNYwLN43rrRxZjurAdgymt
-	yLQ3sYhND0BCnSEpMp0s+jXLCxmc5Mn8EUmyfssHr8hoykShXu0COM35xQyYwvCItfYRVh6tOLj
-	zrM76HCruVBxxFxRVlYuIxFxNdLVuYNpR7ph9PIldUIGRu+MFkjmFl4MyWbDp1g==
-X-Received: by 2002:a17:907:a089:b0:c55:a0c9:740f with SMTP id a640c23a62f3a-c56751df7e6mr44703666b.40.1797388408790;
-        Tue, 15 Dec 2026 18:33:28 -0800 (PST)
+        bh=UYNJMmcGbY2Zi4TCQ4OeBECYyJlCTg7taBVwpHoAExM=;
+        b=WUVY0cu2QzFQ206MMU7tRLDQq8/te/YWkhpeA1HIyXbchI2327zuwMFfkZWJzMATow
+         qO2Dl7EuHqTUQrtIrUUahE195Ptfc+FnUyscY0uLxdIyKpFmQYjXL9MhS22OFTB41MLA
+         TwdBIZWqZlIvmcdQZQpCaGU68cBae468x6MXuxRCpiBEpWlTrG7rOcb0P5nqQgnaOBvl
+         cpMCd5x+ZhkGCsEbrsl5g7obASYUt1DmxYie/E1gP38ceNjkglsLV5M0DqyQdujuT4gq
+         zCFsp6AMOGoFYWxowZ08UiRE8an/SYg4dZFKALvMv7WSLxiw4G9g4f4rHjUdxpddI4Yi
+         v0tA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797388410; x=1797993210;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=UYNJMmcGbY2Zi4TCQ4OeBECYyJlCTg7taBVwpHoAExM=;
+        b=KxXlQVorKOzPOLQ3NvBtub9bQo28WW+uX42HGlZnQvIdZDAAEfX0usJ5ZpYDx+0+Bi
+         XVxthQOOLwZ/B52OctpFuNE7S2N65Hv8TEugMdEQhODjnmYI2IWGo37thQcPMq8Izjed
+         u7Tf43l3/on+Tq+xTQntsdmlGUBBpQxIvGJromDfNC9ASbAEr0uFyKt9dRtGvJ7LIOLw
+         qN2Lso9rUFQ57eSURJHKG8otFY5DJtKhfd2BemNBij4o8n853NbuFGoFSLQ+9T6Oepv3
+         iovWw5zdA/GVpxxHgTFaHICdJKuPv/r1Z/HrXeSnyztCVCNyPuogrF8DW2WMRn3dD74f
+         0Z5Q==
+X-Gm-Message-State: AB4q+uEx5PT6NNLwIFnKckSqwWbchmT/sgxRcJGYJYGykRRKgxaiWGJU
+	a2lYxEXsib7jSLdpRIF8fE/gLZbuIW0XOmoaw5P9ebDTcLKvRW5a05SlmMTu8tqzGBg=
+X-Gm-Gg: AZFdTZcDBfl3o+6rdKQMp5YbLXuHLci0+Eie0thOd2EMuZ2KdWb4quptncpW4xq2AIl
+	qVRr3zjDT10Gdd5e5tBtbfz9gHUcywv2jQ50xzpnMf1QeN7MOKYg60mcKm/vhxy3mQrUExyXhBp
+	HeKd2ZIunPYxOn4z7/PrFdfXWCW+HYWyi1o2NQ15fG+ZFQVilu/659yiixy7beTMG6jmPb0WmVN
+	UwS/2MCsplLWf7XEE+8vc1TAehhCKrMeBLsx7l4wojjhTPFlhyI1c/DmCL0QSsDmSq5SAyMHoPV
+	PQ1nIR0uPJTDTO8xrSKKb9Xl5XTWLSWpN9XuMzoUMSD9owD6H+IVlCZKWljmpmB3Q+AYDpIGUrc
+	QrelQGZZ6kex/TmY1XOj7qjEfQCWxYsPtXRMiFgqHfKFtNytAU0IeaFyMDSSUrM1ex1yDkv0Rbz
+	YMaW0tGLDrkfv5rJmJjqnNrRw5dgyRbeyJW27KwzbfVZcH3PJbQn4bKj+ZBlz5qSuggzfpxkTtt
+	rTRJ4OiL7B28UbOH8RZcWFr3N6869SAUVKFdOi8SWE/a9SbK8p8hagvDBI4m1AYbXJX2vKXDNA4
+	vfFhGH6R5JMdF0i7TtoYl9YhlBL3i9EEEc7dzTDgVnddUwTt7QP1IieXiFVj8kn8VDey7cZMs8n
+	UPMK0MgqqDHgNx/O3G9qom6pvXxbor20iUcF4co4u8/b5bBAlc6IgRVFrIm4stbuBgjQLCjLWQb
+	oo/vozX+k=
+X-Received: by 2002:a17:907:d20:b0:c3f:dce3:20d5 with SMTP id a640c23a62f3a-c566e44008bmr119142666b.22.1797388409897;
+        Tue, 15 Dec 2026 18:33:29 -0800 (PST)
 Received: from devuan.lan ([46.8.7.52])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb1a3bsm34429466b.38.2026.12.15.18.33.28
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb1a3bsm34429466b.38.2026.12.15.18.33.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 18:33:28 -0800 (PST)
+        Tue, 15 Dec 2026 18:33:29 -0800 (PST)
 From: Herman Semenoff <germanaizek0@gmail.com>
 X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
 To: netfilter-devel@vger.kernel.org
 Cc: pablo@netfilter.org,
 	fw@strlen.de,
 	Herman Semenoff <GermanAizek@yandex.ru>
-Subject: [PATCH 0/6] Reduce nftables memory footprint without disabling features
-Date: Wed, 16 Dec 2026 05:32:18 +0300
-Message-ID: <20261216023224.49556-1-GermanAizek@yandex.ru>
+Subject: [PATCH 2/6] cache: reuse dynamic struct cache for nft_cache_filter objects
+Date: Wed, 16 Dec 2026 05:32:20 +0300
+Message-ID: <20261216023224.49556-3-GermanAizek@yandex.ru>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261216023224.49556-1-GermanAizek@yandex.ru>
+References: <20261216023224.49556-1-GermanAizek@yandex.ru>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -98,38 +102,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This 6-patch series reduces idle and peak RSS/virtual memory usage in
-nftables without disabling any features or changing compiler flags.
+struct nft_cache_filter embedded a fixed obj[NFT_CACHE_HSIZE] array of
+8192 list_head entries (64 KiB on 32-bit, 128 KiB on 64-bit), allocated
+and zero-initialized on every nft_evaluate() call and placed on the
+stack in implicit_chain_cache(), even though filter->obj is only used
+by flush set/map/meter commands.
 
-Benchmarked on OpenWrt 24.10.5 (mipsel_24kc, musl, Xiaomi Router 3G v1)
-with identical OpenWrt nftables-json build configuration:
+Replace the fixed array with struct cache so filter->obj allocates no
+hash buckets unless cache_filter_add() is actually called, and grows
+dynamically from NFT_CACHE_HSIZE_INIT on demand. This shrinks struct
+nft_cache_filter from 64 KiB (128 KiB on 64-bit) to ~60 bytes.
 
-- nft list ruleset peak RSS:            2304 KiB -> 1792-1920 KiB
-- nft -j list ruleset peak RSS:         2304 KiB -> 1920-2048 KiB
-- nft -c -f (router) peak RSS:          2560 KiB -> 1792-1920 KiB
-- nft -c -f (4-table, 400r) peak RSS:   4480 KiB -> 3072 KiB (-1408 KiB)
-- nft add+delete table peak RSS:        2304 KiB -> 1664 KiB (-640 KiB)
-- nft monitor idle RssAnon / VmData:     620 / 2684 KiB -> 264 / 220 KiB
-- nft monitor rules idle RssAnon / VmData: 620 / 2684 KiB -> 164 / 120 KiB
-- nft monitor rules idle VmRSS / VmSize: 2392 / 4940 KiB -> 1908 / 2376 KiB
+Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
+---
+ include/cache.h | 44 +++++++++++++++++++++-----------------------
+ src/cache.c     | 27 ++++++++++++---------------
+ 2 files changed, 33 insertions(+), 38 deletions(-)
 
-Herman Semenoff (6):
-  cache: allocate and grow cache hash tables dynamically
-  cache: reuse dynamic struct cache for nft_cache_filter objects
-  libnftables: only initialize netlink batch when commands require it
-  cmd: allocate netlink error location array lazily and smaller
-  mnl: allocate ack/echo receive buffer lazily on demand
-  cache: only cache chains and rules for monitor when tracing
-
- include/cache.h   |  40 +++++++-------
- include/rule.h    |   2 +-
- src/cache.c       | 130 +++++++++++++++++++++++++++++++++++-----------
- src/cmd.c         |   4 +-
- src/libnftables.c |  39 ++++++++++++--
- src/mnl.c         |  13 +++--
- src/rule.c        |   3 --
- 7 files changed, 170 insertions(+), 61 deletions(-)
-
+diff --git a/include/cache.h b/include/cache.h
+index 97b561e5..d51f1160 100644
+--- a/include/cache.h
++++ b/include/cache.h
+@@ -40,16 +40,29 @@ enum cache_level_flags {
+ 	NFT_CACHE_FLUSHED	= (1 << 31),
+ };
+ 
+-struct nft_filter_obj {
+-	struct list_head list;
+-	uint32_t	family;
+-	const char	*table;
+-	const char	*set;
+-};
+-
+ #define NFT_CACHE_HSIZE_INIT	32
+ #define NFT_CACHE_HSIZE		8192
+ 
++struct cache {
++	struct list_head	*ht;
++	struct list_head	list;
++	uint32_t		hsize;
++	uint32_t		count;
++};
++
++struct cache_item {
++	struct list_head	hlist;
++	struct list_head	list;
++	uint32_t		hash;
++};
++
++struct nft_filter_obj {
++	struct cache_item	cache;
++	uint32_t		family;
++	const char		*table;
++	const char		*set;
++};
++
+ struct nft_cache_filter {
+ 	struct {
+ 		uint32_t	family;
+@@ -62,9 +75,7 @@ struct nft_cache_filter {
+ 		uint64_t	rule_handle;
+ 	} list;
+ 
+-	struct {
+-		struct list_head head;
+-	} obj[NFT_CACHE_HSIZE];
++	struct cache		obj;
+ 
+ 	struct {
+ 		bool		obj;
+@@ -112,19 +123,6 @@ void set_cache_add(struct set *set, struct table *table);
+ void set_cache_del(struct set *set);
+ struct set *set_cache_find(const struct table *table, const char *name);
+ 
+-struct cache {
+-	struct list_head	*ht;
+-	struct list_head	list;
+-	uint32_t		hsize;
+-	uint32_t		count;
+-};
+-
+-struct cache_item {
+-	struct list_head	hlist;
+-	struct list_head	list;
+-	uint32_t		hash;
+-};
+-
+ void cache_init(struct cache *cache);
+ void cache_free(struct cache *cache);
+ void cache_add(struct cache_item *item, struct cache *cache, const char *name);
+diff --git a/src/cache.c b/src/cache.c
+index 28d8dd5c..fccd22a6 100644
+--- a/src/cache.c
++++ b/src/cache.c
+@@ -102,26 +102,22 @@ static unsigned int evaluate_cache_get(struct cmd *cmd, unsigned int flags)
+ struct nft_cache_filter *nft_cache_filter_init(void)
+ {
+ 	struct nft_cache_filter *filter;
+-	int i;
+ 
+ 	filter = xzalloc(sizeof(struct nft_cache_filter));
+-	memset(&filter->list, 0, sizeof(filter->list));
+-	for (i = 0; i < NFT_CACHE_HSIZE; i++)
+-		init_list_head(&filter->obj[i].head);
++	cache_init(&filter->obj);
+ 
+ 	return filter;
+ }
+ 
+ void nft_cache_filter_fini(struct nft_cache_filter *filter)
+ {
+-	int i;
+-
+-	for (i = 0; i < NFT_CACHE_HSIZE; i++) {
+-		struct nft_filter_obj *obj, *next;
++	struct nft_filter_obj *obj, *next;
+ 
+-		list_for_each_entry_safe(obj, next, &filter->obj[i].head, list)
+-			free(obj);
++	list_for_each_entry_safe(obj, next, &filter->obj.list, cache.list) {
++		cache_del(&obj->cache);
++		free(obj);
+ 	}
++	cache_free(&filter->obj);
+ 	free(filter);
+ }
+ 
+@@ -129,15 +125,13 @@ static void cache_filter_add(struct nft_cache_filter *filter,
+ 			     const struct cmd *cmd)
+ {
+ 	struct nft_filter_obj *obj;
+-	uint32_t hash;
+ 
+ 	obj = xmalloc(sizeof(struct nft_filter_obj));
+ 	obj->family = cmd->handle.family;
+ 	obj->table = cmd->handle.table.name;
+ 	obj->set = cmd->handle.set.name;
+ 
+-	hash = djb_hash(cmd->handle.set.name) % NFT_CACHE_HSIZE;
+-	list_add_tail(&obj->list, &filter->obj[hash].head);
++	cache_add(&obj->cache, &filter->obj, cmd->handle.set.name);
+ }
+ 
+ static bool cache_filter_find(const struct nft_cache_filter *filter,
+@@ -146,9 +140,12 @@ static bool cache_filter_find(const struct nft_cache_filter *filter,
+ 	struct nft_filter_obj *obj;
+ 	uint32_t hash;
+ 
+-	hash = djb_hash(handle->set.name) % NFT_CACHE_HSIZE;
++	if (!filter->obj.ht)
++		return false;
++
++	hash = djb_hash(handle->set.name) & (filter->obj.hsize - 1);
+ 
+-	list_for_each_entry(obj, &filter->obj[hash].head, list) {
++	list_for_each_entry(obj, &filter->obj.ht[hash], cache.hlist) {
+ 		if (obj->family == handle->family &&
+ 		    !strcmp(obj->table, handle->table.name) &&
+ 		    !strcmp(obj->set, handle->set.name))
 -- 
 2.55.0
 
