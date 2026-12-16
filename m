@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797392462;
-	b=swLYXoksdkrP/ozupbf2M1xLHvP8j0dsmvxzpb/x886XjjpiPPaRgBUHH+xn59hiL9+3
-	 8HVoV7lNw2Bp5FjEn6m5cPiWzMW19LReVBDuwvs2bM3NArFFm8tSzx0WKv6UPMCTU0Bk6
-	 QVXl1cZdbxQJGDRzl6m6JO/FYYBLb5iqJ9EuJoTIlq2U4lkiP/D6XRWPqT0KmQPhc30lH
-	 sStK9qXW4K0rHala8vkbmf8M+lcedro7JGcep/UFm/P90Qs0wM7akAeksz4bL4AAXpYZS
-	 0UTLfClYhWZkSZf4XsfCA1ot2wgX9fIAdmNjA/JmZ2+bqau6plvGZ59EHkQ0uL/dKVw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392462;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=vWbhLzWQfAIWJd/9HOuONnDS4ia5W1dRkkFRDqheZIo=;
-	b=uSqnaAZoxHXwj63Ax+nOycxqyniajl9wt61SCk9fhUCKt448H5Ce03Bqcy6ES/i/o9q3
-	 CPHcpR0LaLcOiJDkBsxmopKh0GDgFMdEq/hkJf3THoTrVvvrSg+iD2O3S4mi6nJ9lVahg
-	 hYRrKJ5EWVzf+dXJe1Ys6fM13mJptyoPRPqJmI4b/W01HOndVZlAmpkWfC1ScfC0aYzV9
-	 8DqlWIy/vLoHuheVlt80KEvCHNVDGxX7dyFmztdSDxFHRAK7uuvJNBbb2buk1lK9MfpE3
-	 ds59XJIdO8Dynz5GI8lTns1Yc1geE8rSNoJwdD8MtihF+673yURpaSu2JDiqmQh4rWA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ro3Y4loX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797411820;
+	b=egcTDyCl+Hig6j1rF/GngUjwXn1HAZlVNXCbzogvKqCvWUBp99XJCUyzRuoY40a5Olom
+	 ZHgjPJzSfjzJ3MkyaK/KeCF7B6lT+Ofzj5i6JWaDxZrl1GKv2xUzx8CEi/6dz6gDK3GEk
+	 nGjvtmri0wq8qvVLSuz23hVKTMdFBkU+sadGKIIgp8VxNAB9ScfjyO+MuUywxWcwud/pE
+	 PwrxlIYVWSH2kCR13KrvHzxbhRdK1nFq5NbAhAX96e3MNPdXIp6jSMjQNQCt5e4wDZ7I+
+	 8Rpggc1sXP0/0x7GhJMjYJTNxyDUiNSlhwd0Qp9ZY29XhwY9FWG84vDLjwiIAkL9G1Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411820;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Cc:Content-Type;
+	bh=YXm0JF+IWZrbyku43b9Bs9Oo1NlAkyV67nxuAGExjhw=;
+	b=lNqbZmd5FSwGIFwnWDiBCa7gnlyVjj/6vUmYrzQNI/1sKEd2wWoNsM3BiLRuIouSYJ2D
+	 D7LVJSaCCv8cdOPZYPpZYXwuSj723B01tpB4XUlrj8pCIopyzPnAmvO/QufgAl/jg7tt7
+	 trIHfl6Nga6gtToEq/xtX6A/BK/PZv8LUaD/zN68TtUEth4fma+AaIE6IWXXlhUwXz2Ep
+	 qJF4SbqOzT8h21B3M7blS1Et05eyx4WfUPOUQ8+xt+2upe90ibF1liDc4BQYlbrm7nYDt
+	 k2qpVhesiKS85sfcSf2u1dDq+SSmyGqc4FHgTN4cZ6CkwWuDcq5Waq6t12jZCWQnaQA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D1A2606A31D
-	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 03:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D1A2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ro3Y4loX
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1641921c88.0
-        for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 19:41:02 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797392461; cv=none;
-        d=google.com; s=arc-20260327;
-        b=C0wuRi7cu8KZ3H4B+cSzBI4ooUpCV5zdlH6fcnYgrBqenBzGys6x9bIuQ1e6OBBz+W
-         sWOQ8oo2cz/mrX2WKo53USwU+QarJu7LSsuXsI3V4e/n/00eyxKctoizOdSikBIdFjRq
-         29L2ez4L1WVkZ98g2KHEhN/rfEkfy96q4q3v1aw8/3bL170JLazGbrYSpLqgnV/RevW8
-         KAnYY7UEacJ9xnxoFpYAfp3k2obt+VGhn8Z/xj+iDbti7XukXyNAS9qsVtgmuFBmUKtA
-         FnIGM7xP7vQznDCGz8H56imSpXkGLbCIuyG6Z3rg51y90jieYtulv5KtwAKXN1mJ/AVM
-         t8Kw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=vWbhLzWQfAIWJd/9HOuONnDS4ia5W1dRkkFRDqheZIo=;
-        fh=EKklJEo3oOFpMRdqaj4HR2QUK8/vpPZYD7DoEgypXmk=;
-        b=G9rIvhqOU4FlcsnT9tVEXgEI0NsnhWW7Ob2XPmL7BYxLc4dj78tZFuOuUc0Bw7DDHZ
-         KLcpeSBdDcHEs1GdOzRDVksPhoW8MEGKCzV6KPbRmJlAiLWkx/8d8DkjhzmHehpSPaXg
-         GTJkc7l0CFyll3xxC0fXyDX/iELUKESjXirpHMrIpo+vTGcBpAm1UQTnWM/3PgxwmTx2
-         s+Q3chNOI5EfJfzdiWiqTfPe9OUUlR5fEZG7UPFfumVKkRB0gbHkOorpUxFz2A503znY
-         DeiK6QTG6Dus22du8taZC3X0HYnYG7OOYccdQ4YP0MBJDljfIqqBlH0ALTcnl+6ZAeLC
-         sKqg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797392461; x=1797997261; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=vWbhLzWQfAIWJd/9HOuONnDS4ia5W1dRkkFRDqheZIo=;
-        b=ro3Y4loXKuDkogwb6T768gaShgua7HqEcFTo+/Z1RSVWsD7i95F+xoIKZBffBrv4TV
-         01u4Pnl8ynx1bIh92IWOpMOfd7T3cMUhEJ7Wh6IPZ0D5XXX7PJX9d/busbBa+ImPMdEG
-         oHZdjkFzBlkOdKLy/LYrbDJuXfJeRGGhr/Wqz/b86267INFQ5VTKfArlKNvzFVarNdBL
-         ta2lhvvoVDgODSkSCgNEF6BMy+NuXv3D+zjBSuLkgserhxtWks7CETd/Pt7wvLkSpBAl
-         uM4iOC502K0wl/jnPw4bgkkr21DTGXe98Ap4eyiAoPafr0QbULuUM5/TWZiWL8p/+u75
-         xo7Q==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09496606A320
+	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 09:03:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09496606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-865e35ffa86so1743281a34.1
+        for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 01:03:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797392461; x=1797997261;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=vWbhLzWQfAIWJd/9HOuONnDS4ia5W1dRkkFRDqheZIo=;
-        b=ERdAV7TLid4dV1lOX9fZgt7kh/51WRcrUaWDLzGS2Gd86aRql1Q5VPN66qyuxvTWSr
-         yiQPoIIs7uubNtzOS7We8Wwv5tvditOzoi5C7GMHpDosZnrAlhEeL/D0Dczil3zxpWgv
-         88W2hai4lxjZ7XMJSfvy2GYNDPxjx0CP6ZOy0fcoXywiYn0jP+6tjtk+7Y9ypRB7fdUE
-         x6S/sWtifQo8Nwq3Rqj1wQ/5RLRBxnOmwu2qzzXcvQ8biLUmxvE0YHSd66FppP/dNYxl
-         ktPCPPypW+nbtUWgI1mRaSiAX67JAZFLXUtVU+XiNIiVCnkgAQxjzUGKe8nYi8wEinvy
-         f5/g==
-X-Forwarded-Encrypted: i=1; AL+hErG20KBmJEQN2nXZe5qb0qGNBtEON42bDS2lU1SFPM28M97E79Mi83JojSJa24TxHVHVm9rw2BB3BhWjoKW3IVM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHjtriRaK/Jrcmojz9zCN6XKVd15Wio7tqcHxCb5QE7BKLvmCLz
-	sDssog23u1ouTbevYya/N6M44ALm+i1UwQQk3mY7c/uLs2H34ZFBmF4plSj5q4aE+XfFt0emZP9
-	w3uimskHZU1VRWYiPfGnQ6n8ii6sQ9b8=
-X-Gm-Gg: AZFdTZfw8P6hdQ9A+kkU8zIFx4GsU4Ce7g3zNvy78uKE8b21gl5fCZn1PvKKNc5qbDG
-	tYcZEbDvYbH6vgYwsRhysEV0DKqBow6yGUWY/Y8yj1jmYrqQlQFRn8xl9/QWssE1d3t/tsorPfq
-	8pdjmHuFvNnOo5t5lXIssS8GFdfwKpsEBHFsXAsJloa0zMrsOpRg5VNmLH+oIeQYZvo06C85UTx
-	ImjphN192xuFqpl2w4YxoohHYrf2pKlqL8SgslDeOUJH0tCU7QUldbpn2FuSfZEiZZep1urROjR
-	P1M+9VJ7wf9HZnITrOEVgEBhes6aIi0f54eFAX6BavtBYIck8ruk4rS2znglEIeNrUthpeOwCVG
-	rocN0VMp1d7iJuvbwirAtvFHlJ4i5FoDN6GUTbLuPnpvGa0SbKv4UPih5
-X-Received: by 2002:a05:701a:cc01:20b0:14d:c7ae:85dd with SMTP id
- a92af1059eb24-1b8eaf720e0mr874009c88.7.1797392461339; Tue, 15 Dec 2026
- 19:41:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797411818; x=1798016618;
+        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=YXm0JF+IWZrbyku43b9Bs9Oo1NlAkyV67nxuAGExjhw=;
+        b=wyxyM2kAbtnYvOCyo2kb0Nuj1eaApoOmsYLceiWTsjn/WzDCTaifL1wig7KP8RoLUd
+         WYKneztTpLXM6ie6Y4Hm/dGGueIvQjSUXMtD2lNsJn1P2QtPIl4G0uJDQkXFpG1KC7IX
+         4uCXkskmZKUnmpa6fje/5gLb9m/ENpxcjWE46B8Jyut2KNqc6KwDJpWEHGq3KtLnwzIn
+         7EnSZw3usnrLe63ZjpSaOQAiFHUEXe2YfSkvZ7DSxeO1cIHcDkN+eJthRADtoQmK7VfQ
+         5BdnR2WEFlhOOE0yNK8mq7965yEuztx7zxsg0S22X+zlcblNaFDpeOsgcAi19BVZr2Qw
+         yzeQ==
+X-Forwarded-Encrypted: i=1; AL+hErGk3UmVm4OPGEAM2lAX8T3jAoMVGG2Iz5P7P7u6YFEDXFkAXIB1BWQ5JAApxDIy91LTqI4+H5mMCSNgHx+RUr8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHoqh0OiQaCg2f5rrzX/BHgII7xsvkiuNLOYpz27oqwfFgppV5g
+	1ZHVReYiRyHBj6IuTRJMin4Yb0WE9HhPAftdEHRX59ejPeJ5ZnLcJZfBCW/oEWtKxLTsWQToG03
+	lV4XE4YeL2UfXYgxfF8z1TH6ZN/aey7UvbHlAfZuZMr2tgpRahP6xXgnAAZU=
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -104,65 +58,94 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215083850.2124079-1-quan.nn24022000@gmail.com>
- <ayEixfohr8fMmCCc@chamomile> <CAPdv2cuCRYOqW8F1FwcWAE22bxckC0Wz7geCNyEV5ZyVwPqzeQ@mail.gmail.com>
- <ayFxhyvixGQGNW2F@strlen.de>
-In-Reply-To: <ayFxhyvixGQGNW2F@strlen.de>
-From: =?UTF-8?B?Tmd1eeG7hW4gTmjhuq10IFF1w6Ju?= <quan.nn24022000@gmail.com>
-Date: Wed, 16 Dec 2026 10:40:47 +0700
-X-Gm-Features: Aa3M54q8GQhkBX9g0gRkp4CEEik7j2lYoCfK2RCggydVjz_JpeFhOp57cX9pl8c
-Message-ID: <CAPdv2cud=49pqF7pfQUEpWBLVbnh=oTS1iA7n2zcj0qxnjHpMQ@mail.gmail.com>
-Subject: Re: [PATCH nf v2] netfilter: nf_nat_sip: try the next port pair on -EALREADY
-To: Florian Westphal <fw@strlen.de>
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>, netfilter-devel@vger.kernel.org, phil@nwl.cc, 
-	coreteam@netfilter.org, katrina.xiaorz@gmail.com
+X-Received: by 2002:a05:6820:2916:b0:71b:7929:cb54 with SMTP id
+ 006d021491bc7-71f6814ef32mr1787090eaf.38.1797411817965; Wed, 16 Dec 2026
+ 01:03:37 -0800 (PST)
+Date: Wed, 16 Dec 2026 01:03:37 -0800
+In-Reply-To: <20261208-mt7620-nf-flowtable-mac-submit-20261209-v1-1-6cc35ef76424@gmail.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2253e9.4d0c2b3a.33b95a.0002.GAE@google.com>
+Subject: [syzbot ci] Re: netfilter: nft_flow_offload: invalidate flows on MAC
+ address change
+From: syzbot ci <syzbot+ci7bf98ec0ae2cb562@syzkaller.appspotmail.com>
+To: coreteam@netfilter.org, davem@davemloft.net, devnull@kernel.org, 
+	dormancygrace@gmail.com, fw@strlen.de, netfilter-devel@vger.kernel.org, 
+	pablo@netfilter.org, phil@nwl.cc
+Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi Florian,
+syzbot ci has tested the following series
 
-Thanks for the review. I sent a v3, the changelog now has the test
-information and says that an LLM was used.
+[v1] netfilter: nft_flow_offload: invalidate flows on MAC address change
+https://lore.kernel.org/all/20261208-mt7620-nf-flowtable-mac-submit-20261209-v1-1-6cc35ef76424@gmail.com
+* [PATCH RFC nf] netfilter: nft_flow_offload: invalidate flows on MAC address change
 
-About the review comments:
+and found the following issue:
+WARNING in check_flush_dependency
 
-- Attempts: the search is now limited to 128 pairs, like
-  nf_nat_exp_find_port().
+Full report is available here:
+https://ci.syzbot.org/series/924cccce-4435-4c03-b635-c94a2e40b8ba
 
-- Two media types on one port, and the port of the server: both comments
-  are right, I could reproduce them. v2 announced a wrong port and media
-  was lost in one case. v3 only tries the next port if the existing
-  expectation forwards to another endpoint. If it is the same endpoint,
-  the port is kept and the expectation is shared, as without NAT.
+***
 
-- NF_CT_EXP_F_SKIP_MASTER: I kept it, v3 needs it to tell an identical
-  expectation from a clash.
+WARNING in check_flush_dependency
 
-Thanks,
-Nguyen Nhat Quan
+tree:      axboe
+URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
+base:      6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+arch:      amd64
+compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+config:    https://ci.syzbot.org/builds/c148c9e4-19ee-416e-89f7-48f78376401b/config
 
-On Tue, Dec 15, 2026 at 11:57=E2=80=AFPM Florian Westphal <fw@strlen.de> wr=
-ote:
->
-> Nguy=E1=BB=85n Nh=E1=BA=ADt Qu=C3=A2n <quan.nn24022000@gmail.com> wrote:
-> > Patched, the INVITE of phone B leaves the router with m=3Daudio 4002 an=
-d
-> > both calls have RTP in both directions without loss.
-> >
-> > I can send a v3 with this information in the changelog if you want.
->
-> Yes, please include this information, we are flooded with AI generated
-> patches and its often impossible to tell which ones are hallucinations
-> and which ones fix real, observed problems.
->
-> v3 needed, see:
->
-> https://sashiko.dev/#/patchset/20261215083850.2124079-1-quan.nn24022000%4=
-0gmail.com
->
-> Can retrying on -EALREADY turn colliding SIP packets into an unbounded
-> softirq loop over nf_conntrack_expect_lock?
->
-> (there are more AI comments in the link)
->
-> Thanks!
+bond11: (slave veth7): making interface the new active one
+------------[ cut here ]------------
+workqueue: WQ_MEM_RECLAIM bond11:bond_mii_monitor is flushing !WQ_MEM_RECLAIM events_power_efficient:nf_flow_offload_work_gc
+WARNING: kernel/workqueue.c:4049 at check_flush_dependency+0x288/0x3d0, CPU#0: kworker/u8:2/5646
+Modules linked in:
+CPU: 0 UID: 0 PID: 5646 Comm: kworker/u8:2 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
+Workqueue: bond11 bond_mii_monitor
+RIP: 0010:check_flush_dependency+0x30a/0x3d0
+Code: e8 03 48 b9 00 00 00 00 00 fc ff df 80 3c 08 00 74 08 4c 89 f7 e8 b6 2b b2 00 49 8b 16 4c 89 ef 48 89 ee 48 89 d9 4c 8b 04 24 <67> 48 0f b9 3a e9 54 ff ff ff 44 89 f1 80 e1 07 80 c1 03 38 c1 0f
+RSP: 0018:ffffc90004646ba0 EFLAGS: 00010046
+RAX: 1ffff1102d87abc3 RBX: ffff888100069d78 RCX: ffff888100069d78
+RDX: ffffffff86b88360 RSI: ffff88810ff39178 RDI: ffffffff91c11530
+RBP: ffff88810ff39178 R08: ffffffff8a3c9ad0 R09: 1ffff1100423b13e
+R10: dffffc0000000000 R11: ffffed100423b13f R12: ffff88811b4e5008
+R13: ffffffff91c11530 R14: ffff88816c3d5e18 R15: ffff88816c3d5e20
+FS:  0000000000000000(0000) GS:ffff88818bdf2000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 000000110c25cd4a CR3: 00000001159ea000 CR4: 00000000000006f0
+Call Trace:
+ <TASK>
+ __flush_work+0x2c7/0xd30
+ nf_flow_table_gc_cleanup+0x2da/0x330
+ nf_flow_table_cleanup+0xab/0x100
+ flow_offload_netdev_event+0x60/0x80
+ notifier_call_chain+0x1a5/0x3d0
+ netif_set_mac_address+0x393/0x4d0
+ dev_set_mac_address+0x10e/0x220
+ alb_set_slave_mac_addr+0x1bc/0x2f0
+ alb_swap_mac_addr+0x230/0x340
+ bond_alb_handle_active_change+0xbb7/0xe50
+ bond_change_active_slave+0x1098/0x36d0
+ bond_select_active_slave+0x8a6/0xcd0
+ bond_mii_monitor+0x3684/0x3950
+ process_scheduled_works+0xc5d/0x1650
+ worker_thread+0xa47/0xfb0
+ kthread+0x38b/0x480
+ ret_from_fork+0x514/0xb70
+ ret_from_fork_asm+0x1a/0x30
+ </TASK>
+
+
+***
+
+If these findings have caused you to resend the series or submit a
+separate fix, please add the following tag to your commit message:
+  Tested-by: syzbot@syzkaller.appspotmail.com
+
+---
+This report is generated by a bot. It may contain errors.
+syzbot ci engineers can be reached at syzkaller@googlegroups.com.
