@@ -1,96 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797388421;
-	b=eGB/Sv2RVEpW5KUMEmUBM6qEH6tZUPP2t7BhCe3z/ueZhxgiLaf/zjWoJuw+4UWwxW5m
-	 JA78tGOvtFZAY5BeNkNwLSC5wHPznv04wKq8xvYD0dVYMgXRtUZ4alhsn+UVgP+D828XH
-	 gC+oPnLbs9irk8BtdtvuxqqPBjzXnurP5mqZKbT6tSx23sh9EUcHbgHpMSCnYY26W1xzM
-	 Zk6o9fMel90XUHpDyxqCEnju9WhZVAEaxpylJFI5km7NeHoVmuSxs/MbHsSVm19M2yA5U
-	 Grx766m9FjMrApzVb5FeWtAfPdbxh/PRnqGCgIuWdx4p91w4isO/dsO5lFRvakyfqVw==
+	t=1797392336;
+	b=E0bOglBZkoKVZBupra2HwHsaXrzFn6wxJX35e2BHyfIeV8tR3IqKZtKMlOzsg6bCd2yZ
+	 J+yO6TVu7oLBG+HuJQYG76EVRfzwyjC/UC+ZIwSiGxkgZvYOMyQGnG98Hr5Jkft6QVleD
+	 Kq6pPGk/A0dkBMlbi3z9A7S/1zgyq9KLdBZxOEzPfcmhlwW1Q81wwSKL2mxSa03eBvHNk
+	 y2yedzcfF8nCTAaiHev3ckdrkHEJZo5Pji8tajc1Xsg8h4FB9tVpt4D7J3mvixSjCotJy
+	 wPr4w5JaqT8OpHqgp8e/EsMCOzCN9QwbJWRhsdFmYD+1wMlwKnECwj1pdZi9QxAYeVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797388421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392336;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
-	 X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=UYNJMmcGbY2Zi4TCQ4OeBECYyJlCTg7taBVwpHoAExM=;
-	b=1o3XU1MlRbdEJ51RttcK0DZ6L4NSUE9zEUBMIVLsQIK1SGer7TrkencBnD0i/5SXurSY
-	 KjULFxrFLpuxtz7ecc+n0tistBPOLJPyfb4CJjq4vwNJl6lj0Ft1mjLUD8FnhDWKAgtXq
-	 yGeAC5Pfi+gQCeRsgq3+WoY3cuItvAB2iAILBFqVagNNeIFVC9XDL8BGEQvrZvwZjAiCu
-	 XkqIA+Uvz+4F2K/Wh3EpcPRS03q/uTlKJ8SnszF11H8QWI8YGp6PsuQd3ShuMxvklBdZf
-	 7fDV48jaU2NORVy0tQeK3FzNgtdO+CPM0DpkPvOXnk+IwShu2izwXsMa1RUAOv0zOMA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
+	b=cm6z4I7/sYBHh9YCXmnC6byUAjTBs8eQn59qs3Sj8shEo/FieRYBHV6srbqV+xYfntF/
+	 d4l2f9xN23pYIa0yIwxR1mklZUrC+PKWSLFSx3q6zPEzOmI7VMNgy3yVdyhD4JZ+ecGaP
+	 CBw5dwfImBjqYFCrbL6qjt2p7xJhO67bpWTrnH4kFFfXgUB2IocJ9mDkA99b/oLkdv5dS
+	 gJGje5FBnjEMfvDidYgkkNQ0LsP2Hn/fwEpXP56Ts4do6B+3mPNPN9/c++QoU03Ay8y65
+	 yVRSsAHZBZwU2aWdbwnK+r1PXokpfdeH/gKVPU4dRPQD+By41aFYwo00n4R6rcYyiJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUVY0cu2;
-	arc=none smtp.remote-ip=209.85.218.53
-Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UNMXigsm;
+	arc=none smtp.remote-ip=209.85.222.197
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9496F606A69B
-	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 02:33:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9496F606A69B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51FA606A324
+	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 03:38:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C51FA606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUVY0cu2
-Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so239849666b.1
-        for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 18:33:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UNMXigsm
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f3969a2a7so242225185a.2
+        for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 19:38:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797388410; x=1797993210; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UYNJMmcGbY2Zi4TCQ4OeBECYyJlCTg7taBVwpHoAExM=;
-        b=WUVY0cu2QzFQ206MMU7tRLDQq8/te/YWkhpeA1HIyXbchI2327zuwMFfkZWJzMATow
-         qO2Dl7EuHqTUQrtIrUUahE195Ptfc+FnUyscY0uLxdIyKpFmQYjXL9MhS22OFTB41MLA
-         TwdBIZWqZlIvmcdQZQpCaGU68cBae468x6MXuxRCpiBEpWlTrG7rOcb0P5nqQgnaOBvl
-         cpMCd5x+ZhkGCsEbrsl5g7obASYUt1DmxYie/E1gP38ceNjkglsLV5M0DqyQdujuT4gq
-         zCFsp6AMOGoFYWxowZ08UiRE8an/SYg4dZFKALvMv7WSLxiw4G9g4f4rHjUdxpddI4Yi
-         v0tA==
+        d=google.com; s=20260707; t=1797392335; x=1797997135; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
+        b=UNMXigsmofWvVD6etHOW6HCtq3uBmWlutGuPA17y6Ojdr8wsgiaBrhpxt86FLqqu+1
+         MIplmSlQdsQ8C581HgQ5frfowe2Vma/ddZGmnUgAuQUTdoidam9Rp+LQX5hCD7yXIXdo
+         Oda8XjMXRfRkAUamXVmLYIjJ7ldAcTdvHG3m8jTReo482zVF+BHdEqDOwr2mrY+M7Ov8
+         l8Omr0GnzewOTw9Q7I/zGcVfE2RulKKDZQyTIXfaqbiJmf5yaA/4PWxIF92rou4GH7ht
+         HzRMbDawEjGKDomYS6SeGBv+boVu56gpldokrX50XWGQnNaNWb/KGTqjThjJcj4o6Af2
+         btkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797388410; x=1797993210;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UYNJMmcGbY2Zi4TCQ4OeBECYyJlCTg7taBVwpHoAExM=;
-        b=KxXlQVorKOzPOLQ3NvBtub9bQo28WW+uX42HGlZnQvIdZDAAEfX0usJ5ZpYDx+0+Bi
-         XVxthQOOLwZ/B52OctpFuNE7S2N65Hv8TEugMdEQhODjnmYI2IWGo37thQcPMq8Izjed
-         u7Tf43l3/on+Tq+xTQntsdmlGUBBpQxIvGJromDfNC9ASbAEr0uFyKt9dRtGvJ7LIOLw
-         qN2Lso9rUFQ57eSURJHKG8otFY5DJtKhfd2BemNBij4o8n853NbuFGoFSLQ+9T6Oepv3
-         iovWw5zdA/GVpxxHgTFaHICdJKuPv/r1Z/HrXeSnyztCVCNyPuogrF8DW2WMRn3dD74f
-         0Z5Q==
-X-Gm-Message-State: AB4q+uEx5PT6NNLwIFnKckSqwWbchmT/sgxRcJGYJYGykRRKgxaiWGJU
-	a2lYxEXsib7jSLdpRIF8fE/gLZbuIW0XOmoaw5P9ebDTcLKvRW5a05SlmMTu8tqzGBg=
-X-Gm-Gg: AZFdTZcDBfl3o+6rdKQMp5YbLXuHLci0+Eie0thOd2EMuZ2KdWb4quptncpW4xq2AIl
-	qVRr3zjDT10Gdd5e5tBtbfz9gHUcywv2jQ50xzpnMf1QeN7MOKYg60mcKm/vhxy3mQrUExyXhBp
-	HeKd2ZIunPYxOn4z7/PrFdfXWCW+HYWyi1o2NQ15fG+ZFQVilu/659yiixy7beTMG6jmPb0WmVN
-	UwS/2MCsplLWf7XEE+8vc1TAehhCKrMeBLsx7l4wojjhTPFlhyI1c/DmCL0QSsDmSq5SAyMHoPV
-	PQ1nIR0uPJTDTO8xrSKKb9Xl5XTWLSWpN9XuMzoUMSD9owD6H+IVlCZKWljmpmB3Q+AYDpIGUrc
-	QrelQGZZ6kex/TmY1XOj7qjEfQCWxYsPtXRMiFgqHfKFtNytAU0IeaFyMDSSUrM1ex1yDkv0Rbz
-	YMaW0tGLDrkfv5rJmJjqnNrRw5dgyRbeyJW27KwzbfVZcH3PJbQn4bKj+ZBlz5qSuggzfpxkTtt
-	rTRJ4OiL7B28UbOH8RZcWFr3N6869SAUVKFdOi8SWE/a9SbK8p8hagvDBI4m1AYbXJX2vKXDNA4
-	vfFhGH6R5JMdF0i7TtoYl9YhlBL3i9EEEc7dzTDgVnddUwTt7QP1IieXiFVj8kn8VDey7cZMs8n
-	UPMK0MgqqDHgNx/O3G9qom6pvXxbor20iUcF4co4u8/b5bBAlc6IgRVFrIm4stbuBgjQLCjLWQb
-	oo/vozX+k=
-X-Received: by 2002:a17:907:d20:b0:c3f:dce3:20d5 with SMTP id a640c23a62f3a-c566e44008bmr119142666b.22.1797388409897;
-        Tue, 15 Dec 2026 18:33:29 -0800 (PST)
-Received: from devuan.lan ([46.8.7.52])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb1a3bsm34429466b.38.2026.12.15.18.33.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 18:33:29 -0800 (PST)
-From: Herman Semenoff <germanaizek0@gmail.com>
-X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
-To: netfilter-devel@vger.kernel.org
-Cc: pablo@netfilter.org,
-	fw@strlen.de,
-	Herman Semenoff <GermanAizek@yandex.ru>
-Subject: [PATCH 2/6] cache: reuse dynamic struct cache for nft_cache_filter objects
-Date: Wed, 16 Dec 2026 05:32:20 +0300
-Message-ID: <20261216023224.49556-3-GermanAizek@yandex.ru>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261216023224.49556-1-GermanAizek@yandex.ru>
-References: <20261216023224.49556-1-GermanAizek@yandex.ru>
+        d=1e100.net; s=20260707; t=1797392335; x=1797997135;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
+        b=yhmacXhmIq7tEKWhqW2BS1ar14tehVRd8bYc5GfKKepktcepCFQt8zNeYQ7FlW6E5h
+         IME7TAxS9Xfr/4UfeEK16dxL6VeVQidBrKdisrEon/qIFA/G0lxeAgWeR2Zvo6mnGiU/
+         FginEPfiG+X6Z2mTa4qSCIQQ+chmsySvsF154e4SN7k2y9tQBAHvqJQFCNzl3V3sdXNi
+         7OhsIT58DOgEtcuVFekpG0FQjjUi6D5kdGTSb17lLXepQHRlPaIjjoykBp7QfpVyNijO
+         2IW7W8CSDxAOdroL9Azu2VrIq+Bm+bKKuD2/6mSoAIwXhqgYb2w+aougP57q8KLR4y9t
+         U58w==
+X-Forwarded-Encrypted: i=1; AL+hErFNYjUtpO6OCuQDzNzOsyqcTiHOKP0fPdetQ2WfsezDTcBUPtzch6MOEa+n6bCX0AIgazZyX12rjZb/nYpomgE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG/uUTEXGitsUaqYSeULK4zIxSFCqds62cXy9hJD7Vhb66SQdMZ
+	mAhxFjbF8TcratLc7kapyyFQJXV57iQ2sss1WnXeXoEYfzWPEMrf0DbtOJQXQPS2TN8zDZ8jq8d
+	pJ9D/KMcXmA==
+X-Received: from qvac23-n2.prod.google.com ([2002:a05:6214:8217:20b0:921:d66a:57a8])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a70c:b0:94c:aa4b:f247
+ with SMTP id af79cd13be357-94d49eebec5mr213997385a.81.1797392334498; Tue, 15
+ Dec 2026 19:38:54 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:38:53 -0500
+In-Reply-To: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -99,167 +77,203 @@ List-Subscribe: <mailto:netfilter-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
+Message-ID: <willemb.36aab520ef9b7@google.com>
+Subject: Re: [PATCH net-next v3 0/8] Add Northstar FA TCP/UDP NAT offload with
+ per-flow bridge validation
+From: Willem de Bruijn <willemb@google.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org
+Cc: Florian Fainelli <florian.fainelli@broadcom.com>, andrew+netdev@lunn.ch, andrew@lunn.ch, 
+	bcm-kernel-feedback-list@broadcom.com, bridge@lists.linux.dev, 
+	conor+dt@kernel.org, corbet@lwn.net, coreteam@netfilter.org, 
+	davem@davemloft.net, devicetree@vger.kernel.org, edumazet@kernel.org, 
+	fw@strlen.de, horms@kernel.org, idosch@nvidia.com, jonas.gorski@gmail.com, 
+	krzk+dt@kernel.org, kuba@kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
+	olteanv@gmail.com, pabeni@redhat.com, pablo@netfilter.org, phil@nwl.cc, 
+	rafal@milecki.pl, razor@blackwall.org, rdunlap@infradead.org, robh@kernel.org, 
+	skhan@linuxfoundation.org
+Content-Type: text/plain; charset="utf-8"
 
-struct nft_cache_filter embedded a fixed obj[NFT_CACHE_HSIZE] array of
-8192 list_head entries (64 KiB on 32-bit, 128 KiB on 64-bit), allocated
-and zero-initialized on every nft_evaluate() call and placed on the
-stack in implicit_chain_cache(), even though filter->obj is only used
-by flush set/map/meter commands.
+Florian Fainelli wrote:
+> Add nftables flowtable offload for the original flow accelerator in
+> BCM4708/BCM5301X. The eight patches provide bindings, B53/DSA metadata
+> and exception paths, cached-owner validation, per-flow bridge cache
+> revalidation, an RCU-safe STP accessor, the bgmac backend, KUnit tests
+> and a qualification guide.
+> 
+> Support a standalone WAN opposite an untagged LAN bridge with wired
+> ports and software members such as a PCIe WLAN device. Wired IPv4 TCP
+> and UDP SNAT/DNAT can use FA; software members keep software forwarding.
+> Two standalone DSA router ports remain supported. Require distinct
+> LAN/WAN router MACs, MTU 1500 and one hardware flowtable in the initial
+> network namespace. Include only physical wired DSA ports in that table.
+> 
+> GMAC2 and switch CPU port 8 (IMP0) carry the inline data path. GMAC0
+> and switch CPU port 5 (IMP1) carry TCP control, TTL, MTU and ingress
+> exceptions outside FA. Both protocols require the auxiliary connection.
+> Shared source-MAC guards force continued tuples arriving on another
+> physical port through Linux learning. Resource exhaustion preserves
+> software forwarding. Existing device trees must explicitly opt in.
+> 
+> Changes in v3:
+>   - Address Rob Herring's review with a complete BCMA GMAC schema,
+>     referencing common Ethernet and MDIO schemas and rejecting unknown
+>     properties. Remove the hard-coded unit-address constraint, use
+>     plain descriptions and add a complete GMAC example.
+>   - Address Nikolay Aleksandrov's bridge review by removing the global
+>     FDB netevent and namespace-wide generation. Bridge learning and
+>     FDB publication/deletion are unchanged; no static key is needed.
+>   - Reuse the cached bridge-path resolver during flowtable GC and
+>     admission. Retain validation-only routes for software bridge
+>     caches, including hardware-capacity fallback owners. An unrelated
+>     MAC or bridge no longer retires the connection. Add no packet-path
+>     FDB lookup. Preserve unsupported-path and non-bridge semantics.
+>   - Recover asynchronously through GC and queued hardware deletion.
+>     Full OFFLOAD-owner release can take another GC pass. Do not claim
+>     immediate convergence or zero transient loss during a client move.
+>   - Split v2 patch 3 into the generic cached-owner API, per-flow bridge
+>     revalidation, and independent bridge STP accessor preparation.
+>   - Pair the accessor's READ_ONCE() with WRITE_ONCE() in br_set_state().
+>     Place the bridge preparation immediately before its new RCU caller.
+>   - Remove the driver's global FDB-event handler. Per-flow destruction
+>     retires NAT rows and shared source guards. Keep other topology and
+>     policy notifications.
+>   - Add focused GC/reference/ownership tests, update queued hardware
+>     admission tests and document the new convergence policy. Repeat
+>     targeted board qualification of the driver and flowtable code.
+> 
+> Changes in v2 (retained features):
+>   - Support the usual bridged-LAN router layout and software members,
+>     with shared source guards and ordinary LAN switching preserved.
+>   - Validate the owner's cached routes and neighbours without creating
+>     entries; obtain the authoritative reverse peer for ingress guards.
+>   - Strengthen TCP control, route-policy, next-hop, low-MTU, exception
+>     guard and notifier lifetime handling. Reject uncertain hardware.
+>   - Correct the register-window binding and auxiliary CPU-port naming,
+>     expand tests and document bridge and fallback qualification.
+>   - The v2 global FDB generation is superseded by the v3 GC approach.
+> 
+> v1: https://lore.kernel.org/all/20261116222519.1416501-1-florian.fainelli@broadcom.com/
+> 
+> Dependencies:
+> The base-commit and prerequisite-patch-id trailers identify the tested
+> net-next snapshot and the same five independent fixes supplied with v2:
+> 
+>   net: ethernet: bgmac: validate RX length against the DMA packet capacity
+>   netfilter: flowtable: do not forward frames not addressed to the host
+>   netfilter: flowtable: retain offload ownership until deletion completes
+>   net: dsa: tag_brcm: fix link-local detection with a prepended tag
+>   net: ethernet: bgmac: update netdev MTU after changing the MAC
+> 
+> Validation of v3:
+>   - December 9: binding meta-schema, YAML lint/style, both compiled
+>     examples and 193 validation cases pass. These include all 176
+>     GMAC nodes from 44 existing Northstar boards and eight malformed
+>     nodes rejected by the revised schema.
+>   - The driver and flowtable qualification below ran on December 2
+>     on BCM953012ER / BCM53012. The only source change since that run
+>     is the GMAC schema; runtime code, tests and board DTs are identical.
+>   - ARM W=1 built-in and full module link/modpost, plus targeted objects
+>     with FA disabled and BRIDGE=n. No new warnings in changed files;
+>     the full build retains warnings in unrelated existing code.
+>   - 38/38 combined QEMU KUnit cases. Intermediate generic-only and
+>     bridge-cache stages pass 3/3 and 6/6 standalone flowtable cases.
+>   - Classic, software-flowtable and hardware TCP/UDP SNAT/DNAT controls,
+>     with advancing FA direction counters, raw keys, payload integrity,
+>     correct checksums and one TTL decrement.
+>   - 160 unrelated FDB add/delete operations across software and hardware
+>     controls, both on the active bridge and another bridge. Existing
+>     owners remain cached; hardware direction counters keep advancing.
+>   - Continued-tuple movement from a software member to wired ingress
+>     and back. Measured full owner release was 903 ms in the software
+>     case and 1440 ms in the hardware-to-software case. Hardware rows
+>     and source guards retire without global FA invalidation; strict
+>     delivery checks pass after convergence.
+>   - Simultaneous wired hardware NAT and software-member NAT, plus
+>     wrong-ingress source-guard trapping. No payload failures or new
+>     runtime kernel/FA faults; the board remains untainted.
+>   - All eight feature patches pass checkpatch.pl --strict without
+>     suppressions. Mail replay reproduces each intermediate tree and
+>     the final source, whose only hardware-tested-tree delta is the binding.
+> 
+> A software bridge member was emulated with veth; no actual WLAN radio
+> was tested. A fresh 24-hour soak of the GC implementation has not run.
+> The completed v2 soak does not qualify this changed implementation.
+> BCM4708/BCM53011 hardware, every physical LAN port, FA2/FA+, PPPoE and
+> maximum throughput remain outside this validation. Register access
+> still depends on the bootloader's GMAC3 state as documented.
+> 
+> OpenAI Codex assistance covered implementation, tests, documentation,
+> lab orchestration, changelogs and this unsent submission draft, using
+> kernel sources, prior work and the supplied review feedback.
+> 
+> Florian Fainelli (8):
+>   dt-bindings: net: describe the Northstar flow accelerator
+>   net: dsa: add Broadcom FA metadata and IPv4 exception paths
+>   net: flow_offload: allow drivers to validate and invalidate cached
+>     paths
+>   netfilter: flowtable: revalidate cached bridge destinations during GC
+>   net: bridge: allow RCU readers of the port STP state
+>   net: bgmac: add Northstar IPv4 TCP/UDP NAT flowtable offload
+>   net: add KUnit coverage for FA and flowtable path validation
+>   docs: net: document Northstar FA setup and NAT qualification
+> 
+>  .../bindings/net/brcm,bcm4708-fa.yaml         |   52 +
+>  .../bindings/net/brcm,bcm5301x-gmac.yaml      |   55 +
+>  .../ethernet/broadcom/bcm-ns-fa.rst           |  648 +++++
+>  .../device_drivers/ethernet/index.rst         |    1 +
+>  MAINTAINERS                                   |    7 +
+>  drivers/net/dsa/b53/Kconfig                   |   12 +
+>  drivers/net/dsa/b53/b53_common.c              |  520 +++-
+>  drivers/net/dsa/b53/b53_fa_test.c             |  124 +
+>  drivers/net/dsa/b53/b53_priv.h                |   16 +
+>  drivers/net/dsa/b53/b53_regs.h                |   39 +
+>  drivers/net/ethernet/broadcom/.kunitconfig    |   24 +
+>  drivers/net/ethernet/broadcom/Kconfig         |   39 +
+>  drivers/net/ethernet/broadcom/Makefile        |    1 +
+>  .../net/ethernet/broadcom/bcm-ns-fa-test.c    |  795 ++++++
+>  drivers/net/ethernet/broadcom/bcm-ns-fa.c     | 2209 +++++++++++++++++
+>  drivers/net/ethernet/broadcom/bcm-ns-fa.h     |   30 +
+>  drivers/net/ethernet/broadcom/bgmac-bcma.c    |    5 +
+>  drivers/net/ethernet/broadcom/bgmac.c         |   30 +
+>  drivers/net/ethernet/broadcom/bgmac.h         |    2 +
+>  include/linux/dsa/brcm.h                      |   34 +
+>  include/net/dsa.h                             |    2 +
+>  include/net/flow_offload.h                    |   14 +
+>  include/net/netfilter/nf_flow_table.h         |   11 +-
+>  net/bridge/br_stp.c                           |    9 +-
+>  net/dsa/Kconfig                               |   23 +
+>  net/dsa/tag_brcm.c                            |  166 +-
+>  net/dsa/tag_brcm_test.c                       |  200 ++
+>  net/netfilter/Kconfig                         |   15 +-
+>  net/netfilter/nf_flow_table_core.c            |   22 +-
+>  net/netfilter/nf_flow_table_core_test.c       |  274 ++
+>  net/netfilter/nf_flow_table_offload.c         |  174 ++
+>  net/netfilter/nf_flow_table_offload_test.c    |  243 ++
+>  net/netfilter/nf_flow_table_path.c            |    3 +
+>  net/netfilter/nft_flow_offload.c              |    6 +-
+>  34 files changed, 5771 insertions(+), 34 deletions(-)
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
+>  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
+>  create mode 100644 Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
+>  create mode 100644 drivers/net/dsa/b53/b53_fa_test.c
+>  create mode 100644 drivers/net/ethernet/broadcom/.kunitconfig
+>  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
+>  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.c
+>  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.h
+>  create mode 100644 net/dsa/tag_brcm_test.c
+>  create mode 100644 net/netfilter/nf_flow_table_offload_test.c
+> 
+> 
+> base-commit: d1f4b7c6b997c29de67ad7178ababac2328cb1b4
+> prerequisite-patch-id: cc5740b3c0df34f00a185bc49b48af0de0b4f246
+> prerequisite-patch-id: 4a2aa7a8f7a1670091364bf8856b1286bdd4e371
+> prerequisite-patch-id: 4dac987af9eb210ace8e99bf06ce4273995692bb
+> prerequisite-patch-id: d322079467996d4b88d7f928251d11869862b32a
+> prerequisite-patch-id: bfc2b85226ebd6baac17d44e5909873c908e821c
 
-Replace the fixed array with struct cache so filter->obj allocates no
-hash buckets unless cache_filter_add() is actually called, and grows
-dynamically from NFT_CACHE_HSIZE_INIT on demand. This shrinks struct
-nft_cache_filter from 64 KiB (128 KiB on 64-bit) to ~60 bytes.
-
-Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
----
- include/cache.h | 44 +++++++++++++++++++++-----------------------
- src/cache.c     | 27 ++++++++++++---------------
- 2 files changed, 33 insertions(+), 38 deletions(-)
-
-diff --git a/include/cache.h b/include/cache.h
-index 97b561e5..d51f1160 100644
---- a/include/cache.h
-+++ b/include/cache.h
-@@ -40,16 +40,29 @@ enum cache_level_flags {
- 	NFT_CACHE_FLUSHED	= (1 << 31),
- };
- 
--struct nft_filter_obj {
--	struct list_head list;
--	uint32_t	family;
--	const char	*table;
--	const char	*set;
--};
--
- #define NFT_CACHE_HSIZE_INIT	32
- #define NFT_CACHE_HSIZE		8192
- 
-+struct cache {
-+	struct list_head	*ht;
-+	struct list_head	list;
-+	uint32_t		hsize;
-+	uint32_t		count;
-+};
-+
-+struct cache_item {
-+	struct list_head	hlist;
-+	struct list_head	list;
-+	uint32_t		hash;
-+};
-+
-+struct nft_filter_obj {
-+	struct cache_item	cache;
-+	uint32_t		family;
-+	const char		*table;
-+	const char		*set;
-+};
-+
- struct nft_cache_filter {
- 	struct {
- 		uint32_t	family;
-@@ -62,9 +75,7 @@ struct nft_cache_filter {
- 		uint64_t	rule_handle;
- 	} list;
- 
--	struct {
--		struct list_head head;
--	} obj[NFT_CACHE_HSIZE];
-+	struct cache		obj;
- 
- 	struct {
- 		bool		obj;
-@@ -112,19 +123,6 @@ void set_cache_add(struct set *set, struct table *table);
- void set_cache_del(struct set *set);
- struct set *set_cache_find(const struct table *table, const char *name);
- 
--struct cache {
--	struct list_head	*ht;
--	struct list_head	list;
--	uint32_t		hsize;
--	uint32_t		count;
--};
--
--struct cache_item {
--	struct list_head	hlist;
--	struct list_head	list;
--	uint32_t		hash;
--};
--
- void cache_init(struct cache *cache);
- void cache_free(struct cache *cache);
- void cache_add(struct cache_item *item, struct cache *cache, const char *name);
-diff --git a/src/cache.c b/src/cache.c
-index 28d8dd5c..fccd22a6 100644
---- a/src/cache.c
-+++ b/src/cache.c
-@@ -102,26 +102,22 @@ static unsigned int evaluate_cache_get(struct cmd *cmd, unsigned int flags)
- struct nft_cache_filter *nft_cache_filter_init(void)
- {
- 	struct nft_cache_filter *filter;
--	int i;
- 
- 	filter = xzalloc(sizeof(struct nft_cache_filter));
--	memset(&filter->list, 0, sizeof(filter->list));
--	for (i = 0; i < NFT_CACHE_HSIZE; i++)
--		init_list_head(&filter->obj[i].head);
-+	cache_init(&filter->obj);
- 
- 	return filter;
- }
- 
- void nft_cache_filter_fini(struct nft_cache_filter *filter)
- {
--	int i;
--
--	for (i = 0; i < NFT_CACHE_HSIZE; i++) {
--		struct nft_filter_obj *obj, *next;
-+	struct nft_filter_obj *obj, *next;
- 
--		list_for_each_entry_safe(obj, next, &filter->obj[i].head, list)
--			free(obj);
-+	list_for_each_entry_safe(obj, next, &filter->obj.list, cache.list) {
-+		cache_del(&obj->cache);
-+		free(obj);
- 	}
-+	cache_free(&filter->obj);
- 	free(filter);
- }
- 
-@@ -129,15 +125,13 @@ static void cache_filter_add(struct nft_cache_filter *filter,
- 			     const struct cmd *cmd)
- {
- 	struct nft_filter_obj *obj;
--	uint32_t hash;
- 
- 	obj = xmalloc(sizeof(struct nft_filter_obj));
- 	obj->family = cmd->handle.family;
- 	obj->table = cmd->handle.table.name;
- 	obj->set = cmd->handle.set.name;
- 
--	hash = djb_hash(cmd->handle.set.name) % NFT_CACHE_HSIZE;
--	list_add_tail(&obj->list, &filter->obj[hash].head);
-+	cache_add(&obj->cache, &filter->obj, cmd->handle.set.name);
- }
- 
- static bool cache_filter_find(const struct nft_cache_filter *filter,
-@@ -146,9 +140,12 @@ static bool cache_filter_find(const struct nft_cache_filter *filter,
- 	struct nft_filter_obj *obj;
- 	uint32_t hash;
- 
--	hash = djb_hash(handle->set.name) % NFT_CACHE_HSIZE;
-+	if (!filter->obj.ht)
-+		return false;
-+
-+	hash = djb_hash(handle->set.name) & (filter->obj.hsize - 1);
- 
--	list_for_each_entry(obj, &filter->obj[hash].head, list) {
-+	list_for_each_entry(obj, &filter->obj.ht[hash], cache.hlist) {
- 		if (obj->family == handle->family &&
- 		    !strcmp(obj->table, handle->table.name) &&
- 		    !strcmp(obj->set, handle->set.name))
--- 
-2.55.0
+This series fails to apply cleanly to net-next, so CI checks could not
+run. Please rebase onto current net-next and repost v4
 
