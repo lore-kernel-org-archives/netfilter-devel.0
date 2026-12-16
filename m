@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797386220;
-	b=MhPQH624dqtawUphdjxLeicFdz5DCFiI9NefeapImFNTZGT0Y6WgqHFWRuwOVaOZctYv
-	 JdDlYBc7wmt+AJhVvKbUBTVuWCqEE0u1VOJvhM7Q4H5RL1gnoF0ynOjDbPrGsytzAxB3O
-	 6Qn+f80kOvJk85SoZAUqRtVtZlfSr6wxKCA1fyQpc+oYHuYNfY+X+Q10qAY8C38PjFje+
-	 Y7thBaKS1BbTrE8vDfj2pud6zVmavEQbDbJ5jJVMtoWoGe5KxFrtdk5i13a3ZAgc7MonU
-	 iBgUXIPHQlgk9Tj1MSlNo7/2UYHU4ZRFlGjj+yFXIs0eAG1OxgX7J3pJkVqhX291RaA==
+	t=1797387167;
+	b=t/nNv+WhklFoZrD7ktafVokvB0hy2XpOwVG4UwjpGzHtktG0e2A2ymgNYmIDDLwuYw59
+	 N6h7lyu58z5s5HeeIUlAXzbGNsrGMkCnO6jGOANezh5DYsYAxcfx2zP333ZT92YAI6wle
+	 nOhjcH7AnD7ik/MVD9A+cIfaQQW/mRcp5iXiRbNEFPI16sEoq0JUQDs5egbeDZjpuYLqh
+	 VfGxSoO6XZzttd/wlu2IhsT+s/mypy0ClIC9/+B9FZ8hwPfLvZv/krzu5Unjpg6SrKj76
+	 TvgBadMtoWl4NUsFI6sZC9U0GBgsFs3j0Wa/atNw2NzEV76v1lc/Ehz40E4DRw5DfBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797386220;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=HjwcnNbl/GHcZ6reNF9zpf0d1h3YdSh9j4jSFJXu96TKG9iOzsEsROrXXpp74O3rN4iT
-	 MCEGMnw2+AU7LwG2ZxwXga/80FgpmXfkzPHOol44eIdpBr83RSxd10sLDlgSu58e1Fh27
-	 +Qa/7ZwPA+9XykmvgslG1IFziWfvdPuRaHrAr3EJJBVsPX7MJr1ngALGT8e9t1uBSlnSc
-	 n6XEkZ2RViByYL3pjl68umHfn8ULHk0epDgvf2eNj7D2rc5VEx7WOQTTaun4bh7usRLy9
-	 uiJsnAD35uYiO38/EZcjJaK7Sv8UatY10aizV61FL+Ae8XruW13XmjvuJSiLQ+qemvw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387167;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=Ft7xnTpRJsJGg/9otXdZSzBAszGBsNoGPn+NK27ONf4=;
+	b=ukAb9T3WTvK+gHcN5yFkH7lwYdzNn3hTtxoZ+SZJ4ajxUP1gnhlQFOFN1DmjPgxQ0+2E
+	 MxY+/j050RtgWa01OU1Jur+sRqYsKUIVwNSUtssDQEDStgI8C4CUixp7txpW1DxoT+qC2
+	 7LNaBZvqTKxNbCeFVbCIRzljCHvidPvlZOkqMozqWZ6Btn6X8ylrKloCwmisrhbiU5y4a
+	 /STB32mp4Ke/J5+U/wlr7iCSirWVcPLgOAlFCU0JyLUUky7Vp1zP4yLvSDDWtzhh2IGZE
+	 4jNDb80xU64VTsGF70XytEqqHvputTuxycxDAsxbW3QAxJbASuo5gSJENY+c8xCmCEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JIwRGf3V;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=oa2TVggy;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D90C606A31D;
-	Wed, 16 Dec 2026 01:56:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C0BD4606A31D;
+	Wed, 16 Dec 2026 02:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0BD4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JIwRGf3V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3467E1F01562;
-	Wed, 16 Dec 2026 01:56:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797386219;
-	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JIwRGf3VaMu8TdTAwgt6wCZtV7YwQn8WOw1kMtcydGYBgVT0LQPIPi+ebfvx2BreH
-	 RTKsYJ2xzYr87UfjRZDFulUIoPJ1M9EYMa2U8bDUxGsF1/ttNubDYiv+8NqGAJRSV8
-	 e/55NVoBtnrKZHHXAAR8cW0og6peixDOZYX0baf6TvkR1W5vnRKqRoDn51GQWRQP6H
-	 bHkwx08DTJtj+bbtIInltudmPWEvbA9lP3qDnJv1sZ1Eml2iKkD3dSK65MPpGH6E4V
-	 plsnX/2bFUhvtWwKdIIyVf2TtP8u0Yb/+kobmj+UbIC07rBIHgKBO4jULt7T3v1xUN
-	 7MK1ba9kgyJ0w==
-From: netdev-bot+sinfo@kernel.org
-To: Pablo Neira Ayuso <pablo@netfilter.org>
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=oa2TVggy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1797387163;
+	bh=Ft7xnTpRJsJGg/9otXdZSzBAszGBsNoGPn+NK27ONf4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=oa2TVggyBFy912tt/d6SOPljSD/+3LHyGVeDwx29sShupQSudCIdNTFcoYYAcg8oa
+	 73l+GKXvLBRCWiY6JHhKcn+BE3sHqWnQSrHUDm5jeLL7N1KKEhdhzqa4HwziUQ4+wB
+	 Zur6epdJSAM4AxfNi5UbrxNv7jONfmpphbCQg4o9Ct+ui/bgzcUsaeXv/0UnUyDMV/
+	 n7/I+MSl22/jFT18+sUlJNV8lgfosbKa6nNxRYvGzoV0XRxcbJBWfUsPtN+ei3c0gm
+	 AgdV8Ex6oMKNLuYlLhYGrLRG8MsYRbkv7HR6elzeAWoZJtv8x2JXLgqdVMt5uSEmRV
+	 DwX02fqqSzLPg==
+Received: from netfilter.org (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 9149B60081;
+	Wed, 16 Dec 2026 03:12:43 +0100 (CET)
+Date: Wed, 16 Dec 2026 03:12:40 +0100
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: netdev-bot+sinfo@kernel.org
 Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
- netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
- edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
-Subject: 
- Re: [PATCH net 1/2] netfilter: ipv6: stop the conntrack fragment search at AH
-Date: Wed, 16 Dec 2026 01:56:58 +0000
-Message-ID: <179738621870.3294.15961286203295924707@kernel.org>
-In-Reply-To: <20261216015355.3183366-2-pablo@netfilter.org>
+	netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
+Subject: Re: [PATCH net 1/2] netfilter: ipv6: stop the conntrack fragment
+ search at AH
+Message-ID: <ayHzmJeFTcdrIxSX@chamomile>
 References: <20261216015355.3183366-1-pablo@netfilter.org>
  <20261216015355.3183366-2-pablo@netfilter.org>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+ <179738621870.3294.15961286203295924707@kernel.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -64,26 +67,33 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <179738621870.3294.15961286203295924707@kernel.org>
 
-Hi!
+On Wed, Dec 16, 2026 at 01:56:58AM +0000, netdev-bot+sinfo@kernel.org wrote:
+> Hi!
+> 
+> This is an automated message. This series looks like a fix, but its
+> commit messages seem to be missing some information:
+> 
+>  - How the issue was discovered, e.g. hit in production, hit during
+>    development, syzbot report, manual code inspection, LLM or static
+>    analysis tool scan.
+> 
+>  - Whether the issue was actually triggered, or is only theoretical
+>    (e.g. found by LLM and not proven at runtime). If it was triggered
+>    please include the symptoms, like the stack trace or kernel messages.
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+This is a regular pull request containing one fix and a MAINTAINERS
+file update.
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
-
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
-
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
-
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+> Please do not repost the series just to address the above. Instead,
+> reply to this email with the missing information, so that reviewers
+> can take it into account.
+> 
+> *IMPORTANT*: If you do repost (for other reasons) - please include
+> the relevant info in the cover letter or commit messages.
+> -- 
+> The evaluation is done by an LLM so it may be wrong, if you think
+> that is the case please reply and explain.
