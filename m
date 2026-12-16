@@ -1,55 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797444722;
-	b=NcSIldqdvlfuWDMvPC2SGWiAEA6R1w4JLt5PoVd5XvUHSxs8krBVaxu2CT3uxDV+lJps
-	 ozTf7X++8mMGe1Z6MXvAeyTeKDiP2AzvZZxy64BSozbDBy4FgCLOosZ8vzF4YWgex28Zc
-	 pwGi5Ecg4AcoQzUr8QJgUEM8goFEr7/cYvIWZpk81XhxFoD5v7Ap06dMIg2pgRbbymDnS
-	 uvRRtkmZQ+mPLGeIn1rHGR57i/xGecr55R6LpAkuUJZCzpXNS50GYA0znxNj4WSPgR4GV
-	 hJj0okdGbu/SWNRgBPE0goQDoLkwdp+qL/NXkeMBpQ5LaFNQ2MsduQsqYHpXW5Nk1eQ==
+	t=1797449620;
+	b=occ3RzZ2ymIkj7Hl1Yrz/13xCqSQCvOr5V4yRj6temim7Z6VNpqGfEUawsBCTPb3br7l
+	 EgNA59Xi1zu+Uy0qJPyEqQBuunQ7N1H7IJkzXrBpjWEy1yCw9QUCU8W3VxqqDAFrC0XhO
+	 3Y0hoDuPcJAvlmkSgfcTANpzELsjyWZsJoGd3rqN08arIr3CNlnsmfct8NZvj7uVtBBAR
+	 dQDtA0lUt4tgFzaqMZkd8JvqfFIgR7hxa2aOp2UtkqqkZNkFHQ29sKbLr4+nNxY6FDRhZ
+	 xvL62TZytrbX+B5g7gb9xCVRPR2onyBg84Hkb/rsjmJH1BX9I+eVfkQ84YqqKZ0wB/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797444722;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=D5/VSz1bcX4hj2RilbisY4yZ01jN6+L2Q1BvUvKkE6Q=;
-	b=q4EhKnOfX7Ey8P9Q08t3yMesv+u8cHhCMjHEBKStmfVP8iX/wx99hmN+dkEWbV82Gact
-	 RsOdsdcXj26WTg1+m78X9EyzlZ6sFKu3ip+uorB8m2LFYVk/kBR3rknUzfJAXl4OTLE4N
-	 l3x5ZfHHfavPMsO7CYgdaXiBB4RR1y4d+9hHv00MGg9Y3d+g2O0+AeOvuNxJ2XLa3cbj7
-	 G9ZTcE806d1RcWY2SNTb64IsXAuEDUoltPvIwnlLhQO8jzNihQP5Av3t1Xtj0G0xgVE8u
-	 6oYWztoIm24NsgIRNBBpmYqSsC+kkC2dfRUUGXQ3hykA1Khah3Su231TdW09FSMDz6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449620;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jcnhYFA/oW3l7G1iXmrq7VXFzh5A8sMgmgRtiMrYcNE=;
+	b=wlrhv59FAmzHn8NhZ9I3PQCPOxqIzeB3k4iRe1AWhy4e5hW7/fOZFEjDZAuTL+SKCosd
+	 shXrwihp0YEC2zlLwURHXFrSA4fR4x0+nfw+279qd1OAzzNoIlrxnf63BGVipHlm7mlQF
+	 XGrlG6R+UlmmmTrcGBuZZETr+3o3nSL/Rlu2jQtUOBvJDpVUWfrKPFG5rgjyGC7v1havn
+	 9xe7fn3FOyTxA9QyRj8moMWxLRdwZyBfSrIKrGWAyxN7E7WthJJuPw5PJW2yl9Nzt1zNv
+	 bk3+ziU6AEY2Wv7O1Rs9ZovZ4mM5WWqz9zV9HmHN9RXN+Z6En8vyXD2/7U2dleza8FA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMd3sd2n;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=ikotaslabs.com;
+	spf=pass smtp.mailfrom=ikotaslabs.com;
+	dkim=pass header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=TaU83jHw;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96225606A6A7
-	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 18:12:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D852D606A31D
+	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 19:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D852D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ikotaslabs.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ikotaslabs.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMd3sd2n
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35CD31F01570
-	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 18:12:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797444722;
-	bh=D5/VSz1bcX4hj2RilbisY4yZ01jN6+L2Q1BvUvKkE6Q=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=QMd3sd2nwgUOiMkp+GWhyBI1NtrRHFwQshtXLNhaQHYHkvu3M/3BTWpl/1XmOsdDU
-	 ZbMPVoVJ1X+i8mnVySreZWy5kEGQYzKRmPla8n/eU8q+GU8W5R4FYTeTaiyjTlJS25
-	 mowY2ZKC1QdRbKa5M2ZUMJs+6BMbM3wLfwSoQODavQZiSnuAqLN/pJOQ22BQjfqUMM
-	 AX5A09FVEA4SqXMUoQcE5O0zoqSAhpeaIB7ctTuc1hlNyaueE9pmplbJHL8QeULGhB
-	 ebnRuMR6YiAhXPC1Gd0MV/d8FUgOc9Kwp3Nrg6ddSZelpCTM2wdRXMln0DcEAvojmN
-	 c7ET/V4FJUAbA==
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-8629ef8613aso907813a34.3
-        for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 10:12:02 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHLolUWwtY1DXkNwlKuNn97qaK+IY6Rk6ca1iJFIjZfAoFWjyuc/wyc14PcPsQ4k0WrdYB/Ns6bpTRTnl4jN7E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9CZ4ovxuqM+CrWPiHNDfx9OzJuQg9p9UqLYvXrYTTsoE2Xcdx
-	KrcxwToeYbPg3eaTibHDAaDvGtxxL9ofh2bZUS3iaNlhbNZv1jePaqYZ6M3qYH7C2lbiEeLTOol
-	CAJAzhwtRqF7ZqgeWrISoISSvJylYzbs=
-X-Received: by 2002:a05:6820:1f13:b0:71c:b9ea:632a with SMTP id
- 006d021491bc7-71f6bd185bamr2646755eaf.71.1797444721389; Wed, 16 Dec 2026
- 10:12:01 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ikotaslabs.com header.i=@ikotaslabs.com header.a=rsa-sha256 header.s=google header.b=TaU83jHw
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso5525256eec.0
+        for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 11:33:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ikotaslabs.com; s=google; t=1797449619; x=1798054419; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jcnhYFA/oW3l7G1iXmrq7VXFzh5A8sMgmgRtiMrYcNE=;
+        b=TaU83jHw23PU7hCw25wp3DP/lrvsp9i41tcwBfTehxvRMO6m+sA6mzPyHggf8xgE1g
+         6iz45fa/5HAYaiuK3JavcIkGnBU67DnE46tCb97GLYdgshQF+bOtzxBkhzMmSKsC8CjB
+         LD6cY/fbh/MeKIdkjE9rFxbn2XBF3f+C55AuiJervCfQngHbl9z7OFsJa8ow0Mv8bhjR
+         MF9PvlHe25j0T/f7VdLiCRS0wXX67NiRsltjgMZ+vAtthsBdYBCzPAm3aT0h4ZHvnyL/
+         IwZCu7Q2hlSaJJ+8zlJmp3Pw0co9MJl+5Mqti3h17O5YlVeClPgsc2Abx/KNqUusXOeT
+         VXow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797449619; x=1798054419;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jcnhYFA/oW3l7G1iXmrq7VXFzh5A8sMgmgRtiMrYcNE=;
+        b=YPhAOIZ9pz84Hs/i7nCYSnUtvzl8BHI4Ke4jq2eaQ8YEQwnDpAKNqb0g//T1UV1yXQ
+         eUDpd/o4p7eWsiIShwVtDFhIIe4GToC/5KAFXzc12giKFU9RJUJts8TxH3yJwXQWxzxi
+         v78XDGz0esZYpKgX8+nxgpHdOa25zSaEo5ekHXc3PyZ9G0yH/BMVpCOZnyz/x0uGSjjO
+         MWTDf8tbO6uUMPnMmf8c+ytRwO1DogC5HBxL2SD+T3N+UozPPCdn16ukQf4eSLGlxBk+
+         /mtIUN8oHwzvC9urT7DxKtT8xQdVEpzbiBAq0TX1OspoMqx9PKufkk1exlKvEOW3sf/Z
+         XuNQ==
+X-Forwarded-Encrypted: i=1; AL+hErHXt7BbEM2AC1+RIsjisZ/NkXam1HQNJUsm7f/snw+GeZ0pOE1usnS2yex80oC+YCnPZlNzjMI5kqTvvVBJ9VI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEynCHC9kGTNc++eQp/MCYv05tAmOjbvOlIyvO70wfWqb0mP1pe
+	QAC3FHZEOXUnhkrUet6TBLkFdnR7C4QPaqN1+IMhNkfDGbjokUnfJ5gezDayzMOH4gcNtOUKkui
+	pH8jc/OfA
+X-Gm-Gg: AZFdTZd99+DGYO9T85HEZhzpSIlFC4sPtD6kgfRC0xO8MIUtMaF46KUAPanFLqzQfpY
+	iT4kK0ADkpnqVEEeSRxkG2TA6WhXjeU0w322qDzqUJeHrtshJQw1tQh4IkvlrHiRj/9Xzrzfrme
+	8/cQyXF8ZTSvYZq2vBqk64PxmUO+9DW092S8LI8mVqGNv8swL0+5lWRBOcLSM2YwYG5LHwI52ok
+	VLNAi8M1LWnVUy6r8Uurk/dlvmFamCNK1q3dhL6xRRfa2hJHz/tCZ6vd5kGoX2EFwQgvijjbJWY
+	xRUGqhbE40FRzQ6w+EkCbWWXgSIIN/8kmeSDyOnQqk/EdkX/E8kBdDxY8qHLJcAqhQR35Fu64NL
+	FR1pD5oDf3ARiubLayEF6/3Ru+0gE9+8wBP1R6GF1kaaeYEbvyevOj03mC3X9Yvniv2gCHH1bKu
+	A6u0/6AQyFBYmU7RPOmlqdOYpEvMqCAdRlE+f918Pd5OOqlmz05ZMTe9TsMdQ6cI7aDEBeuIsSZ
+	NpbwUBWp40ZZGc6IfhEkUJhJlyerrPz/+r1++XGTQTpdQnN792pSN6okiJ4Os6g/XJGXugKg5r2
+	23tf0Bs6itjBKX1RDB7VrTVLGIGaln8yjre3kFgXXh9iUtUynUavXLguZJ16XARzpnaN1sVs9lX
+	l+6Pf+80eOxl/5IUDx8danDID9zq/YMos0CY+vsv0v7dStkeaOCSC6TFfBrym6kehDxgPwUD2Dd
+	RwQho5HQGLZNZsCrRCG79rLX0DoudK0aYnmH/cK/4=
+X-Received: by 2002:a05:7300:e78c:b0:386:a520:1029 with SMTP id 5a478bee46e88-38a575fa8ffmr4594023eec.9.1797449618572;
+        Wed, 16 Dec 2026 11:33:38 -0800 (PST)
+Received: from gx81.tail3ecf1.ts.net ([240b:11:99c0:1c00:9e6b:ff:fe84:e26e])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d8409sm12094277c88.12.2026.12.16.11.33.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 11:33:38 -0800 (PST)
+From: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+To: pablo@netfilter.org,
+	fw@strlen.de
+Cc: phil@nwl.cc,
+	netfilter-devel@vger.kernel.org
+Subject: [PATCH v3 nf] netfilter: nft_exthdr: drop on invalid TCP option bytes after EOL
+Date: Thu, 17 Dec 2026 04:33:32 +0900
+Message-ID: <20261216193332.1181584-1-ryosuke@ikotaslabs.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -59,182 +98,122 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214020143.1677305-1-xuanqiang.luo@linux.dev> <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
-In-Reply-To: <20261214020143.1677305-3-xuanqiang.luo@linux.dev>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Wed, 16 Dec 2026 19:11:50 +0100
-X-Gmail-Original-Message-ID: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pHcshdPOBDUhrcnqNDTjuy7FwB7moN3ZHEUQIGaAXchKh-exRt_LV7YkI
-Message-ID: <CAL4Wiiqwnv0wz5kFkaSm9=HQNC8-rkbvuFg5DtdkeFCsf9nASQ@mail.gmail.com>
-Subject: Re: [PATCH net-next v2 2/6] ipv4: avoid a stack canary in ip_finish_output2()
-To: Xuanqiang Luo <xuanqiang.luo@linux.dev>
-Cc: netdev@vger.kernel.org, Simon Horman <horms@kernel.org>, 
-	David Laight <david.laight.linux@gmail.com>, Gang Yan <gang.yan@linux.dev>, 
-	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	John Fastabend <john.fastabend@gmail.com>, Andrii Nakryiko <andrii@kernel.org>, 
-	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	Matthieu Baerts <matttbe@kernel.org>, Mat Martineau <martineau@kernel.org>, 
-	Geliang Tang <geliang@kernel.org>, David Ahern <dsahern@kernel.org>, 
-	Ido Schimmel <idosch@nvidia.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, bpf@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, mptcp@lists.linux.dev, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Le lun. 14 d=C3=A9c. 2026 =C3=A0 03:03, Xuanqiang Luo <xuanqiang.luo@linux.=
-dev> a =C3=A9crit :
->
-> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
->
-> ip_neigh_gw4() passes the address of its by-value @daddr argument to
-> __neigh_create() when the lockless lookup finds no neighbour.
->
-> Once inlined, this forces a stack canary (CONFIG_STACKPROTECTOR_STRONG=3D=
-y)
-> into its callers, ip_finish_output2() being the one in the transmit path
-> of every IPv4 packet, although creating a neighbour is rare compared to
-> finding one.
->
-> Change ip_neigh_gw4() to take a pointer to the address, like
-> ip_neigh_gw6(). All callers have the address in the route, in the packet,
-> in static storage or in another object that is not on their stack.
->
-> Call it only once in ip_neigh_for_gw() and ipv4_dst_neigh_lookup(), so
-> that the lookup and the creation are no longer inlined twice there.
->
-> Change the type of ipv4_nh in struct bpf_nh_params to __be32, since its
-> address is now given to ip_neigh_gw4().
->
-> Note that skb_do_redirect() and nf_flow_offload_ip_hook() still need a
-> canary for other reasons.
->
-> $ scripts/bloat-o-meter -t vmlinux.old vmlinux.new
-> add/remove: 0/0 grow/shrink: 1/5 up/down: 3/-769 (-766)
-> Function                                     old     new   delta
-> nf_flow_offload_ip_hook                     2065    2068      +3
-> ip_do_fragment                              1441    1425     -16
-> skb_do_redirect                             4529    4446     -83
-> ipv4_dst_neigh_lookup                        684     587     -97
-> vrf_finish_output                           1614    1345    -269
-> ip_finish_output2                           1775    1471    -304
-> Total: Before=3D24077656, After=3D24076890, chg -0.00%
->
-> Reviewed-by: Simon Horman <horms@kernel.org>
-> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> ---
->  include/linux/filter.h           |  2 +-
->  include/net/route.h              | 16 ++++++++--------
->  net/core/filter.c                |  6 ++++--
->  net/ipv4/route.c                 | 15 +++++++--------
->  net/netfilter/nf_flow_table_ip.c |  4 +++-
->  5 files changed, 23 insertions(+), 20 deletions(-)
->
-> diff --git a/include/linux/filter.h b/include/linux/filter.h
-> index 84d770aea722..71002d80b91d 100644
-> --- a/include/linux/filter.h
-> +++ b/include/linux/filter.h
-> @@ -871,7 +871,7 @@ struct bpf_skb_data_end {
->  struct bpf_nh_params {
->         u32 nh_family;
->         union {
-> -               u32 ipv4_nh;
-> +               __be32 ipv4_nh;
->                 struct in6_addr ipv6_nh;
->         };
->  };
-> diff --git a/include/net/route.h b/include/net/route.h
-> index 3fccd31eb74d..1571e1c6082c 100644
-> --- a/include/net/route.h
-> +++ b/include/net/route.h
-> @@ -406,15 +406,15 @@ static inline int ip4_dst_hoplimit(const struct dst=
-_entry *dst)
->  }
->
->  static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
-> -                                            __be32 daddr)
-> +                                            const __be32 *daddr)
->  {
->         struct neighbour *neigh;
->
-> -       neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
-> +       neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)*daddr);
->         if (unlikely(!neigh)) {
->                 struct neigh_table *tbl =3D arp_table(dev_net(dev));
->
-> -               neigh =3D __neigh_create(tbl, &daddr, dev, false);
-> +               neigh =3D __neigh_create(tbl, daddr, dev, false);
->         }
+In nft_exthdr_tcp_eval(), optlen() treats TCPOPT_EOL and TCPOPT_NOP as
+one byte, so matching walks past TCPOPT_EOL and can match bytes after
+EOL. Linux tcp_parse_options() stops at TCPOPT_EOL, and RFC 9293
+section 3.1 (MUST-69) requires zero padding after EOL.
 
-I think Sashiko is right on this one [1].
+For example, if an input rule accepts a SYN matching "tcp option
+timestamp exists" and drops otherwise, a SYN with a timestamp only
+after EOL matches and is accepted, while the Linux TCP listener ignores
+trailing bytes and sends a SYN-ACK without a timestamp.
 
-rt->rt_gw4 can be changed while we only hold rcu_read_lock():
-when an ICMP redirect is received, update_or_create_fnhe() calls
-fill_route_from_fnhe() on the cached fnhe_rth_input / fnhe_rth_output
-routes, and rt->rt_gw4 is overwritten in place, under fnhe_lock.
+Simply returning a miss at TCPOPT_EOL is not enough when a later accept
+rule can match, such as on a forwarding path. That passes malformed
+post-EOL bytes and leaves the firewall assuming how downstream
+endpoints parse them.
 
-Before this patch, rt->rt_gw4 was read once, and both the lookup and
-___neigh_create() were using this private copy.
+Update nft_exthdr_tcp_eval() to remember the first match, stop at the
+first TCPOPT_EOL, and check every remaining TCP option byte before
+returning. Even an earlier match or explicit EOL lookup must wait so
+invalid trailing bytes are dropped. If any post-EOL byte is neither
+TCPOPT_EOL nor TCPOPT_NOP, set NF_DROP and return immediately.
+TCPOPT_NOP after EOL is tolerated for compatibility, not required by
+RFC 9293.
 
-After it, ___neigh_create() reads rt->rt_gw4 again, in
-trace_neigh_create() and more importantly in
+Only packets evaluated by this matching expression are checked. Valid
+option presence and value handling, and the TCP option set and strip
+paths, remain unchanged.
 
-memcpy(n->primary_key, pkey, key_len);
+Fixes: 935b7f643018 ("netfilter: nft_exthdr: add TCP option matching")
+Signed-off-by: Ryosuke Iwahashi <ryosuke@ikotaslabs.com>
+---
+v3:
+  - Limit the change to TCP option matching. Leave set and strip alone.
+  - Validate the bytes after EOL even for a match earlier in the list
+    or a lookup of EOL itself.
 
-key_len is not a constant, so nothing guarantees a single 4-byte load
-here. In theory we could insert in arp_tbl a neighbour for an address
-that is neither the old gateway nor the new one.
+v2:
+  - Resend without line wrapping.
 
-The window is tiny, but there is no good reason to add this, and a much
-smaller patch avoids both the canary and the issue.
+v2: https://lore.kernel.org/netfilter-devel/20261121055253.1801718-1-ryosuke@ikotaslabs.com/
 
-Please keep the current ip_neigh_gw4(dev, __be32 daddr) prototype, and
-only move the slow path out of line, something like (untested):
+Tested with IPv4 and IPv6 at the input and forward hooks in QEMU/KVM.
+On the unpatched kernel the timestamp rule accepted the SYN above.
+On v2 that rule missed it and a later accept rule let it through.
+On v3 the expression dropped it before the later rule ran. A normal
+timestamp still matched. I also checked the egress interface for
+forwarded packets.
 
-/* net/ipv4/arp.c */
-struct neighbour *ip_neigh_gw4_create(struct net_device *dev, __be32 daddr)
-{
-return __neigh_create(arp_table(dev_net(dev)), &daddr, dev, false);
-}
-EXPORT_SYMBOL(ip_neigh_gw4_create);
+Codex helped implement and test the change in local VMs. Gemini
+drafted the commit message. Codex and Claude also helped with wording.
 
-/* include/net/route.h */
-static inline struct neighbour *ip_neigh_gw4(struct net_device *dev,
-    __be32 daddr)
-{
-struct neighbour *neigh;
+ net/netfilter/nft_exthdr.c | 41 ++++++++++++++++++++++++++------------
+ 1 file changed, 28 insertions(+), 13 deletions(-)
 
-neigh =3D __ipv4_neigh_lookup_noref(dev, (__force u32)daddr);
-if (unlikely(!neigh))
-neigh =3D ip_neigh_gw4_create(dev, daddr);
-
-return neigh;
-}
-
-(The export is needed, ip_neigh_gw4() and ip_neigh_for_gw() are used
-from modules.)
-
-The address of @daddr is only taken in the out of line helper, so
-ip_finish_output2() and friends no longer need a canary, and the
-creation path is no longer duplicated in each caller.
-
-Then there is no need for:
-
-- the static const __be32 in bpf_out_neigh_v4()
-- the bpf_nh_params.ipv4_nh type change
-- open-coding rt_nexthop() in nf_flow_queue_xmit4()
-- the changes in ipv4_dst_neigh_lookup()
-
-Calling ip_neigh_gw4() once in ip_neigh_for_gw() is still fine if this
-helps the generated code, but this could be a separate patch.
-
-[1] https://lore.kernel.org/netdev/179744053738.3136.4752608148687368101@ke=
-rnel.org/
-
-pw-bot: cr
+diff --git a/net/netfilter/nft_exthdr.c b/net/netfilter/nft_exthdr.c
+index 861bab93f435..b41fd155b83f 100644
+--- a/net/netfilter/nft_exthdr.c
++++ b/net/netfilter/nft_exthdr.c
+@@ -192,6 +192,7 @@ static void nft_exthdr_tcp_eval(const struct nft_expr *expr,
+ 	u8 buff[sizeof(struct tcphdr) + MAX_TCP_OPTION_SPACE];
+ 	struct nft_exthdr *priv = nft_expr_priv(expr);
+ 	unsigned int i, optl, tcphdr_len, offset;
++	unsigned int match = 0;
+ 	u32 *dest = &regs->data[priv->dreg];
+ 	struct tcphdr *tcph;
+ 	u8 *opt;
+@@ -204,24 +205,38 @@ static void nft_exthdr_tcp_eval(const struct nft_expr *expr,
+ 	for (i = sizeof(*tcph); i < tcphdr_len - 1; i += optl) {
+ 		optl = optlen(opt, i);
+ 
+-		if (priv->type != opt[i])
+-			continue;
++		/* Keep the first match, but check the padding before using it. */
++		if (!match && priv->type == opt[i])
++			match = i;
+ 
+-		if (i + optl > tcphdr_len || priv->len + priv->offset > optl)
+-			goto err;
++		if (opt[i] != TCPOPT_EOL)
++			continue;
+ 
+-		offset = i + priv->offset;
+-		if (priv->flags & NFT_EXTHDR_F_PRESENT) {
+-			nft_reg_store8(dest, 1);
+-		} else {
+-			if (priv->len % NFT_REG32_SIZE)
+-				dest[priv->len / NFT_REG32_SIZE] = 0;
+-			memcpy(dest, opt + offset, priv->len);
++		while (++i < tcphdr_len) {
++			if (opt[i] != TCPOPT_EOL && opt[i] != TCPOPT_NOP) {
++				regs->verdict.code = NF_DROP;
++				return;
++			}
+ 		}
+-
+-		return;
++		break;
+ 	}
+ 
++	if (!match)
++		goto err;
++
++	optl = optlen(opt, match);
++	if (match + optl > tcphdr_len || priv->len + priv->offset > optl)
++		goto err;
++
++	offset = match + priv->offset;
++	if (priv->flags & NFT_EXTHDR_F_PRESENT) {
++		nft_reg_store8(dest, 1);
++	} else {
++		if (priv->len % NFT_REG32_SIZE)
++			dest[priv->len / NFT_REG32_SIZE] = 0;
++		memcpy(dest, opt + offset, priv->len);
++	}
++	return;
+ err:
+ 	if (priv->flags & NFT_EXTHDR_F_PRESENT)
+ 		*dest = 0;
