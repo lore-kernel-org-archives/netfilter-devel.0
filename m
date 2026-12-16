@@ -1,74 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392336;
-	b=E0bOglBZkoKVZBupra2HwHsaXrzFn6wxJX35e2BHyfIeV8tR3IqKZtKMlOzsg6bCd2yZ
-	 J+yO6TVu7oLBG+HuJQYG76EVRfzwyjC/UC+ZIwSiGxkgZvYOMyQGnG98Hr5Jkft6QVleD
-	 Kq6pPGk/A0dkBMlbi3z9A7S/1zgyq9KLdBZxOEzPfcmhlwW1Q81wwSKL2mxSa03eBvHNk
-	 y2yedzcfF8nCTAaiHev3ckdrkHEJZo5Pji8tajc1Xsg8h4FB9tVpt4D7J3mvixSjCotJy
-	 wPr4w5JaqT8OpHqgp8e/EsMCOzCN9QwbJWRhsdFmYD+1wMlwKnECwj1pdZi9QxAYeVA==
+	t=1797392384;
+	b=3JmoAm+vpBkykz8UAsOGlDm18oD+KFf8i2LaHSxNvi0bCBdYwcqJxl1RTz+K6LYUIFuw
+	 WohApkHN3V7/FwqgPhl27orHdU4w7Pb5N4bGfe8iI7RJ3U8+//TwJR1clOTTGwidIJl3Z
+	 ca3OY+/z6tD5kQsSjQXZ6WAmpHbm5DMZXNUubfU8p7i4TzmIVozjhJJp62WZg9VVzUAi4
+	 zMnEM+9t+3MB6jLg5HsAvzbDtw9FheP0Wgy6fY0/2kY389NU5JLnboAsZgsMcc9XyUvxc
+	 32O+ghpdzriUciGterv9TS+VA2SYYMs2cfyuFJ9C9Ne1vUiz1tUot2yQL4bc66QL8Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392336;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392384;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
-	b=cm6z4I7/sYBHh9YCXmnC6byUAjTBs8eQn59qs3Sj8shEo/FieRYBHV6srbqV+xYfntF/
-	 d4l2f9xN23pYIa0yIwxR1mklZUrC+PKWSLFSx3q6zPEzOmI7VMNgy3yVdyhD4JZ+ecGaP
-	 CBw5dwfImBjqYFCrbL6qjt2p7xJhO67bpWTrnH4kFFfXgUB2IocJ9mDkA99b/oLkdv5dS
-	 gJGje5FBnjEMfvDidYgkkNQ0LsP2Hn/fwEpXP56Ts4do6B+3mPNPN9/c++QoU03Ay8y65
-	 yVRSsAHZBZwU2aWdbwnK+r1PXokpfdeH/gKVPU4dRPQD+By41aFYwo00n4R6rcYyiJw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=g4JeFZNVgd+rVTz/nBrFroDvQtjh5NUsYrJHZAjyLQc=;
+	b=nuYk38lunIAB50cwU5O4ZHBjmYefigTCuAgD/A0Cc1kkEVGIYU3HkrlxUepRmnSLu42y
+	 M18AS2qZI9u5dQKzuyremAxxOUAVrhHSKo4dmP3enc/PM55Yl67XC1L1J2gJH1OcI+Jc3
+	 paqjPJBe6EaIKQfyLqrEiN/rhux2Arr3iMR6M+SgsH6RIRv/mgSzTfjuPChaLlMWeBcFX
+	 SaSNpgM+Ik9unURHHjJ+N4qbXANFNyGPR7N++DA9pnaIKCYOWnJYoHczqIx/jjGq9mMAz
+	 RhkFuX3RQKA88eRiZ06KnFp078FF6TkvqOnQxtXV8GU1EmsRLdu7XoervouJb/YTSDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UNMXigsm;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PybWGzIy;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51FA606A324
-	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 03:38:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C51FA606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B802606A31D
+	for <netfilter-devel@vger.kernel.org>; Wed, 16 Dec 2026 03:39:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B802606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UNMXigsm
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-93f3969a2a7so242225185a.2
-        for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 19:38:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PybWGzIy
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-38431138772so1979118eec.1
+        for <netfilter-devel@vger.kernel.org>; Tue, 15 Dec 2026 19:39:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797392335; x=1797997135; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
-        b=UNMXigsmofWvVD6etHOW6HCtq3uBmWlutGuPA17y6Ojdr8wsgiaBrhpxt86FLqqu+1
-         MIplmSlQdsQ8C581HgQ5frfowe2Vma/ddZGmnUgAuQUTdoidam9Rp+LQX5hCD7yXIXdo
-         Oda8XjMXRfRkAUamXVmLYIjJ7ldAcTdvHG3m8jTReo482zVF+BHdEqDOwr2mrY+M7Ov8
-         l8Omr0GnzewOTw9Q7I/zGcVfE2RulKKDZQyTIXfaqbiJmf5yaA/4PWxIF92rou4GH7ht
-         HzRMbDawEjGKDomYS6SeGBv+boVu56gpldokrX50XWGQnNaNWb/KGTqjThjJcj4o6Af2
-         btkA==
+        d=gmail.com; s=20260707; t=1797392383; x=1797997183; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g4JeFZNVgd+rVTz/nBrFroDvQtjh5NUsYrJHZAjyLQc=;
+        b=PybWGzIyRdmB0sDHD1rRiCY5qj3Lkj1IPZjo7NIRzl8qvPtP2Fc4yAd+awXvnCeVYC
+         HP3qc4Y8Lvxclc+kOfrtOark7z6Mqt37F5kSyR61nge5MQnKZ0fPCpkjGxXSwTPkDZ1g
+         1cK20gEiG9T3vygrgKN+yLsww/lnCvXVHRgtaIuRs2WBUapJw8ErW88oYDkiKay/Rit5
+         LbKUn0ihyQvzIwTUQSG6BS5YwgC7geM0UEHwvhh1Lkof9Rn6J6HCEVTJNV46MdRUWvJC
+         GEfdFhdHssMM6QofjqO6ls7rCWSF/alqy0cWbVCSRt7grgABme3ikXMs0/u4GRtx/Gxz
+         Bf3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797392335; x=1797997135;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797392383; x=1797997183;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9OOJ8ioqXcNF5SDFg85ci+rcbl+3ri/RR2Ldmw3g5Sc=;
-        b=yhmacXhmIq7tEKWhqW2BS1ar14tehVRd8bYc5GfKKepktcepCFQt8zNeYQ7FlW6E5h
-         IME7TAxS9Xfr/4UfeEK16dxL6VeVQidBrKdisrEon/qIFA/G0lxeAgWeR2Zvo6mnGiU/
-         FginEPfiG+X6Z2mTa4qSCIQQ+chmsySvsF154e4SN7k2y9tQBAHvqJQFCNzl3V3sdXNi
-         7OhsIT58DOgEtcuVFekpG0FQjjUi6D5kdGTSb17lLXepQHRlPaIjjoykBp7QfpVyNijO
-         2IW7W8CSDxAOdroL9Azu2VrIq+Bm+bKKuD2/6mSoAIwXhqgYb2w+aougP57q8KLR4y9t
-         U58w==
-X-Forwarded-Encrypted: i=1; AL+hErFNYjUtpO6OCuQDzNzOsyqcTiHOKP0fPdetQ2WfsezDTcBUPtzch6MOEa+n6bCX0AIgazZyX12rjZb/nYpomgE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG/uUTEXGitsUaqYSeULK4zIxSFCqds62cXy9hJD7Vhb66SQdMZ
-	mAhxFjbF8TcratLc7kapyyFQJXV57iQ2sss1WnXeXoEYfzWPEMrf0DbtOJQXQPS2TN8zDZ8jq8d
-	pJ9D/KMcXmA==
-X-Received: from qvac23-n2.prod.google.com ([2002:a05:6214:8217:20b0:921:d66a:57a8])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:a70c:b0:94c:aa4b:f247
- with SMTP id af79cd13be357-94d49eebec5mr213997385a.81.1797392334498; Tue, 15
- Dec 2026 19:38:54 -0800 (PST)
-Date: Tue, 15 Dec 2026 22:38:53 -0500
-In-Reply-To: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
+        bh=g4JeFZNVgd+rVTz/nBrFroDvQtjh5NUsYrJHZAjyLQc=;
+        b=jMEHRcAkxXPNWcrB9YMjbDEpg7mD2lcEefAx/KkfDgWKLcQ0jf2eHhsKMBVNfCrJWi
+         8dsIVJoXodUabQb6sGHe/IcMN0LyHFBBCyiIByeDuvA71jP9r1HmD2/smNYKxV7/pSBT
+         I7uHa/3MrdBdPGlPlpQ5pxpSHJrI5TIkDuakY/ZKMoYqmRcb4oxBcICH3PRMo4Ek71An
+         lwH348RnoJmIXBHcdjz8Pi/NUUt0kDTUxHKdGJKZ1ERChVS1TAIQOjXZn1B8WEdvujtw
+         smpsjYQT/t1DqFx0fBRvdPD/l253UUvzS6hwfVttKXiIya0Pny11brYaxO5Hm9rcdpsi
+         NJYw==
+X-Gm-Message-State: AB4q+uGhQ4nTJ5uWdNWs880H81R6eBCNFg7kxKyp5TKqBTavWJpczXL0
+	RmlILlguaCheDdkXikhZe0iQevqSs/hnZRb9FbYAV9hERaTT+iKqplwBP/+4iUteshA=
+X-Gm-Gg: AZFdTZdKZ8CrqqOBFT4KhRApNu5l8Deqf+LQ1bATAonSV+vjfj7Y2khXqhgxBDFPALD
+	dly+ErVOKHuVC2+DGR0fva8/4nuyhbh//EdvMDm/g6nO7YIR6O+5tbxM/7ZLm5lmOE72CnFWw8n
+	BnpUD5KL5pNjPYGL6PcnJVWZqF51KzqC8dqsxK8HFSfe6WXAonoCWZ2wXruzJtLD0cXhGqmfd1N
+	NfIpHuN96GVzR++G11l80EuhXzUH4WtXGw67QQBFP1zKmR3UwoYzoPV5KPdnu+mYDt2Sf0uEdTM
+	FHye1GrVouYgH6skJJH/wqGbdGls6NfjxxZSjtdJu6hARFugGCIU38sMvhMJunAzeCLtvgbRfVE
+	4DSNVg1v8bn6m2eraM+v8PFQJr2aXpBOcDABw9qVn7rYnhIeWOIXfD1CbnxHZujBQfxgJZtfAsi
+	PsadJJkijuCrlIfPMfWxrOG+WgC4GhgZ7sUWCPfbJpgTke0+F/rX/W/mutWWo918d1PCYb/EdTu
+	Ff2lrXiLNaZ+jtqOZOA2sqBy/xdCd4N8QyviNl+gxCQeVsCcXjP0wKi8YumdHAF5zOIMQk5gUE9
+	5dpoQdawcPR7pGNJthgmie0IwDDkrmdYkvPoGwAd5V9I1fnKmVzM19cD3BIvuFx4u/0=
+X-Received: by 2002:a05:7300:7313:b0:38a:36b7:a2b9 with SMTP id 5a478bee46e88-38a53f8f20amr2000714eec.9.1797392382940;
+        Tue, 15 Dec 2026 19:39:42 -0800 (PST)
+Received: from localhost.localdomain ([27.72.57.251])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm3928405eec.19.2026.12.15.19.39.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 19:39:42 -0800 (PST)
+From: Alexander Nguyen Nhat Quan <quan.nn24022000@gmail.com>
+To: netfilter-devel@vger.kernel.org
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	coreteam@netfilter.org,
+	katrina.xiaorz@gmail.com
+Subject: [PATCH nf v3] netfilter: nf_nat_sip: handle -EALREADY when picking media ports
+Date: Wed, 16 Dec 2026 10:39:29 +0700
+Message-Id: <20261216033929.3746020-1-quan.nn24022000@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -77,203 +94,139 @@ List-Subscribe: <mailto:netfilter-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209203411.1103378-1-florian.fainelli@broadcom.com>
-Message-ID: <willemb.36aab520ef9b7@google.com>
-Subject: Re: [PATCH net-next v3 0/8] Add Northstar FA TCP/UDP NAT offload with
- per-flow bridge validation
-From: Willem de Bruijn <willemb@google.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>, netdev@vger.kernel.org
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>, andrew+netdev@lunn.ch, andrew@lunn.ch, 
-	bcm-kernel-feedback-list@broadcom.com, bridge@lists.linux.dev, 
-	conor+dt@kernel.org, corbet@lwn.net, coreteam@netfilter.org, 
-	davem@davemloft.net, devicetree@vger.kernel.org, edumazet@kernel.org, 
-	fw@strlen.de, horms@kernel.org, idosch@nvidia.com, jonas.gorski@gmail.com, 
-	krzk+dt@kernel.org, kuba@kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
-	olteanv@gmail.com, pabeni@redhat.com, pablo@netfilter.org, phil@nwl.cc, 
-	rafal@milecki.pl, razor@blackwall.org, rdunlap@infradead.org, robh@kernel.org, 
-	skhan@linuxfoundation.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Florian Fainelli wrote:
-> Add nftables flowtable offload for the original flow accelerator in
-> BCM4708/BCM5301X. The eight patches provide bindings, B53/DSA metadata
-> and exception paths, cached-owner validation, per-flow bridge cache
-> revalidation, an RCU-safe STP accessor, the bgmac backend, KUnit tests
-> and a qualification guide.
-> 
-> Support a standalone WAN opposite an untagged LAN bridge with wired
-> ports and software members such as a PCIe WLAN device. Wired IPv4 TCP
-> and UDP SNAT/DNAT can use FA; software members keep software forwarding.
-> Two standalone DSA router ports remain supported. Require distinct
-> LAN/WAN router MACs, MTU 1500 and one hardware flowtable in the initial
-> network namespace. Include only physical wired DSA ports in that table.
-> 
-> GMAC2 and switch CPU port 8 (IMP0) carry the inline data path. GMAC0
-> and switch CPU port 5 (IMP1) carry TCP control, TTL, MTU and ingress
-> exceptions outside FA. Both protocols require the auxiliary connection.
-> Shared source-MAC guards force continued tuples arriving on another
-> physical port through Linux learning. Resource exhaustion preserves
-> software forwarding. Existing device trees must explicitly opt in.
-> 
-> Changes in v3:
->   - Address Rob Herring's review with a complete BCMA GMAC schema,
->     referencing common Ethernet and MDIO schemas and rejecting unknown
->     properties. Remove the hard-coded unit-address constraint, use
->     plain descriptions and add a complete GMAC example.
->   - Address Nikolay Aleksandrov's bridge review by removing the global
->     FDB netevent and namespace-wide generation. Bridge learning and
->     FDB publication/deletion are unchanged; no static key is needed.
->   - Reuse the cached bridge-path resolver during flowtable GC and
->     admission. Retain validation-only routes for software bridge
->     caches, including hardware-capacity fallback owners. An unrelated
->     MAC or bridge no longer retires the connection. Add no packet-path
->     FDB lookup. Preserve unsupported-path and non-bridge semantics.
->   - Recover asynchronously through GC and queued hardware deletion.
->     Full OFFLOAD-owner release can take another GC pass. Do not claim
->     immediate convergence or zero transient loss during a client move.
->   - Split v2 patch 3 into the generic cached-owner API, per-flow bridge
->     revalidation, and independent bridge STP accessor preparation.
->   - Pair the accessor's READ_ONCE() with WRITE_ONCE() in br_set_state().
->     Place the bridge preparation immediately before its new RCU caller.
->   - Remove the driver's global FDB-event handler. Per-flow destruction
->     retires NAT rows and shared source guards. Keep other topology and
->     policy notifications.
->   - Add focused GC/reference/ownership tests, update queued hardware
->     admission tests and document the new convergence policy. Repeat
->     targeted board qualification of the driver and flowtable code.
-> 
-> Changes in v2 (retained features):
->   - Support the usual bridged-LAN router layout and software members,
->     with shared source guards and ordinary LAN switching preserved.
->   - Validate the owner's cached routes and neighbours without creating
->     entries; obtain the authoritative reverse peer for ingress guards.
->   - Strengthen TCP control, route-policy, next-hop, low-MTU, exception
->     guard and notifier lifetime handling. Reject uncertain hardware.
->   - Correct the register-window binding and auxiliary CPU-port naming,
->     expand tests and document bridge and fallback qualification.
->   - The v2 global FDB generation is superseded by the v3 GC approach.
-> 
-> v1: https://lore.kernel.org/all/20261116222519.1416501-1-florian.fainelli@broadcom.com/
-> 
-> Dependencies:
-> The base-commit and prerequisite-patch-id trailers identify the tested
-> net-next snapshot and the same five independent fixes supplied with v2:
-> 
->   net: ethernet: bgmac: validate RX length against the DMA packet capacity
->   netfilter: flowtable: do not forward frames not addressed to the host
->   netfilter: flowtable: retain offload ownership until deletion completes
->   net: dsa: tag_brcm: fix link-local detection with a prepended tag
->   net: ethernet: bgmac: update netdev MTU after changing the MAC
-> 
-> Validation of v3:
->   - December 9: binding meta-schema, YAML lint/style, both compiled
->     examples and 193 validation cases pass. These include all 176
->     GMAC nodes from 44 existing Northstar boards and eight malformed
->     nodes rejected by the revised schema.
->   - The driver and flowtable qualification below ran on December 2
->     on BCM953012ER / BCM53012. The only source change since that run
->     is the GMAC schema; runtime code, tests and board DTs are identical.
->   - ARM W=1 built-in and full module link/modpost, plus targeted objects
->     with FA disabled and BRIDGE=n. No new warnings in changed files;
->     the full build retains warnings in unrelated existing code.
->   - 38/38 combined QEMU KUnit cases. Intermediate generic-only and
->     bridge-cache stages pass 3/3 and 6/6 standalone flowtable cases.
->   - Classic, software-flowtable and hardware TCP/UDP SNAT/DNAT controls,
->     with advancing FA direction counters, raw keys, payload integrity,
->     correct checksums and one TTL decrement.
->   - 160 unrelated FDB add/delete operations across software and hardware
->     controls, both on the active bridge and another bridge. Existing
->     owners remain cached; hardware direction counters keep advancing.
->   - Continued-tuple movement from a software member to wired ingress
->     and back. Measured full owner release was 903 ms in the software
->     case and 1440 ms in the hardware-to-software case. Hardware rows
->     and source guards retire without global FA invalidation; strict
->     delivery checks pass after convergence.
->   - Simultaneous wired hardware NAT and software-member NAT, plus
->     wrong-ingress source-guard trapping. No payload failures or new
->     runtime kernel/FA faults; the board remains untainted.
->   - All eight feature patches pass checkpatch.pl --strict without
->     suppressions. Mail replay reproduces each intermediate tree and
->     the final source, whose only hardware-tested-tree delta is the binding.
-> 
-> A software bridge member was emulated with veth; no actual WLAN radio
-> was tested. A fresh 24-hour soak of the GC implementation has not run.
-> The completed v2 soak does not qualify this changed implementation.
-> BCM4708/BCM53011 hardware, every physical LAN port, FA2/FA+, PPPoE and
-> maximum throughput remain outside this validation. Register access
-> still depends on the bootloader's GMAC3 state as documented.
-> 
-> OpenAI Codex assistance covered implementation, tests, documentation,
-> lab orchestration, changelogs and this unsent submission draft, using
-> kernel sources, prior work and the supplied review feedback.
-> 
-> Florian Fainelli (8):
->   dt-bindings: net: describe the Northstar flow accelerator
->   net: dsa: add Broadcom FA metadata and IPv4 exception paths
->   net: flow_offload: allow drivers to validate and invalidate cached
->     paths
->   netfilter: flowtable: revalidate cached bridge destinations during GC
->   net: bridge: allow RCU readers of the port STP state
->   net: bgmac: add Northstar IPv4 TCP/UDP NAT flowtable offload
->   net: add KUnit coverage for FA and flowtable path validation
->   docs: net: document Northstar FA setup and NAT qualification
-> 
->  .../bindings/net/brcm,bcm4708-fa.yaml         |   52 +
->  .../bindings/net/brcm,bcm5301x-gmac.yaml      |   55 +
->  .../ethernet/broadcom/bcm-ns-fa.rst           |  648 +++++
->  .../device_drivers/ethernet/index.rst         |    1 +
->  MAINTAINERS                                   |    7 +
->  drivers/net/dsa/b53/Kconfig                   |   12 +
->  drivers/net/dsa/b53/b53_common.c              |  520 +++-
->  drivers/net/dsa/b53/b53_fa_test.c             |  124 +
->  drivers/net/dsa/b53/b53_priv.h                |   16 +
->  drivers/net/dsa/b53/b53_regs.h                |   39 +
->  drivers/net/ethernet/broadcom/.kunitconfig    |   24 +
->  drivers/net/ethernet/broadcom/Kconfig         |   39 +
->  drivers/net/ethernet/broadcom/Makefile        |    1 +
->  .../net/ethernet/broadcom/bcm-ns-fa-test.c    |  795 ++++++
->  drivers/net/ethernet/broadcom/bcm-ns-fa.c     | 2209 +++++++++++++++++
->  drivers/net/ethernet/broadcom/bcm-ns-fa.h     |   30 +
->  drivers/net/ethernet/broadcom/bgmac-bcma.c    |    5 +
->  drivers/net/ethernet/broadcom/bgmac.c         |   30 +
->  drivers/net/ethernet/broadcom/bgmac.h         |    2 +
->  include/linux/dsa/brcm.h                      |   34 +
->  include/net/dsa.h                             |    2 +
->  include/net/flow_offload.h                    |   14 +
->  include/net/netfilter/nf_flow_table.h         |   11 +-
->  net/bridge/br_stp.c                           |    9 +-
->  net/dsa/Kconfig                               |   23 +
->  net/dsa/tag_brcm.c                            |  166 +-
->  net/dsa/tag_brcm_test.c                       |  200 ++
->  net/netfilter/Kconfig                         |   15 +-
->  net/netfilter/nf_flow_table_core.c            |   22 +-
->  net/netfilter/nf_flow_table_core_test.c       |  274 ++
->  net/netfilter/nf_flow_table_offload.c         |  174 ++
->  net/netfilter/nf_flow_table_offload_test.c    |  243 ++
->  net/netfilter/nf_flow_table_path.c            |    3 +
->  net/netfilter/nft_flow_offload.c              |    6 +-
->  34 files changed, 5771 insertions(+), 34 deletions(-)
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm4708-fa.yaml
->  create mode 100644 Documentation/devicetree/bindings/net/brcm,bcm5301x-gmac.yaml
->  create mode 100644 Documentation/networking/device_drivers/ethernet/broadcom/bcm-ns-fa.rst
->  create mode 100644 drivers/net/dsa/b53/b53_fa_test.c
->  create mode 100644 drivers/net/ethernet/broadcom/.kunitconfig
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa-test.c
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.c
->  create mode 100644 drivers/net/ethernet/broadcom/bcm-ns-fa.h
->  create mode 100644 net/dsa/tag_brcm_test.c
->  create mode 100644 net/netfilter/nf_flow_table_offload_test.c
-> 
-> 
-> base-commit: d1f4b7c6b997c29de67ad7178ababac2328cb1b4
-> prerequisite-patch-id: cc5740b3c0df34f00a185bc49b48af0de0b4f246
-> prerequisite-patch-id: 4a2aa7a8f7a1670091364bf8856b1286bdd4e371
-> prerequisite-patch-id: 4dac987af9eb210ace8e99bf06ce4273995692bb
-> prerequisite-patch-id: d322079467996d4b88d7f928251d11869862b32a
-> prerequisite-patch-id: bfc2b85226ebd6baac17d44e5909873c908e821c
+nf_nat_sdp_media() looks for a free pair of ports for the RTP and RTCP
+expectations. It tries the next pair on -EBUSY and drops the packet on
+any other error.
 
-This series fails to apply cleanly to net-next, so CI checks could not
-run. Please rebase onto current net-next and repost v4
+An identical expectation of another class or another master conntrack
+used to result in -EBUSY, but is now reported as -EALREADY. Only the
+code path without NAT was changed to handle this. With NAT, the second
+of two phones that use the same RTP port with the same server cannot
+make a call:
+
+  phone A  INVITE, m=audio 4000  -> expect 4000/4001, forwarded
+  phone B  INVITE, m=audio 4000  -> -EALREADY, dropped
+
+An SDP message that uses one port for two media types is dropped, too.
+
+On -EALREADY, check where the existing expectation forwards to:
+
+ - Another endpoint: the port is taken, try the next pair.
+
+ - The same endpoint, e.g. two media types on one port, a dialog that
+   moved to another conntrack, or the SDP of a server that is not NATed:
+   keep the port and share the expectation, as it is done without NAT.
+   The media stream already uses this port, so the SDP must not announce
+   another one.
+
+Limit the search to 128 pairs, like nf_nat_exp_find_port(), because each
+attempt takes nf_conntrack_expect_lock. Keep it linear, so that a phone
+whose port was changed before finds its own expectation again.
+
+The bug was found and the fix was written with the help of an LLM. It
+was then reproduced with three Asterisk 21 instances on User Mode Linux,
+two phones behind a masquerading router with "-j CT --helper sip" and one
+server, with both phones set to RTP port 4000. This was not tested on a
+real device. Without this change, the INVITE of the second phone is
+dropped, both on nf/main and on the 6.6 based kernel of a CPE that enables
+the SIP helper by default on some models:
+
+  helper sip dropping packet: all ports in use for SDP media
+
+With this change on nf/main, both calls have audio in both directions.
+The shared port cases and the limit were tested with a script that sends
+SIP and media packets.
+
+Fixes: 876c27314ce5 ("netfilter: nf_conntrack_sip: allow duplicate SDP expectations")
+Fixes: 3c00fb0bf0e0 ("netfilter: nf_conntrack_sip: fix expectation clash")
+Signed-off-by: Alexander Nguyen Nhat Quan <quan.nn24022000@gmail.com>
+---
+v3: - limit the number of attempts (Florian, sashiko)
+    - do not change the port if the existing expectation forwards to the
+      same endpoint. v2 also changed the port of the server and of a
+      second media type on the same port, which broke media (sashiko)
+    - NF_CT_EXP_F_SKIP_MASTER is kept, it is needed to tell an identical
+      expectation from a clash
+    - describe how the bug was found and tested (Pablo, Florian)
+v2: fix the email address in the Signed-off-by line, no code change
+
+ net/netfilter/nf_nat_sip.c | 42 +++++++++++++++++++++++++++++++++++---
+ 1 file changed, 39 insertions(+), 3 deletions(-)
+
+diff --git a/net/netfilter/nf_nat_sip.c b/net/netfilter/nf_nat_sip.c
+index 8c412bcf6cff..4ce4d420f356 100644
+--- a/net/netfilter/nf_nat_sip.c
++++ b/net/netfilter/nf_nat_sip.c
+@@ -586,6 +586,41 @@ static unsigned int nf_nat_sdp_session(struct sk_buff *skb, unsigned int protoff
+ 	return mangle_content_len(skb, protoff, dataoff, dptr, datalen);
+ }
+ 
++/* An identical expectation of another master or class can be shared if it
++ * forwards to the same endpoint.
++ */
++static bool nf_nat_sdp_can_share(const struct nf_conn *ct,
++				 const struct nf_conntrack_expect *exp)
++{
++	const struct nf_conntrack_expect *i;
++
++	i = __nf_ct_expect_find(nf_ct_net(ct), nf_ct_zone(ct), &exp->tuple);
++
++	return !i || (nf_inet_addr_cmp(&i->saved_addr, &exp->saved_addr) &&
++		      i->saved_proto.all == exp->saved_proto.all);
++}
++
++static int nf_nat_sdp_share_pair(const struct nf_conn *ct,
++				 struct nf_conntrack_expect *pair[])
++{
++	int i, ret;
++
++	if (!nf_nat_sdp_can_share(ct, pair[0]) ||
++	    !nf_nat_sdp_can_share(ct, pair[1]))
++		return -EBUSY;
++
++	for (i = 0; i < 2; i++) {
++		ret = nf_ct_expect_related(pair[i], NF_CT_EXP_F_SKIP_MASTER);
++		if (ret < 0 && ret != -EALREADY) {
++			if (i == 1)
++				nf_ct_unexpect_related(pair[0]);
++			return -EINVAL;
++		}
++	}
++
++	return 0;
++}
++
+ /* So, this packet has hit the connection tracking matching code.
+    Mangle it, and change the expectation to match the new version. */
+ static unsigned int nf_nat_sdp_media(struct sk_buff *skb, unsigned int protoff,
+@@ -598,6 +633,7 @@ static unsigned int nf_nat_sdp_media(struct sk_buff *skb, unsigned int protoff,
+ 				     union nf_inet_addr *rtp_addr)
+ {
+ 	struct nf_conntrack_expect *rtp_pair[2] = { rtp_exp, rtcp_exp };
++	unsigned int attempts_left = 128;
+ 	enum ip_conntrack_info ctinfo;
+ 	struct nf_conn *ct = nf_ct_get(skb, &ctinfo);
+ 	enum ip_conntrack_dir dir = CTINFO2DIR(ctinfo);
+@@ -632,11 +668,11 @@ static unsigned int nf_nat_sdp_media(struct sk_buff *skb, unsigned int protoff,
+ 
+ 		ret = nf_ct_expect_related_pair(rtp_pair,
+ 						NF_CT_EXP_F_SKIP_MASTER);
++		if (ret == -EALREADY)
++			ret = nf_nat_sdp_share_pair(ct, rtp_pair);
+ 		if (ret == 0)
+ 			break;
+-		else if (ret == -EBUSY)
+-			continue;
+-		else if (ret < 0) {
++		if (ret != -EBUSY || --attempts_left == 0) {
+ 			port = 0;
+ 			break;
+ 		}
+
+base-commit: 6902a2bb708c4075d3de6ec18ab6a5864c4c1aa2
+-- 
+2.25.1
 
