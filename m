@@ -1,65 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797540378;
-	b=JQaxBi0sfluIWK4JY/2jmR+1tsMzV7EqM+KSKFFEakPCtcH7NDtgz3geRszf31TccpUP
-	 wdmf11IoR2oUYPVF2GoBWj8EWHY9Sk+Vpb5vZIMJ/K00v2TX8edI+FGSivp7X8AVAkz0s
-	 NcJQ1SqmckM409/JDLKw3o+5vXinUm+RnAipJYZl+HHslYxrBuMy5X98jviMzanFkuraH
-	 Gqdf/SBt++11cz+ksswjrYSqTtukQIVzfz1uE71p6W8lNdn4ULOUxQrpgUuIR7CP74VuY
-	 bl6D29YIdzWiq8gVq1dqoCVhVpMgxKDhI13KUvOv//nlEDB9m7sPhH4qv0+gilaPv6g==
+	t=1797560466;
+	b=AqhCUXklh1RoL0ms11EFv3jUvCAprsXACkiCJPj7pSeCwodv/S8oxuXp+X+n+Vx+f7C/
+	 VA2Lreu+TLj8qffBTfKX9RpVO/9+nzqWupJCYm8dpzk5gwZxOSqkm3Xs55CCnasIuhqgM
+	 CK2Ytg7N6VzxbwWiNbl3CaoYZBt8QgH5wzk1W4JZOVXhP2NFPEbTTIMni287jYu9+5CKi
+	 WDHu9gY/hiSicBXmgPw4CprKkoeAkhvUy5OVuN2RP6n338He4kUAvuzx7juALMzhostzA
+	 RvjHJbanc+N9qcGMzxlj6t8necxnqP3OpdZJNQwi+VqN739qC238is5tI+M2wJJKgbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797540378;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
-	bh=j1tta1QNySZUIuEyDW4ivafXnML9LPcyNkWPNetkqvc=;
-	b=RZaFRTgUPeCDe6tDCHbWwoNRbF19L+3MX856u2Quetd3fwRcTeK4h6Etfg++uFSsD5sb
-	 RWV+eF9VhCz+5O+OJ2aZgxwXLI54qkKzRlTr7VojMxqq2/GQwnc1dnyhed9eePJPwFrIy
-	 O5yCPLRuO7i3Xn2+SIcDwXwvozI/HmpzUIAxKCKnOVcx/RyCpFvNO7BRLl8X6NP25UukP
-	 DkvHrL8iihzN63UNz2KMGEk/mSmoMRm+PK9ETfP3MGlKfRJjhx2S6ZOUrJhJIIONYg0vV
-	 mC/qb//z9ZH1duG45POJKpykMlROolsRzkDVDzOEMe5D64cCE3oCGM3iQZ0fZkMjxYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560466;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=t4syxMaFPjenVvk6KnJnkrriKpaSDk0wOn/zPC+XvUw=;
+	b=182OqmlGs9xBCZzVSAVfNE6Be5zabchFidaZVS35NWKSjkJi2gvmZv0vt71nqIZIr774
+	 5Cv9sRQBeJDJDS1i8UNPZIFWkv5zoGdSjm7l9ZGuWlyw7G+JDhGyMtA9fY/NUTRMvyVsr
+	 qLtVQjdJKTiMq0BAkaGOzElQL4R66TJQxZAV0AZESb2yEN6QyYEVbzHeR1Z+5s+LQKujZ
+	 Wm0B67AxCqIc1M/IYHEfG7O53LzK/UXr6P8zKmhq7yW5/mqAleooJHVw41hVB/alcj1iS
+	 eRnwXAA6wMP8hfCdg4PBObImHBqbBgJl9FjGdhYcnSaXT6Gw6vzvl3GXclyTNO3JbZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=netfilter.org;
-	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b="i/Sva7vN";
-	arc=none smtp.remote-ip=217.70.190.124
-Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 17A86606A323
-	for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 20:46:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17A86606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IEcuxK9q;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 061CD606A31D;
+	Fri, 18 Dec 2026 02:21:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 061CD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=i/Sva7vN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797540375;
-	bh=j1tta1QNySZUIuEyDW4ivafXnML9LPcyNkWPNetkqvc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=i/Sva7vNArpyD21TEjKn6UD43EhmX/V/SW5+0S5uJ+pdWTjimJoz6Nvxxe+8EQKd1
-	 bZ+u5dxIZuBEserbSkYFmduqdeawIsoUGlaDowGggtxble7OwojZ2b32rF7ITbmNLq
-	 +dDSVYs4C908V4c+g7Kinlnkg1FzIe/xfPMOHSpkZHbMakUGiRPXHHm6xDvNuWHg+r
-	 gYUDInaUETqvZaSdi4X9cZ6VgaHKoB0XVk1yKpU/T3Lu1luL+NdcUPDwoBkXPLJtzB
-	 75zt1xzo4ub0GGp23trn4Y7lej+Do+VhimO/qHlsIudedB5EK0iuiKUJCWWEo+4IY6
-	 7Swkqgqc/4CvQ==
-Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id BD1A26007C;
-	Thu, 17 Dec 2026 21:46:15 +0100 (CET)
-Date: Thu, 17 Dec 2026 21:46:13 +0100
-From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: Ran Johnson <johnsonrano@gmail.com>
-Cc: netfilter-devel@vger.kernel.org, Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>, Lorenzo Bianconi <lorenzo@kernel.org>
-Subject: Re: [PATCH nf-next,v15 3/4] netfilter: flowtable: cache destination
- hw address for XMIT_NEIGH type
-Message-ID: <ayRKFa0zncpZr51_@chamomile>
-References: <20261217004214.3393410-1-pablo@netfilter.org>
- <20261217004214.3393410-3-pablo@netfilter.org>
- <179751081706.6107.14132563313416466562@gmail.com>
- <ayPZzYq-K0964Bwf@chamomile>
- <CAJobxikNqyuP36uH3BbmY_984JTURwxO6S3255q3j_QQ2he-8w@mail.gmail.com>
- <ayRJXrXVSai5YqA6@chamomile>
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IEcuxK9q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=IEcuxK9qcwdO/+3+hGLoMJprXmR1tcj9xqYnWJ2M+vHfHvF9burcOa6XpVv9TjhZlYMYVRAimy+vP
+	 VRXF71eRfCtA0/iVF5SERWqyhCjkT2520wcVNnMShoWEhcbCAy+7K43/w2THJ0g+gSi/2c6I98Xe7p
+	 eXJFE0jIqtEe/3Ak=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b249885d3f-ed2c0;
+	Fri, 18 Dec 2026 10:20:56 +0800 (CST)
+X-RM-TRANSID:2ee66b249885d3f-ed2c0
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b24986e6a0-cb591;
+	Fri, 18 Dec 2026 10:20:55 +0800 (CST)
+X-RM-TRANSID:2ee56b24986e6a0-cb591
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: ralf@mandelbit.com,
+	netfilter-devel@vger.kernel.org
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	netdev@vger.kernel.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>
+Subject: Re: [PATCH v5 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
+Date: Thu, 17 Dec 2026 19:27:37 +0800
+Message-ID: <20261217112737.303525-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216173654.894971-1-ralf@mandelbit.com>
+References: <20261216173654.894971-1-ralf@mandelbit.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -69,166 +73,35 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="xSneaHKFP0JPLOw7"
-Content-Disposition: inline
-In-Reply-To: <ayRJXrXVSai5YqA6@chamomile>
+Content-Transfer-Encoding: 8bit
+
+Hi Ralf,
+
+thanks for the review.
+
+The comment is shortened in v6 as you suggested.
+
+I agree the CHECKSUM_PARTIAL seed assumption in the helpers is the
+root cause and I have a net/core fix under preparation: the same
+target-pointer discrimination, but living inside
+inet_proto_csum_replace*() so every caller (act_nat, OVS, IPVS,
+nft_payload, BPF) is covered at once.  It comes with an audit of
+all 55 in-tree callers: the behaviour only changes for
+CHECKSUM_PARTIAL skbs where the updated field is not the offload
+target and not GSO - the two cases that produce a wrong or stale
+checksum today; seed users such as TCP sequence adjustment are
+bit-identical.  Your suggested skb_csum_is_partial() shape is
+very close to what I had; I will take your ordering (target check
+before skb_is_gso, so the common non-encapsulated path does not
+touch skb_shinfo) into it.
+
+Until that lands (it needs its own discussion on netdev), this
+series keeps the fix local to the netfilter callers so the
+observable bug is fixed on the netfilter path independently of
+the net/core timeline.  v6 mentions the plan in the commit
+message.
+
+v6 incoming.
 
 
---xSneaHKFP0JPLOw7
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 
-On Thu, Dec 17, 2026 at 09:43:14PM +0100, Pablo Neira Ayuso wrote:
-> On Thu, Dec 17, 2026 at 10:30:15PM +0900, Ran Johnson wrote:
-> > On Thu, Dec 17, 2026 at 01:47:09PM +0100, Pablo Neira Ayuso wrote:
-> > > The tweak to force FLOW_OFFLOAD_XMIT_DIRECT with NF_FLOWTABLE_HW_OFFLOAD
-> > > should be removed IMO.
-> > >
-> > > With this 3/4 it should be easier to make so XMIT_NEIGH can be used
-> > > for offloaded flows, it will be just a matter of setting h_source when
-> > > XMIT_NEIGH and FLOW_OFFLOAD_XMIT_DIRECT. The nf_flow_table_offload.c
-> > > will need an update too.
-> > 
-> > Thanks. Will you fold this into this series?
-> 
-> That's one possibility.
-> > 
-> > > The issue you describe happens with the beginning of the IPIP support
-> > > in combination with hardware offload.
-> > 
-> > Removing the tweak depends on 3/4, so it cannot go to nf. Should nf get
-> > the one-line !info->num_tuns check as a stopgap, or would you rather
-> > leave nf as is?
-> 
-> See attached patch, untested. Since _XMIT_NEIGH contains the same
-> information as _XMIT_DIRECT, there is no to force _XMIT_DIRECT.
-
-Forgot attachment to consolidate XMIT_DIRECT and XMIT_NEIGH in the
-flowtable offload codebase after this series.
-
---xSneaHKFP0JPLOw7
-Content-Type: text/x-diff; charset=utf-8
-Content-Disposition: attachment; filename="untested.patch"
-
-diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
-index 4365859220e6..dd6e35a6b4cc 100644
---- a/net/netfilter/nf_flow_table_offload.c
-+++ b/net/netfilter/nf_flow_table_offload.c
-@@ -236,7 +236,7 @@ static int flow_offload_eth_src(struct net *net,
- {
- 	struct flow_action_entry *entry0 = flow_action_entry_next(flow_rule);
- 	struct flow_action_entry *entry1 = flow_action_entry_next(flow_rule);
--	const struct flow_offload_tuple *other_tuple, *this_tuple;
-+	const struct flow_offload_tuple *this_tuple;
- 	struct net_device *dev = NULL;
- 	const unsigned char *addr;
- 	u32 mask, val;
-@@ -249,15 +249,8 @@ static int flow_offload_eth_src(struct net *net,
- 
- 	switch (this_tuple->xmit_type) {
- 	case FLOW_OFFLOAD_XMIT_DIRECT:
--		addr = this_tuple->out.h_source;
--		break;
- 	case FLOW_OFFLOAD_XMIT_NEIGH:
--		other_tuple = &flow->tuplehash[!dir].tuple;
--		dev = dev_get_by_index(net, other_tuple->iifidx);
--		if (!dev)
--			return -ENOENT;
--
--		addr = dev->dev_addr;
-+		addr = this_tuple->out.h_source;
- 		break;
- 	default:
- 		return -EOPNOTSUPP;
-@@ -286,13 +279,9 @@ static int flow_offload_eth_dst(struct net *net,
- {
- 	struct flow_action_entry *entry0 = flow_action_entry_next(flow_rule);
- 	struct flow_action_entry *entry1 = flow_action_entry_next(flow_rule);
--	const struct flow_offload_tuple *other_tuple, *this_tuple;
--	const struct dst_entry *dst_cache;
-+	const struct flow_offload_tuple *this_tuple;
- 	unsigned char ha[ETH_ALEN];
--	struct neighbour *n;
--	const void *daddr;
- 	u32 mask, val;
--	u8 nud_state;
- 	u16 val16;
- 
- 	if (!entry0 || !entry1)
-@@ -302,24 +291,8 @@ static int flow_offload_eth_dst(struct net *net,
- 
- 	switch (this_tuple->xmit_type) {
- 	case FLOW_OFFLOAD_XMIT_DIRECT:
--		ether_addr_copy(ha, this_tuple->out.h_dest);
--		break;
- 	case FLOW_OFFLOAD_XMIT_NEIGH:
--		other_tuple = &flow->tuplehash[!dir].tuple;
--		daddr = &other_tuple->src_v4;
--		dst_cache = this_tuple->dst_cache;
--		n = dst_neigh_lookup(dst_cache, daddr);
--		if (!n)
--			return -ENOENT;
--
--		read_lock_bh(&n->lock);
--		nud_state = n->nud_state;
--		ether_addr_copy(ha, n->ha);
--		read_unlock_bh(&n->lock);
--		neigh_release(n);
--
--		if (!(nud_state & NUD_VALID))
--			return -ENOENT;
-+		ether_addr_copy(ha, this_tuple->out.h_dest);
- 		break;
- 	default:
- 		return -EOPNOTSUPP;
-@@ -587,7 +560,7 @@ static int flow_offload_redirect(struct net *net,
- 				 enum flow_offload_tuple_dir dir,
- 				 struct nf_flow_rule *flow_rule)
- {
--	const struct flow_offload_tuple *this_tuple, *other_tuple;
-+	const struct flow_offload_tuple *this_tuple;
- 	struct flow_action_entry *entry;
- 	struct net_device *dev;
- 	int ifindex;
-@@ -595,13 +568,10 @@ static int flow_offload_redirect(struct net *net,
- 	this_tuple = &flow->tuplehash[dir].tuple;
- 	switch (this_tuple->xmit_type) {
- 	case FLOW_OFFLOAD_XMIT_DIRECT:
-+	case FLOW_OFFLOAD_XMIT_NEIGH:
- 		this_tuple = &flow->tuplehash[dir].tuple;
- 		ifindex = this_tuple->out.ifidx;
- 		break;
--	case FLOW_OFFLOAD_XMIT_NEIGH:
--		other_tuple = &flow->tuplehash[!dir].tuple;
--		ifindex = other_tuple->iifidx;
--		break;
- 	default:
- 		return -EOPNOTSUPP;
- 	}
-diff --git a/net/netfilter/nf_flow_table_path.c b/net/netfilter/nf_flow_table_path.c
-index 8374116eeac1..6a21bda23266 100644
---- a/net/netfilter/nf_flow_table_path.c
-+++ b/net/netfilter/nf_flow_table_path.c
-@@ -200,10 +200,6 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
- 		}
- 	}
- 
--	if (nf_flowtable_hw_offload(&ft->data) &&
--	    nft_is_valid_ether_device(info->dev))
--		info->xmit_type = FLOW_OFFLOAD_XMIT_DIRECT;
--
- 	if (info->xmit_type == FLOW_OFFLOAD_XMIT_NEIGH &&
- 	    info->dev->header_ops != &ip_tunnel_header_ops &&
- 	    !nft_is_valid_ether_device(info->dev))
-@@ -280,6 +276,9 @@ static int nft_dev_forward_path(const struct nft_pktinfo *pkt,
- 		memcpy(route->tuple[dir].out.h_dest, info.h_dest, ETH_ALEN);
- 		route->tuple[dir].xmit_type = info.xmit_type;
- 	} else if (info.xmit_type == FLOW_OFFLOAD_XMIT_NEIGH) {
-+		if (nf_flowtable_hw_offload(&ft->data))
-+			memcpy(route->tuple[dir].out.h_source, info.h_source, ETH_ALEN);
-+
- 		memcpy(route->tuple[dir].out.h_dest, info.h_dest, ETH_ALEN);
- 	}
- 	route->tuple[dir].out.needs_gso_segment = info.needs_gso_segment;
-
---xSneaHKFP0JPLOw7--
