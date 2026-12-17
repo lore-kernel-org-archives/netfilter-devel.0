@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797560466;
-	b=AqhCUXklh1RoL0ms11EFv3jUvCAprsXACkiCJPj7pSeCwodv/S8oxuXp+X+n+Vx+f7C/
-	 VA2Lreu+TLj8qffBTfKX9RpVO/9+nzqWupJCYm8dpzk5gwZxOSqkm3Xs55CCnasIuhqgM
-	 CK2Ytg7N6VzxbwWiNbl3CaoYZBt8QgH5wzk1W4JZOVXhP2NFPEbTTIMni287jYu9+5CKi
-	 WDHu9gY/hiSicBXmgPw4CprKkoeAkhvUy5OVuN2RP6n338He4kUAvuzx7juALMzhostzA
-	 RvjHJbanc+N9qcGMzxlj6t8necxnqP3OpdZJNQwi+VqN739qC238is5tI+M2wJJKgbA==
+	t=1797560482;
+	b=5qWrCeGm0aJYNz4TYpGRcQ96hfn1KduaWPZdrbixsQiuvNT8Fq7sH/47aJoFU9mKNs0u
+	 VNdekz9NOk9LjJFPLNvTRsMoUD14XwZLW33XmcjAJ6NiUBRniUCU+BBexLtltcxfbpd8K
+	 O6Qia+IPAGFbuqyZLXnTPtEEWzFdh4YzrSN9W7HaUWYYiOIujTL2ugp1Ozf4HCBQ4AO2C
+	 f4BuC+BZmsaMQp4llAwa+B4povL1G5UcmQuqqS9QuIloVF78QUQLDQBzDlKz7I6ic2E3Q
+	 6JSHWYvxIyGDnZx+aEWfh/uIcJ7FeE9SCHnn0bp2fpQDOaRAUv1IcfwMgU9QRm9P0qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797560466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560482;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=t4syxMaFPjenVvk6KnJnkrriKpaSDk0wOn/zPC+XvUw=;
-	b=182OqmlGs9xBCZzVSAVfNE6Be5zabchFidaZVS35NWKSjkJi2gvmZv0vt71nqIZIr774
-	 5Cv9sRQBeJDJDS1i8UNPZIFWkv5zoGdSjm7l9ZGuWlyw7G+JDhGyMtA9fY/NUTRMvyVsr
-	 qLtVQjdJKTiMq0BAkaGOzElQL4R66TJQxZAV0AZESb2yEN6QyYEVbzHeR1Z+5s+LQKujZ
-	 Wm0B67AxCqIc1M/IYHEfG7O53LzK/UXr6P8zKmhq7yW5/mqAleooJHVw41hVB/alcj1iS
-	 eRnwXAA6wMP8hfCdg4PBObImHBqbBgJl9FjGdhYcnSaXT6Gw6vzvl3GXclyTNO3JbZQ==
+	bh=dQCyWl02RS3+cIYMntGYXFYtbn7qJHVvcoOHmGkvqSQ=;
+	b=gQWHUctwz5tIB2fXdaneI4Wh6OU+/AhXBktHF+sSNjell9pA1UHuVmkXX+XHFYTFMZF4
+	 8w1IWnP6W8jiovJw2ksexziqrPwBA2GMLdX99zvkjsjt9OYiO50tHvmfsZntl48ezKAiP
+	 YlL1ZOo3TuwqA+EBunpUsMs6WiPD6itVp6DiYMkVkkSLDBc5muZ6GaVlzWk4nkhRp3KL6
+	 E2ceVyDFct9We/A7qUcF8Ae4gxKXfHoy0VAQSOMlMj0b18lGwtmDBYAy7clPjGKxKcABx
+	 tbvqQ5i0q+mu9xHnry310/FyRsIKyDlJ66gwSfMsorbN11P09kFVq5DtFk2dAy84UuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IEcuxK9q;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 061CD606A31D;
-	Fri, 18 Dec 2026 02:21:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 061CD606A31D
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=g9LiiOCR;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 77990606A31D;
+	Fri, 18 Dec 2026 02:21:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77990606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=IEcuxK9q
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=g9LiiOCR
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=IEcuxK9qcwdO/+3+hGLoMJprXmR1tcj9xqYnWJ2M+vHfHvF9burcOa6XpVv9TjhZlYMYVRAimy+vP
-	 VRXF71eRfCtA0/iVF5SERWqyhCjkT2520wcVNnMShoWEhcbCAy+7K43/w2THJ0g+gSi/2c6I98Xe7p
-	 eXJFE0jIqtEe/3Ak=
+	b=g9LiiOCRpTSXFW/8XLJo8xWV5e1nFLpOwe09nk0Me90v1Ixs0YgqFz4dhrHBLjMvqeSQfSyp4O87M
+	 zv/yObC83+Z6KbWxKCEJPXMn8stw0EpfqhAdLlsZjIAmHCHyVpGqNMUtd7dDtbvx0MoRqMSIBv40ey
+	 gWHhf3AtplHOy0GM=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b249885d3f-ed2c0;
-	Fri, 18 Dec 2026 10:20:56 +0800 (CST)
-X-RM-TRANSID:2ee66b249885d3f-ed2c0
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b24989be64-c1807;
+	Fri, 18 Dec 2026 10:21:19 +0800 (CST)
+X-RM-TRANSID:2ee86b24989be64-c1807
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from localhost.localdomain (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr05-12005 (RichMail) with SMTP id 2ee56b24986e6a0-cb591;
-	Fri, 18 Dec 2026 10:20:55 +0800 (CST)
-X-RM-TRANSID:2ee56b24986e6a0-cb591
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b249891d30-ca915;
+	Fri, 18 Dec 2026 10:21:19 +0800 (CST)
+X-RM-TRANSID:2ee96b249891d30-ca915
 From: lvjunyu <lvjunyu@cmss.chinamobile.com>
 To: ralf@mandelbit.com,
 	netfilter-devel@vger.kernel.org
@@ -58,12 +58,12 @@ Cc: pablo@netfilter.org,
 	phil@nwl.cc,
 	netdev@vger.kernel.org,
 	lvjunyu <lvjunyu@cmss.chinamobile.com>
-Subject: Re: [PATCH v5 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
-Date: Thu, 17 Dec 2026 19:27:37 +0800
-Message-ID: <20261217112737.303525-1-lvjunyu@cmss.chinamobile.com>
+Subject: Re: [PATCH v5 2/2] netfilter: nf_flow_table: Fix stale outer UDP checksum in the fastpath
+Date: Thu, 17 Dec 2026 19:28:12 +0800
+Message-ID: <20261217112812.303601-1-lvjunyu@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216173654.894971-1-ralf@mandelbit.com>
-References: <20261216173654.894971-1-ralf@mandelbit.com>
+In-Reply-To: <20261216180216.937044-1-ralf@mandelbit.com>
+References: <20261216180216.937044-1-ralf@mandelbit.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -79,27 +79,24 @@ Hi Ralf,
 
 thanks for the review.
 
-The comment is shortened in v6 as you suggested.
+Adopted: v6 gates the checksum update on uh->check alone instead of
+(udph->check || CHECKSUM_PARTIAL), mirroring the !!hdr->check gate
+of the classic path, exactly as you suggested.  The separate
+lco && !udph->check check is dropped, it is subsumed by the new
+gate.  This also fixes the GSO nocheck case you identified, which
+v5 still corrupted.
 
-I agree the CHECKSUM_PARTIAL seed assumption in the helpers is the
-root cause and I have a net/core fix under preparation: the same
-target-pointer discrimination, but living inside
-inet_proto_csum_replace*() so every caller (act_nat, OVS, IPVS,
-nft_payload, BPF) is covered at once.  It comes with an audit of
-all 55 in-tree callers: the behaviour only changes for
-CHECKSUM_PARTIAL skbs where the updated field is not the offload
-target and not GSO - the two cases that produce a wrong or stale
-checksum today; seed users such as TCP sequence adjustment are
-bit-identical.  Your suggested skb_csum_is_partial() shape is
-very close to what I had; I will take your ordering (target check
-before skb_is_gso, so the common non-encapsulated path does not
-touch skb_shinfo) into it.
+I verified your seed argument and it holds mathematically, not
+just practically: the GSO and non-offload branches write
+~udp_v4_check() = fold16(pseudo-header sum) into the seed, and the
+folded sum is at least proto + len = 25, so a literal zero seed is
+unreachable.  The LCO branch writes the complemented complete
+checksum and has the CSUM_MANGLED_0 protection for the
+fold-to-0xffff case.  The gate is safe as-is.
 
-Until that lands (it needs its own discussion on netdev), this
-series keeps the fix local to the netfilter callers so the
-observable bug is fixed on the netfilter path independently of
-the net/core timeline.  v6 mentions the plan in the commit
-message.
+And yes, once the CHECKSUM_PARTIAL assumption is fixed in the
+helpers themselves (see my reply to 1/2), nf_flow_skb_lco() and
+the temporary ip_summed flips in all three helpers can be dropped.
 
 v6 incoming.
 
