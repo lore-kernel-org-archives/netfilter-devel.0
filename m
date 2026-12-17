@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797515036;
-	b=JgVSYQNpIHgNABbpEk08HImJP14WjBlYZiB5ZI6k8zJ8WVEB9zm4RllVAz5dTZTqx/Kl
-	 9mP5sVtxgmO7tOv3u3/myZ0dtoDNtYl7amvwks86ypbgMUhnh+luh9xDzI66sHxzhAoZp
-	 eLf0m75TW+A3/v5Alh1210Hr1xeUdsb4StLucVkT89Xu2ZojCJdrpJHSWKX7SYQBqhj70
-	 /YFp3H3Si3nu0c4xgltQ7eA3mFW/IF2bwzvIyCVR8jqv5Vv+2fRO5Pt3byhvYTDrDKI03
-	 0Slh2lD7l6nCU+qt1jLi8HiyNy2Yvyck9ffHwKRTVTGEmTKI1eej/gVcTWjEDbZEcAA==
+	t=1797515166;
+	b=QHmcx3MzgEC9LK9qTzBNDmcffnQ4lstuAUGqB2bnB1G2dOeo0AQ1akmfS0rqsXpUKg7s
+	 jDIS6UoaB3K7Bni3X1qkrk2xVcSvbERqKv9BOT18smj9ixfYSWpz46GbsNGxAg0yFjiot
+	 y20R1Npg/tyv34B4O8VK49hZZ0nsqyZnb3FZcR+znPpSxdGDJDK3Y3cJjsCSMaf8dZnPU
+	 KvVZ23AR2ia/MtUSQFJROTJiUpchLnyMn9tOCTCx8Q8/H1MbJM0y3XKsvSi++t9czBqdM
+	 1YhhE7Ke/msLpmw9wVgmxVXx33MuR46QMixS3vJCmUl1fZvUas0vNRVeauxfR1CrLCA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515036;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797515166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
 	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=SKpZkdlMQFayTHHKjJkxgpR2kThf5jU/90qsORAt25U=;
-	b=a1Ss1s0pzDGpeqwVZEozt0kbQXX3K18R4N0psB99PAhI5/nmNLivTkCZB2eh7TMnJ7CM
-	 tz//JXnJJ51vIAPWrd1eSehNHQePl55TObA6loBy/FIIv+liv/PqoJKPhMPLusqomZ8RG
-	 3sQfuQmi6BwL1nHD4G7AjDJZ1a2XhMQCzC8VdKdDHXl2HDoWsuA0E7JKtqOo5oX0fx22w
-	 nq5pHL1aP0HdBakqjlBcYw4rh2BRWM0dFhegI/LvSs5YULOgkMF4z9C/kgMz2x81ynWgz
-	 16yTvVzpiBt4oiRBMku7qrfQfPKtcVYSqYfyTVzADoj5QoDmnO1HaAEDMaZ6clg8lmg==
+	bh=cwOHfR1sSYyF87sbewsW8Vznr+LtazhRKtscy8At7d0=;
+	b=DJDzUroEOf257gWsKnNrYABlbec++5JLMEiE/L1MKgv55WYgvOwmi9JbpO9mbcPGyL+B
+	 +xNUurb37gESw8FLVWSIPx5q6WP/nNBD7AvCNp4RNsmnhebBNDs6myla5LklKaKFM1rUW
+	 JaUtgudCnNfGcBImZcmeHqPvHr6D4rc3SrJazzjA6qgAw1VVnjkPDdhty4GQ7uQ5V0TiE
+	 EfdHvNy+sbYjwuhSs3Slf1VtmcCTNJ8405zNmq0KTReR+Avcq+oahZ0usGf5DxPuSqeOG
+	 OxW6eM3Pi37FoT5MlHY1IwTvKkMq7IYCef8M3ioIPUQeHccsuCdvfBY3ZySBFStnQJQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d+jTAPL2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zsgU+56o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F0A6606A31D
-	for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 13:43:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F0A6606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 320A3606A31D
+	for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 13:46:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 320A3606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d+jTAPL2
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso360856c88.0
-        for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 05:43:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797515035; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zsgU+56o
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so779177c88.0
+        for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 05:46:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797515165; cv=none;
         d=google.com; s=arc-20260327;
-        b=j2h20qpLb6w06xRMFLLRzmRvjIIdCFenUdz37Zs3rxalfsQ+lMVNCo//abvzTUnvMg
-         GuAikIx0/FB6+W/JBvNSM7ElU7dp+KLaeSba4RdWMTkyRIIHivL7iT/+S/pdcqHU8wiY
-         KQtu67fb1i05VB6VxkTEFE9FqeZBgrZnXyiPkEFHb6b1oKnYZCY4hTqkDsMH8erAlIob
-         5yQSzTyUJZO2fJx1ZbhiNuxt2kLtHunzmqxNZMUfb/MG08ny0jj0f1ex8WHknIlp1OpU
-         hKpLKMGhLj32pnUc+hcQOLx8JDA2t1n/K6WS5tiUIpk5Q+8PVcJDfRGyiNsOYcFWiwm+
-         KHLw==
+        b=Dv+E2aBWXA3U8JZ0mZT9B+IfPr3aiaXprB07T41IziUNOF7BJNuCflsrhdzzw10lTm
+         yB1oTDIP0mm0GLr/BltmT0JKCkF8c+fqlnF5+hUTHj+xq9yTlVPiOxyYgVThvyIhe2vZ
+         hvxCeaFmbeUtpcWf7o9uLgxb6wgCTihOnG/twdmgklBRvclrZ9CFhouSMfG7+/bGO3GL
+         NQM+XSHiRvw4SwBlAAbd/BfJ2HtiSKxb6tr3Ve0FaKn6TfFQzGqk65+mVnVP6D7sxfFu
+         ZY/6WlQ/PL6FAP+2f1udqBa0aZlu5EKl1FUWb94dwtllY3H8wN2NbwpSJE5pWpCSNBD/
+         s3GA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=SKpZkdlMQFayTHHKjJkxgpR2kThf5jU/90qsORAt25U=;
+        bh=cwOHfR1sSYyF87sbewsW8Vznr+LtazhRKtscy8At7d0=;
         fh=oszM+eTJbYkkLPzddB7o2ZVpv9s2rlPrk63GgBXbb5w=;
-        b=AN7Qgo6gcJkVrUBQ+379mQExPD6qb/pZP8AFvGMinsUQXrCHwYcrFqdK4pQ8mPyd70
-         Vn7Ij/30zu/dbZfvxV4pyLjybGtOOuxplEc4Gan2g2r0kakviUSN8oQFh5jY+j5J4+Rq
-         MRR4hNOkwoWoUgY440d2LE6M5GX4vz4Uu1ynOBKQRMzmku0H0vrQXqYLlKa4gGSWLnGj
-         8AVi61D35T5B/hQSA9AQwmbLZNzXMFOxXB29Ur9XId54NYGh8tiSKTgzcsy+QPDnBqhJ
-         7AUBhhgv9XsLcigXqsvBdJHV4gD6LAAA4Xrt0f7gocXskJHqeYVRdjdGPZ1HODpZhdQI
-         AiVA==;
+        b=GKwhkRLxAIdHto1wOacXcikmVaw5iIQq2YRqmMY/axPstNtaFUy6wVShUn2WrkQyCC
+         LNRyOhyYEbYXoEEUUOt+9uezfnXMOlbPO9Hjf7krn/KZdbOpHo+igJn92MAcX7uHF+ch
+         N0kMa+DwBl5VZx31QnPemM9allQSEaVR+j1U+nNL4y3oM6fhwOtVQk6gwdbQELd7Byfy
+         zrZISQ4xGVVWsOGDr4Z6BJhiMopHRqlHiATEbEHJrPitNACNIZarXps5OME6RjvJL3Dt
+         r3pSVscuYLAvBDmXXFRgt1RQb+we76cCp0DKwuGJju8jxmz8AobPUUteGaC6WCHGDJwG
+         T7pA==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797515035; x=1798119835; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797515165; x=1798119965; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=SKpZkdlMQFayTHHKjJkxgpR2kThf5jU/90qsORAt25U=;
-        b=d+jTAPL2ncdeVmhuSitEv6diYDRJsZftmmieXPwIuSl/LVQyWQIcmZRUQPBdGNoxTl
-         CSm0frxPS/h/uniipa9Z7yQ0DETiHWfu9JKMulpA9QaED6xIzXEoQbURb8/GDXwRjL/W
-         vdQf9CPSTo0fmYrmsJNDrT1f86CBP1miIYEJupeGZBxxJUweBRa9sVzVWnbrUdlBkSPD
-         nCkyE7IhCXddY2h81idXI01bHsEe5HGmgW1IyuI/u07kAXyVrp1bHcQhuboMnYRq2IlD
-         We8qv2vXiuRe1r+aM+yAbMZH6G18ZM9kWB1ghdhrD6yMERvrBONPl+Wdnfb7VVv/8g+l
-         6w7w==
+        bh=cwOHfR1sSYyF87sbewsW8Vznr+LtazhRKtscy8At7d0=;
+        b=zsgU+56o6nvW0nTX03sTMWmhuHX73TYTxpJrtfNKik/7aNlutmMCK3BNe5c+q6ZWyL
+         GcFXyVx1kwQ2wn+UURud7f/rNBtA5gXfbMStY7rRxeuSTQMGULA5RNhy5vDr7Bs801g5
+         c5OX60ElrWbLpHHU5bF6AsSo+adpz0vphNpgASQdvrSJ5hu/cFcIBzOGUAJO5Sq5LGC9
+         jkbbpVpA1TRshe/XBESNO2TKnuJTWRNbTBnIH67Jna3R9xIbDXKIFgcR6wBt2R+N+k9c
+         muKzPfU0UtbO7/06idGnVqq0rFo0FRPuiAiW5uNjb9uhyWeF3Vbs3H9/aUbv/oOeBM66
+         De0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797515035; x=1798119835;
+        d=1e100.net; s=20260707; t=1797515165; x=1798119965;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SKpZkdlMQFayTHHKjJkxgpR2kThf5jU/90qsORAt25U=;
-        b=DozmniACB2x+QVu9KTpGxgynFB/skWc+dZEeVwE3X2xB1sj3oYiBLV4erFsJGF0RAp
-         roA0GP9tPo0A1zT531vBlo1V84FAzQpCmdxAlbR9vLh4AUC626/WYiQe63cGSXCmJHdh
-         UN6LkhrOq82s1x8yzbFkd75Ac9naxSbBd+P9RaG5+i0UktaQ0wbwZ2bBdrwSeuTz6qjZ
-         KFHUZTjARgzrAucmLwj2Rxk47aX3s+fJXMxaPLG3tz+gkbvxDACMFXAZBfc6Icg5bGi0
-         lyEr4qZE+R/j5ylLgR/XeKODLL8MdYwsDx53f8M/SiLbIL/62g+RhnCTtRR5Ugu5T3Il
-         3dIQ==
-X-Gm-Message-State: AB4q+uGLI1ssNLN+c5tvqLxybG1WjF7SuW4R4BUHfSn7WcEw3Z+fEX3J
-	r/huHqWrwjSsqwIeyxiskPaQQTHQzutZBgHHsLmNv8VAoBHwyjVyilLYb3K2iaKO00fBsnZPtJZ
-	8OxEIdb+0SspjiJoRpgWw5ToWEVFwM8M=
-X-Gm-Gg: AZFdTZfWzeZoUM+IC+HqT3AlQDi//ULhZzLzC8aYBXHViArES/YdgJdzYNvr76bJU8z
-	FTbBJSYHY9QVFRi6RDDXalIpONK47qNLrIl+vpZh+m5f/sWDrPRnUTp6trAx8HS4kGw6E06kAyq
-	lGnX4YVdfLCRwq1tDpeI/r41GZ89+7VdQ1EeVZiFbtbBUO3Z/jnHJjtPl9vlTGa216VL1x7QOnm
-	cJ5TMhA/9mErWmjiILvgbVoeZYyQuCWikIyEZ975/R2sdYM+5fbLCBt5RDXEUoX4bHz1d2RNa3s
-	chHYbuIYtbZNzKcL0zju2oFaXarx9A7R/8bAH+WlJV4vMuGKiVVawNCT3dPRAkaSjgvlHW9dkyt
-	0BzR8b6VSCrdOcF33DkUEEl8BXxWKGzrH/0G01DithsqCuyKKR65fSGg5owEKZoJRsscJjJnC+H
-	CbMCwkkMh32Q3zAP+lxOmRyJl2AGaHqpHBDu5PZLk=
-X-Received: by 2002:a05:7022:b185:20b0:1b5:cb9f:c6a3 with SMTP id
- a92af1059eb24-1bc0c4e65c2mr1697721c88.28.1797515035104; Thu, 17 Dec 2026
- 05:43:55 -0800 (PST)
+        bh=cwOHfR1sSYyF87sbewsW8Vznr+LtazhRKtscy8At7d0=;
+        b=IIu691bjVZ/yr+K0gCs0AFxnppZ5+iYO8Ppsd/uf7E/7/zXM0x6N8r6/sJjg9bvMTl
+         fq6UndvaigaLtDCWc4DDM641TiO8LxETQ06er8UhE43rOG3pMre4P/tMdXoBPBQxh4Bc
+         Dz8v7AlndJY6GjeNF0eNvzG9jGHf/zmgjeWtMcWpG5NJIy01yzFBcfAbpa5Y68/EHVjp
+         k1Vf06SoBtDyyoJNV431RVMz9p6txW19B9gu+TTQK+lz7h3vsL9aU6atQ2RxFexQtkl2
+         Be6xMnwpEoV5iHKQk7luFMB22MvmIL5ItMbHoclj9Fo3HMW2SVaNeFTkPbsgI21GcBzx
+         A5vA==
+X-Gm-Message-State: AB4q+uHHzrMKoJLhszARQw4iPEygr2ivDEXZh6xySQuPq8rMoPkEb56M
+	1RWtwwWqUQGUZ1sq7isilsnzLJF6ahhyH8MqNN0jML5vKU1B4IIdQmUzu9ncffVXOiwy3V7GIbm
+	UeDy7sOdNq0YubzBM99pISjPkwJWjbw4=
+X-Gm-Gg: AZFdTZcCnpxoHgVNT+WVlyNIEKIm9Ed9Vs4S6/LWgdt2VvmQ4A/ZrEDbYr5O25eHfLa
+	QG6x5BLcgtjOBmtMgDl1wMfrR5yZC/VdiVibSsTmI0wduIygUJ3fcVtF1/jv9JQJxX9+kjKk2WU
+	2ys/z+FKbnAmW7reX2T9/zxFDQh8F7XkAylV6TonmKyIfzzShsBnb9fWO/Wc0zxp8wEBCIOpk6q
+	pwPor0bpAfd31rfwxqYjmGBHc2PNpRcyNtPuRcNt8acNfqwiI1dTg+IBxU/blmHrqUcKEKL/01G
+	vgHIih5+tI3tQncqo6uBQUH6IK3bl8YKCT6sA/UtdszFs0uM3ZN409UJ63nTZLrHf4d8HFb22zF
+	pLDmzUqlmYbV7WpnwrFf+K0dODjT/KlHNL5fHoAQ37CbfQGBPzami3byx0V4iGzyXVz3857Dgp4
+	x0BcmDGhnmRdSxhf3RRSJMVCoufSkL1xW6zwGtCQs=
+X-Received: by 2002:a05:701b:54:10b0:1bb:4ee3:95d2 with SMTP id
+ a92af1059eb24-1bc0948e6e6mr1850432c88.21.1797515165166; Thu, 17 Dec 2026
+ 05:46:05 -0800 (PST)
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -105,12 +105,13 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 References: <20261215063926.845750-1-quan.nn24022000@gmail.com>
- <CAPdv2cvH5KOguFbQkiq_XHwqxW0YpBw8pUup3ShzYAZg3PN9Mg@mail.gmail.com> <ayPgXkzPJDktaFyZ@chamomile>
-In-Reply-To: <ayPgXkzPJDktaFyZ@chamomile>
+ <CAPdv2cvH5KOguFbQkiq_XHwqxW0YpBw8pUup3ShzYAZg3PN9Mg@mail.gmail.com>
+ <ayPgXkzPJDktaFyZ@chamomile> <CAPdv2cv1csw5=m6nW_deyNHUktUnP0cedu1nXy10puT8=m-6+w@mail.gmail.com>
+In-Reply-To: <CAPdv2cv1csw5=m6nW_deyNHUktUnP0cedu1nXy10puT8=m-6+w@mail.gmail.com>
 From: =?UTF-8?B?Tmd1eeG7hW4gTmjhuq10IFF1w6Ju?= <quan.nn24022000@gmail.com>
-Date: Thu, 17 Dec 2026 20:43:42 +0700
-X-Gm-Features: Aa3M54qFo41PMBTvmJ0Yz3p47-FKQRSyLC-50Q9UzKstJz-YBSfKQKil-Lc-6OE
-Message-ID: <CAPdv2cv1csw5=m6nW_deyNHUktUnP0cedu1nXy10puT8=m-6+w@mail.gmail.com>
+Date: Thu, 17 Dec 2026 20:45:53 +0700
+X-Gm-Features: Aa3M54oAqsoDmn6LH2K2xoevGdMqnR8rFu6GaaF7WguSHPWIi5kdRO_GxusfPos
+Message-ID: <CAPdv2csPeCVc7VbDtqOMBkg2xKj31C1s=sYWObO5HYL4D0rJ1w@mail.gmail.com>
 Subject: Re: [PATCH nf] netfilter: nf_conntrack_sip: allow T.38 expectations
  for both directions
 To: Pablo Neira Ayuso <pablo@netfilter.org>
@@ -119,106 +120,125 @@ Cc: netfilter-devel@vger.kernel.org, fw@strlen.de, phil@nwl.cc,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Pablo,
+Sorry,
+I'll send you the photos so you can easily review the results
 
-> Maybe this can qualify as nf-next material.
->
-> It is a longstanding issue.
-
-Yes, nf-next is fine for me.
-
-> How did you find it?
-
-I work on VoIP CPE firmware, and some of our models enable the SIP ALG by
-default. I found it with the help of an LLM when the error occurred on the =
-CPE.
-
-I then reproduced it on User Mode Linux, with nf/main and with the 6.6.47
-kernel source of the CPE firmware. The phone is behind a masquerading
-router, offers m=3Dimage 4000, and the server sends the first UDPTL packet:
-
-                  Expectations after the 200 OK   First UDPTL packet
-from the server
-                  ----------------------------------------
------------------------------------------------
-Unpatched   6000, 6001                              Does not reach the phon=
-e
-Patched       4000, 4001, 6000, 6001          Reaches the phone
-
-The patched kernel was tested with nf/main only. If the phone sends first,
-it works with and without the patch.
-
-Thanks,
+Best Regard,
 Quan
 
-On Thu, Dec 17, 2026 at 8:15=E2=80=AFPM Pablo Neira Ayuso <pablo@netfilter.=
-org> wrote:
+On Thu, Dec 17, 2026 at 8:43=E2=80=AFPM Nguy=E1=BB=85n Nh=E1=BA=ADt Qu=C3=
+=A2n
+<quan.nn24022000@gmail.com> wrote:
 >
-> On Thu, Dec 17, 2026 at 08:12:46PM +0700, Nguy=E1=BB=85n Nh=E1=BA=ADt Qu=
-=C3=A2n wrote:
-> > Hi,
+> Hi Pablo,
+>
+> > Maybe this can qualify as nf-next material.
 > >
-> > Gentle ping on this patch. Is there anything I should change?
+> > It is a longstanding issue.
 >
-> Maybe this can qualify as nf-next material.
+> Yes, nf-next is fine for me.
 >
-> It is a longstanding issue.
+> > How did you find it?
 >
-> How did you find it?
+> I work on VoIP CPE firmware, and some of our models enable the SIP ALG by
+> default. I found it with the help of an LLM when the error occurred on th=
+e CPE.
 >
-> > Thanks,
-> > Quan
+> I then reproduced it on User Mode Linux, with nf/main and with the 6.6.47
+> kernel source of the CPE firmware. The phone is behind a masquerading
+> router, offers m=3Dimage 4000, and the server sends the first UDPTL packe=
+t:
+>
+>                   Expectations after the 200 OK   First UDPTL packet
+> from the server
+>                   ----------------------------------------
+> -----------------------------------------------
+> Unpatched   6000, 6001                              Does not reach the ph=
+one
+> Patched       4000, 4001, 6000, 6001          Reaches the phone
+>
+> The patched kernel was tested with nf/main only. If the phone sends first=
+,
+> it works with and without the patch.
+>
+> Thanks,
+> Quan
+>
+> On Thu, Dec 17, 2026 at 8:15=E2=80=AFPM Pablo Neira Ayuso <pablo@netfilte=
+r.org> wrote:
 > >
-> > On Tue, Dec 15, 2026 at 1:39=E2=80=AFPM Alexander Nguyen Nhat Quan
-> > <quan.nn24022000@gmail.com> wrote:
+> > On Thu, Dec 17, 2026 at 08:12:46PM +0700, Nguy=E1=BB=85n Nh=E1=BA=ADt Q=
+u=C3=A2n wrote:
+> > > Hi,
 > > >
-> > > process_sdp() creates an RTP and an RTCP expectation for every media
-> > > description it handles, including "m=3Dimage" (T.38). The expectation
-> > > policy of the image class only allows IP_CT_DIR_MAX (2) expectations
-> > > per master conntrack, which is enough for one side of the session
-> > > only.
+> > > Gentle ping on this patch. Is there anything I should change?
+> >
+> > Maybe this can qualify as nf-next material.
+> >
+> > It is a longstanding issue.
+> >
+> > How did you find it?
+> >
+> > > Thanks,
+> > > Quan
 > > >
-> > > When the SDP answer is processed, __nf_ct_expect_check() hits the
-> > > limit and evict_oldest_expect() removes the expectations that were
-> > > created for the SDP offer, e.g. for a re-INVITE switching an ongoing
-> > > call to T.38:
-> > >
-> > >   re-INVITE  m=3Dimage 4000 -> expect 4000, 4001  (2 of 2)
-> > >   200 OK     m=3Dimage 6000 -> expect 6000, evicts 4000
-> > >                           -> expect 6001, evicts 4001
-> > >
-> > > With NAT, the evicted expectations are the ones that translate the
-> > > UDPTL stream sent by the answerer to the public address advertised in
-> > > the offer back to the offering endpoint. If the answerer starts sendi=
-ng
-> > > first, its packets no longer reach the endpoint that requested the
-> > > switch to T.38.
-> > >
-> > > Audio and video already allow 2 * IP_CT_DIR_MAX expectations, use the
-> > > same limit for image.
-> > >
-> > > Fixes: 9d288dffe3a2 ("netfilter: nf_conntrack_sip: add T.38 FAX suppo=
-rt")
-> > > Signed-off-by: Alexander Nguyen Nhat Quan <quan.nn24022000@gmail.com>
-> > > ---
-> > >  net/netfilter/nf_conntrack_sip.c | 2 +-
-> > >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > >
-> > > diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_conn=
-track_sip.c
-> > > index b05dc8858d09..c2b344ee6f5a 100644
-> > > --- a/net/netfilter/nf_conntrack_sip.c
-> > > +++ b/net/netfilter/nf_conntrack_sip.c
-> > > @@ -1782,7 +1782,7 @@ static const struct nf_conntrack_expect_policy =
-sip_exp_policy[SIP_EXPECT_MAX + 1
-> > >         },
-> > >         [SIP_EXPECT_IMAGE] =3D {
-> > >                 .name           =3D "image",
-> > > -               .max_expected   =3D IP_CT_DIR_MAX,
-> > > +               .max_expected   =3D 2 * IP_CT_DIR_MAX,
-> > >                 .timeout        =3D 3 * 60,
-> > >         },
-> > >  };
-> > > --
-> > > 2.25.1
-> > >
+> > > On Tue, Dec 15, 2026 at 1:39=E2=80=AFPM Alexander Nguyen Nhat Quan
+> > > <quan.nn24022000@gmail.com> wrote:
+> > > >
+> > > > process_sdp() creates an RTP and an RTCP expectation for every medi=
+a
+> > > > description it handles, including "m=3Dimage" (T.38). The expectati=
+on
+> > > > policy of the image class only allows IP_CT_DIR_MAX (2) expectation=
+s
+> > > > per master conntrack, which is enough for one side of the session
+> > > > only.
+> > > >
+> > > > When the SDP answer is processed, __nf_ct_expect_check() hits the
+> > > > limit and evict_oldest_expect() removes the expectations that were
+> > > > created for the SDP offer, e.g. for a re-INVITE switching an ongoin=
+g
+> > > > call to T.38:
+> > > >
+> > > >   re-INVITE  m=3Dimage 4000 -> expect 4000, 4001  (2 of 2)
+> > > >   200 OK     m=3Dimage 6000 -> expect 6000, evicts 4000
+> > > >                           -> expect 6001, evicts 4001
+> > > >
+> > > > With NAT, the evicted expectations are the ones that translate the
+> > > > UDPTL stream sent by the answerer to the public address advertised =
+in
+> > > > the offer back to the offering endpoint. If the answerer starts sen=
+ding
+> > > > first, its packets no longer reach the endpoint that requested the
+> > > > switch to T.38.
+> > > >
+> > > > Audio and video already allow 2 * IP_CT_DIR_MAX expectations, use t=
+he
+> > > > same limit for image.
+> > > >
+> > > > Fixes: 9d288dffe3a2 ("netfilter: nf_conntrack_sip: add T.38 FAX sup=
+port")
+> > > > Signed-off-by: Alexander Nguyen Nhat Quan <quan.nn24022000@gmail.co=
+m>
+> > > > ---
+> > > >  net/netfilter/nf_conntrack_sip.c | 2 +-
+> > > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > > >
+> > > > diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_co=
+nntrack_sip.c
+> > > > index b05dc8858d09..c2b344ee6f5a 100644
+> > > > --- a/net/netfilter/nf_conntrack_sip.c
+> > > > +++ b/net/netfilter/nf_conntrack_sip.c
+> > > > @@ -1782,7 +1782,7 @@ static const struct nf_conntrack_expect_polic=
+y sip_exp_policy[SIP_EXPECT_MAX + 1
+> > > >         },
+> > > >         [SIP_EXPECT_IMAGE] =3D {
+> > > >                 .name           =3D "image",
+> > > > -               .max_expected   =3D IP_CT_DIR_MAX,
+> > > > +               .max_expected   =3D 2 * IP_CT_DIR_MAX,
+> > > >                 .timeout        =3D 3 * 60,
+> > > >         },
+> > > >  };
+> > > > --
+> > > > 2.25.1
+> > > >
