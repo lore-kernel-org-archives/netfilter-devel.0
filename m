@@ -1,100 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797515225;
-	b=POCyjY0OS4OO/krTGtj2JXwjV2GK4JKsLm3hVny9VEKNt3bX6agH9Q733Xmr3NTuLgqB
-	 hRZ/A/yE0uPYgtYasf2dafCrGiYFRPJ7lpn9Wd/q92RcfgUC1O6GSRboG+gjRDp9xsF5j
-	 AFgrr9k5s3U+lts6qKG7+TVADN0XcypMQVlmOgJVbt+fXpquC7e/Ne4zuFos1DS36zdRa
-	 XKOnueS1mSCOE0OugDszCr6lSAbq4hAiW/x7GUI3avRMqux6sVwVb1vM0/+MpZnwR+0BO
-	 zwwTwxg7UKw1+ebOfLhki9W2Os6m6Xe3Y+feJvIBSi7Jlt3rzumi9IHVdgEbOdxg47w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797515225;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DGZgsOaO4uZrANqEFKro95Q0oxWFwbGQI3CtK54yUl8=;
-	b=W1ZTm01UG7CK3ZOxa3LwbSnTTsvvtUNCEKJBBGrmMm7B5t2B5Tg8m6JZHcc/pcXKiYyN
-	 oMpX8tg1twjbmXeP4RPUra6JgOxgTX1D/PxI1PhdkRM4KEpmpdwqJlv0gYGH/fpCbX2dl
-	 AE5Dg+VQaFxKB7/+mrKljdbgXVE0Waw5USjb3zw5e2XknjVz/g2FBBnKp2vA3j+VVGbwg
-	 bO+LeQylbFj0thR4nJxa8l6JvWYm1Lri8FDNp0Z5NQp6O0D3OefnpRdO1xWHYTtpYKKK9
-	 QsIoPeoGWOUaNgq8/TV7nP6nPC5P4ossixVV8748bcTFHIXnJvKcPA3mBdD7bqV2oQg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ThuFWMDp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.42
-Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.227
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797530196;
+	b=kVSqNF6XpgkyvJbvpS9cTWc7dASZqztJRXqe5p0ZJu3l9O+FSC8XaN/UkablJZWAKz+k
+	 v953lisXvIznfz5VhceTRFIt0CAQZNUTMHo+dIkoEFTFh9YEaF71Tzi2aPVgIegYWTocP
+	 wETkAMxSEg5ohaM1TAHmAiv5rLM6k6Wae6oVH+CGg0uUxgY0P+YAzjVW9ZjoGiw8lZ3fD
+	 xx34uQg75NFKOHDR2S2WvFZDgIf8q+Sqef5T7shD8dTMk4IV7PsP2qSLNrvJYdWgk36X1
+	 nS8UXOu8gSCes3b2oTwwRNyfGqKN8c5Et2S5Aj45t6UP7OyDi+KhpjO+aPmYelVvNXQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530196;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:Received:X-Relaying-Domain:X-CFilter-Loop:Received:
+	 DKIM-Signature:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=pJESZO2qKOYfVMurEqhASK8wo3Hd6LAAXfuI0rbsUfo=;
+	b=OICYXQ6LpL71uCRp1E4s9+CyIpEsHe7Su8vu0zIn+CH0E8uKmHgtVk4AuZMSTHuJaPfQ
+	 z84PBe0AE2jPEnaaoiY5HyldwxW2c/mGoCLIqlYaXFUOvHm2MCt/CkSiPiBFMky0Y1s98
+	 m/09Br2QaAhLGlfrUZHG01n1rVJpUAFS7GSuZhcozbfJ9G7RfdGJ68RqKnFAuFVQe56t0
+	 H9Jz1t0fIet2wxtVMJ+ZOZVPlVPbww0l7A3o4YMojOo3/qQyH1/lVH1aP49MwhOFfg9BM
+	 5y/mBX3m1one+ku186ShPA9vFk7aOSjp27umzQJpDkjTdz0u2R/kvslE5jb+X8j345w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=W0vGf3w4;
+	arc=none smtp.remote-ip=209.85.210.227
+Received: from mail-pf1-f227.google.com (mail-pf1-f227.google.com [209.85.210.227])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE72B606A329
-	for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 13:47:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE72B606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81425606A331
+	for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 17:56:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81425606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ThuFWMDp
-Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ffcf160dso567408c88.1
-        for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 05:47:04 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797515224; cv=none;
-        d=google.com; s=arc-20260327;
-        b=eo2lICnZcj5TbHm7DhRgZvqxdlf8MyC37+XoZZc3FiTCmeaZS4vDr1Ip4vj5ujplLb
-         lYj7HBMZ7bbfsesbb0IZ3QC2e2QkOVF2mEp/WIL6xh/VfRTj8UKmX4HoHEhB0e5KPCF/
-         H750LUs0oSiEwv+vVNZ4qOuzvuu0A2WxNADvQ0rngpbUk4VYQYvnXCyXF6Fr98+4IN/7
-         mg4Q/YGOJlH+J2xjt9dCCy8nNUw8OYOJocguHCq5x4gBy8VszGYfevhtqYrTEfJAGBAc
-         hIaTi+BTJ2m9ghB4ifN4NoJASkigIUAOWWzp7LT1Fno/2sAG52+JyvGcpvJdf+APvERT
-         wIgA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=DGZgsOaO4uZrANqEFKro95Q0oxWFwbGQI3CtK54yUl8=;
-        fh=oszM+eTJbYkkLPzddB7o2ZVpv9s2rlPrk63GgBXbb5w=;
-        b=cXnSZRgGyvNdvUSz8ER0xEWJEUp6iCrdwYznsL90Ogq+6nix7CVhxHSgTIJQLfEba+
-         c/eOyNnZ8S3coYFwAjO89Zoqc2s6gqsxJB8zhkINW0ZvgBXUCJKlTLRvZuMOv2OBKyc2
-         01S2BVW/8CC3SsGmYShptGHEq9492H5W6j1Y67pKzorXoPQ7GmfSex+S+AdmMdeaWCKM
-         8Ge0ty41wn3uuNryw0P5FO8OIDc0GHO8a3AUQUylWTtbxDc55qGWsdmQ0KoQha1s4bSO
-         MWbHnlnHGl0LQzqMy+z5m5rqgpjCAljD+9PPjmdR3R3gVXvD30U25TYNrluA1N6m8lbC
-         RFwA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797515224; x=1798120024; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DGZgsOaO4uZrANqEFKro95Q0oxWFwbGQI3CtK54yUl8=;
-        b=ThuFWMDp46hlLrDXii+xgvI4uIQ5dXMewt0skkuIDw7o73v++UY78LVBlYty/VVXrj
-         HK6lQD1sBLFAhemgsvLgqdaGo5rhvRkbSoIKCYqlB3yvaFE3NSgr/lKhDE1hbzTd+MWP
-         SEcNxxgeDWp4/KJHap6A0mqGzvA2rJ3y+yq+h0QFKMWXb9yF8SO5o8hA3pflNE50sak3
-         HK7ARpNwO7dpBiwDK6bQj6x7m0YRq1IA1s14ZP/17UGDPKa8Uu1iWjHw6ZutMEPptxK2
-         Lm80jg3ruESfj1h5bl35DloQh/HuX05F47XzPFKAZ8SNobfb8rs9O5DEB2zBqMmaUe0W
-         i2nA==
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=W0vGf3w4
+Received: by mail-pf1-f227.google.com with SMTP id d2e1a72fcca58-8e44359a6c7so488020b3a.0
+        for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 09:56:35 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797515224; x=1798120024;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DGZgsOaO4uZrANqEFKro95Q0oxWFwbGQI3CtK54yUl8=;
-        b=hs5nbIe2a61fVnQzIO0DEaRNMd3ZLiJxk7bFFhhCELsnkpEhuygIGomim0vtjaKROX
-         2BB8V4eyNl7w4SFdymn9YmsuuiHBgpEUDpMxrxZcGnvXt++VWxofJlXUioR6XA7ZPwOs
-         EiyzaAI3zbzQ6mIKOJ0LZFRms+Q1aBC3+k/CzTTt46y/hABGclsogIcxtY6dqE0fuheN
-         DGBz45PPBcsVjD0ivApyl8AKFK+x4IhkNKJXo1bH8l1YU76uOQpt+Ccl4SqsgliaIOSP
-         xSJ6WJ9e7CcM2I290X/ui5qwvOcEJVsQn4whY4wi911YeWROaTC1gDtTzGnGtDWzL6ii
-         TDzw==
-X-Gm-Message-State: AB4q+uF4P3HBpb3DdhGTxJrWM0G9IKE2nLOTXBU6j3fjFgROArz6HxET
-	dQDfsDG2lPdCvnEDSx73vjaIYw9iAAM3KEMgmh7R2IHkZcIociyVK+ZQZGZWv9ph8krbyYdr86h
-	4WnEJ2jNC4A9wreoX2WYJyQBFOIEkPjEVElGC
-X-Gm-Gg: AZFdTZcYpKMnbab13CecqsKDwhqjzhy309eoFFPhS9EdPSdsPtfVoABtXU/xFqdTfiC
-	IJx+HtV16uNjlvZXQzcMrOI8NeYIPKAOh5Nt4F3Ez6gUbqlSMX8LV8SlvYOaK8Set7cVpsaa9nU
-	CVRq0GJxUSu0T42Kpw+jpfH4yxYdfTJgZNOOmxosUM3kfZSEXo9kpzGjonz2wXI07d7Xcw60P1e
-	HcL6N/3CTzaVhprreCtehTfvLqmDpE645l13Q6d3Z0+zTXkNzdrHftibiOWO/fsLszK2cCiTlGr
-	6GeuHzdlxdKjGnmZbTIHf4KpwoQn3x8xshxX8c9ug5hK+z4lN+N466HoFGnRz+HtzHG2BhRnag3
-	7l++e/WBazlIKtOEUcYPqQgGSlI6TqO1fDFneeoUmYodnFCLbmAvTSGOOaHd+XMs5M+ZESfd8At
-	fmMNIvHRYJz3M3kdSBO6sfhEXs5hnRZEAqo8/RPys=
-X-Received: by 2002:a05:701b:4660:10b0:1b7:7fa4:6976 with SMTP id
- a92af1059eb24-1bbffe31bbdmr1739204c88.0.1797515223874; Thu, 17 Dec 2026
- 05:47:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797530195; x=1798134995;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=pJESZO2qKOYfVMurEqhASK8wo3Hd6LAAXfuI0rbsUfo=;
+        b=JBLswXwJz9f3vTX2K7K1WgiGL7J0sgDm9FAyQ32zDNmMlpiK+2QYy0jihXYSieNFgZ
+         faPHrNOJaRHAYjVq5N2BmRQg2oDgjEFftxf89gLmN8Ux3KhZ7OPYodYsdSaHhElopn/8
+         Korm7NecH8BECoAs9KAbg+iNejxViqg+wbz00GeYR/FGbr1VkF13cnMJr6mt/pLcXDtm
+         4npnjVH/ew+8ooijmamxo+KCB9ysi2o5pCbWIEoFW5+I4W0+JcHT3cD7iJX0B80hp4/V
+         pC8s7+Y+kyWEfXAXRPgDRuUwtz1fy37NVWCro/ODhOGkmQRnvQVSENMToxghvZSn2NLN
+         CsRg==
+X-Gm-Message-State: AB4q+uEGJakoW5byTusrs5q5tD+BJzIhMA42EqNKnr+SBrp9P9jGC0k0
+	qnvNdPeaC2S5D0EpccQPnBMTYbCoWEl2VC7hwrFe5Mcw1xnHPhvTK8SJ3NAdfm74NOlq7RPMIDq
+	vZ8tMV5K+ii0Oq5bWAGepqXJqf88nOFVwJUrHSZlKf8IM0datvlL4kyCIQoWZhngGySqWM5LSJS
+	1+gdXfOhh4UHCEU/IPTwZG3okVfUMvnZeI3s03WRWcshPrjkbiCQQSBhBL1C/3LZQRIbM2VMX7q
+	sW1sPQKcGx+rl3MOg/1uBPC3S7C
+X-Gm-Gg: AZFdTZfZuAAK9NpNHUXD6ZIs60OCRdH8qRWRknjAUuW/ck9jLLC3fQh8HlC9v7xIqX6
+	W2IEaVN9TtfnWgLPDrOCytx/XYci1QlwUjO13d5MJupkLsgW85vOMj5yE9GWh6q5ZhjkBxeQ3Sx
+	W2Ens44fsGbnrZZcvesbD3fYsk8VjwOxqNK2dIw4TT656fxb8eLluKmg1RmytK4goCxCyhBwdso
+	ormzThJOPzQpydlCQsFJrBZFyxBu0DG4Pjwni6waMmXRXKQEM8CFcE83GXxDA2k+R4Jig0cvjS+
+	iTRu/MfUyqt6hCsKaw54AOZ+Qr8w5H61AMyPMDJG1q/LCNU2NxfmNrewqMQkNoajkzL69BaPOf/
+	N8BOrMaofB4YMKEw0s5Hbjj7SAK+N0kntSObf0wsgOEuCjsRTijV1tEPvmx9IYziWWeQK8Xogtm
+	+ekibau+f+M8n8DIsR1WlsEGD5N+a0TXHXalRzQwDD8WMuxqIyOA8=
+X-Received: by 2002:a17:90b:4e8b:b0:3b9:4b96:93a2 with SMTP id 98e67ed59e1d1-3b9701e9096mr2087893a91.56.1797530194705;
+        Thu, 17 Dec 2026 09:56:34 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-20.dlp.protect.broadcom.com. [144.49.247.20])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9893a30fasm49752a91.1.2026.12.17.09.56.34
+        for <netfilter-devel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 17 Dec 2026 09:56:34 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-946038e22f5so232316585a.0
+        for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 09:56:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797530193; x=1798134993; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pJESZO2qKOYfVMurEqhASK8wo3Hd6LAAXfuI0rbsUfo=;
+        b=W0vGf3w4QMb8+vDswVnpNY9fUa6TXtoH+BMxMUI0QJoyHXA5RzAnRg9ZEXpFtqD2BM
+         v1DYa7oxHPK2vsXG2lJ8GiJdPsS8G01I/j5GG4CAx46/hT+1QaP1nLg16zdgRyhAGM8J
+         s+MWdpkgMrMHSoyq3jPDIDAAGaWMcYi/jqrMA=
+X-Received: by 2002:a05:620a:400f:b0:93f:3120:6c6d with SMTP id af79cd13be357-94f120f335amr482451685a.35.1797530193613;
+        Thu, 17 Dec 2026 09:56:33 -0800 (PST)
+X-Received: by 2002:a05:620a:400f:b0:93f:3120:6c6d with SMTP id af79cd13be357-94f120f335amr482448085a.35.1797530193112;
+        Thu, 17 Dec 2026 09:56:33 -0800 (PST)
+Received: from stbirv-lnx-1.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3df62fdbsm469356385a.8.2026.12.17.09.56.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:56:32 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: netfilter-devel@vger.kernel.org
+Cc: netdev@vger.kernel.org,
+	anand.gore@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	coreteam@netfilter.org (open list:NETFILTER)
+Subject: [PATCH nf-next v2] netfilter: nf_conntrack_sip: flush expectations on matching CANCEL
+Date: Thu, 17 Dec 2026 09:56:27 -0800
+Message-ID: <20261217175628.2403128-1-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -104,151 +111,71 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215063926.845750-1-quan.nn24022000@gmail.com>
- <CAPdv2cvH5KOguFbQkiq_XHwqxW0YpBw8pUup3ShzYAZg3PN9Mg@mail.gmail.com>
- <ayPgXkzPJDktaFyZ@chamomile> <CAPdv2cv1csw5=m6nW_deyNHUktUnP0cedu1nXy10puT8=m-6+w@mail.gmail.com>
- <CAPdv2csPeCVc7VbDtqOMBkg2xKj31C1s=sYWObO5HYL4D0rJ1w@mail.gmail.com>
-In-Reply-To: <CAPdv2csPeCVc7VbDtqOMBkg2xKj31C1s=sYWObO5HYL4D0rJ1w@mail.gmail.com>
-From: =?UTF-8?B?Tmd1eeG7hW4gTmjhuq10IFF1w6Ju?= <quan.nn24022000@gmail.com>
-Date: Thu, 17 Dec 2026 20:46:50 +0700
-X-Gm-Features: Aa3M54pdoIJmNDZu7esze27idKmrCvMGtPT1Ve1bHluO4LDqN0NqkmJGQWkjSmM
-Message-ID: <CAPdv2cvQ6U2KZDj=dJ01Qur3ErVaZ=8jNRh8s3GTQ68Vh+oBrA@mail.gmail.com>
-Subject: Re: [PATCH nf] netfilter: nf_conntrack_sip: allow T.38 expectations
- for both directions
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: netfilter-devel@vger.kernel.org, fw@strlen.de, phil@nwl.cc, 
-	coreteam@netfilter.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Thu, Dec 17, 2026 at 8:45=E2=80=AFPM Nguy=E1=BB=85n Nh=E1=BA=ADt Qu=C3=
-=A2n
-<quan.nn24022000@gmail.com> wrote:
->
-> Sorry,
-> I'll send you the photos so you can easily review the results
->
-> Best Regard,
-> Quan
->
-> On Thu, Dec 17, 2026 at 8:43=E2=80=AFPM Nguy=E1=BB=85n Nh=E1=BA=ADt Qu=C3=
-=A2n
-> <quan.nn24022000@gmail.com> wrote:
-> >
-> > Hi Pablo,
-> >
-> > > Maybe this can qualify as nf-next material.
-> > >
-> > > It is a longstanding issue.
-> >
-> > Yes, nf-next is fine for me.
-> >
-> > > How did you find it?
-> >
-> > I work on VoIP CPE firmware, and some of our models enable the SIP ALG =
-by
-> > default. I found it with the help of an LLM when the error occurred on =
-the CPE.
-> >
-> > I then reproduced it on User Mode Linux, with nf/main and with the 6.6.=
-47
-> > kernel source of the CPE firmware. The phone is behind a masquerading
-> > router, offers m=3Dimage 4000, and the server sends the first UDPTL pac=
-ket:
-> >
-> >                   Expectations after the 200 OK   First UDPTL packet
-> > from the server
-> >                   ----------------------------------------
-> > -----------------------------------------------
-> > Unpatched   6000, 6001                              Does not reach the =
-phone
-> > Patched       4000, 4001, 6000, 6001          Reaches the phone
-> >
-> > The patched kernel was tested with nf/main only. If the phone sends fir=
-st,
-> > it works with and without the patch.
-> >
-> > Thanks,
-> > Quan
-> >
-> > On Thu, Dec 17, 2026 at 8:15=E2=80=AFPM Pablo Neira Ayuso <pablo@netfil=
-ter.org> wrote:
-> > >
-> > > On Thu, Dec 17, 2026 at 08:12:46PM +0700, Nguy=E1=BB=85n Nh=E1=BA=ADt=
- Qu=C3=A2n wrote:
-> > > > Hi,
-> > > >
-> > > > Gentle ping on this patch. Is there anything I should change?
-> > >
-> > > Maybe this can qualify as nf-next material.
-> > >
-> > > It is a longstanding issue.
-> > >
-> > > How did you find it?
-> > >
-> > > > Thanks,
-> > > > Quan
-> > > >
-> > > > On Tue, Dec 15, 2026 at 1:39=E2=80=AFPM Alexander Nguyen Nhat Quan
-> > > > <quan.nn24022000@gmail.com> wrote:
-> > > > >
-> > > > > process_sdp() creates an RTP and an RTCP expectation for every me=
-dia
-> > > > > description it handles, including "m=3Dimage" (T.38). The expecta=
-tion
-> > > > > policy of the image class only allows IP_CT_DIR_MAX (2) expectati=
-ons
-> > > > > per master conntrack, which is enough for one side of the session
-> > > > > only.
-> > > > >
-> > > > > When the SDP answer is processed, __nf_ct_expect_check() hits the
-> > > > > limit and evict_oldest_expect() removes the expectations that wer=
-e
-> > > > > created for the SDP offer, e.g. for a re-INVITE switching an ongo=
-ing
-> > > > > call to T.38:
-> > > > >
-> > > > >   re-INVITE  m=3Dimage 4000 -> expect 4000, 4001  (2 of 2)
-> > > > >   200 OK     m=3Dimage 6000 -> expect 6000, evicts 4000
-> > > > >                           -> expect 6001, evicts 4001
-> > > > >
-> > > > > With NAT, the evicted expectations are the ones that translate th=
-e
-> > > > > UDPTL stream sent by the answerer to the public address advertise=
-d in
-> > > > > the offer back to the offering endpoint. If the answerer starts s=
-ending
-> > > > > first, its packets no longer reach the endpoint that requested th=
-e
-> > > > > switch to T.38.
-> > > > >
-> > > > > Audio and video already allow 2 * IP_CT_DIR_MAX expectations, use=
- the
-> > > > > same limit for image.
-> > > > >
-> > > > > Fixes: 9d288dffe3a2 ("netfilter: nf_conntrack_sip: add T.38 FAX s=
-upport")
-> > > > > Signed-off-by: Alexander Nguyen Nhat Quan <quan.nn24022000@gmail.=
-com>
-> > > > > ---
-> > > > >  net/netfilter/nf_conntrack_sip.c | 2 +-
-> > > > >  1 file changed, 1 insertion(+), 1 deletion(-)
-> > > > >
-> > > > > diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_=
-conntrack_sip.c
-> > > > > index b05dc8858d09..c2b344ee6f5a 100644
-> > > > > --- a/net/netfilter/nf_conntrack_sip.c
-> > > > > +++ b/net/netfilter/nf_conntrack_sip.c
-> > > > > @@ -1782,7 +1782,7 @@ static const struct nf_conntrack_expect_pol=
-icy sip_exp_policy[SIP_EXPECT_MAX + 1
-> > > > >         },
-> > > > >         [SIP_EXPECT_IMAGE] =3D {
-> > > > >                 .name           =3D "image",
-> > > > > -               .max_expected   =3D IP_CT_DIR_MAX,
-> > > > > +               .max_expected   =3D 2 * IP_CT_DIR_MAX,
-> > > > >                 .timeout        =3D 3 * 60,
-> > > > >         },
-> > > > >  };
-> > > > > --
-> > > > > 2.25.1
-> > > > >
+A CANCEL for a pending INVITE normally results in a 487 response, which
+process_invite_response() uses to flush the media expectations when
+CSeq matches invite_cseq. If that 487 does not traverse the conntrack,
+the expectations created from the INVITE's SDP stay until they time out.
+
+Handle CANCEL requests and flush the media expectations only when the
+CANCEL CSeq number equals ct_sip_info->invite_cseq (RFC 3261 section
+9.1), as the response handlers do. A CANCEL that does not match, such as
+one for another transaction on a shared conntrack, leaves expectations
+untouched. Note that flush_expectations() removes all media expectations
+on the master conntrack, not only those of the cancelled INVITE.
+
+Since CANCEL now has a handler, process_sip_request() parses its CSeq
+header, and a CANCEL with a missing or non-numeric CSeq is dropped like
+the other handled methods.
+
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+Changes in v2:
+- Add process_cancel_request() with an invite_cseq check instead of
+  reusing process_bye_request()
+- Rewrite the commit message
+
+v1: https://lore.kernel.org/all/2b91c026-1fdc-4ded-b2c2-eb2a6dc39956@broadcom.com/
+
+ net/netfilter/nf_conntrack_sip.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_conntrack_sip.c
+index b05dc8858d09..0f0cf4895a69 100644
+--- a/net/netfilter/nf_conntrack_sip.c
++++ b/net/netfilter/nf_conntrack_sip.c
+@@ -1316,6 +1316,21 @@ static int process_bye_request(struct sk_buff *skb, unsigned int protoff,
+ 	return NF_ACCEPT;
+ }
+ 
++static int process_cancel_request(struct sk_buff *skb, unsigned int protoff,
++				  unsigned int dataoff,
++				  const char **dptr, unsigned int *datalen,
++				  unsigned int cseq)
++{
++	enum ip_conntrack_info ctinfo;
++	struct nf_conn *ct = nf_ct_get(skb, &ctinfo);
++	struct nf_ct_sip_master *ct_sip_info = nfct_help_data(ct);
++
++	/* RFC 3261 9.1: the CANCEL CSeq number matches the cancelled request */
++	if (ct_sip_info->invite_cseq == cseq)
++		flush_expectations(ct, true);
++	return NF_ACCEPT;
++}
++
+ /* Parse a REGISTER request and create a permanent expectation for incoming
+  * signalling connections. The expectation is marked inactive and is activated
+  * when receiving a response indicating success from the registrar.
+@@ -1516,6 +1531,7 @@ static const struct sip_handler sip_handlers[] = {
+ 	SIP_HANDLER("ACK", process_sdp, NULL),
+ 	SIP_HANDLER("PRACK", process_sdp, process_prack_response),
+ 	SIP_HANDLER("BYE", process_bye_request, NULL),
++	SIP_HANDLER("CANCEL", process_cancel_request, NULL),
+ 	SIP_HANDLER("REGISTER", process_register_request, process_register_response),
+ };
+ 
+-- 
+2.56.1
+
