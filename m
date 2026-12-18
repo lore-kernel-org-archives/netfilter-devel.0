@@ -1,66 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=151.80.46.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797618696;
-	b=SKq9uuet6IYip/8xIrHz0mQUQKpTo4S34409tNVeAP0CT6zIkH2vZmnHslldS4Ndpi1t
-	 vurh2iMmCFQiaSfSRIisIqyTqCoz1alL3uAqikYmSbjkyiR8ysN7eFSgSGEbHj9pbIfgt
-	 7x/4yu126sOq1KG1vvCg9dqLSWIiJ100rBfeJAHcHbVJrAp/eaZ4j8oP0XjAonndqx2Uf
-	 goDE60YR74pDRFEUFPFGXdiIQYqjoNNf4HDZJD2KwQgZdxqesZR8T+EM+G6+QLu8IPkUI
-	 fxBvBiCKMV1VA7GzmoC02UH1eHKHpU+hFL8lavtHe19Ky25cTnqkgBk/HqWOvnSJa9w==
+	b=2rfOio5tlS5Wi+3ePr3c+xj4HiCi4hm+YUniqmNtBrhfF/71SBvIeuLL1LO2aFJ2kUQF
+	 Yispu7gixxWUaj/ZW2T7/rhS/Yo1Xu1UiPqEWysaEriW33bvNlT/7UMO0uusOoMLDPH/r
+	 kvrtuqHjFVToHEtHEKXvtzKvzdo3yEaD2b3tXaJ9vlxTT9O2r1H0iXlFSXcg7q/be/01y
+	 duYG+elzzkRokN3IJ67Fz4neZbNpm7fzYaGa0O5qOb8zx/kSZmxcea5M+do8Oa7BLA4pk
+	 kphmbQyUFdM/9TUwwxILnQ7081bp37Iq5CMsqqaWr3Szot43Q690C7Kfe+2PqAYJHAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797618696;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=utmsxmHY82MtIE5Yd4drbu/wAURAzzb6e0azJIBaNf4=;
-	b=4FSTiLG6OFUnu9nSHa+Y1v4b0USFxYwYUuR35irbKqQYZ4yGIE1qeQxC+ZIByiqkKYcp
-	 SfgsFE17L1q/oeozhNEITGFfTXRf/INS9+xPPvEeEZqex6JDG7DNiytxDG85+u8Qc9Jlz
-	 McPyRpBIixaO5EjIbQazxYHJ7+cCjQ12krcJmLgZ6K1lE5blA10E20HHNXBE7trgCuMHg
-	 YVK6B2Uz83N3KE9d3gqyiv9AtT/MGnMMRBfh5zm4TaP/x8gehwukU5W8OH20mraS0AdHb
-	 3P8HF0BVTgXRFBqdM0Ae2CdRHsWismQUxvqk6qrSZUSCmFWnu/ywqjdEumYxrGfWkhw==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=P9GVFumdH6ug0khxQgP+WCv9KU50Gk5i3Byhxu65olQ=;
+	b=RyhuedIDC3aDZavhI9B1a8ZmU9FM9RYaas+zFqetrG/1zD3gFJJL/U5vvLVbrnlVkab6
+	 K2pV272srOoRhpk1n3eK7IGa+9W4J9s7WBjqv4WEU3J+f/FuGyErMw9rbrCQj5sPKu8DA
+	 qF0uSppZywjpLLoXYrP3ZnF5uftgJoHD4XIbh4yFKzd41NwPG701pZavig8nnC/Enbz25
+	 nRGAa4H6FE4m+ZxbncRqw/ZAusOyPUkn7G7/rQtuvgnBZXKasp8QRoWNRf++v9GT6kCQD
+	 3MGW9xjzZgLcONxU5E83v2PLv0RaX55nQPpqiuS/KdfFRJhVbvxW+IDijzXWChaJoUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=nwl.cc;
 	spf=pass smtp.mailfrom=nwl.cc;
-	dkim=pass header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=QVwCqwdR;
+	dkim=pass header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=O6dLD1zu;
 	arc=none smtp.remote-ip=151.80.46.58
 Received: from orbyte.nwl.cc (orbyte.nwl.cc [151.80.46.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6494F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63BC2606A681
 	for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 18:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6494F606A682
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63BC2606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nwl.cc
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nwl.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=QVwCqwdR
+	dkim=pass (2048-bit key) header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=O6dLD1zu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nwl.cc;
-	s=mail2022; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Unsubscribe-Post:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=utmsxmHY82MtIE5Yd4drbu/wAURAzzb6e0azJIBaNf4=; b=QVwCqwdRC1U0Z8HLI2KwVehBuq
-	/rMP47Fpp7/599C+rMcsG2zp5TCF9m2235rYuIuFXvriRHLvvZd9/CAfqWduBrA16p8L0Y328yosk
-	b7d1XBHYouQqIkm/yJRwS5qqLB5TFEXFH0/9HCRq4c6bS7erPx9D0CpIcCwjqGC+cJJKrL2oNpKpH
-	Ykt6nr1/2ugt1osCC5PWroTJzgQBID0KiRcjGO5kqESnyfln/SNS6BaCs8A2LsyjITWYe3OvlS0Xg
-	p9M3xNc7fAA3jgpmTrH4EkAylhA1ye5ZTVhkD41g3vpYlnxpXZR6BiQOQk8vGZNxW650hVjHO2KBm
-	kpI2AFvA==;
+	s=mail2022; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=P9GVFumdH6ug0khxQgP+WCv9KU50Gk5i3Byhxu65olQ=; b=O6dLD1zuUZ2RuUoKRrSUupBkqb
+	ulHPKaesqkho78mp6uSX4w92dlbSZQcUQqd/f977pHffykaLyBw0kRq1nJHedZO9zv59J9RFXBVDg
+	skRLzpeuJhzHy2vUEht3Jq3MRZqHi9QO3NI9cH8ClfEHN9ZUqPduaMQ1+KQRBEX3wuw7ANdev7RMZ
+	gCgdeXJsyiVjDoNK21/PKs/ipZdoiw8UjJx6PL4b2N7LE9ShaDLu622bLrClvIq7kRroI8MfxiAIT
+	rYcTxPGeNuYB+aFmyVyCpbt4fq7zQYuhtUNaa3NIz/JuplBbQ3qxU2qNywUc5Z8+YfR05NiylVZvB
+	wPh65t/g==;
 Authentication-Results: mail.nwl.cc;
 	iprev=pass (localhost) smtp.remote-ip=::1
 Received: from localhost ([::1] helo=tia)
 	by orbyte.nwl.cc with esmtp (Exim 4.100.2)
 	(envelope-from <phil@nwl.cc>)
-	id 1xecjt-00000002BQh-0IjI;
+	id 1xecjt-00000002BQm-1eSu;
 	Fri, 18 Dec 2026 19:31:33 +0100
 From: Phil Sutter <phil@nwl.cc>
 To: Pablo Neira Ayuso <pablo@netfilter.org>
 Cc: netfilter-devel@vger.kernel.org
-Subject: [nf-next PATCH v2 2/2] selftests: netfilter: Add minimal VLAN test case to br_netfilter.sh
-Date: Fri, 18 Dec 2026 19:31:27 +0100
-Message-ID: <20261218183127.4149612-2-phil@nwl.cc>
+Subject: [nf-next PATCH v2 1/2] netfilter: br_netfilter: Fix for missing refrag of VLAN packets
+Date: Fri, 18 Dec 2026 19:31:26 +0100
+Message-ID: <20261218183127.4149612-1-phil@nwl.cc>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218183127.4149612-1-phil@nwl.cc>
-References: <20261218183127.4149612-1-phil@nwl.cc>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -72,114 +69,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Cover at least the bridge's ability to tag/untag packets and assert
-oversize packets are fragmented again after being defragmented for
-conntrack.
+It is possible to create a VLAN-aware bridge via IFLA_BR_VLAN_FILTERING
+netlink attribute while keeping the global bridge-nf-filter-vlan-tagged
+sysctl off.
 
-Also assert that 802.1Q packets may pass an 802.1ad filtering bridge
-unmodified.
+When combining this constellation with conntrack, incoming traffic is
+defragmented but due to the failing is_vlan_* macros, packet
+refragmentation does not happen.
+
+In detail, br_nf_forward hook has to set nf_bridge->physoutdev so
+br_nf_post_routing hook does not return early and ip_do_fragment gets
+called (via br_nf_dev_queue_xmit and br_nf_ip_fragment).
+
+Extending the is_vlan_* macros to also take into account the bridge's
+BROPT_VLAN_ENABLED flag fixes for all this. Just make sure they only
+yield true for packets matching the bridge's vlan_proto.
 
 Signed-off-by: Phil Sutter <phil@nwl.cc>
 ---
 Changes since v1:
-- Check for bridge tool upfront
-- Test both 802.1@ and 802.1ad protocols
-- Sanity test for mixed 802.1q and 802.1ad use
+- Pretend VLAN is disabled with packets not matching the bridge's
+  vlan_proto so the bridge leaves them alone
 ---
- .../selftests/net/netfilter/br_netfilter.sh   | 65 ++++++++++++++++++-
- 1 file changed, 63 insertions(+), 2 deletions(-)
+ net/bridge/br_netfilter_hooks.c | 30 +++++++++++++++++++++---------
+ net/bridge/br_private.h         |  9 +++++++++
+ 2 files changed, 30 insertions(+), 9 deletions(-)
 
-diff --git a/tools/testing/selftests/net/netfilter/br_netfilter.sh b/tools/testing/selftests/net/netfilter/br_netfilter.sh
-index 011de8763094..1fd0838a0a93 100755
---- a/tools/testing/selftests/net/netfilter/br_netfilter.sh
-+++ b/tools/testing/selftests/net/netfilter/br_netfilter.sh
-@@ -12,6 +12,7 @@
- source lib.sh
+diff --git a/net/bridge/br_netfilter_hooks.c b/net/bridge/br_netfilter_hooks.c
+index 3b28f81a461a..e0abad1b7d05 100644
+--- a/net/bridge/br_netfilter_hooks.c
++++ b/net/bridge/br_netfilter_hooks.c
+@@ -90,27 +90,39 @@ static inline __be16 vlan_proto(const struct sk_buff *skb)
+ 		return 0;
+ }
  
- checktool "nft --version" "run test without nft tool"
-+checktool "bridge -Version" "run test without bridge tool"
- 
- read t < /proc/sys/kernel/tainted
- if [ "$t" -ne 0 ];then
-@@ -33,9 +34,10 @@ do_ping()
+-static inline bool is_vlan_ip(const struct sk_buff *skb, const struct net *net)
++static inline bool is_vlan_enabled(const struct sk_buff *skb,
++				   const struct net *net)
  {
- 	fromns="$1"
- 	dstip="$2"
-+	shift 2
+ 	struct brnf_net *brnet = net_generic(net, brnf_net_id);
++	struct net_bridge_port *port = NULL;
++
++	if (brnet->filter_vlan_tagged)
++		return true;
++
++	if (skb->dev)
++		port = br_port_get_rcu(skb->dev);
++
++	if (port && port->br)
++		return br_opt_get(port->br, BROPT_VLAN_ENABLED) &&
++		       br_vlan_proto(port->br) == skb->vlan_proto;
++
++	return false;
++}
  
--	if ! ip netns exec "$fromns" ping -c 1 -q "$dstip" > /dev/null; then
--		echo "ERROR: ping from $fromns to $dstip"
-+	if ! ip netns exec "$fromns" ping -c 1 -q "$@" "$dstip" > /dev/null; then
-+		echo "ERROR: ping${@:+ $@} from $fromns to $dstip"
- 		ip netns exec "$ns0" nft list ruleset
- 		ret=1
- 	fi
-@@ -163,6 +165,65 @@ bcast_ping "$ns3" 10.23.0.255
- # same, this time via veth4:macvlan4.
- bcast_ping "$ns4" 10.23.0.255
+-	return vlan_proto(skb) == htons(ETH_P_IP) && brnet->filter_vlan_tagged;
++static inline bool is_vlan_ip(const struct sk_buff *skb, const struct net *net)
++{
++	return vlan_proto(skb) == htons(ETH_P_IP) && is_vlan_enabled(skb, net);
+ }
  
-+# test vlan filtering
-+# veth1 -> trunk
-+# veth2 -> pvid 2
-+ip -net "$ns1" addr del 10.0.0.11/24 dev eth0
-+for proto in 802.1Q 802.1ad; do
-+	echo "Testing VLAN filtering with $proto"
+ static inline bool is_vlan_ipv6(const struct sk_buff *skb,
+ 				const struct net *net)
+ {
+-	struct brnf_net *brnet = net_generic(net, brnf_net_id);
+-
+-	return vlan_proto(skb) == htons(ETH_P_IPV6) &&
+-	       brnet->filter_vlan_tagged;
++	return vlan_proto(skb) == htons(ETH_P_IPV6) && is_vlan_enabled(skb, net);
+ }
+ 
+ static inline bool is_vlan_arp(const struct sk_buff *skb, const struct net *net)
+ {
+-	struct brnf_net *brnet = net_generic(net, brnf_net_id);
+-
+-	return vlan_proto(skb) == htons(ETH_P_ARP) && brnet->filter_vlan_tagged;
++	return vlan_proto(skb) == htons(ETH_P_ARP) && is_vlan_enabled(skb, net);
+ }
+ 
+ static inline __be16 pppoe_proto(const struct sk_buff *skb)
+diff --git a/net/bridge/br_private.h b/net/bridge/br_private.h
+index 7b12ba946d44..59b6155c6fb3 100644
+--- a/net/bridge/br_private.h
++++ b/net/bridge/br_private.h
+@@ -1846,6 +1846,11 @@ static inline u16 br_vlan_flags(const struct net_bridge_vlan *v, u16 pvid)
+ {
+ 	return v->vid == pvid ? v->flags | BRIDGE_VLAN_INFO_PVID : v->flags;
+ }
 +
-+	# tear down interfaces, switching VLAN proto is not supported
-+	ip -net "$ns0" link del br0
-+
-+	ip -net "$ns0" link add br0 type bridge \
-+		stp_state 0 forward_delay 0 \
-+		nf_call_iptables 1 nf_call_ip6tables 1 nf_call_arptables 1 \
-+		vlan_filtering 1 vlan_protocol $proto
-+	for i in $(seq 1 3); do
-+	  ip -net "$ns0" link set "veth$i" master br0
-+	done
-+	ip -net "$ns0" link set br0 up
-+	ip -net "$ns0" addr add 10.0.0.1/24 dev br0
-+	bridge -net "$ns0" vlan add dev veth1 vid 2
-+	bridge -net "$ns0" vlan del dev veth2 vid 1
-+	bridge -net "$ns0" vlan add dev veth2 vid 2 pvid untagged
-+
-+	ip -net "$ns1" link add link eth0 name eth0.2 \
-+		type vlan id 2 proto $proto
-+	ip -net "$ns1" link set eth0.2 up
-+	ip -net "$ns1" addr add 10.0.0.11/24 dev eth0.2
-+
-+	do_ping "$ns2" 10.0.0.11
-+	do_ping "$ns1" 10.0.0.12
-+	# make sure defrag'n'refrag work
-+	do_ping "$ns2" 10.0.0.11 -s 1477 -M dont
-+	do_ping "$ns1" 10.0.0.12 -s 1477 -M dont
-+
-+	ip -net "$ns1" link del eth0.2
-+done
-+
-+echo "Testing 802.1ad bridge to leave 802.1Q frames alone"
-+ip -net "$ns1" link add link eth0 name eth0.2 \
-+	type vlan id 2 proto 802.1Q
-+ip -net "$ns1" link set eth0.2 up
-+ip -net "$ns1" addr add 10.0.0.11/24 dev eth0.2
-+
-+bridge -net "$ns0" vlan del dev veth2 vid 2
-+bridge -net "$ns0" vlan add dev veth2 vid 1 pvid untagged
-+bridge -net "$ns0" vlan add dev veth2 vid 2
-+
-+ip -net "$ns2" addr del 10.0.0.12/24 dev eth0
-+ip -net "$ns2" link add link eth0 name eth0.2 \
-+	type vlan id 2 proto 802.1Q
-+ip -net "$ns2" link set eth0.2 up
-+ip -net "$ns2" addr add 10.0.0.12/24 dev eth0.2
-+
-+do_ping "$ns2" 10.0.0.11
-+do_ping "$ns1" 10.0.0.12
-+# make sure defrag'n'refrag work
-+do_ping "$ns2" 10.0.0.11 -s 1477 -M dont
-+do_ping "$ns1" 10.0.0.12 -s 1477 -M dont
-+
- read t < /proc/sys/kernel/tainted
- if [ "$t" -eq 0 ];then
- 	echo PASS: kernel not tainted
++static inline __be16 br_vlan_proto(const struct net_bridge *br)
++{
++	return br->vlan_proto;
++}
+ #else
+ static inline bool br_allowed_ingress(const struct net_bridge *br,
+ 				      struct net_bridge_vlan_group *vg,
+@@ -2050,6 +2055,10 @@ static inline u16 br_vlan_flags(const struct net_bridge_vlan *v, u16 pvid)
+ 	return 0;
+ }
+ 
++static inline __be16 br_vlan_proto(const struct net_bridge *br)
++{
++	return 0;
++}
+ #endif
+ 
+ /* br_vlan_options.c */
 -- 
 2.56.1
 
