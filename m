@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797568303;
-	b=VT+T+SMzh21Pz2YlSkJjRAUSv/FPQ7txmagT2LUpv9P73YC1/YE2vPTSszGRNsnvCnRV
-	 Ik3mn+CWPGBjY2Zg+pQdzNrqoExjwbs+70jZWRJlgqW2KsVhsM+0nEIn8AgkIauZeimwz
-	 RY7SRDjUboPSTwznucJNnhC3y3ijMVOKbt7ngcjtgp0PKO/x/fPz1rZu6ygbLlIebx9bC
-	 2ERg3X3fk2Xn+Pkz6skvtjdkgtaKBnxC09dqu7c4j6+t2wOywqS/WwY2Ylt4I1q0guIGM
-	 ATywX/EzPWNQiDjXJxc7h1Ysi8PUNMCK203jcZ5AYg/PEJ4rOiC1hN9kvMRE8bjYizA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797568303;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FyaLNusjAoeQ5Ox4Eo7T5JjmvYOxiBPsTxYCg0Vdx7c=;
-	b=r32n3toZmb2tPje8RILmnO5lMk4B4jLM+Z74uCK+P0H1vCmxrbBgWRnxlTTwAH0OVbRY
-	 gEYIR7Y1DL5qK1tRu2+NsqOM3ZIGOsSdHOpUpJg40RzZK+h2s6gLWnkWXoCuYsFzS+V9t
-	 oeOQdP7SOZ9HCbGQpHj4EFZos205RY3hWY8mKS0BJFttIKimeNLjUwU0Ve0dCLpIfUcfk
-	 QMyHuKCMIAlvi3SQgM8URPNaz5J4NXEn/vVNymZ5chfy37tIFLhXTv+r+H1338WOv4Xfz
-	 uwlN8YjRPcW0KpUbiBm5cq1yFTBl3n1Et0IoOyk/Lnln18sKV1rxuQFR945S4nUTWpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZRZMEBa7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797570341;
+	b=ivcD0gk12sdderpaap91y/c+pqi+DQIaP/5zyfDOP6IGPtE1u1G1tP0px8KgxAHm6GuP
+	 26UzyI5OO/B8C62r4cj1vg4a4lyGX8kcWzKq6BR6qKXGIYEpra5m6kCNvpggNlvqHz36S
+	 +lwLDoAlspVUnYuqlWEXgHyuOgi52NP7F3KQgkK8do8Uk/VOyUyYAk1jNaOHuW9Urz1Mo
+	 jDdacFUEnCnH/yhRQ6fWw2i3dN3wy7+1msX7vomrIXT1cLMLQ5+tDaT9WXz6lcl0YKwbH
+	 x0LXPE7FLWOVqLGfXYpFlXOMouN5w3XCRuOTT3dauimU7G/TwlSdgbqbgblQNBnUrEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570341;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=8okPbG1aMbn/f2Yc3PZnUfyuVVHKNOVNhpestlE+07o=;
+	b=hfrIlLoObUW0gzE7A2Cf6mSxZk95sEpdx93Rhd1bKUSbr9J92bBH9wjkbiY7a9T8mpjB
+	 ++jjFoedFWRYGfdNwbKxzAozyNJrVBUFituDUq+FHMb/BrQrEEAxstslkQ+u8rqH8aqyi
+	 9qgFwYyUfw25r0r7yTDsxE1qg7NUUpZXdtl+mc80DaL6kHarYveWGUKe5nTESIIibBqnc
+	 RaBQmyZ8dOc6FnOz6wqE1JMVeEAFpDGdjnAWWkC+cVedhxGKXcyVJAMikBF7XsaKBXkz0
+	 7MrE8JY4iJb7+ukLz4uasiBYAMMa+zN4Fwvhmyz+OfLqe1BmYVUQgDBmewYcAFsFEKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObA75CSL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE5F7606A31D
-	for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 04:31:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE5F7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060D9606A31D;
+	Fri, 18 Dec 2026 05:05:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZRZMEBa7
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-15ea896ddc8so1910465c88.0
-        for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 20:31:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797568302; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sk2lMc10otNDTYEqcWHGIT11YGqY+o9u4DC42LLbNjtOwjpHj8lE+/PqTdm5Idz4wO
-         U3J7pW2V6Qf61S6e273zowdKJvueEFiPnSQ0TWR5d1GB7oZfx/3TJj19eTzaQnOvgMoE
-         mE08RRLZ2j56m68WoWPHft7kD6qpaNoZ/pvI6uq2s+KWdk+GRMkTH+EC5y82LfB1bUJb
-         dRes9lLCadGv4PZf9nX7q90W72wUIVxzFEQscxEFawbfQoOBj+pPJrUtva5E0DEq5kir
-         /lhtFFgHdrQL80z0smj+j2XLWEdfQZqGb5MW31B6nedDEixc+1vHTyGpVBc/LcIBRoLt
-         FS2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FyaLNusjAoeQ5Ox4Eo7T5JjmvYOxiBPsTxYCg0Vdx7c=;
-        fh=iAtWmRhCS+8FQvpQAzb7d2vCXPnHDlDCUXUGGA1Iszg=;
-        b=R9XFA8S1kAJK60+uc/tGay6u/axiI/n3g++aNqHxhpx7dzyGJOZRXKARihfowWyh4+
-         gtq5TQkdBD+DAbGp+zCu2VAllPojmR0XhAoqRoQNqE880jT5WOjZgPvtD6hle0l2dTaY
-         TlHsXKN2E8X21HGAPC+g9KXF2NNCMdcxfskhIhrzZgLqnFNr0LsFzsTbAM8bzfVyuf59
-         JosuacNUub72ASovrs5QeTVfLrgYbp1rP7TQiPNt0EWpDI6vBgigYeKBSYEUco3UyIcq
-         rIR2yywuggmzSX7qcHPhoN9NXnqb6ZyZ65XI0ChtIH+bhiUIdVU7wTVmc4s+PRXBXrLZ
-         wfLA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797568302; x=1798173102; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FyaLNusjAoeQ5Ox4Eo7T5JjmvYOxiBPsTxYCg0Vdx7c=;
-        b=ZRZMEBa7DVaHrUCizrfVHc/LhTudCbV5qu9+EogXmK1n0HyjdtSYDxXOrppQt98mLX
-         cxr0ZM1vjGxn2WdzjBsXG6hqErFi3k/8Dx02EIZPXPXrszlRs1G9eCGygKq71etcsTKs
-         fhutR7CKGRQGIeXNEUqlNzY/WV+99A5YZ49jnD55MiTjyMlvldxFdCf0uYhYd1sUBkim
-         yIeh6TlFCBaS/P5KQGnMO3tNbvCvinJIuDV7pb9zTFOmPh+Wa1dwL8dL7ZWnmtwcnBtJ
-         XvIuC9IijBmrgsZSehCFWtP1rfQcu8kjfNl8rppB8mi4zAe8ayPQd4BG3dUDOOKkIacs
-         bGRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797568302; x=1798173102;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FyaLNusjAoeQ5Ox4Eo7T5JjmvYOxiBPsTxYCg0Vdx7c=;
-        b=eTELjWJY/oLc8IZ81xlp9KmC39sOWW58IE0lAw/X2rjuSysW+9wNjtzZbDLBSup08x
-         j6I/arIw5Qq51K18A1bR8ccBRTevS6RCqNu+D7XfJG2L2ktwrW8RmGugpzo4A3Myordl
-         xqXlbDWp7JKlhMvZ2pLWfhJOgyJis3/Intk2yix8EZRx4t7OCUtQIoPiLMSX7VUI2wfE
-         h192V9NUSohuPUFlf2DImc7zkZMOXxsHjYDNVTY2j2bg3AVc8F5s4drVN5Fa3fpkpSSX
-         B0LBsPoaSaf8KAF0j9LoGBn3Ulcn0ITjh+Duwjx7pdz6kuyQo9W1Re4U82RSkO3n2c/V
-         DVNQ==
-X-Forwarded-Encrypted: i=1; AL+hErFs8W7mZ/GgSALwtjZZN21hP152tbZV5gFJcBSEsrWqunbFOzyfS9iFFuLboTV6KsTmqC/nYECezFM9O73ucr4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFyFKBw2RJ8EDe5qSsJVcMAwBcEDaMI6KMPqvfXkpjEr8LkQxg
-	4/SOp1N/hunHLsrWUJ6xHTruRm0EzM+1/hMNn55KGqfj4SOZTaddCrVd1WT/yD4/BDjYJJl/Bek
-	qlWLrgR+Gs0omgf9whgAXCAQb2rVvxnI=
-X-Gm-Gg: AZFdTZeQjyqTWyvD90GNToux1sUMiOK3eVQTI6pGgsWGHDpDp6gRxOTOBAEbHjdvqYQ
-	z/op8pHfvzHjuFzTEZXDt/Wo9jm7t3VRtHVfP7pc3CIk8MoGmM69ZUTc9hLPMWl1fsjiYcPgcTW
-	IGpM5v8i6H3OAgrJVGrdGEw7JTaTb85GY+EtBWtWT7OwsUsVbw3wmcpMrf3Yie+KhjVY8MTEdiI
-	p3flgtRBghdOIPeYpWXPfJwm07r+78RmREScevYvVlrHPRG1X5el7Po6ypITzrvsxalwycgCRkJ
-	/lZqxAfd+g3c/SZQw0S9EDn5AS9P5XF6Jk2mvG+1zYQX6l4EHSuPLqUkgxAtBpJ3fRQBIcE+q5S
-	9Vb6VTlGKkit0EDnCJBjeL1CvuUaF40YijOitF1LrBSrc6IKyEhHqtO3D32FPCdBy09VEdR8v2m
-	9OsCAz8QDg7i3j4RGa5AvsTAydAK0HfMkbNNzWVQ==
-X-Received: by 2002:a05:701b:4188:10b0:1b6:2e5c:5464 with SMTP id
- a92af1059eb24-1bc083278b4mr3985858c88.18.1797568301825; Thu, 17 Dec 2026
- 20:31:41 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObA75CSL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09B001F000D9;
+	Fri, 18 Dec 2026 05:05:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797570340;
+	bh=8okPbG1aMbn/f2Yc3PZnUfyuVVHKNOVNhpestlE+07o=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ObA75CSLyme8JU6GCeeh8oRXfgRI8JcKKSsc2iNOkK1kkr081xNKHrKtTr5BVVUUC
+	 gzsKiuiXoxHgC+AJzE4QlKtED/t5GDgTmwbU9JCggVlk3iJlKOCo372l6OnKSA6ihX
+	 +nF5xzbzw1mrr7f1iIWkBh3s6VF9bANZRE/OlKVNSzqUTj8v8RwgFNVDG/P0pAmb8M
+	 Kle3JLeSvJ46YNQAVYlUXdbeJwOcuR5zjZXTqjMR+QZvYzAIs+k2zUkx8D9S0OwlbA
+	 LV25Rvq1/louw3H31pFogBziHtaXrZ4RO+PZJrVacGeYEkWkH+eBl4749fccseJ/3w
+	 HUj8SpZLmtF+A==
+Subject: Re: [PATCH v5 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on
+ VXLAN encapsulated packets
+From: netdev-bot+sashiko@kernel.org
+To: lvjunyu@cmss.chinamobile.com
+Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ netfilter-devel@vger.kernel.org, netdev@vger.kernel.org,
+ coreteam@netfilter.org, stable@vger.kernel.org, kuba@kernel.org
+Date: Fri, 18 Dec 2026 05:05:39 +0000
+Message-ID: <179757033957.3147.17747094036299160776@kernel.org>
+In-Reply-To: <20261214110255.103097-2-lvjunyu@cmss.chinamobile.com>
+References: <20261214110255.103097-2-lvjunyu@cmss.chinamobile.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -105,111 +63,150 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215083850.2124079-1-quan.nn24022000@gmail.com>
- <ayEixfohr8fMmCCc@chamomile> <CAPdv2cuCRYOqW8F1FwcWAE22bxckC0Wz7geCNyEV5ZyVwPqzeQ@mail.gmail.com>
- <ayFxhyvixGQGNW2F@strlen.de> <CAPdv2cud=49pqF7pfQUEpWBLVbnh=oTS1iA7n2zcj0qxnjHpMQ@mail.gmail.com>
-In-Reply-To: <CAPdv2cud=49pqF7pfQUEpWBLVbnh=oTS1iA7n2zcj0qxnjHpMQ@mail.gmail.com>
-From: =?UTF-8?B?Tmd1eeG7hW4gTmjhuq10IFF1w6Ju?= <quan.nn24022000@gmail.com>
-Date: Fri, 18 Dec 2026 11:31:29 +0700
-X-Gm-Features: Aa3M54puSjOr4JpbbGz-Dt6D1El4-gu26r8pnUAv24wfa8SYYGmi8qdwUNtDBOs
-Message-ID: <CAPdv2cttTwfZPqa8KDvg6B_T8UnOFV2v5UcT34xptA9zZTJDow@mail.gmail.com>
-Subject: Re: [PATCH nf v2] netfilter: nf_nat_sip: try the next port pair on -EALREADY
-To: Florian Westphal <fw@strlen.de>
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>, netfilter-devel@vger.kernel.org, phil@nwl.cc, 
-	coreteam@netfilter.org, katrina.xiaorz@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-An addition to the test information of v3: I have now tested it on a CPE
-(arm64). The firmware enables the SIP helper with "-j CT --helper sip"
-and masquerades the LAN.
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Network namespaces on the device act as two phones (10.88.1.10 and
-10.88.1.11) and a server on the WAN side, so the packets go through the
-helper and NAT of the device. A test program sends the INVITEs and UDP
-media packets, these are not real phones.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Two phones, both with m=3Daudio 4000:
+- [Medium] netfilter: nf_nat: !skb_is_gso() in __udp_manip_pkt() misses
+  fraglist LCO
+- [Low] The new comment in __udp_manip_pkt()
+  (net/netfilter/nf_nat_proto.c) is wrong or misleading in two places.
 
-              INVITE of phone B    SDP seen by     media from the server
-                                                   the server
-(server sends first)
-  unpatched   dropped               -                         -
-  patched       forwarded            m=3Daudio 4002    4000 -> phone A
-                                                   4002 -> phone B
+--
 
-Without the change, the kernel logs:
+netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
 
-  nf_ct_sip: dropping packet: all ports in use for SDP media
+This patch changes __udp_manip_pkt() so that it detects CHECKSUM_PARTIAL
+skbs where the UDP check field is not the offload target. That happens
+with the LCO case from udp_set_csum(), and with UDP headers embedded in
+ICMP errors. For non-GSO skbs it temporarily switches ip_summed to
+CHECKSUM_NONE, so the address and port deltas are applied to a complete
+checksum.
 
-With the change, the replies of both phones reach the server from port
-4000 and 4002.
+> diff --git a/net/netfilter/nf_nat_proto.c b/net/netfilter/nf_nat_proto.c
+> index 64b9bac228eae..7a766e9ecc675 100644
+> --- a/net/netfilter/nf_nat_proto.c
+> +++ b/net/netfilter/nf_nat_proto.c
+> @@ -54,9 +54,39 @@ __udp_manip_pkt(struct sk_buff *skb,
+>  		portptr = &hdr->dest;
+>  	}
+>  	if (do_csum) {
+> +		/*
+> +		 * If this check field is not the CHECKSUM_PARTIAL offload
+> +		 * target, it holds a complete checksum.  Locally generated
+> +		 * encapsulated packets (non-GSO) reach this state through
+> +		 * the LCO branch of udp_set_csum(): uh->check carries the
+> +		 * complete outer UDP checksum while csum_start points at
+> +		 * the inner transport header.  A UDP header embedded in an
+> +		 * ICMP error sees it too when ip_summed refers to the
+> +		 * outer (ICMP) header.  In this state:
+> +		 *   - nf_csum_update() -> inet_proto_csum_replace4(pseudohdr=true)
+> +		 *     takes the pseudo-header branch and applies the address
+> +		 *     delta with the wrong sign (to an uncomplemented seed).
+> +		 *   - inet_proto_csum_replace2(pseudohdr=false) is a no-op:
+> +		 *     neither branch is taken for CHECKSUM_PARTIAL when
+> +		 *     pseudohdr is false.
+> +		 * Temporarily flip ip_summed so both use the csum_replace*()
+> +		 * path that correctly updates the complete checksum.
+> +		 */
 
-One INVITE with m=3Daudio 4000 and m=3Dimage 4000:
+[Severity: Low]
+Is the first rule in this comment accurate for GSO skbs?
 
-  unpatched   dropped, same log message
-  patched     forwarded, both ports stay 4000, media reaches the phone
+    If this check field is not the CHECKSUM_PARTIAL offload
+    target, it holds a complete checksum.
 
-After the test, the original module was loaded again and the first case
-failed again in the same way.
+For GSO skbs, udp_set_csum() writes a pseudo-header seed while csum_start
+still points at the inner transport header:
 
-The limit of 128 attempts, IPv6 and SIP over TCP were not tested on the
-device.
+net/ipv4/udp.c:udp_set_csum() {
+    ...
+	} else if (skb_is_gso(skb)) {
+		uh->check = ~udp_v4_check(len, saddr, daddr, 0);
+    ...
+}
 
-Thanks,
-Quan
+So for a GSO tunnel skb, the check field is not the offload target but
+still holds an uncomplemented seed. The !skb_is_gso(skb) test below
+handles this correctly, but the comment does not mention the exception.
 
-On Wed, Dec 16, 2026 at 10:40=E2=80=AFAM Nguy=E1=BB=85n Nh=E1=BA=ADt Qu=C3=
-=A2n
-<quan.nn24022000@gmail.com> wrote:
->
-> Hi Florian,
->
-> Thanks for the review. I sent a v3, the changelog now has the test
-> information and says that an LLM was used.
->
-> About the review comments:
->
-> - Attempts: the search is now limited to 128 pairs, like
->   nf_nat_exp_find_port().
->
-> - Two media types on one port, and the port of the server: both comments
->   are right, I could reproduce them. v2 announced a wrong port and media
->   was lost in one case. v3 only tries the next port if the existing
->   expectation forwards to another endpoint. If it is the same endpoint,
->   the port is kept and the expectation is shared, as without NAT.
->
-> - NF_CT_EXP_F_SKIP_MASTER: I kept it, v3 needs it to tell an identical
->   expectation from a clash.
->
-> Thanks,
-> Nguyen Nhat Quan
->
-> On Tue, Dec 15, 2026 at 11:57=E2=80=AFPM Florian Westphal <fw@strlen.de> =
-wrote:
-> >
-> > Nguy=E1=BB=85n Nh=E1=BA=ADt Qu=C3=A2n <quan.nn24022000@gmail.com> wrote=
-:
-> > > Patched, the INVITE of phone B leaves the router with m=3Daudio 4002 =
-and
-> > > both calls have RTP in both directions without loss.
-> > >
-> > > I can send a v3 with this information in the changelog if you want.
-> >
-> > Yes, please include this information, we are flooded with AI generated
-> > patches and its often impossible to tell which ones are hallucinations
-> > and which ones fix real, observed problems.
-> >
-> > v3 needed, see:
-> >
-> > https://sashiko.dev/#/patchset/20261215083850.2124079-1-quan.nn24022000=
-%40gmail.com
-> >
-> > Can retrying on -EALREADY turn colliding SIP packets into an unbounded
-> > softirq loop over nf_conntrack_expect_lock?
-> >
-> > (there are more AI comments in the link)
-> >
-> > Thanks!
+The follow-up patch "netfilter: nf_flow_table: Fix stale outer UDP
+checksum in the fastpath" copies the same rule, without the exception,
+into the kernel-doc of nf_flow_skb_lco() in
+include/net/netfilter/nf_flow_table.h.
+
+The commit message says other UDP rewriters need separate fixes. Could the
+comment mention the GSO exception, so those fixes do not copy the rule as
+written?
+
+Also, the comment only describes the IPv4 path through nf_csum_update().
+For NFPROTO_IPV6 tuples, nf_nat_ipv6_csum_update() calls:
+
+	inet_proto_csum_replace16(check, skb, oldip->s6_addr32,
+				  newip->s6_addr32, true);
+
+The non-PARTIAL branch of inet_proto_csum_replace16() is an open-coded
+csum_fold(csum_partial(...)), not a csum_replace*() helper. The fix
+works the same way for IPv6. Should the comment also cover
+inet_proto_csum_replace16()?
+
+> +		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
+> +			   !skb_is_gso(skb) &&
+> +			   skb_checksum_start(skb) + skb->csum_offset !=
+> +			   (unsigned char *)&hdr->check;
+
+[Severity: Medium]
+Does the !skb_is_gso(skb) test exclude too much?
+
+Fraglist GRO can produce a GSO skb whose outer uh->check still holds
+the complete LCO checksum. Take a guest that sends non-GSO VXLAN frames
+with outer UDP checksums and an inner CHECKSUM_PARTIAL header through
+virtio-net/tap (VIRTIO_NET_HDR_F_NEEDS_CSUM, VIRTIO_NET_HDR_GSO_NONE).
+Those frames go through virtio_net_hdr_tnl_to_skb() ->
+virtio_net_hdr_to_skb() -> skb_partial_csum_set(). That leaves
+ip_summed == CHECKSUM_PARTIAL, csum_start at the inner transport
+header, and skb->encapsulation == 0.
+
+On a forwarding host with rx-gro-list (NETIF_F_GRO_FRAGLIST) enabled
+and no local tunnel socket, udp_gro_receive() sees encapsulation == 0
+and sets NAPI_GRO_CB(skb)->is_flist. The frames are then aggregated
+with skb_gro_receive_list(). udp4_gro_complete() and
+udp6_gro_complete() take the is_flist && !encap_mark path. They set
+SKB_GSO_FRAGLIST | SKB_GSO_UDP_L4 in gso_type and return without
+rewriting uh->check into a pseudo-header seed.
+
+When that skb reaches __udp_manip_pkt(), skb_is_gso() is true and lco
+is false. That is the original bug again: nf_csum_update() applies
+the address delta with the wrong sign, and inet_proto_csum_replace2()
+drops the port delta.
+
+On egress, __udp_gso_segment() explicitly allows SKB_GSO_FRAGLIST skbs
+whose csum_start is not the transport header.
+__udp_gso_segment_list() -> __udpv4_gso_segment_list_csum() /
+__udpv6_gso_segment_list_csum() only adjust the following segments
+relative to the head. The head segment goes out with the corrupted
+outer checksum, and the peer drops it with UdpInCsumErrors.
+
+This needs rx-gro-list, which is off by default, but the result is
+the same stalled tunnel flow the patch is trying to fix. The
+follow-up patch copies the same !skb_is_gso(skb) test into
+nf_flow_skb_lco(), so the flowtable path has the same gap.
+
+Would it be better to exclude only the GSO types that carry a
+pseudo-header seed in the outer UDP header? For example, test
+skb_shinfo(skb)->gso_type for SKB_GSO_UDP_TUNNEL_CSUM instead of
+excluding all GSO skbs. Or is there a reason fraglist skbs need to be
+excluded here as well?
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214110255.103097-1-lvjunyu%40cmss.chinamobile.com
