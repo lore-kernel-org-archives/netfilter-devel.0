@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797623801;
-	b=3W6qMpc2ONQ0p/0XXUrWJTFIa14W7NlFhKAQuAMU1BQsgnmEMDhd/KdPrcH7vo/Ye871
-	 V0zXHRkc++09igulxTlujMqbpYJ54jtf0vdZG+pxlUSPWpDF9k0zZV2jbjQElQYopURPN
-	 4bKIXsnh6wLNkKJkjZI6qTki0Gu0FEeFum3yJ4MO6z9POYVYIstgr2I/nd2Y8SibNxJ24
-	 b4tDUg2dez2Jj8yg0eUAFJhVypYVAgWIWZze7wee5Tnu3LC12oiKYFGfNs3AFX2ghK3X6
-	 dfJ354GZBfnThn36dDQU77q4gFt18VcPld3LjAe/RMxPnGbWjXV5Ooa/AzuFMZ+Jy0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623801;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797628493;
+	b=5AKFKYEPGr+wBrLHXSeyKMPr5RxHxNjT3V3RsA3dwhN3fLLfBLAcIB5rkgbGxb6VfupU
+	 Jr66xK0+UkhPKocx6pFwpJW+7Z7bYrK9a/uQSIayDanXULjZlr3/OuLIhUzZDVj4rZL4v
+	 g+lmtBZ+mQ3l2BoY1AqaM/6pOC7xs4mD8CQGWOmnZQ5IYNXqUpzJ31kg+GOKhQNgCrsYQ
+	 88aufvKDs+pGv5T6azuDcesKygMplQQ8Y0yO3lqbNH7z2DJSGvldmNhNGFRQg873cbWtC
+	 XK4e5zFLbD2FfM8fTTbPOqbf7pZEPDQsm0pAcmz4W1zOeYXS3KAcuC1au5G2fZeq8ug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797628493;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dcs8NRiS9BpWSPqL0Nj+c5N0tlsekklmMOQG/BGOS/M=;
-	b=xSvKRkBCaQJOL/Q4DIO3rQ7lso8J7QAEv1FwRn3LoJCbrE2b4K2uQ0c6u1X7li2bB+dA
-	 frL4vS6ptNwYKa45oHBPqlGOQO8QySS58edKNG9u+P8uYpNR8vO+iR7eaN0N8rYFCDNVA
-	 dNKalbvUBF8Abfuc8QohRF2RiNrnm57kb7mdAVuDtGkFMQC9oagoAfPlFqrejl45aSLHi
-	 TVXIlSF6UeEHupIp3ZxXAbEMCfbwZpeSMWcHiPASh6SPEYueuiJ0DQEalIkH4x/hTUj4h
-	 aYpxpa/R5iSTauOGY+9bBBYKm8bYI4pmFICyr4/1o6Ms7PLjiKUyDfWO8Y2m9RNg9fQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VCOCGzfAGGHfJLTPAYBx/PiBzD9Vc7devKo6iSoUpPk=;
+	b=DHFOZRvRxSPJ/AQC9Md3k9oMAHM595qzGMQAAkROjpTgCo86exeCvhXED+BrqqTW1b7N
+	 yeWj8+83Jph4jD7WKQMzgZs7Io1cnTIJWJW+y8BEQcWCnqGT+ghqlPmzlvbDxOwSO2/YC
+	 7/zMqzU+espzZQul47o/DBUfHVBHncV6JJQgYBEKUJsQziKHNGca46fukY2qd6gxmljRR
+	 h5tmT2zFnpohlgJHC7xs6AEY7IEHYyn2gh1olV/JXCFFQSPRZoiO6kXqsweKaxRHO7i1Z
+	 4J1W8nP/AibEXk0Z3PpoUR8/sJVowm03nIyLaKqWbhf8wVRnStURnGhHcgartCkJXAw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=riaqyZRZ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SodIBtuw;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA0C606A32D
-	for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 19:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA0C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC03606A337
+	for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 21:14:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCC03606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=riaqyZRZ
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55ca0025c1so405245266b.0
-        for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 11:56:40 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797623799; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RB6aLVoCNIe14whGd6ddZUuTg++v6zSGrPLV87GuC/BaUpZ/tBIbCajDaKVRdh63LA
-         w53Zi2MglVsEUUbjsqb21LIpQCti87NT1AnvgzD+OmvWfNbsFodAhhji5BNKp+kJcPH2
-         vIbJaHczHcWyrOsUc3YzVMZRHSSKBRkRWXdWNMbDA8uQ8BpNRfxBxFgWy//RSzTBYapz
-         Pg/EldQMy2T4Ub6jJ3TWi0CDIc4ASRYsyam7XtcngusiXn1YM1WoRiEkes1PQoY/b74o
-         syzZb0RPCcWsNZgF/w3iXadq2N5gh+kSPvJVF+X9hWxQTQAUIb8yQwgz+rGVw/c+R3Jy
-         hEUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dcs8NRiS9BpWSPqL0Nj+c5N0tlsekklmMOQG/BGOS/M=;
-        fh=YWyxWIqKdKtj28h1oBo760bcngfw2aoScuKUD8TpDho=;
-        b=DbYv3RP+mivAOVIuKLRpGa+YR08To7IGxNlc0hUmszm2FbSx4WOfGZFDdbDeabDFlw
-         7QL+rhfgsG8kWJ5D0RqqTSZh8jRsCYux2uysMzZIJXnQ89gav+O0W1pALJarM5LiYFBD
-         tw5XssItVOdmJwYNG89/3i3WxomTjFFrcON5vL3vnFH5bFCJ8NhTD9w/jiPm+i8yWT4d
-         pjtbX3HTWEVbGDx+LTRWEszTUYyTWtGcpFM8RPSrfpoyglubpes7p7pkyQjMsamuWKar
-         z2y+gIp4jS+SQ+vb+I3duVWB3KjpJ3GzUd86ZKhzojIAnlxFIufvdb74CsJyIUWwEHsI
-         WThw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SodIBtuw
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1820475f8f.1
+        for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 13:14:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797623799; x=1798228599; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dcs8NRiS9BpWSPqL0Nj+c5N0tlsekklmMOQG/BGOS/M=;
-        b=riaqyZRZB3mGb9RLjkUULTI+7+SXtPm0p2AtCEzrlRrD1XyBb/FdsYPxQtGmCZ9N8S
-         koTI2UfjjHDfuYG2BsKrI4g3yTc1TBQ7IQ9FO9JvL6/HmHtU0+h/pXBPhLhEmSjudFx0
-         jDSvxmMQ0YeSjXiYniNJ8m8K9SC2GVJM8BfAZfKUmnvIVO1IEh86ok8yKD91fH+RUW6V
-         B2Zj5T7TPLm+Maou9Hxb5ZPzkcOGzGJU5W4y0KOX59BXIRIftRDI8fAlBD3azEfw/nXt
-         R6lQOfTww58SyFV86+ksRftgeLJkWPThR5nR3dbW3YjQ68GORIJ0dFnSKPvyFZjSBG1W
-         oPRQ==
+        d=gmail.com; s=20260707; t=1797628491; x=1798233291; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VCOCGzfAGGHfJLTPAYBx/PiBzD9Vc7devKo6iSoUpPk=;
+        b=SodIBtuwMabeWiJrcD30Vp+22NIVdBmtowkVn2CGk5jDT3QBpLumTmuKRXG5yPMh+q
+         V41o1h98XS5u/s/wsHkVpYTu9kE5MLDv1lhf3A5Gek0lJbmCyx5nQERgjes6q4ubFPCn
+         NZet8nsGPUZXafz/4dRiVRLbK6dQNUrNKH0/zbkJB5lIxsyQR68nLBCm7jothVpCCNw8
+         xHXAjkNp2F6nvZUy/f6l+nPTC+XXKihlx2tSepBaqhavOQkOB4yCgzC+PjjEiTMXLJMC
+         0hSLb7rrTOlI9Hg0T4m9/q7FwmFkGMT9no+/eVoG+/bv4nxjKEvaDjXwlZV/OHrF6o8r
+         EH4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797623799; x=1798228599;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dcs8NRiS9BpWSPqL0Nj+c5N0tlsekklmMOQG/BGOS/M=;
-        b=cqv1TbTflWZt1X/+kabQHR0E8LLbPzrh+jjhAyiOUxjl2kAehob0/qB81XLClhNjwh
-         /DCMs1gwjn8mZrYiDoukY08tM4IOp8lKz+IZXWHTRS1d2pbPeyofnJ/ICfkWkEYZ1JCp
-         HsQym4M4PIwqKyTa6s/+vJYu9kJ/D54nB88IgfwhD5QWK8fvg+M4HFckF06022HH5Nes
-         +L0b18PWawuJDlYw8CVMjXMIvaSLIJwpuIKNgYiwQ3c3Czq6barBqNqS+/89MYNj21in
-         MbU7o2cOU7FWw7C4oIRqFR9zCl0JP0/huC3Ix02c7dFrAxhVH6FAMwHlUPtbfyFSKTkL
-         YzOg==
-X-Forwarded-Encrypted: i=1; AL+hErEospkD89tg6cNqVS9HOvvGwam8ILGzgI5kn2J3OfQYwv7mDvn/WpJ7rxvxIsLom+WvX9vRlMnxD33XvPefies=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6Pvkqx4on4fVhc3SURTciExodIh4DFftpSoNPnFE0dsoWcSu+
-	bUzfrqDXYSY3tMb5pbWO60QAK9PA3RPLpnSiMOBpqLsom5Rwoa3pkKM2OIhocIgc3zxzJDwaaIG
-	pLg6//tsmlivltwnfl46bLVnAdvQAUs8=
-X-Gm-Gg: AZFdTZcDdkKIqsYbDSK3GcyKSLBynCXwFXwWaN11+xhBOZwMshKHPrTcasiETjitSxu
-	YqSSuzmGeaj1iB1C4tA/A+JY6g4nkJVhs+zVUtKU0XwwroCdJKOFOZ0mD6RLC+VwcVPMZZvQVff
-	mqnuavWLwx/mV4onhw6Q3s4G/sCDZZGGPX36TdrQkAMC/r4ewheGIxJdQZU3dtnQB+OWvEDqL7z
-	+qmkrQsL+jQrsrGG9c0alxM5XsI20Rli1rRN1Oz5PuNZuvpvmxwDyHMtw+EIwGYyXThQzT6XQqF
-	+yLWqvi3YuDBpdZixyW2SwUsfE/ZyvRWKO1s3ui+KVgec5nviL3RJxWETAN3NfMWbrsD5+wqoRv
-	PVfBaLqsLyd8kKspgOPc9RsLJ6KP2epOBRPS57AaJiFNOmgOGquD/yyxPJg==
-X-Received: by 2002:a17:907:790b:b0:c59:8939:43d9 with SMTP id
- a640c23a62f3a-c59893944f7mr190192166b.41.1797623799083; Fri, 18 Dec 2026
- 11:56:39 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797628491; x=1798233291;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VCOCGzfAGGHfJLTPAYBx/PiBzD9Vc7devKo6iSoUpPk=;
+        b=bLOSBZ6A0Qq7dcEmcoNycC8rSx4OgFwGrOeJa3hdqkO72m0s0FU2e+zQ+CiKqs/8Sg
+         RiZIUbBD3oqUYRBMjJOTRyAxkFulysmwqySZf/o2GVG061gAoCuqnV9dopHT0Qmm7lnP
+         XHNpWcgGGY8tdxa9Gx1mXAHBukTaKATmoMgU/0BgsMksfMH7KOGtHwaaBE6w4VVf8EXZ
+         S7I2+YSHPu0aQzdivLdUvqMHtBsDn+9SDtq95aHP7auxIUEuuyAoxIHd2TDMsUEaAbUv
+         atNrX36uFBSgAvHhpGmkqMzhcvQ9JIExNGQlEXWT2l38GgBmzWDNxXs7sr1rtLajm51q
+         E4ug==
+X-Forwarded-Encrypted: i=1; AL+hErG0VoAiL+VBsuSVi64Aa3yrslrL1rea5M5suDnWaW31bGDx6sb+IbIuQpky6prMfugXiEARMzko3TY3Huo79SE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJq5RforyPYVMAWvl+ZzLS4YCKFIUWqNKliOaCiV/XAZs4fe0W
+	MgmNk5tCWtX/RahYbeDf1Gyfh8x8X2lbSAmkVk9TVNlMXO1chEhXXII=
+X-Gm-Gg: AZFdTZcP31+B+nyYkJ2gOSg+jemfalNWbGDTrE5Jr81MOerdMD1AEzoU6qMH44r5kU7
+	aUYAQu+r/1N87YYSM2Cji3xzgTDNpQbU5NASqFxFeHvJMIekFBp2xuIHuox1vhbA9Herd1nrGNr
+	byHloxMOIAwbVbtM8PrAxD84onuvX3ytYAs01M8syUIdd5qD7rlLv/O3Rz22zMwHcG4wLNPmGhy
+	phWLwKMn0xtg9k973cNSxT69s/IChakG5ZRtHwTSwpKLNKx6UeKcfGq5aLBh+l0T3imlxjFoU7R
+	PsFz8rej0StY8WnNA5wMvA9q/piyxy2AofOZU13KwjbQQVqG0xskHk9IDbnz6QBVxJcjdJix3hL
+	Fl9N309Ly1zUSCiWf78XMwQldz4fz5J8uSXcpZdvRHcizydTdBp+phd1is6rW8npoqVGgpGcVOo
+	Jk4jiLtrnA4IYgqP1gzCZoJjNZEPI/0LL4rVW2nv/SDOr30cgFVn4Uk9CHjxq2C0Oca6EkUuJHy
+	XnP/ls2VsNK0429avmyU0BpElzOJzECp0QnZ06K+6C+PQ/Mbmxm0BkG9Xar50f2r+x+FZlqC2tQ
+	nRT0cFruj+847SK69r79txQlg4WAA/bP1O+W
+X-Received: by 2002:a5d:5d0a:0:b0:4ec:c9bb:3842 with SMTP id ffacd0b85a97d-4ed71b4aa41mr5830124f8f.48.1797628491485;
+        Fri, 18 Dec 2026 13:14:51 -0800 (PST)
+Received: from localhost.localdomain ([2001:41d0:303:db6b::])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0681b1f9sm13550916f8f.55.2026.12.18.13.14.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 13:14:51 -0800 (PST)
+From: Tristan Madani <tristmd@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	Eric Dumazet <edumazet@google.com>,
+	Christian Brauner <brauner@kernel.org>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	linux-kernel@vger.kernel.org,
+	Tristan Madani <tristan@talencesecurity.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 nf 2/5] netfilter: nft_meta: pin file with get_file_active before reading f_cred
+Date: Fri, 18 Dec 2026 21:14:38 +0000
+Message-ID: <20261218211441.2833814-3-tristmd@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218211441.2833814-1-tristmd@gmail.com>
+References: <20261218211441.2833814-1-tristmd@gmail.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -104,67 +104,74 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218194245.2895380-1-matjss3346@gmail.com>
-In-Reply-To: <20261218194245.2895380-1-matjss3346@gmail.com>
-From: Mateusz <matjss3346@gmail.com>
-Date: Fri, 18 Dec 2026 20:56:26 +0100
-X-Gm-Features: Aa3M54ozbLd2kmyhSSZfMtX4fr7OTc4B35LGMJz3DOag0Q4pWPKn1IMpXqFKINU
-Message-ID: <CAHuHQG2BGiKczRBW3axW5+DnY3-icTPNC0fq=Z2b1US1-rES2w@mail.gmail.com>
-Subject: Re: [PATCH nf 0/2] netfilter: flowtable: notice route and policy
- changes with hw offload
-To: pablo@netfilter.org, fw@strlen.de
-Cc: phil@nwl.cc, netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi,
+From: Tristan Madani <tristan@talencesecurity.com>
 
-I missed Pablo's pending series for nf-next. Its patch 2/4 ("netfilter:
-flowtable: GC skips dst check for flows in teardown state", v15) also
-fixes what my patch 1 fixes, so please drop patch 1 if that one goes in.
+nft_meta_get_eval_skugid() reads sk->sk_socket->file->f_cred without
+holding a reference to the file. Since the file slab uses
+SLAB_TYPESAFE_BY_RCU, a concurrent close() may free and recycle the
+file object, causing stale credential data to be read through f_cred.
 
-Patch 2 is still needed, and it applies on top of that series. I ran the
-same test on nf main with the v15 series: with the offload flag, 8 of 8
-runs still kept the old path. With my patch 2 added, 16 of 16 runs, with
-and without the flag, switched to the new one.
+Pin the file with get_file_active() before accessing its credentials
+and release with fput() afterwards.
 
-If you prefer, I can send patch 2 alone, based on nf-next.
+Found by manual code inspection; not triggered at runtime.
 
-Regards,
-Mateusz
+Fixes: afc2125de7414 ("netfilter: nft_meta: no longer acquire sk_callback_lock in nft_meta_get_eval_skugid()")
+Cc: stable@vger.kernel.org
+Acked-by: Christian Brauner (Amutable) <brauner@kernel.org>
+Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+---
+ net/netfilter/nft_meta.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
+diff --git a/net/netfilter/nft_meta.c b/net/netfilter/nft_meta.c
+index 01cfbaa365250..abf0bbce9bfda 100644
+--- a/net/netfilter/nft_meta.c
++++ b/net/netfilter/nft_meta.c
+@@ -17,6 +17,7 @@
+ #include <linux/random.h>
+ #include <linux/smp.h>
+ #include <linux/static_key.h>
++#include <linux/fs.h>
+ #include <net/dst.h>
+ #include <net/ip.h>
+ #include <net/sock.h>
+@@ -135,19 +136,17 @@ nft_meta_get_eval_skugid(enum nft_meta_keys key,
+ 			 const struct nft_pktinfo *pkt)
+ {
+ 	const struct sock *sk = skb_to_full_sk(pkt->skb);
+-	const struct socket *sock;
+-	const struct file *file;
++	struct socket *sock;
++	struct file *file;
+ 
+ 	if (!sk || !sk_fullsock(sk) || !net_eq(nft_net(pkt), sock_net(sk)))
+ 		return false;
+ 
+-	/* The sk pointer remains valid as long as the skb is. The sk_socket and
+-	 * file pointer may become NULL if the socket is closed. Both structures
+-	 * (including file->cred) are RCU freed which means they can be accessed
+-	 * within a RCU read section.
+-	 */
+ 	sock = READ_ONCE(sk->sk_socket);
+-	file = sock ? READ_ONCE(sock->file) : NULL;
++	if (!sock)
++		return false;
++
++	file = get_file_active(&sock->file);
+ 	if (!file)
+ 		return false;
+ 
+@@ -164,6 +163,7 @@ nft_meta_get_eval_skugid(enum nft_meta_keys key,
+ 		break;
+ 	}
+ 
++	fput(file);
+ 	return true;
+ }
+ 
+-- 
+2.47.3
 
-pt., 18 gru 2026 o 20:43 Mateusz Trzesi=C5=84ski <matjss3346@gmail.com> nap=
-isa=C5=82(a):
->
-> With the offload flag, existing flows ignore a changed route or a new
-> IPsec policy, and packets that should be encrypted leave in plaintext,
-> for as long as there is traffic. edd51a233438 ("netfilter: flowtable:
-> tear down flow entries with stale dst from GC") was meant to fix this,
-> but direct xmit flows have no dst that the gc could check.
->
-> Patch 1 fixes a wrong IPS_OFFLOAD bit that shows up once the gc tears
-> down more flows. Patch 2 holds the dst.
->
-> Tested with IPv4 and IPv6, changing the route or adding IPsec policies
-> during a UDP flow:
->
-> - nf main (7.4-rc5) in UML, with a veth changed to accept the flow block
->   but not to offload anything. With the offload flag, 8 of 8 runs kept
->   the old path. With the patches 16 of 16 runs, with and without the
->   flag, switched to the new one. No lockdep warnings.
-> - A backport to 6.18 on a Banana Pi BPI-RV2 (Siflower SF21H8898), whose
->   out-of-tree driver offloads the flows to hardware. Before, the old path
->   was used for all of the 40 seconds that I watched. Now it takes up to
->   a second, and after a route change the flow is back in hardware.
->
-> Mateusz Trzesi=C5=84ski (2):
->   netfilter: flowtable: clear IPS_OFFLOAD only once per flow
->   netfilter: flowtable: hold the dst in all direct xmit flows
->
->  net/netfilter/nf_flow_table_core.c | 21 ++++++++++++---------
->  1 file changed, 12 insertions(+), 9 deletions(-)
->
-> --
-> 2.47.3
->
