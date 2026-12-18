@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797561488;
-	b=CAvjGI+MxatjCLdJ00Z7D0HkGlfQ54l2RQxy1Yy/p0XiOd6JpapOliKg8jzNz9U7g6xF
-	 4VV93etVFlfMFeUhqAJluolX/vU+TXhyc6jye8t8tBONLRYq+D0asW11jH432EpE8BGga
-	 JHpp3PXvemu2qWlcy0oiktsU/Th28zJ7t+RAgad7+5uz/Rp8DNexH/uCYTRyUyV8ipo7x
-	 sBvSkdQJB8trrhn9uGqCkWzoc5oCd5LO/LhRtHD1FAcez1RWZQUF8045l+a2L/7TodeUQ
-	 o4rw05yKysHFjqv+aPUSRrbNRcxmR4G72LxkQpYUgsF3/vdW/e1BlD6rziBmanOmUcw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797561488;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797566739;
+	b=JsWlwEq5WU50X7xw1/LN8pzjr0w/JuGOEZJhSoYuUeJyujpOvORV5sFtYWQwpIEfP0DC
+	 3YA6ZvO19tIVEa7qDoYJ86Pilq28YNXQyGb0HNosue13i5cUcSX6HfpzRV70TdD2wzR7k
+	 7Ym+zx+PgXsb7p8KWaPb9GQp/1bli04wz2vuekdFUtHEGx0U5devRr19yTj5D4DQiRNXv
+	 1T0dtmie35fKeMMk5KcQ/K7hUzYrrWvsL9yXsQpXnPUU4pbCSLBmM37bApN/l79oQJpA0
+	 SPLbndFtuHY1DRxgDCgWwCy71BPP2AVf+EEmfgOS/FcZoScaWRP9mPWut1kykc42cJA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797566739;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UI0Ub9inr81qgG1Tg+jTxDHjMA1BzCtzd14j2UHoDQI=;
-	b=Re2RcS6mO+VRC1KtKl0rrlTZW8sFRp0RX6vncX96Y0IMSgX/AUdPbqQ6lAa1hA0vxYWS
-	 4HPtQW5/gc8ZE28iQFbHfOkPIhIuw00/aA9tMvt4r3ss4fm9K12iexITO3lfEUcXgTPGl
-	 96TfleD2Q9aKDJ/vY1IKwor6ZFasldCL7ybsbCR88lc6PpnqaA2OACYeKRCna6f8YnG9d
-	 CiMsDYsyfS1UCFIqB5K0XZBmggbfbFq/QrCfGUoyc15QEq2vfWOdfetsNeN8vWSZkVMmU
-	 RGR1KscuYfwlCEPD4hJGd5ugWkNZD7G/y50mGCufvZaTsXblXASSzjVRx5fxZhYrmmw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zjeforeHPrDdtwIwjTzvCGyr7GvawapoVRm5ea2S0sg=;
+	b=Bh0VQjJc7po5nhyKBobUzolpl9RqhnZViEDN+IyBKsIqzILeMZFLH+foFMJ7kiFU98W7
+	 HLBVR8mHWPmbSTFbXEj4SOI2BKp3jwNuxX9IiDrogZi0A8yacxQUg2XAlAV5aEhN2Hzho
+	 2n3sk6/aYbz30Mp7eBGH7Xj84waAVjH+l3Vy3un8dGlaOgLiRlaZUwfskp8UCzzus/szF
+	 0hA4+p7aM7O0GRL1mz6mi6H95+cf10Nri0BIca/cYStAY5pqKzcmZ+t1j2ykrxNdRqQvJ
+	 qFIpX/etTU4ChLkZwToO4kAWQ9HtOdjWtWBBFo3d/XSPCUSnBRZfL7kvRPr45MknJ5w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZUGlkRXO;
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=exWoOlZ+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C01606A31D
-	for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 02:38:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7C01606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AE8606A31D
+	for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 04:05:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AE8606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZUGlkRXO
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386d1859e1cso181782eec.0
-        for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 18:38:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=exWoOlZ+
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso2075651eec.1
+        for <netfilter-devel@vger.kernel.org>; Thu, 17 Dec 2026 20:05:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797566738; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OtpWxsv8Jx/PgK9PhJjmc1vWvQD9P+rKJ948zX/DL4OzIRwQdGcZio2nBkDDs94Rmg
+         2FbmyVU/eUVN6RP8nPiWXJDci84P8e9Qdbp77aqtsWh2KOzv+35zuWt8Z6x4f5GED5P5
+         t5nteIz+obXDGKOP4KyJlRkBfGYZ9IaYqn5la8i/fCHmLBY3+K9DpJRF4jK+/Ba8ccQg
+         oj6XKlVL1k+OMSCUnw2+QhYqbwx2fpnLZ1T/oCr+sj8rO+SRSeTd680xXzUCFKmiRlz1
+         Ln2Xzp57ZlbH/vXfGtCrgE5yNbn9dhcQqhLWqLQOiS0AwIMsJmCAx1uD8uAA2k62RDOA
+         WNXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=zjeforeHPrDdtwIwjTzvCGyr7GvawapoVRm5ea2S0sg=;
+        fh=oszM+eTJbYkkLPzddB7o2ZVpv9s2rlPrk63GgBXbb5w=;
+        b=on3GU7t0MiHTdcdvZFlGpnC2HuuvTzz7wJFfkqAgTZ6MT7bQMw37WMEyvomqX8m2u5
+         aKTeTnMLF1xLHJJ+Kzz/MA0Zu8o4kklXruWvn6Z4T4KdrOAF3wDjI09ZDQdwnlAecTrw
+         XQTZadjG1GsdeG2yofWMhhYcEpfK4rGNucDz+JcT8KvTTS3JFgOMYIg0ts6lMq8BHk3r
+         O39BAYrB2XHuCz/7sONP4TN0NE/JqtLe2YZeEXRTsscfyOc4ANpX960pmJbU2W220ZHc
+         g5IC0ly1xiFFjiALQ63ZKIXKJADaXv2DzOB0vvacENFItJoQyzt3p139H1Nf56YD18On
+         7QaQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797561487; x=1798166287; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UI0Ub9inr81qgG1Tg+jTxDHjMA1BzCtzd14j2UHoDQI=;
-        b=ZUGlkRXOzjzA+q/jbyVMb+4zTAJx8IQAambuPKJIkUkk8VL7qHlt8ZlktlshTLtg+L
-         16cMiB6ZJ+ELLXnmbH9HANQlUv3cKoTrqme6rcYCcYKEVbBSxXQ5lMLEYVoNsCS7ZdmO
-         3J7LJ/K3+UiR0rYtg0w1YsYREGjXQOnYkQj6jFTwMbNNX+UVdq5jg8QLrZJVagjfjSJg
-         krH/lInKLOE1U9Zl73sKH65zSR9lrXAPdSuiHGT9gcG3puPgiAo4tq4nYFNDkstYMddu
-         9h+F5Hr6FdrOXYZ3DVB2Iogq5tnWvceHVSPHCPvBTXb8EXw49zO5a01gKAEKvNc5W2EU
-         3IHA==
+        d=gmail.com; s=20260707; t=1797566738; x=1798171538; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=zjeforeHPrDdtwIwjTzvCGyr7GvawapoVRm5ea2S0sg=;
+        b=exWoOlZ+H3r9gHsZ7wCQ8zlkYPeRlqqH1qddASjJ+ZRYFff24pspF06YX89xNzLkoA
+         7u1HGqlC6dFREmDK1BXdWo6OiKAbLCYeAjTpZ7lGPeVgGddrz/jsU6JlF2BCgkFIdMrA
+         3FrnLt0p1Adqw91RM1StyejfYTOoJL+MMYx3ZtDGQq5dK25mDhMNaFIAa0xAM4dIqsAS
+         Wdf1NqkDt6x9OtYPIu0zW5Iq0BsrAjgB14sfX4/3eHVLTAuG+8EtCESghmVOqslTsLHG
+         z+SWRXFR8EggvBBburylDOFbknz9UXrjOpfF63WLo5TBTMG2o3x0wFtudn2kZKGidEDc
+         WJKA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797561487; x=1798166287;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UI0Ub9inr81qgG1Tg+jTxDHjMA1BzCtzd14j2UHoDQI=;
-        b=uMjtaGFpIDE0Ells2Zr004aCI4+2G3zwcWRFeE9G6g+VZSICL5CIrh3DNrLoL40mul
-         R3uDHIDiP4I3iddz9SZRXpw0pZFvpAvnXMAPVbiNF0zC3UFekzXQM7qv3Y6kMyxEezn+
-         dUUefN0hpxyDAHQg4aF7hShrKHhBYlxIUKmotqWfEwskpAOyfuVhYBZgG+GT9M2aC00i
-         DgcwM1V1uzkSBORT8LnwWAMCyE5WhRMQ3dK7u5eaIuKw6rA98K3l3XEeWz+0GrIMiXhP
-         7xo1s7n8kdlLVxvXSNutfOiStLPYPIjlm86Vr951qzxO8hb1nrbcYV8g+Jm/kNletYwT
-         BQeg==
-X-Forwarded-Encrypted: i=1; AL+hErEIcfPdJKwlvEWs8i0hK+fYV9t6PlQ7sAzn7q203dp7hFulh5/WaZrjkSemp1TZC9zusa3bCDIxkoPZCF14yFs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEgEkDfRaBPwQ7BI943HAwD18cb2g2HLbmrJEIe4EfQZKt2fA6y
-	GORUPhxlWu8wVM7bwqfMy4ohpT32rtXtYMbB95JsC+CP2Xn855JMGgy5YyG2psezNU0YWw==
-X-Gm-Gg: AZFdTZf3cBoGTjFLyU6UGefX/CHJ0sgPVH71/MlpxKGcCptfOtjOHhAMhT85FoPvxyF
-	E4BNDsQbKX2ialD3NpEomC7OFgmWx/qqHHMNE2wVtrf3L1jl55NJPTpZCjK621PZtWRB5dLFU25
-	t1rMN3JIed7sbrU5C3YcvG6X78L2Gk19n2hu9a32MwdCoUGqaquOtPNDy5rMgeoJu+Y8P62/WtI
-	zbcWfJMzeTVap32x8I2Sk4yViuwr4glnYoDF4orxFyX+vLtYRZ512U5edPWFOjZ6IWOQwPZFcxd
-	Ck5NFnY8dkF+7HDlmvbAPsthDVCgxUHXoxzFeeK2BHCYF7SthViqfmgq0aeQ8HqAF+AaCdJYWrb
-	Z724SKN48Oc/LlxfoD5Eb/dIkWRPUnnmKbuaXQMlh+WHlLaKV7HluMlLBCV/SS8t4Av0IbIJd6o
-	Npwex+bHZkTwfh8+3vB2R1A+Da/xXvG7qVb2r5Wor1cM5EB8U3t/FHRwFT/OC90YBmDB7xrAAlv
-	qiV4CvmPFlTtaAvsBDc4e6jFuGQRXyv38iq8DaFvno+u4RpLeDFcn9Nv6Ck9z6DkXl2x+jDCqri
-	Ry7klzV+KvlSp6jTq9lPdwxF0QyXBwObl/R5zqHz3fICvxXh4vlWm++B5ah7ui9x7RprAjrF/We
-	5SK3ZNBR4udWPBwSEMMif7cCw9Kc=
-X-Received: by 2002:a05:7301:4185:b0:383:9f52:e54d with SMTP id 5a478bee46e88-38a725f283cmr5174386eec.8.1797561486595;
-        Thu, 17 Dec 2026 18:38:06 -0800 (PST)
-Received: from localhost.localdomain (dsl253-046-181.wdc1.dsl.speakeasy.net. [66.253.46.181])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4d8e370csm28264540eec.24.2026.12.17.18.38.04
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Thu, 17 Dec 2026 18:38:05 -0800 (PST)
-From: Jingbo Fan <fanjingbo1@gmail.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org
-Subject: [PATCH nf] netfilter: nf_tables: preserve the set element dead bit
-Date: Fri, 18 Dec 2026 10:37:56 +0800
-Message-Id: <20261218023756.81621-1-fanjingbo1@gmail.com>
-X-Mailer: git-send-email 2.40.0
+        d=1e100.net; s=20260707; t=1797566738; x=1798171538;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zjeforeHPrDdtwIwjTzvCGyr7GvawapoVRm5ea2S0sg=;
+        b=wIGHKpy1TdIFUl1js9aR3pkOBcdJgY9fmqb4aiQlqaUcYkWnEtP8dIwE+A+C9eb9TN
+         +sCCm2pJwjdmt+Xe+97EpQx81Su3Jkp9Zb9a6+r1M1wdnseyrDZYjGhBPgmIMFCzG37S
+         QgqmaJ5xAHb5oQJRWf82UUvqnhhQep2lbdIY0gDQCXI2eR5QusxbJm14DNqu7L/rxdxH
+         Qpz+23FpYQ0ZpI+yaLLuIyVmONG1FhXtJ2YNM25jgXN+m/xkwhQdDnh6dkJLJEJ1ETN+
+         jQS0CTG+kOOz7EVLJGwrE6V45ReAOvWc3SfJQpEJVz8jVeezfcXdCDZixiUOKs2nNACc
+         ZIEA==
+X-Gm-Message-State: AB4q+uEUKYTsn2nGyYrCahIZ9zarax1oH2Ai5wQ3ecGBmE+YTWZD/R5g
+	BA8Eoo2GxgKw1uh72Sc+ZOUHfl6ltxaqjdDIYlXVNdu7WRq2WWBbzTBdyYyc+MebYeC3Qg2pyDG
+	dG+SOrAWv1XByV3p+ZDhoWLJE1c9XJAXKrnLPrk0=
+X-Gm-Gg: AZFdTZd+SubPlbbO7q8IzUR8BBtCCbQ7qFdWNBt4OkICL/X5hMypYC7Xnp8EpX9ehXX
+	Z+MShK56Uk3VU1Hbbfho+JkE2tB09kqKV9e6wIh8Rce/k5g0ftjj6q2XLjRpCgfZVb4/6pNuoIZ
+	7Arp4acdKVs2C93wAbnEUi0xJyerDISdTSpdCfW8EyMsP10zV1E1LX5AUMxXWJRAbzugeGBRuM2
+	g+OxYAYSlZPDdEe+2mIF0F7hhVGcALuQA1z3ExvwVii9uS/FsPpIsbUN3oJOzDRnyEYLWeHaqSs
+	YBjZJejcW/C8s12h8BMuw0L3wvst9HM0P0wZVLMgd5ri2Xl0jEp0aThr6dVHfUzFfDM/iDajr1X
+	brGU/sSJFAvjHYRIE0GgzYPLA1MRNsjBP0b1y/bAJQHuWzwp/8DjSd/VqD1Sx/jsOCOhhLSM5/V
+	vbNm4bU0ok9F9SFQkVVJwsPMGn8so8YGJn3YvEMw==
+X-Received: by 2002:a05:7300:6c20:b0:381:d92e:ecab with SMTP id
+ 5a478bee46e88-38a72593f64mr5531306eec.11.1797566738194; Thu, 17 Dec 2026
+ 20:05:38 -0800 (PST)
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -97,219 +104,158 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261215063926.845750-1-quan.nn24022000@gmail.com>
+ <CAPdv2cvH5KOguFbQkiq_XHwqxW0YpBw8pUup3ShzYAZg3PN9Mg@mail.gmail.com>
+ <ayPgXkzPJDktaFyZ@chamomile> <CAPdv2cv1csw5=m6nW_deyNHUktUnP0cedu1nXy10puT8=m-6+w@mail.gmail.com>
+In-Reply-To: <CAPdv2cv1csw5=m6nW_deyNHUktUnP0cedu1nXy10puT8=m-6+w@mail.gmail.com>
+From: =?UTF-8?B?Tmd1eeG7hW4gTmjhuq10IFF1w6Ju?= <quan.nn24022000@gmail.com>
+Date: Fri, 18 Dec 2026 11:05:24 +0700
+X-Gm-Features: Aa3M54quaRwGs4eX8iiYlcj8c_SeJLT9JlVaLace57B8H-tU6EBJbqLKffc5KVM
+Message-ID: <CAPdv2cuJPYQsSPpLZNtbLFXo-E4AZ_oR53cUUEas5S6YoaG9cQ@mail.gmail.com>
+Subject: Re: [PATCH nf] netfilter: nf_conntrack_sip: allow T.38 expectations
+ for both directions
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: netfilter-devel@vger.kernel.org, fw@strlen.de, phil@nwl.cc, 
+	coreteam@netfilter.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The packet path and asynchronous garbage collector can mark a set
-element dead without holding commit_mutex. The dead bit shares byte 0
-(ext->genmask) of struct nft_set_ext with the generation bits. A
-control-plane update using non-atomic read-modify-write (^= or &= ~) can
-read that byte before the dead bit is set and write it back afterwards,
-losing the dead mark.
+Hi Pablo,
 
-For example, nft_rhash_delete() marks an element dead but leaves it in
-the hash table. If a concurrent flush loses the mark and the batch is
-aborted, an unexpired element can match again.
+I have now tested it on a real CPE (arm64 and the firmware
+enables the SIP helper). Network namespaces on the device act as the
+phone and the server, so the packets go through the helper and NAT of
+the device. The phone offers m=3Dimage 4000, the server answers with
+m=3Dimage 6000 and sends the first UDPTL packet:
 
-KCSAN reported a race between a marked read in nft_rhash_delete() and
-the byte update in nft_rhash_flush(), as well as races between
-nf_tables_dump_setelem() and both nft_rhash_flush() and
-nft_rhash_activate().
+              expectations after     first UDPTL packet
+              the 200 OK             from the server
+  unpatched   6000 6001              does not reach the phone
+  patched     4000 4001 6000 6001    reaches the phone
 
-Use change_bit() and clear_bit() to update the generation bits with the
-same byte order adjustment as NFT_SET_ELEM_DEAD_BIT. Use READ_ONCE() in
-nft_set_elem_active() and route the catchall deactivation check through
-this helper.
+For the patched case, the module of the CPE was rebuilt with this
+one-line change and loaded in place of the original one. If the phone
+sends first, it works with both. nf/main and nf-next on User Mode Linux
+give the same results.
 
-Tested in a 4-vCPU QEMU/KVM guest with KCSAN enabled: concurrent packet
-deletes, set expiration, flush/abort cycles, and set dumps triggered
-nf_tables KCSAN reports in 3/3 runs on an unmodified kernel and 0/3
-runs with only this fix applied. Built cleanly with W=1 under Clang and
-GCC (CONFIG_NF_TABLES=y and =m); nftables kselftests and fault
-injection were not run.
+I will send a v2 for nf-next with this information in the changelog.
 
-Fixes: 5f68718b34a5 ("netfilter: nf_tables: GC transaction API to avoid race with control plane")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jingbo Fan <fanjingbo1@gmail.com>
----
- include/net/netfilter/nf_tables.h | 36 ++++++++++++++++++++++---------
- net/netfilter/nf_tables_api.c     |  8 +++----
- net/netfilter/nft_set_bitmap.c    |  2 +-
- net/netfilter/nft_set_hash.c      |  4 ++--
- net/netfilter/nft_set_pipapo.c    |  2 +-
- net/netfilter/nft_set_rbtree.c    |  2 +-
- 6 files changed, 35 insertions(+), 19 deletions(-)
+Thanks,
+Quan
 
-diff --git a/include/net/netfilter/nf_tables.h b/include/net/netfilter/nf_tables.h
-index 9d5974823..0d0d0d575 100644
---- a/include/net/netfilter/nf_tables.h
-+++ b/include/net/netfilter/nf_tables.h
-@@ -1545,6 +1545,14 @@ void nft_trace_notify(const struct nft_pktinfo *pkt,
- #define MODULE_ALIAS_NFT_OBJ(type) \
- 	MODULE_ALIAS("nft-obj-" __stringify(type))
- 
-+#if defined(__LITTLE_ENDIAN_BITFIELD)
-+#define NFT_SET_ELEM_GENMASK_SHIFT	0
-+#elif defined(__BIG_ENDIAN_BITFIELD)
-+#define NFT_SET_ELEM_GENMASK_SHIFT	(BITS_PER_LONG - BITS_PER_BYTE)
-+#else
-+#error
-+#endif
-+
- #if IS_ENABLED(CONFIG_NF_TABLES)
- 
- /*
-@@ -1605,32 +1613,40 @@ static inline u8 nft_genmask_cur(const struct net *net)
- 
- /*
-  * Set element transaction helpers
-+ *
-+ * The packet path and asynchronous GC can set the dead bit without
-+ * commit_mutex. Update the generation bits atomically to preserve it.
-  */
- 
- static inline bool nft_set_elem_active(const struct nft_set_ext *ext,
- 				       u8 genmask)
- {
--	return !(ext->genmask & genmask);
-+	return !(READ_ONCE(ext->genmask) & genmask);
- }
- 
- static inline void nft_set_elem_change_active(const struct net *net,
- 					      const struct nft_set *set,
- 					      struct nft_set_ext *ext)
- {
--	ext->genmask ^= nft_genmask_next(net);
-+	unsigned long *word = (unsigned long *)ext;
-+
-+	BUILD_BUG_ON(offsetof(struct nft_set_ext, genmask) != 0);
-+	change_bit(NFT_SET_ELEM_GENMASK_SHIFT + nft_gencursor_next(net), word);
-+}
-+
-+static inline void nft_set_elem_clear(const struct net *net,
-+				      struct nft_set_ext *ext)
-+{
-+	unsigned long *word = (unsigned long *)ext;
-+
-+	BUILD_BUG_ON(offsetof(struct nft_set_ext, genmask) != 0);
-+	clear_bit(NFT_SET_ELEM_GENMASK_SHIFT + nft_gencursor_next(net), word);
- }
- 
- #endif /* IS_ENABLED(CONFIG_NF_TABLES) */
- 
- #define NFT_SET_ELEM_DEAD_MASK	(1 << 2)
--
--#if defined(__LITTLE_ENDIAN_BITFIELD)
--#define NFT_SET_ELEM_DEAD_BIT	2
--#elif defined(__BIG_ENDIAN_BITFIELD)
--#define NFT_SET_ELEM_DEAD_BIT	(BITS_PER_LONG - BITS_PER_BYTE + 2)
--#else
--#error
--#endif
-+#define NFT_SET_ELEM_DEAD_BIT	(NFT_SET_ELEM_GENMASK_SHIFT + 2)
- 
- static inline void nft_set_elem_dead(struct nft_set_ext *ext)
- {
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index b184c739c..a4581bac4 100644
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -5983,7 +5983,7 @@ static int nft_mapelem_activate(const struct nft_ctx *ctx,
- 	if (nft_set_elem_active(ext, iter->genmask))
- 		return 0;
- 
--	nft_clear(ctx->net, ext);
-+	nft_set_elem_clear(ctx->net, ext);
- 	nft_setelem_data_activate(ctx->net, set, elem_priv);
- 
- 	return 0;
-@@ -6001,7 +6001,7 @@ static void nft_map_catchall_activate(const struct nft_ctx *ctx,
- 		if (nft_set_elem_active(ext, genmask))
- 			continue;
- 
--		nft_clear(ctx->net, ext);
-+		nft_set_elem_clear(ctx->net, ext);
- 		nft_setelem_data_activate(ctx->net, set, catchall->elem);
- 	}
- }
-@@ -7083,7 +7083,7 @@ static void nft_setelem_activate(struct net *net, struct nft_set *set,
- 	struct nft_set_ext *ext = nft_set_elem_ext(set, elem_priv);
- 
- 	if (nft_setelem_is_catchall(set, elem_priv)) {
--		nft_clear(net, ext);
-+		nft_set_elem_clear(net, ext);
- 	} else {
- 		set->ops->activate(net, set, elem_priv);
- 	}
-@@ -7131,7 +7131,7 @@ static int nft_setelem_catchall_deactivate(const struct net *net,
- 
- 	list_for_each_entry(catchall, &set->catchall_list, list) {
- 		ext = nft_set_elem_ext(set, catchall->elem);
--		if (!nft_is_active_next(net, ext) ||
-+		if (!nft_set_elem_active(ext, nft_genmask_next(net)) ||
- 		    __nft_set_elem_expired(ext, tstamp) ||
- 		    nft_set_elem_is_dead(ext))
- 			continue;
-diff --git a/net/netfilter/nft_set_bitmap.c b/net/netfilter/nft_set_bitmap.c
-index 8d3f040a9..442c4b66e 100644
---- a/net/netfilter/nft_set_bitmap.c
-+++ b/net/netfilter/nft_set_bitmap.c
-@@ -179,7 +179,7 @@ static void nft_bitmap_activate(const struct net *net,
- 	nft_bitmap_location(set, nft_set_ext_key(&be->ext), &idx, &off);
- 	/* Enter 11 state. */
- 	priv->bitmap[idx] |= (genmask << off);
--	nft_clear(net, &be->ext);
-+	nft_set_elem_clear(net, &be->ext);
- }
- 
- static void nft_bitmap_flush(const struct net *net,
-diff --git a/net/netfilter/nft_set_hash.c b/net/netfilter/nft_set_hash.c
-index eb4e38211..4f5ace18e 100644
---- a/net/netfilter/nft_set_hash.c
-+++ b/net/netfilter/nft_set_hash.c
-@@ -199,7 +199,7 @@ static void nft_rhash_activate(const struct net *net, const struct nft_set *set,
- {
- 	struct nft_rhash_elem *he = nft_elem_priv_cast(elem_priv);
- 
--	nft_clear(net, &he->ext);
-+	nft_set_elem_clear(net, &he->ext);
- }
- 
- static void nft_rhash_flush(const struct net *net,
-@@ -706,7 +706,7 @@ static void nft_hash_activate(const struct net *net, const struct nft_set *set,
- {
- 	struct nft_hash_elem *he = nft_elem_priv_cast(elem_priv);
- 
--	nft_clear(net, &he->ext);
-+	nft_set_elem_clear(net, &he->ext);
- }
- 
- static void nft_hash_flush(const struct net *net,
-diff --git a/net/netfilter/nft_set_pipapo.c b/net/netfilter/nft_set_pipapo.c
-index a40f9d952..956fa2fb0 100644
---- a/net/netfilter/nft_set_pipapo.c
-+++ b/net/netfilter/nft_set_pipapo.c
-@@ -1899,7 +1899,7 @@ static void nft_pipapo_activate(const struct net *net,
- {
- 	struct nft_pipapo_elem *e = nft_elem_priv_cast(elem_priv);
- 
--	nft_clear(net, &e->ext);
-+	nft_set_elem_clear(net, &e->ext);
- }
- 
- /**
-diff --git a/net/netfilter/nft_set_rbtree.c b/net/netfilter/nft_set_rbtree.c
-index 9d685899d..0afc861ce 100644
---- a/net/netfilter/nft_set_rbtree.c
-+++ b/net/netfilter/nft_set_rbtree.c
-@@ -725,7 +725,7 @@ static void nft_rbtree_activate(const struct net *net,
- {
- 	struct nft_rbtree_elem *rbe = nft_elem_priv_cast(elem_priv);
- 
--	nft_clear(net, &rbe->ext);
-+	nft_set_elem_clear(net, &rbe->ext);
- }
- 
- static struct nft_rbtree_elem *
--- 
-2.53.0
-
+On Thu, Dec 17, 2026 at 8:43=E2=80=AFPM Nguy=E1=BB=85n Nh=E1=BA=ADt Qu=C3=
+=A2n
+<quan.nn24022000@gmail.com> wrote:
+>
+> Hi Pablo,
+>
+> > Maybe this can qualify as nf-next material.
+> >
+> > It is a longstanding issue.
+>
+> Yes, nf-next is fine for me.
+>
+> > How did you find it?
+>
+> I work on VoIP CPE firmware, and some of our models enable the SIP ALG by
+> default. I found it with the help of an LLM when the error occurred on th=
+e CPE.
+>
+> I then reproduced it on User Mode Linux, with nf/main and with the 6.6.47
+> kernel source of the CPE firmware. The phone is behind a masquerading
+> router, offers m=3Dimage 4000, and the server sends the first UDPTL packe=
+t:
+>
+>                   Expectations after the 200 OK   First UDPTL packet
+> from the server
+>                   ----------------------------------------
+> -----------------------------------------------
+> Unpatched   6000, 6001                              Does not reach the ph=
+one
+> Patched       4000, 4001, 6000, 6001          Reaches the phone
+>
+> The patched kernel was tested with nf/main only. If the phone sends first=
+,
+> it works with and without the patch.
+>
+> Thanks,
+> Quan
+>
+> On Thu, Dec 17, 2026 at 8:15=E2=80=AFPM Pablo Neira Ayuso <pablo@netfilte=
+r.org> wrote:
+> >
+> > On Thu, Dec 17, 2026 at 08:12:46PM +0700, Nguy=E1=BB=85n Nh=E1=BA=ADt Q=
+u=C3=A2n wrote:
+> > > Hi,
+> > >
+> > > Gentle ping on this patch. Is there anything I should change?
+> >
+> > Maybe this can qualify as nf-next material.
+> >
+> > It is a longstanding issue.
+> >
+> > How did you find it?
+> >
+> > > Thanks,
+> > > Quan
+> > >
+> > > On Tue, Dec 15, 2026 at 1:39=E2=80=AFPM Alexander Nguyen Nhat Quan
+> > > <quan.nn24022000@gmail.com> wrote:
+> > > >
+> > > > process_sdp() creates an RTP and an RTCP expectation for every medi=
+a
+> > > > description it handles, including "m=3Dimage" (T.38). The expectati=
+on
+> > > > policy of the image class only allows IP_CT_DIR_MAX (2) expectation=
+s
+> > > > per master conntrack, which is enough for one side of the session
+> > > > only.
+> > > >
+> > > > When the SDP answer is processed, __nf_ct_expect_check() hits the
+> > > > limit and evict_oldest_expect() removes the expectations that were
+> > > > created for the SDP offer, e.g. for a re-INVITE switching an ongoin=
+g
+> > > > call to T.38:
+> > > >
+> > > >   re-INVITE  m=3Dimage 4000 -> expect 4000, 4001  (2 of 2)
+> > > >   200 OK     m=3Dimage 6000 -> expect 6000, evicts 4000
+> > > >                           -> expect 6001, evicts 4001
+> > > >
+> > > > With NAT, the evicted expectations are the ones that translate the
+> > > > UDPTL stream sent by the answerer to the public address advertised =
+in
+> > > > the offer back to the offering endpoint. If the answerer starts sen=
+ding
+> > > > first, its packets no longer reach the endpoint that requested the
+> > > > switch to T.38.
+> > > >
+> > > > Audio and video already allow 2 * IP_CT_DIR_MAX expectations, use t=
+he
+> > > > same limit for image.
+> > > >
+> > > > Fixes: 9d288dffe3a2 ("netfilter: nf_conntrack_sip: add T.38 FAX sup=
+port")
+> > > > Signed-off-by: Alexander Nguyen Nhat Quan <quan.nn24022000@gmail.co=
+m>
+> > > > ---
+> > > >  net/netfilter/nf_conntrack_sip.c | 2 +-
+> > > >  1 file changed, 1 insertion(+), 1 deletion(-)
+> > > >
+> > > > diff --git a/net/netfilter/nf_conntrack_sip.c b/net/netfilter/nf_co=
+nntrack_sip.c
+> > > > index b05dc8858d09..c2b344ee6f5a 100644
+> > > > --- a/net/netfilter/nf_conntrack_sip.c
+> > > > +++ b/net/netfilter/nf_conntrack_sip.c
+> > > > @@ -1782,7 +1782,7 @@ static const struct nf_conntrack_expect_polic=
+y sip_exp_policy[SIP_EXPECT_MAX + 1
+> > > >         },
+> > > >         [SIP_EXPECT_IMAGE] =3D {
+> > > >                 .name           =3D "image",
+> > > > -               .max_expected   =3D IP_CT_DIR_MAX,
+> > > > +               .max_expected   =3D 2 * IP_CT_DIR_MAX,
+> > > >                 .timeout        =3D 3 * 60,
+> > > >         },
+> > > >  };
+> > > > --
+> > > > 2.25.1
+> > > >
