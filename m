@@ -1,99 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797633071;
-	b=vefaKzxsrvwBxu4ARsOsFvvHhMCrc2CIkTWtcMorX1ZF8ZyNQzIV0S+On7JRGpg4jqIs
-	 6O+2Dkv2WMIZwRAaV6HDxvobDBs5zWwK3ORBKGE1r2d8UOhZ3mlRPCnDaDW5xDHXSeHr/
-	 AkWOO6KiFHVcobJSWIt3etvCP2II27LGg32hnt/MXstySiEYP+azEJZrF9uHO7uNcwMFC
-	 IYswh0YSGooqt7DkShBHUan1jPLn0X7TeRlcJWUGzXQGSdk9ZIFKwbxOaD2XEQxtliVDv
-	 ibWiPKqWZj4NEX4SEClLKoQXsaqmGuB7U30R4pvcrMf4E9aPh1nN2+ze78w2WleE7kg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633071;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797633770;
+	b=gZfmwEnAbBvtMK9v5RhF3SUDlHheTbHfr12JJzwYJSzt+LMl+mMBkq8blLmifnfqvxuS
+	 raowrfccvWoARGV6/o7WLTNxZ3AYSodx7xomYFe5ghYv79+soCPBl++BEdsHkoi3COrgB
+	 YvzBOfVVqXQ4rfUodk8zpvTd03W7ts54oSAFvQNtq7lYeaeiegffPSlVEPUGYC6GUvBSE
+	 5dZLhyIUrZJVEpa7h+5pKhjJo6uENCqmi4IAepki07AoCUW3hyhpNy4S9QAXFvzLfqm4j
+	 P4/aTlYbaT5cSS4h6VzV++GIOo8MoLiuU05sLs65TOELuz2saMxMwQBdzlouCG9Vt4A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797633770;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=+sF7rj5/vpzQLdXPBDMtH9fWqQOCr/o7ZePeUSJFhIg=;
-	b=GU25AZfV2ael9St4Ga63S3OLhwdsYOnUENky02HeoTr9wxtaq2STinI3sIvT3cCPl7qI
-	 ZIlQDwpgo1dHyuQdDC9iqAFxbDH6RRZpGUApSqtxLUIqm7Y2jQwTh+yp3NPYU2at+NdoF
-	 cc28Bp6v6fHWO9GkKucUtilfE1azDVtK5AF8PVM5oq4h3xWHn8HOif4x8oidQ0SLKDpOB
-	 KNMuaR9ZB0YD4EncYzRo3n+x3J4BzvWzQnDGpVK30LQs19a3I4eaH4KB/VGJnmsPXNAbK
-	 lAupN8Pj2QDOADiOpuvymLvluraGgGdq4GlRpGxmSRIVv37xYwXj1+DP166b5k61fpw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Q+vjH5VSYKRwFvGBSKUZFH6ebUHebpCEgVNdyfOW4DM=;
+	b=DIF7qUjzHReXcDR6CfsJGnK+oFx8ayN0SJf3UFcb19a64naxCORorndSpuuGYJMr55DO
+	 4hyao5CvphsI9HGBw5tUIlFnCHe0FLbBUssxE2kY9Xit8WlMY5vp97Fn6V4l0wdzN5jJ+
+	 uW+7nRCMFDu2un86Th7pqv+c/Wbg0A6Kx5falfNplz2xWa4vX+KOgrauk8m9ViXLebRJR
+	 9/NUbrFB6Wf8PXNhm265xrLnkA/th1CWMmhFLERWDLTxPLlWr+2XYFtnGxFAoHiAmpPIQ
+	 10pJngXOHA8Q8Euc8PlBFd8H85W6xo9cwTAIexRmvnGezMhztkyszYA3QK72EPunaEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDDDjBN1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tGdFh2Di;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05397606A33F
-	for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 22:31:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05397606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04EC5606A32D
+	for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 22:42:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04EC5606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HDDDjBN1
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so2848073a12.2
-        for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 14:31:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797633069; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EcU8tjF4AWZBTKfyOBiYx1VG5yCz3946G+ARPaZyovoTWIaGYUne3SISzwwb7XWG/r
-         JKrPStR9b7yPK/bFhyAxTxIOX61JBKxBMsVQq9ABDpMzg+DLG+IzvPXLRCv3wcKq4Qha
-         zdr1ONEdHkXRGTTY3wah01/RDAq4CLR8bjlVNJTL40bezZfTUVeTyL5pgmfXPo0ZJb6l
-         /RTMMM2gXBzQ5qzn0D8eTxYA6biUVPJotiZ7Aq4J2L1Lp6WhWkH5xeVj+Qe7Lv7d7MMz
-         16VAY6fVf4Dz0S5dB8heKt28+WSuBCCFL9R0ooA2UPDYdp6dtNlATCyzHDZeVjvQQNQC
-         Lnhg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=+sF7rj5/vpzQLdXPBDMtH9fWqQOCr/o7ZePeUSJFhIg=;
-        fh=+HzWGnEoqM8Lk0qZkQlFqkSgTE9xHzCFIv61+dNR5jM=;
-        b=DtgwmKo7DDkzFN0qq/U/3jLVGnVeSpXVMUjfpoYfIy679HUjqY3yWctlt9vwN73SXP
-         sFBtOYTxBxnRWfBZ0hqsWYKlpkr/gRxYUd6no3ascG4vp8daYFVRedrguzGIvXXlELAF
-         fUXgS9kc4aH+CfoHKPMloBEc8+1KobrrkQzxTWX5S1sNCfo8cZ0bsgVePfkyGpqe+enf
-         4MCo6UKyNHGHYNWW7E4pSd+TuqJMWtCutozsH5F7Q62e80mbxM68dd8jZcJ6G1V7wBXO
-         JwPdDBGu5Dzk0wcc0thIw0NlESQUc7zbFaAA30fXLLhdTbKTdwIo7j3i4QTFJ6IK7mmX
-         7KkQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tGdFh2Di
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c567956a12fso442172266b.2
+        for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 14:42:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797633069; x=1798237869; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797633768; x=1798238568; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+sF7rj5/vpzQLdXPBDMtH9fWqQOCr/o7ZePeUSJFhIg=;
-        b=HDDDjBN1MyYufprOlWcrJDHJapTfJpUw7cIoEwWVRz7g1NQX7pLozh/vrFlF3GpjAf
-         NN6IzVjdOB/jh1tIhnEh8uybhCF4zGHOoembz2xozo03gRmVoF01DD7aP5RAjpEUCeI4
-         /TAlN8To9Clw3yzgcvGU5agEEloI8XEkhBnLypZjBgeR6TVv04W02I2cmmo7hpokRMsa
-         oxA/LLqelM5PKs0lhnGeIntBZaO2BU2GNqsKsgWRV30OyYCszT8NbAQO8a5ItFg9kklj
-         pcaIQgHzskV5+2g/uSv7G6NZl5a9i1k9HJTwush4Dy1yEirR0WJd5N0yy2tH0BAkL4vu
-         WRMA==
+        bh=Q+vjH5VSYKRwFvGBSKUZFH6ebUHebpCEgVNdyfOW4DM=;
+        b=tGdFh2DioAKFVE9wnBCH6wNCzwMGH4MIibrOuSkhSM5FO9SzoVQZibiVCNN7MtnpIZ
+         B3sfVl9vxlzgM9VBVfL/UeMSz1j32ryHeH0jYeObn21WJE0iSBNIxHPn/I2gmHpd6H7j
+         OvTmGqc9UXdfWIETRgWHiKyHKwcYszhfPXD8skEFzld+ng35e7nkFbXi5A3hO8wTAZOG
+         lHfOj/J8PmETrltHXWnJVxb2x/Xwx8T/cmW+09k7niczDRXS3ccoABsAiBHmTA7xtesk
+         /57Nu9/XxIZ+fMAWVrXvOlWcp0K6TRS3RJIzzrCDFcv0jFyQYQWXhsZbY2Rzjf2wnCUv
+         vYAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797633069; x=1798237869;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=+sF7rj5/vpzQLdXPBDMtH9fWqQOCr/o7ZePeUSJFhIg=;
-        b=KbytpvDyincYermjWEk/PoMofCzLfYT+SMbfTC2o1TdTGiaJee1Dmbi76Ur9qAnIad
-         7gdEOyjl4UPROy5taoZEfzdcwGICF3ry8lI9QxGucMsnXnE5hrj/M3TtAqB/5zbvBHcc
-         +lR+261J7rwjFl0x5k2ZZtxnWnPxu0HlZr/tT3EaQWklNX9AY55tRE+e2sGwRV8HiwiY
-         cXGlFE4vFDNyzm8H8vUMe0v1xR+teU/7NBn/qBbE6SYL2UcZ24ZHlmg8ZUfwu0Sk8aAk
-         oEmNNPc4xarYX4XAkQJCVuaqBAhYTjIb6f2molk6E7WlfUxg3+XqDKgsegXOQ27MWKyu
-         mL0w==
-X-Forwarded-Encrypted: i=1; AL+hErFZc7uS8MkIwEyNUkRhSdEWM4BvZosHVKDIoJVFZmWPg2TenRv7xp6IJ3Pw7RCwzK7ZKcLkz60bqq2vHGlohTI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uErO8hUGXJLnrk88/H0lz503m2YJwWMI0PPKYCSAnVE9xyDnU7H
-	3acGW8QCdZo8qRc4v5+cBR7ABG/xqR9g8lsx7jgbIQtNoYDO/XXGSGp5gyqQgbVMf+TCUObsB6f
-	yeWYaLiys/5AKde7kWa3f4yZ4OCj+GC0=
-X-Gm-Gg: AZFdTZdpOpBRspmFM9RplCZCSOX89hCWTKstRREBvbDTI/3clV9moR3XAzIEV7CfSyB
-	x/yF2gh7LomFqlao2844sZx7bYM95sjl3BPqLh70QT+HmgQEbyK+V9GW2flzmad4GAWKJAJXvyb
-	EXkCuBbnZBZhMU7nftCFu5l1LP76h1jTHgVr5I9EKXagZWEsLCgfqmZOYpLkvJQKARO/t6UhvJN
-	+kXP+ndowYB9N3bnCpJHn9ZrPV9B7inKDQ81/nzoxKNwd/88HqPxeZPcLshPkSgbkvHGeWX3X2M
-	vscUUbP7aLOhhHj/R6UL0z4sE+RkleFTGUdvMa1GyL1C+9ko9TnOw/8l9cTvVZFD2vrZ4HsXOjY
-	N746j+tsYgVD4Z6a0J33Z+TdtEzM1B6cFVYeHlNcnK9CTvqVVAfR6xRBofg==
-X-Received: by 2002:a05:6402:280d:b0:6bc:6c5c:c786 with SMTP id
- 4fb4d7f45d1cf-6ccb0330b51mr2177547a12.37.1797633069146; Fri, 18 Dec 2026
- 14:31:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797633768; x=1798238568;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Q+vjH5VSYKRwFvGBSKUZFH6ebUHebpCEgVNdyfOW4DM=;
+        b=R/VGhf/vgK2ltI8RItTUVgskGf2rFZIgI8AsKV9RRSVUFIu/5rBm61i+510NeVPZXt
+         Y0UCBh26DQVxraP69/l8cLPA+BuJFl7Xc11sofJp2MoK5+k56aQSiZtmnRTU/8trbQ/v
+         KneTZ+SPP/DO7gvN6zp7PhvSLpaeZie0lDnuwk8n1GHqDF88i6NECDSW36jBzFT5GY2K
+         SALX2vp1RG6NeR0/qHcgoa+kZlVgCa6zy4Qkshk5PWEeRlqc2gq6xJR0bvru1YYhqWPH
+         uzueqY/NmuWy3SJL1hqvbRnV0lACDPOmXdnSmsJzn2a51t0g/0vw65FCQ3dji9q/JOng
+         nI2A==
+X-Forwarded-Encrypted: i=1; AL+hErG/eHreqH3gAgCeUSHpG/+ps98lDYf9auw0UucTPrMiPwWJV2GPGIfgzLqMYjtHlEJ/jGZa+X/nZK6mXUg8pNk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYFTqLsG08/e3X4D2uC88zM8tOk77rRBby21xJBbZ8own+xShy
+	hhnTrJX06cHOXl8mzIk+5NzIQ7Ej1A3RkCb0+tKpNREaepPYHgCDJR+V
+X-Gm-Gg: AZFdTZdBmwVOAwFVbaV6Xd3kPQR/MoEt9+jCVXLfhz1ghcAnKWIuygN/CVfL5l+pScx
+	KoAN/rO50T20NJtiJ2VP6+ZITvfi/gyzNBSUYKO2EjfXCXpeoVfgdq5wURmimYv98E9+oXBpSlx
+	sHQkDmSBhaOGWs4gzVYDg37mDT5kQUiTV6I5DCFN+ZyzdKa8Ozq9adA/XqdbQ9IXEt/ADjd8yWC
+	tF5DylYN1Iwa4En3sXdSUHbCXAuPwJ4avR/gf43d4x2RdY33nyQKgxe3ZGU3daRi5Icm6yclwsc
+	uGQdbF05oQFdkhaUD+fA78k+sCquFABLgro+Iel/7D+qhf4f670ISzVb4hKBmNNP0N34+TZwlJy
+	P8zLhIWNN7KGawlVYAr2S1FMxLhdJQg5DZhJuzQvKVd8+/ncKxQ20VuDl3qsenfNt4q4jKycsQK
+	yNtyRDOliCmJTIX4qtZ+il2cnZy+5rKwqTZYlyQ2EM4gVsevJBLnWgV9FfxgcUXwHACLu270AyZ
+	FozHkKcwg4S3fuQU5Q4sxN9QpKKFZzROPUi6xjhflEEgXV9lg4wGsbcgprXm2EoHL6TE1+3D575
+	i7tWsCA+/8fsqBdg3QW9E7r3DOct/gLqZeQkJ5mTTYEErZ/Na86vCXbCIg==
+X-Received: by 2002:a17:906:7944:b0:c55:930d:ff34 with SMTP id a640c23a62f3a-c56a378b5cemr535306066b.44.1797633768088;
+        Fri, 18 Dec 2026 14:42:48 -0800 (PST)
+Received: from debian13.wyjok.lan ([185.12.23.224])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670f16683sm292019066b.87.2026.12.18.14.42.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 14:42:47 -0800 (PST)
+From: =?UTF-8?q?Mateusz=20Trzesi=C5=84ski?= <matjss3346@gmail.com>
+To: pablo@netfilter.org,
+	fw@strlen.de
+Cc: phil@nwl.cc,
+	steffen.klassert@secunet.com,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org
+Subject: [PATCH nf] netfilter: flowtable: check the inbound xfrm policy
+Date: Fri, 18 Dec 2026 22:42:37 +0000
+Message-ID: <20261218224237.3839932-1-matjss3346@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -103,40 +98,86 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218194245.2895380-1-matjss3346@gmail.com> <CAHuHQG2BGiKczRBW3axW5+DnY3-icTPNC0fq=Z2b1US1-rES2w@mail.gmail.com>
-In-Reply-To: <CAHuHQG2BGiKczRBW3axW5+DnY3-icTPNC0fq=Z2b1US1-rES2w@mail.gmail.com>
-From: Mateusz <matjss3346@gmail.com>
-Date: Fri, 18 Dec 2026 23:30:57 +0100
-X-Gm-Features: Aa3M54ohUrGKknajmWhFpcWLUf08WX5ffKMK-6dj2KYzF2BwHAB0l3QbaZBqZlE
-Message-ID: <CAHuHQG35UuEkiBPYJ33rk35LdB3FkvymdE1QA+s96RtPaoxbUw@mail.gmail.com>
-Subject: Re: [PATCH nf 0/2] netfilter: flowtable: notice route and policy
- changes with hw offload
-To: pablo@netfilter.org, fw@strlen.de
-Cc: phil@nwl.cc, netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi,
+ip_forward() and ip6_forward() drop packets that should have arrived
+through IPsec according to the inbound xfrm policies, but did not. The
+flowtable does not check this, so it still forwards plaintext packets
+that match a flow.
 
-I searched the archive better now. The change in my patch 2 is not new:
-Ahmed Zaki pointed it out in July [1]. Sorry that I missed it. If you
-take the patch, he should get credit for it.
+Check the policy before the flowtable takes a packet. If it fails, pass
+the packet on to the normal path, which drops it, or accepts it if
+disable_policy is set on the interface. Do it before the flow is
+refreshed, so that these packets do not keep it alive. Decrypted packets
+have a secpath and pass. Without xfrm policies this costs no lookup.
 
-I also saw Pablo's draft that stops forcing XMIT_DIRECT for hardware
-offload [2], and ran my test on nf main with the v15 series and that
-draft:
+An AI assistant (Claude) helped to find the bug, write the patch and
+test it.
 
-- Upstream on a plain Ethernet port: all flows follow the new route and
-  the IPsec policies, with and without the offload flag, also without my
-  patch 2.
-- Upstream port in a bridge: after an IPv6 route change the flow still
-  kept the old path, with and without the flag, in 2 of 2 runs each.
-  With my patch 2 added, it switched in 2 of 2 runs.
+Fixes: 97add9f0d66d ("netfilter: flow table support for IPv4")
+Fixes: 0995210753a2 ("netfilter: flow table support for IPv6")
+Signed-off-by: Mateusz Trzesiński <matjss3346@gmail.com>
+---
+Tested with IPv4 and IPv6, adding IPsec policies during a UDP flow, on nf
+main (7.4-rc5) in UML, also with the flow in a VLAN, and as a backport to
+6.18 on a Banana Pi BPI-RV2: the plaintext packets are dropped now, as
+without the flowtable. A real tunnel in both directions and
+disable_policy still work.
 
-So with that draft, patch 2 is only needed for flows through a bridge.
-For nf and stable it may still be useful as the smaller fix.
+Not covered:
+- Packets that the hardware forwards. A flow whose outbound route goes
+  through IPsec is not offloaded to the hardware, but one that only has
+  an inbound policy can be.
+- For flows in an IPIP or IP6IP6 tunnel only the outer addresses are
+  checked.
 
-[1] https://lore.kernel.org/netfilter-devel/CANczwAFH_GFK+uTTcpOoogQ8LuY6MRRwe0Q76=rP=F-9bY953g@mail.gmail.com/
-[2] https://lore.kernel.org/netfilter-devel/ayRKFa0zncpZr51_@chamomile/
+The patch does not depend on my other series ("netfilter: flowtable:
+notice route and policy changes with hw offload") and applies with or
+without it. The tests were run with both.
 
-Regards,
-Mateusz
+ net/netfilter/nf_flow_table_ip.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index 19cafae748ab..c2453a3b1c59 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -16,6 +16,7 @@
+ #include <net/ip6_route.h>
+ #include <net/ip6_tunnel.h>
+ #include <net/neighbour.h>
++#include <net/xfrm.h>
+ #include <net/netfilter/nf_flow_table.h>
+ #include <net/netfilter/nf_conntrack_acct.h>
+ /* For layer 4 checksum field offset. */
+@@ -502,6 +503,13 @@ static int nf_flow_offload_forward(struct nf_flowtable_ctx *ctx,
+ 		return 0;
+ 	}
+ 
++	/* Leave it to ip_forward() to drop the packet, which also knows about
++	 * disable_policy. The policy check looks at IPCB.
++	 */
++	memset(IPCB(skb), 0, sizeof(struct inet_skb_parm));
++	if (!xfrm4_policy_check(NULL, XFRM_POLICY_FWD, skb))
++		return 0;
++
+ 	if (skb_ensure_writable(skb, thoff + ctx->hdrsize))
+ 		return -1;
+ 
+@@ -1131,6 +1139,12 @@ static int nf_flow_offload_ipv6_forward(struct nf_flowtable_ctx *ctx,
+ 		return 0;
+ 	}
+ 
++	/* Leave it to ip6_forward() to drop the packet, which also knows about
++	 * disable_policy.
++	 */
++	if (!xfrm6_policy_check(NULL, XFRM_POLICY_FWD, skb))
++		return 0;
++
+ 	if (skb_ensure_writable(skb, thoff + ctx->hdrsize))
+ 		return -1;
+ 
+-- 
+2.47.3
+
