@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797570341;
-	b=ivcD0gk12sdderpaap91y/c+pqi+DQIaP/5zyfDOP6IGPtE1u1G1tP0px8KgxAHm6GuP
-	 26UzyI5OO/B8C62r4cj1vg4a4lyGX8kcWzKq6BR6qKXGIYEpra5m6kCNvpggNlvqHz36S
-	 +lwLDoAlspVUnYuqlWEXgHyuOgi52NP7F3KQgkK8do8Uk/VOyUyYAk1jNaOHuW9Urz1Mo
-	 jDdacFUEnCnH/yhRQ6fWw2i3dN3wy7+1msX7vomrIXT1cLMLQ5+tDaT9WXz6lcl0YKwbH
-	 x0LXPE7FLWOVqLGfXYpFlXOMouN5w3XCRuOTT3dauimU7G/TwlSdgbqbgblQNBnUrEg==
+	t=1797570342;
+	b=Am0odJksHGZHkpVfb9yutjNKXP7QGqcPiQ6PpM0OMYW7hWEFgYylFZ3Lgz9rD84ZtJJh
+	 X5N7DmiCe4GHu21NdMEQBogQX5fq8x20faKcxEGYfgcEo4lwQX3quBlOEpr4GuQQ8NGM0
+	 9K211fIc/puyF/rJnU1J8aVIa5y19aCeMXnp3TgVUFF0FhgwAHnAfa545MKZta1P5HDeN
+	 yuQH4qrC8YTebDGZ3mIkCQKWtLDe/WG0ru6Db35Sk4I9gdLZsFX+dHyO1vZJjLMdwMFEU
+	 5P35UQgCqAFoD8XGmfM+KAZmgmIuE7xV9SfxZWwYk72Qdsp3hghNbnBrRmupTlMQHUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797570341;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797570342;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8okPbG1aMbn/f2Yc3PZnUfyuVVHKNOVNhpestlE+07o=;
-	b=hfrIlLoObUW0gzE7A2Cf6mSxZk95sEpdx93Rhd1bKUSbr9J92bBH9wjkbiY7a9T8mpjB
-	 ++jjFoedFWRYGfdNwbKxzAozyNJrVBUFituDUq+FHMb/BrQrEEAxstslkQ+u8rqH8aqyi
-	 9qgFwYyUfw25r0r7yTDsxE1qg7NUUpZXdtl+mc80DaL6kHarYveWGUKe5nTESIIibBqnc
-	 RaBQmyZ8dOc6FnOz6wqE1JMVeEAFpDGdjnAWWkC+cVedhxGKXcyVJAMikBF7XsaKBXkz0
-	 7MrE8JY4iJb7+ukLz4uasiBYAMMa+zN4Fwvhmyz+OfLqe1BmYVUQgDBmewYcAFsFEKg==
+	bh=amPC8MsrsyDfsuQc4XPSeiVlUnA2251YrTUSKTqpsV0=;
+	b=bW+GxI6EOZk/0IPonqjb/lzKURnUs/WIYL596QREoXxXmkEFpY/B2OEI2Cxb9tF7pQPm
+	 soTYcDFKkpc1izZgwVo3DzGGD6a/Z7ms/wiVPMtCN9ylfQCvwno+5FMC1xXs0J6c29Sqi
+	 nJPM6cmgUmHPtEL/L7H2r/yN12rjFMJCj+UiK1FTHN3sToSsDICGcSvhTPdOFENCr3XbC
+	 rxkighStB6cYMDngKiOyUFKS8skVYz1OrvZk/dFWQUcX/CfGulTvkvtVii8XXlPuwCLfa
+	 Cnt7ZZF/QmxF06cfNslieKmZOpiid+siHiDkfGy4F/lbrdiqsi4AK9T73rbxKFAbfVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObA75CSL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbsBsOPu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 060D9606A31D;
-	Fri, 18 Dec 2026 05:05:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F4F606A33A;
+	Fri, 18 Dec 2026 05:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObA75CSL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09B001F000D9;
-	Fri, 18 Dec 2026 05:05:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jbsBsOPu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216641F000DA;
+	Fri, 18 Dec 2026 05:05:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797570340;
-	bh=8okPbG1aMbn/f2Yc3PZnUfyuVVHKNOVNhpestlE+07o=;
+	s=k20260515; t=1797570341;
+	bh=amPC8MsrsyDfsuQc4XPSeiVlUnA2251YrTUSKTqpsV0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ObA75CSLyme8JU6GCeeh8oRXfgRI8JcKKSsc2iNOkK1kkr081xNKHrKtTr5BVVUUC
-	 gzsKiuiXoxHgC+AJzE4QlKtED/t5GDgTmwbU9JCggVlk3iJlKOCo372l6OnKSA6ihX
-	 +nF5xzbzw1mrr7f1iIWkBh3s6VF9bANZRE/OlKVNSzqUTj8v8RwgFNVDG/P0pAmb8M
-	 Kle3JLeSvJ46YNQAVYlUXdbeJwOcuR5zjZXTqjMR+QZvYzAIs+k2zUkx8D9S0OwlbA
-	 LV25Rvq1/louw3H31pFogBziHtaXrZ4RO+PZJrVacGeYEkWkH+eBl4749fccseJ/3w
-	 HUj8SpZLmtF+A==
-Subject: Re: [PATCH v5 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on
- VXLAN encapsulated packets
+	b=jbsBsOPuFdI4pTFvN3B7pGYqQfn717RkvcugJ9ULw0zSmO9ysYa6TZoXvBv4wRrW1
+	 /WGtCDqRa/314khHib3anqTcR+icSL5JKCRgka2EnZwD/iC5nYErlh25lFBbUb/JJq
+	 TM0ze21i9whakaF/FyV77FRj58mkKOJstjW4yAEeLI3K88oOVIVAmi6fflRWmxx0Q9
+	 7LuBYq9AnucBCgKFT97YY5IElUJDWQe3IylFi8d15ovV4D3r1MC8Znhupxb6QXpwEf
+	 n9Nj0i+dewyj8/pQe0tNB2uqNVrBUqGaw/XcQHjP+1wRqTMS+OiABVCU6mw1dVnzbA
+	 zCcphCrUsajQg==
+Subject: Re: [PATCH v5 2/2] netfilter: nf_flow_table: Fix stale outer UDP
+ checksum in the fastpath
 From: netdev-bot+sashiko@kernel.org
 To: lvjunyu@cmss.chinamobile.com
 Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
  netfilter-devel@vger.kernel.org, netdev@vger.kernel.org,
  coreteam@netfilter.org, stable@vger.kernel.org, kuba@kernel.org
-Date: Fri, 18 Dec 2026 05:05:39 +0000
-Message-ID: <179757033957.3147.17747094036299160776@kernel.org>
-In-Reply-To: <20261214110255.103097-2-lvjunyu@cmss.chinamobile.com>
-References: <20261214110255.103097-2-lvjunyu@cmss.chinamobile.com>
-X-sashiko-severity: Medium
+Date: Fri, 18 Dec 2026 05:05:40 +0000
+Message-ID: <179757034064.3147.5478584024926876386@kernel.org>
+In-Reply-To: <20261214110255.103097-3-lvjunyu@cmss.chinamobile.com>
+References: <20261214110255.103097-3-lvjunyu@cmss.chinamobile.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
@@ -67,7 +67,7 @@ MIME-Version: 1.0
 Thank you for your contribution! Sashiko AI review found 2 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 1 · Medium: 0 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,136 +75,163 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] netfilter: nf_nat: !skb_is_gso() in __udp_manip_pkt() misses
-  fraglist LCO
-- [Low] The new comment in __udp_manip_pkt()
-  (net/netfilter/nf_nat_proto.c) is wrong or misleading in two places.
+- [High] The fix for nocheck tunnels does not cover GSO skbs.
+- [Low] The comment on nf_flow_skb_lco() in
+  include/net/netfilter/nf_flow_table.h does not match what the…
 
 --
 
-netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
+netfilter: nf_flow_table: Fix stale outer UDP checksum in the fastpath
 
-This patch changes __udp_manip_pkt() so that it detects CHECKSUM_PARTIAL
-skbs where the UDP check field is not the offload target. That happens
-with the LCO case from udp_set_csum(), and with UDP headers embedded in
-ICMP errors. For non-GSO skbs it temporarily switches ip_summed to
-CHECKSUM_NONE, so the address and port deltas are applied to a complete
-checksum.
+This patch adds an nf_flow_skb_lco() helper. It is used in
+nf_flow_nat_ip_udp(), nf_flow_nat_ipv6_udp() and nf_flow_nat_port_udp()
+to detect locally generated encapsulated CHECKSUM_PARTIAL packets whose
+outer UDP checksum is complete. For those packets ip_summed is set to
+CHECKSUM_NONE while the NAT delta is applied, and the update is skipped
+when the outer checksum is zero. GSO skbs keep their current behaviour.
 
-> diff --git a/net/netfilter/nf_nat_proto.c b/net/netfilter/nf_nat_proto.c
-> index 64b9bac228eae..7a766e9ecc675 100644
-> --- a/net/netfilter/nf_nat_proto.c
-> +++ b/net/netfilter/nf_nat_proto.c
-> @@ -54,9 +54,39 @@ __udp_manip_pkt(struct sk_buff *skb,
->  		portptr = &hdr->dest;
->  	}
->  	if (do_csum) {
-> +		/*
-> +		 * If this check field is not the CHECKSUM_PARTIAL offload
-> +		 * target, it holds a complete checksum.  Locally generated
-> +		 * encapsulated packets (non-GSO) reach this state through
-> +		 * the LCO branch of udp_set_csum(): uh->check carries the
-> +		 * complete outer UDP checksum while csum_start points at
-> +		 * the inner transport header.  A UDP header embedded in an
-> +		 * ICMP error sees it too when ip_summed refers to the
-> +		 * outer (ICMP) header.  In this state:
-> +		 *   - nf_csum_update() -> inet_proto_csum_replace4(pseudohdr=true)
-> +		 *     takes the pseudo-header branch and applies the address
-> +		 *     delta with the wrong sign (to an uncomplemented seed).
-> +		 *   - inet_proto_csum_replace2(pseudohdr=false) is a no-op:
-> +		 *     neither branch is taken for CHECKSUM_PARTIAL when
-> +		 *     pseudohdr is false.
-> +		 * Temporarily flip ip_summed so both use the csum_replace*()
-> +		 * path that correctly updates the complete checksum.
-> +		 */
+> diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
+> index 5b22d31cb1407..2c326cbb48f1b 100644
+> --- a/include/net/netfilter/nf_flow_table.h
+> +++ b/include/net/netfilter/nf_flow_table.h
+> @@ -216,6 +216,19 @@ static inline __s32 nf_flow_timeout_delta(unsigned int timeout)
+>  	return (__s32)(timeout - nf_flowtable_time_stamp);
+>  }
+>  
+> +/* A UDP checksum field that is not the CHECKSUM_PARTIAL offload
+> + * target holds a complete checksum, as left by the LCO branch of
+> + * udp_set_csum() on locally generated encapsulated packets.
+> + */
 
 [Severity: Low]
-Is the first rule in this comment accurate for GSO skbs?
+This isn't a bug, but does this comment match what the predicate checks?
+nf_flow_skb_lco() never looks at the checksum value. It also returns true
+for non-GSO nocheck tunnel skbs, where udp_set_csum() set uh->check to
+zero instead of writing a complete checksum.
 
-    If this check field is not the CHECKSUM_PARTIAL offload
-    target, it holds a complete checksum.
+That is why all three callers need their own "lco && !udph->check"
+special case. The comment also leaves out that GSO skbs are excluded. For
+those skbs, a check field that is not the offload target holds a
+pseudo-header seed.
 
-For GSO skbs, udp_set_csum() writes a pseudo-header seed while csum_start
-still points at the inner transport header:
+Could the comment mention the zero checksum case and the GSO exclusion?
+Otherwise a future caller that trusts it and switches to the complete
+checksum path could turn a zero outer checksum into a non-zero one.
+
+> +static inline bool nf_flow_skb_lco(struct sk_buff *skb,
+> +				     const __sum16 *check)
+> +{
+> +	return skb->ip_summed == CHECKSUM_PARTIAL &&
+> +	       !skb_is_gso(skb) &&
+> +	       skb_checksum_start(skb) + skb->csum_offset !=
+> +		(unsigned char *)check;
+> +}
+
+[ ... ]
+
+> diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+> index 19cafae748abe..6468bfcd4fe36 100644
+> --- a/net/netfilter/nf_flow_table_ip.c
+> +++ b/net/netfilter/nf_flow_table_ip.c
+> @@ -59,8 +59,31 @@ static void nf_flow_nat_ip_udp(struct sk_buff *skb, unsigned int thoff,
+>  
+>  	udph = (void *)(skb_network_header(skb) + thoff);
+>  	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
+
+[ ... ]
+
+> +		bool lco = nf_flow_skb_lco(skb, &udph->check);
+> +
+> +		/* nocheck tunnels keep a zero outer checksum, mirror
+> +		 * the !!hdr->check gate in udp_manip_pkt().
+> +		 */
+> +		if (lco && !udph->check)
+> +			return;
+
+[Severity: High]
+Does this skip cover GSO nocheck tunnel skbs? The !skb_is_gso() term makes
+nf_flow_skb_lco() return false for every GSO skb, so this early return is
+never taken for them.
+
+Some GSO tunnels have the outer checksum disabled, for example Geneve over
+IPv4 by default, VXLAN with noudpcsum, or udp6zerocsumtx. Their gso_type
+is SKB_GSO_UDP_TUNNEL without _CSUM, and udp_set_csum() clears the
+checksum before it looks at GSO:
 
 net/ipv4/udp.c:udp_set_csum() {
-    ...
+	...
+	if (nocheck) {
+		uh->check = 0;
 	} else if (skb_is_gso(skb)) {
-		uh->check = ~udp_v4_check(len, saddr, daddr, 0);
-    ...
+	...
 }
 
-So for a GSO tunnel skb, the check field is not the offload target but
-still holds an uncomplemented seed. The !skb_is_gso(skb) test below
-handles this correctly, but the comment does not mention the exception.
+ip_summed stays CHECKSUM_PARTIAL and csum_start points at the inner
+transport header. After offload, such an skb still enters this block with
+lco == false. inet_proto_csum_replace4(pseudohdr=true) then takes the
+CHECKSUM_PARTIAL seed branch:
 
-The follow-up patch "netfilter: nf_flow_table: Fix stale outer UDP
-checksum in the fastpath" copies the same rule, without the exception,
-into the kernel-doc of nf_flow_skb_lco() in
-include/net/netfilter/nf_flow_table.h.
+	} else if (pseudohdr)
+		*sum = ~csum_fold(csum_add(csum_sub(csum_unfold(*sum),
+		...
 
-The commit message says other UDP rewriters need separate fixes. Could the
-comment mention the GSO exception, so those fixes do not copy the rule as
-written?
+That writes a non-zero value into the zero checksum.
+inet_proto_csum_replace16() in nf_flow_nat_ipv6_udp() does the same.
 
-Also, the comment only describes the IPv4 path through nf_csum_update().
-For NFPROTO_IPV6 tuples, nf_nat_ipv6_csum_update() calls:
+In nf_flow_nat_port_udp() the inet_proto_csum_replace2(pseudohdr=false)
+call is a no-op. The CSUM_MANGLED_0 fixup after it still turns 0 into
+0xffff.
 
-	inet_proto_csum_replace16(check, skb, oldip->s6_addr32,
-				  newip->s6_addr32, true);
+Segmentation does not repair the value. __skb_udp_tunnel_segment() only
+recomputes the outer checksum when SKB_GSO_UDP_TUNNEL_CSUM is set:
 
-The non-PARTIAL branch of inet_proto_csum_replace16() is an open-coded
-csum_fold(csum_partial(...)), not a csum_replace*() helper. The fix
-works the same way for IPv6. Should the comment also cover
-inet_proto_csum_replace16()?
+	need_csum = !!(skb_shinfo(skb)->gso_type & SKB_GSO_UDP_TUNNEL_CSUM);
+	...
+		if (!need_csum)
+			continue;
 
-> +		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
-> +			   !skb_is_gso(skb) &&
-> +			   skb_checksum_start(skb) + skb->csum_offset !=
-> +			   (unsigned char *)&hdr->check;
+So every segment would carry a bogus non-zero outer checksum, and the peer
+would drop it. Hardware tunnel TSO for SKB_GSO_UDP_TUNNEL also leaves the
+outer check alone.
 
-[Severity: Medium]
-Does the !skb_is_gso(skb) test exclude too much?
+The classic path does not have this problem, because udp_manip_pkt() gates
+on the checksum value regardless of GSO state:
 
-Fraglist GRO can produce a GSO skb whose outer uh->check still holds
-the complete LCO checksum. Take a guest that sends non-GSO VXLAN frames
-with outer UDP checksums and an inner CHECKSUM_PARTIAL header through
-virtio-net/tap (VIRTIO_NET_HDR_F_NEEDS_CSUM, VIRTIO_NET_HDR_GSO_NONE).
-Those frames go through virtio_net_hdr_tnl_to_skb() ->
-virtio_net_hdr_to_skb() -> skb_partial_csum_set(). That leaves
-ip_summed == CHECKSUM_PARTIAL, csum_start at the inner transport
-header, and skb->encapsulation == 0.
+	__udp_manip_pkt(skb, iphdroff, hdr, tuple, maniptype, !!hdr->check);
 
-On a forwarding host with rx-gro-list (NETIF_F_GRO_FRAGLIST) enabled
-and no local tunnel socket, udp_gro_receive() sees encapsulation == 0
-and sets NAPI_GRO_CB(skb)->is_flist. The frames are then aggregated
-with skb_gro_receive_list(). udp4_gro_complete() and
-udp6_gro_complete() take the is_flist && !encap_mark path. They set
-SKB_GSO_FRAGLIST | SKB_GSO_UDP_L4 in gso_type and return without
-rewriting uh->check into a pseudo-header seed.
+For TSO traffic over a nocheck tunnel, this looks like the same pattern of
+working before offload and breaking after it. That seems to contradict
+the new comments ("mirror the !!hdr->check gate in udp_manip_pkt()") and
+this part of the commit message:
 
-When that skb reaches __udp_manip_pkt(), skb_is_gso() is true and lco
-is false. That is the original bug again: nf_csum_update() applies
-the address delta with the wrong sign, and inet_proto_csum_replace2()
-drops the port delta.
+    The classic path never rewrites a zero checksum (the
+    !!hdr->check gate in udp_manip_pkt()), so the LCO update is skipped
+    in that case too and the zero checksum is kept after offload.
 
-On egress, __udp_gso_segment() explicitly allows SKB_GSO_FRAGLIST skbs
-whose csum_start is not the transport header.
-__udp_gso_segment_list() -> __udpv4_gso_segment_list_csum() /
-__udpv6_gso_segment_list_csum() only adjust the following segments
-relative to the head. The head segment goes out with the corrupted
-outer checksum, and the peer drops it with UdpInCsumErrors.
+The stated reason for excluding GSO ("the checksum handling of the UDP
+tunnel GSO segmentation path needs its own validation") seems to apply
+only to tunnels with the checksum enabled. In the nocheck case,
+segmentation never touches uh->check.
 
-This needs rx-gro-list, which is off by default, but the result is
-the same stalled tunnel flow the patch is trying to fix. The
-follow-up patch copies the same !skb_is_gso(skb) test into
-nf_flow_skb_lco(), so the flowtable path has the same gap.
+A pseudo-header seed is never zero, because it includes protocol 17. So
+under CHECKSUM_PARTIAL, a zero uh->check that is not the offload target
+always means a nocheck tunnel.
 
-Would it be better to exclude only the GSO types that carry a
-pseudo-header seed in the outer UDP header? For example, test
-skb_shinfo(skb)->gso_type for SKB_GSO_UDP_TUNNEL_CSUM instead of
-excluding all GSO skbs. Or is there a reason fraglist skbs need to be
-excluded here as well?
+Could the zero checksum skip apply whenever ip_summed is CHECKSUM_PARTIAL
+and the offload target is not this check field, regardless of GSO?
+
+> +
+> +		if (lco)
+> +			skb->ip_summed = CHECKSUM_NONE;
+> +
+>  		inet_proto_csum_replace4(&udph->check, skb, addr,
+>  					 new_addr, true);
+> +
+> +		if (lco)
+> +			skb->ip_summed = CHECKSUM_PARTIAL;
+>  		if (!udph->check)
+>  			udph->check = CSUM_MANGLED_0;
+>  	}
 
 [ ... ]
 
