@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797628493;
-	b=5AKFKYEPGr+wBrLHXSeyKMPr5RxHxNjT3V3RsA3dwhN3fLLfBLAcIB5rkgbGxb6VfupU
-	 Jr66xK0+UkhPKocx6pFwpJW+7Z7bYrK9a/uQSIayDanXULjZlr3/OuLIhUzZDVj4rZL4v
-	 g+lmtBZ+mQ3l2BoY1AqaM/6pOC7xs4mD8CQGWOmnZQ5IYNXqUpzJ31kg+GOKhQNgCrsYQ
-	 88aufvKDs+pGv5T6azuDcesKygMplQQ8Y0yO3lqbNH7z2DJSGvldmNhNGFRQg873cbWtC
-	 XK4e5zFLbD2FfM8fTTbPOqbf7pZEPDQsm0pAcmz4W1zOeYXS3KAcuC1au5G2fZeq8ug==
+	b=ZG4VmRHaP8tPG1Zu6+szFgFNd7e76itk6DDXl63jo01RV1FRtxhwwK2iIl/OSq92oLux
+	 PWkO+huLuf2c13D6tzK4jVyljvRhob0t3ePk6/+eXkQhElt+whuPK8CVFNdLy3Ci4f2Wm
+	 Dl3u+JZqrwV42CQhaVEmwHOckzpG6rUzkohlAQslTwA6nwz3aRYn49TEc2v0kDu3oNqAk
+	 8lUl64ulx5ygiSeQLnTkGFCpIt326GG5uz9URXfrUDSB0eSBdP0kKdzuiaUQgxgKoxzEw
+	 0PlWJj5fdJJvWhTTD6Cq/SRaBUAl85DqNkZA5r63s4djtxd4EOVq8ttDY4VY74EJEag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797628493;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VCOCGzfAGGHfJLTPAYBx/PiBzD9Vc7devKo6iSoUpPk=;
-	b=DHFOZRvRxSPJ/AQC9Md3k9oMAHM595qzGMQAAkROjpTgCo86exeCvhXED+BrqqTW1b7N
-	 yeWj8+83Jph4jD7WKQMzgZs7Io1cnTIJWJW+y8BEQcWCnqGT+ghqlPmzlvbDxOwSO2/YC
-	 7/zMqzU+espzZQul47o/DBUfHVBHncV6JJQgYBEKUJsQziKHNGca46fukY2qd6gxmljRR
-	 h5tmT2zFnpohlgJHC7xs6AEY7IEHYyn2gh1olV/JXCFFQSPRZoiO6kXqsweKaxRHO7i1Z
-	 4J1W8nP/AibEXk0Z3PpoUR8/sJVowm03nIyLaKqWbhf8wVRnStURnGhHcgartCkJXAw==
+	bh=xdDKLSO9dYdV/U9XN/3uemXkwiSsiggmJoYXVNqv6/o=;
+	b=Ub2JRQRVBi9XgCuZwWv53HAp1b1f3yD8Szs4Ov/QJ3cQpz4lapomZucpLbVFLoW4dH2N
+	 6UAqoxxcMwSGU5oM0I+pmlgn665YnwdfYGm8oBHldaHTx9NBzDzU6gOpiwBbTyRzzHGKe
+	 xnqQsrhfSbLSB9gm8JS9DE5xufRvu9Dh50zkC4MYAx8e9f4rU071Vqvp1u5BdMykc6MBu
+	 sxbSF+gMe16dbFheb2qAuoWUZoEhP7PZRFiGLWzxT81G9UAKXP/C3MD+jlqLAqqD+2LeE
+	 YafhMzi0BeXk5lR1ZVz7RgPTOTuJqt5yz7nmHe//KzBS5+nwkbaWlpacaNLr1atzvCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SodIBtuw;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgRciX7S;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCC03606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A38C3606A331
 	for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 21:14:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCC03606A337
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A38C3606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SodIBtuw
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4c84abcb549so1820475f8f.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GgRciX7S
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd999df950so17716735e9.3
         for <netfilter-devel@vger.kernel.org>; Fri, 18 Dec 2026 13:14:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797628491; x=1798233291; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VCOCGzfAGGHfJLTPAYBx/PiBzD9Vc7devKo6iSoUpPk=;
-        b=SodIBtuwMabeWiJrcD30Vp+22NIVdBmtowkVn2CGk5jDT3QBpLumTmuKRXG5yPMh+q
-         V41o1h98XS5u/s/wsHkVpYTu9kE5MLDv1lhf3A5Gek0lJbmCyx5nQERgjes6q4ubFPCn
-         NZet8nsGPUZXafz/4dRiVRLbK6dQNUrNKH0/zbkJB5lIxsyQR68nLBCm7jothVpCCNw8
-         xHXAjkNp2F6nvZUy/f6l+nPTC+XXKihlx2tSepBaqhavOQkOB4yCgzC+PjjEiTMXLJMC
-         0hSLb7rrTOlI9Hg0T4m9/q7FwmFkGMT9no+/eVoG+/bv4nxjKEvaDjXwlZV/OHrF6o8r
-         EH4g==
+        bh=xdDKLSO9dYdV/U9XN/3uemXkwiSsiggmJoYXVNqv6/o=;
+        b=GgRciX7S1PaZzKQngWW9LNd6xNX0UE0UQ+sREOjy+hKt1ixhcJYye9mGKhq0ql+Gzc
+         NzMGJQWeEdb8SIosnlagZLc6teafap8y/FzVGSn91+rvQJY61pzwkN9aC+ef2VYDbTJC
+         f39fr1Pe2NSfPHH+ETe1HJiLjxr9F7mAbP5uG/4Oj/mXSaovWg5OzezssKM+UFKvAfsc
+         p39vLf3qA1VV3PjpMjLQozsty+vNqILKeNFePE/VJzviRasnB6wjwTULVNbp0SLkEYfI
+         Fak0Ght/h4t4Yhbv/Ifz9FYu5FQoAlRa31I3QGQr0IyF204SAdXjZErlCzNhvdUpT56X
+         vIyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797628491; x=1798233291;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VCOCGzfAGGHfJLTPAYBx/PiBzD9Vc7devKo6iSoUpPk=;
-        b=bLOSBZ6A0Qq7dcEmcoNycC8rSx4OgFwGrOeJa3hdqkO72m0s0FU2e+zQ+CiKqs/8Sg
-         RiZIUbBD3oqUYRBMjJOTRyAxkFulysmwqySZf/o2GVG061gAoCuqnV9dopHT0Qmm7lnP
-         XHNpWcgGGY8tdxa9Gx1mXAHBukTaKATmoMgU/0BgsMksfMH7KOGtHwaaBE6w4VVf8EXZ
-         S7I2+YSHPu0aQzdivLdUvqMHtBsDn+9SDtq95aHP7auxIUEuuyAoxIHd2TDMsUEaAbUv
-         atNrX36uFBSgAvHhpGmkqMzhcvQ9JIExNGQlEXWT2l38GgBmzWDNxXs7sr1rtLajm51q
-         E4ug==
-X-Forwarded-Encrypted: i=1; AL+hErG0VoAiL+VBsuSVi64Aa3yrslrL1rea5M5suDnWaW31bGDx6sb+IbIuQpky6prMfugXiEARMzko3TY3Huo79SE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFJq5RforyPYVMAWvl+ZzLS4YCKFIUWqNKliOaCiV/XAZs4fe0W
-	MgmNk5tCWtX/RahYbeDf1Gyfh8x8X2lbSAmkVk9TVNlMXO1chEhXXII=
-X-Gm-Gg: AZFdTZcP31+B+nyYkJ2gOSg+jemfalNWbGDTrE5Jr81MOerdMD1AEzoU6qMH44r5kU7
-	aUYAQu+r/1N87YYSM2Cji3xzgTDNpQbU5NASqFxFeHvJMIekFBp2xuIHuox1vhbA9Herd1nrGNr
-	byHloxMOIAwbVbtM8PrAxD84onuvX3ytYAs01M8syUIdd5qD7rlLv/O3Rz22zMwHcG4wLNPmGhy
-	phWLwKMn0xtg9k973cNSxT69s/IChakG5ZRtHwTSwpKLNKx6UeKcfGq5aLBh+l0T3imlxjFoU7R
-	PsFz8rej0StY8WnNA5wMvA9q/piyxy2AofOZU13KwjbQQVqG0xskHk9IDbnz6QBVxJcjdJix3hL
-	Fl9N309Ly1zUSCiWf78XMwQldz4fz5J8uSXcpZdvRHcizydTdBp+phd1is6rW8npoqVGgpGcVOo
-	Jk4jiLtrnA4IYgqP1gzCZoJjNZEPI/0LL4rVW2nv/SDOr30cgFVn4Uk9CHjxq2C0Oca6EkUuJHy
-	XnP/ls2VsNK0429avmyU0BpElzOJzECp0QnZ06K+6C+PQ/Mbmxm0BkG9Xar50f2r+x+FZlqC2tQ
-	nRT0cFruj+847SK69r79txQlg4WAA/bP1O+W
-X-Received: by 2002:a5d:5d0a:0:b0:4ec:c9bb:3842 with SMTP id ffacd0b85a97d-4ed71b4aa41mr5830124f8f.48.1797628491485;
+        bh=xdDKLSO9dYdV/U9XN/3uemXkwiSsiggmJoYXVNqv6/o=;
+        b=P37BbGCOGzCc5VaQvSARmMFFisYu6+Fdq968AIgMyrfnGJyFGZGbbbBa1JN5393IZW
+         B5H+SznD4ZiI9WeCqMhmkbYMuAtWmEm0AocG4o1BadFeXyBp//JbcsUk+eKPq6VxvyCP
+         OmIMLC4h5dxUjNi9VPAXJOLpgbqQMzcYhF4Nj478ixB4lEp97DK/rTYKaQUNb/WLBeBi
+         S8STwQydR3CygPsKzPLaMG6weap/TqQnj50TboCPidZUQtknqR8ibdlffYRXjk5VH/BS
+         DmLD5sh7G0QgGtQNJZ5Oh1pGD+ENMfp5k7s5+UNC2/qLXIJK72eKFG/egHpsH5T1xYQP
+         GioQ==
+X-Forwarded-Encrypted: i=1; AL+hErHmi29xot5vD/rJCdWfXw/JFi8gvbpxvyWi3//MsISmzyeRSiGhG0zhaTGXiCmRXasWgRiX0ynaCn7nJbK1GLQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzxC8ZixniPNRbzfb9CBCvuQBKugRy601ab6Dg8VAmqhm91oF1
+	Z0b8PH18pYway4vlOHnLUy2PDV2LL/L3GxL2ejt2Hvh/22JYJ8U8ly4=
+X-Gm-Gg: AZFdTZd0j2bnCimoE6yYolAXZkKQUNwolY8zLCrtB813q5t4lZpyaAdbroQIj4hCB2I
+	KRGtSZfxIgGbWHrPITxCfEwWX8yA3rKfIQDziVBpnsWntAwXujQEbeBqBhA7uIzWlowW3ATnd/r
+	GlPxwcx5EQvSQorQjboDLz3H60gebbjKn7owZrSDFxosC+NlOec+YlKWdatQYdEQLTaU6vhlv/9
+	oBAMp+5eC7Veo3PnkAclNdpDPKajJ/1RdazakAmynQ88iMpmZFQPZvxIqSfv8C4XEgtqOjgKJG2
+	Xc1jEILYp+59DPR9pgB2fObOV/aIsr+ANp3zvMsfQPunQk8w59hLAQqxLw+4lrPmvN6YSI1YDmU
+	qvOMjSiFKc07CKLioRAcMwtFQeSVDJ0JOGhWIxkEYeyrc+1K+TGXXAtrQCo3W9suGdPPfQJOrDD
+	Ak3obxRcXUUlfoR1M3u0l+ETfUhHZCoAiQO6j8FVU4Q3J0vjE401v/DiCG1QD4fAZhifBZa+nKM
+	vNwognnWdGB4HSGrqnX6FINPuSeWN/uF54zpMoSFsMlf5THxlgL7FZAT/6NlGS2AmtB6pDtGq9g
+	guxork6Y7OthxIf31Gr4papiqTITrUUH306a
+X-Received: by 2002:a05:600c:4ece:b0:4bd:9b82:b9d4 with SMTP id 5b1f17b1804b1-4bd9e0b0349mr130500585e9.8.1797628491017;
         Fri, 18 Dec 2026 13:14:51 -0800 (PST)
 Received: from localhost.localdomain ([2001:41d0:303:db6b::])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0681b1f9sm13550916f8f.55.2026.12.18.13.14.51
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0681b1f9sm13550916f8f.55.2026.12.18.13.14.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 13:14:51 -0800 (PST)
+        Fri, 18 Dec 2026 13:14:50 -0800 (PST)
 From: Tristan Madani <tristmd@gmail.com>
 To: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Florian Westphal <fw@strlen.de>
@@ -89,9 +89,9 @@ Cc: Phil Sutter <phil@nwl.cc>,
 	linux-kernel@vger.kernel.org,
 	Tristan Madani <tristan@talencesecurity.com>,
 	stable@vger.kernel.org
-Subject: [PATCH v3 nf 2/5] netfilter: nft_meta: pin file with get_file_active before reading f_cred
-Date: Fri, 18 Dec 2026 21:14:38 +0000
-Message-ID: <20261218211441.2833814-3-tristmd@gmail.com>
+Subject: [PATCH v3 nf 1/5] netfilter: xt_owner: pin file with get_file_active before reading f_cred
+Date: Fri, 18 Dec 2026 21:14:37 +0000
+Message-ID: <20261218211441.2833814-2-tristmd@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218211441.2833814-1-tristmd@gmail.com>
 References: <20261218211441.2833814-1-tristmd@gmail.com>
@@ -108,46 +108,49 @@ Content-Transfer-Encoding: 8bit
 
 From: Tristan Madani <tristan@talencesecurity.com>
 
-nft_meta_get_eval_skugid() reads sk->sk_socket->file->f_cred without
-holding a reference to the file. Since the file slab uses
-SLAB_TYPESAFE_BY_RCU, a concurrent close() may free and recycle the
-file object, causing stale credential data to be read through f_cred.
+owner_mt() reads sk->sk_socket->file->f_cred without holding a
+reference to the file. Since the file slab uses SLAB_TYPESAFE_BY_RCU,
+a concurrent close() may free and recycle the file object, causing
+stale credential data to be read through f_cred.
 
 Pin the file with get_file_active() before accessing its credentials
 and release with fput() afterwards.
 
 Found by manual code inspection; not triggered at runtime.
 
-Fixes: afc2125de7414 ("netfilter: nft_meta: no longer acquire sk_callback_lock in nft_meta_get_eval_skugid()")
+Fixes: cdec942ac2006 ("netfilter: xt_owner: no longer acquire sk_callback_lock in mt_owner()")
 Cc: stable@vger.kernel.org
 Acked-by: Christian Brauner (Amutable) <brauner@kernel.org>
 Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
 ---
- net/netfilter/nft_meta.c | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ net/netfilter/xt_owner.c | 27 ++++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/net/netfilter/nft_meta.c b/net/netfilter/nft_meta.c
-index 01cfbaa365250..abf0bbce9bfda 100644
---- a/net/netfilter/nft_meta.c
-+++ b/net/netfilter/nft_meta.c
-@@ -17,6 +17,7 @@
- #include <linux/random.h>
- #include <linux/smp.h>
- #include <linux/static_key.h>
+diff --git a/net/netfilter/xt_owner.c b/net/netfilter/xt_owner.c
+index 8f2e57b2a5868..75fcff0ce21aa 100644
+--- a/net/netfilter/xt_owner.c
++++ b/net/netfilter/xt_owner.c
+@@ -10,6 +10,7 @@
+ #include <linux/module.h>
+ #include <linux/skbuff.h>
+ #include <linux/file.h>
 +#include <linux/fs.h>
- #include <net/dst.h>
- #include <net/ip.h>
- #include <net/sock.h>
-@@ -135,19 +136,17 @@ nft_meta_get_eval_skugid(enum nft_meta_keys key,
- 			 const struct nft_pktinfo *pkt)
- {
- 	const struct sock *sk = skb_to_full_sk(pkt->skb);
--	const struct socket *sock;
--	const struct file *file;
-+	struct socket *sock;
-+	struct file *file;
+ #include <linux/cred.h>
  
- 	if (!sk || !sk_fullsock(sk) || !net_eq(nft_net(pkt), sock_net(sk)))
+ #include <net/sock.h>
+@@ -65,8 +66,8 @@ owner_mt(const struct sk_buff *skb, struct xt_action_param *par)
+ 	const struct xt_owner_match_info *info = par->matchinfo;
+ 	struct sock *sk = skb_to_full_sk(skb);
+ 	struct net *net = xt_net(par);
+-	const struct socket *sock;
+-	const struct file *filp;
++	struct socket *sock;
++	struct file *filp;
+ 
+ 	if (!sk || !READ_ONCE(sk->sk_socket) || !net_eq(net, sock_net(sk)))
+ 		return (info->match ^ info->invert) == 0;
+@@ -77,14 +78,13 @@ owner_mt(const struct sk_buff *skb, struct xt_action_param *par)
+ 		 */
  		return false;
  
 -	/* The sk pointer remains valid as long as the skb is. The sk_socket and
@@ -156,19 +159,41 @@ index 01cfbaa365250..abf0bbce9bfda 100644
 -	 * within a RCU read section.
 -	 */
  	sock = READ_ONCE(sk->sk_socket);
--	file = sock ? READ_ONCE(sock->file) : NULL;
+-	filp = sock ? READ_ONCE(sock->file) : NULL;
+-	if (filp == NULL)
 +	if (!sock)
-+		return false;
++		return ((info->match ^ info->invert) &
++		       (XT_OWNER_UID | XT_OWNER_GID)) == 0;
 +
-+	file = get_file_active(&sock->file);
- 	if (!file)
- 		return false;
++	filp = get_file_active(&sock->file);
++	if (!filp)
+ 		return ((info->match ^ info->invert) &
+ 		       (XT_OWNER_UID | XT_OWNER_GID)) == 0;
  
-@@ -164,6 +163,7 @@ nft_meta_get_eval_skugid(enum nft_meta_keys key,
- 		break;
+@@ -94,8 +94,10 @@ owner_mt(const struct sk_buff *skb, struct xt_action_param *par)
+ 
+ 		if ((uid_gte(filp->f_cred->fsuid, uid_min) &&
+ 		     uid_lte(filp->f_cred->fsuid, uid_max)) ^
+-		    !(info->invert & XT_OWNER_UID))
++		    !(info->invert & XT_OWNER_UID)) {
++			fput(filp);
+ 			return false;
++		}
  	}
  
-+	fput(file);
+ 	if (info->match & XT_OWNER_GID) {
+@@ -120,10 +122,13 @@ owner_mt(const struct sk_buff *skb, struct xt_action_param *par)
+ 			}
+ 		}
+ 
+-		if (match ^ !(info->invert & XT_OWNER_GID))
++		if (match ^ !(info->invert & XT_OWNER_GID)) {
++			fput(filp);
+ 			return false;
++		}
+ 	}
+ 
++	fput(filp);
  	return true;
  }
  
