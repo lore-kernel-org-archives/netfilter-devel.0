@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642294;
-	b=zytp0ECS20sBEUgcz6jp0YPlbIHK07xBbVY/ShfpNNjwq4exBC6+MYHWUuZ7sGxpRk/w
-	 SeouJworMQvd2DKb9hvha9Cqtf9NHuqOeHPwg5m4ZTDT48UayT1qEb3TOepEb/4vZzDA4
-	 IfjtuwDdT89nLAqCG7gAvCAMfUBYHvW3v5MymQNiAUqcyQv2zDB6bdn31MXB5gvOn7XHf
-	 IrTu79+cnuT1A9YmgYZ3LbckMczxuq/fvKT0Y9+UdZ1ZeXi3EJ1KjwppPwUvj5jA2CppL
-	 PoGsLXZmep8gTXOGqRCwexR5kyYfoaFQCZoCPKchKASNEmzfkoPt+VA/9QlqjIXkeqQ==
+	t=1797642295;
+	b=WnJSHCHNkmusD56laRhz1q8ZMA0wieh9lILkSMGNLBkmg2K42zk8iYN/KSmbAlUp5Wfy
+	 2HH1EZzhQyOq3iikcX66tW4WOMehCTDYDh4RJhZspsiMP74h0NjzavxyYKQTIAyLcnSzM
+	 mV6AzelWkScJi87HkQ+qr7dv/B17Sz6yr6rFmJ3a907GVFAX/7nIFGZ8T/gVndC3jSffW
+	 7XsDhYzD0FnFJD7CJm776ZRSE4EjElft2NxVZoZRNSQ4n+qhPTnSZCAd+Adkig+SFZ2KU
+	 B6uwXal9gWAf0gkCq+zYMpKSJtwgIeAbmcCyfIfLq8WKVvAZMw3srHf8As4aea5/Hrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642294;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642295;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=kuaqBvVrBQDCALhCjxQLXLpx3D+2iqqWHfTOSYxwqHA=;
-	b=1nZtAk4mgKfk2x3pFfTjiHBwRfKpjPCRo2cclGKP0v5ErQtvxa12NWWGqAvPVBRKIy5z
-	 kyIwxgOe534jC9kZg+d5p/Ef+/JJks1zC3LtJ89ZO+L7ultbqjYyYUn6JtFRe2FqhPurw
-	 MUUH2N70gDeEdNorO+qgeYtV3iacPdK28uff56uVVYGtoORwDHjUKp2OIY2B16dWCRfze
-	 iXMMLJJew6HRNWOcMAwIWz/Ws4CEc70RXA5HksF5lbSNHnQk3qxsroqD4omFN8KGypMH7
-	 S+NJHTFSPuut9WknUPYphs3jmk0xBJ51uyinscwxbcpAoV9B1g5TQX5zAjkIoaQ2Yeg==
+	bh=P1ISGVdssUS2Zv2YLq9ze5uY6YhKUZmLoMmA58CdAn4=;
+	b=NOVnbXrM6c8auVC5JvnUsHMHzPjVowSP9ORsLoy7GH6cJqz0H+7/c0J9A8bxnj8x51W2
+	 z39T8G+qBPUH07HXk114vr6USxF1JT3+xDkbRNwwGvWBvN3Ped6cUapffKPUAuM3hdfYP
+	 p8476OWobYeFhJ0NL/W8o8REEMMYg66D+KLKQGsJEh/iNR5PA5cyRHaCLEMgdpMToPNzc
+	 e7SXmoovnczjCBmkFEb07DGC1DIwSodQNXLs8d5A6FVSX6SiF1qIfLUrDL+pQaxhoi/dJ
+	 P5PsI46mh2ABYlaRVrS0mINpp18X6GPNNpCLq+4InWsnbGnurtlBdzXsw0Z+zhj9qKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=gJih9x3k;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=MfbiGSXr;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69FDA606A32D;
-	Sat, 19 Dec 2026 01:04:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69FDA606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE486606A334;
+	Sat, 19 Dec 2026 01:04:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE486606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=gJih9x3k
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=MfbiGSXr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797642291;
-	bh=kuaqBvVrBQDCALhCjxQLXLpx3D+2iqqWHfTOSYxwqHA=;
+	s=2025; t=1797642286;
+	bh=P1ISGVdssUS2Zv2YLq9ze5uY6YhKUZmLoMmA58CdAn4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=gJih9x3k53f9gaM4JS7s0kWUsPkb1OVzWH4VpZfYz+AlcPQTKO1MTke0rIcF2yCBk
-	 MBvEcjC3LEdxzXaeO7q/3PfHLx0UXyTgqs1L7fu9iXK6vWFnuMKOOIxvlNLr8xtNK6
-	 7IpTzr/UL9eXGlJfwMkfPdTSlc0FmYE9Yzb+/kblW3khMiOo21wIvuNcMoz475W+4i
-	 TMcYi3q4KBW1ZoHM2fM0PsKpkbPGxJjDEEE/GiNPalwUQ8WxracQEY6Xa99ogCp3bw
-	 6+nBNc+Ibns0FfnJ2tFRPC8yvdcw146NI6uJDDAHSMVmB+E6cFp8vhXh905P3+cIxr
-	 sQIUaAGBpS4Tg==
+	b=MfbiGSXrCwI085z0YhqUJth0LsRtRWsJVexry99/YtAVOQ+amWVCqtbbX6kHXWpoP
+	 rT9HNBQoGABxm4aHqo2f7iBtLPbL+ynYHrphRzhJhRrAKbioMt0l3IBDCY3QoTs7T8
+	 FciFz7L18gb4X+g6EwOAbbmlCflV7cKKRJ1EZIaAl4/vnRlpWzXM7wkpzWKFh3N1Zk
+	 87NSy3aUjp6XO65e9UuQYlLXE7vKVimB4lD08mhoFU25BzuPX2VIEfJALsV9XMxzsq
+	 o4nN3sAl94pxKs4LLxh01zH6xfhc9rpPNA//LZUYc2nFV5ojudQxgOHYA6eOBUgM2b
+	 aPwQOBfD4Y3og==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id C294C603B2;
-	Sat, 19 Dec 2026 02:04:50 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id 4C87E603AD;
+	Sat, 19 Dec 2026 02:04:46 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net-next 04/14] netfilter: ctnetlink: support port filters for SCTP
-Date: Sat, 19 Dec 2026 02:04:30 +0100
-Message-ID: <20261219010440.3670534-5-pablo@netfilter.org>
+Subject: [PATCH net-next 01/14] netfilter: conntrack: prevent nf_conntrack_buckets race condition
+Date: Sat, 19 Dec 2026 02:04:27 +0100
+Message-ID: <20261219010440.3670534-2-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261219010440.3670534-1-pablo@netfilter.org>
 References: <20261219010440.3670534-1-pablo@netfilter.org>
@@ -73,37 +73,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Shashank Mohan Jain <jain.sm@gmail.com>
+From: Fernando Fernandez Mancera <fmancera@suse.de>
 
-The kernel side filtering of ctnetlink compares CTA_PROTO_SRC_PORT and
-CTA_PROTO_DST_PORT only for TCP and UDP entries. The SCTP l4proto parses
-these attributes into the filter tuple, so a filter such as "protonum
-SCTP, src port X" is accepted, but the port is not compared and every
-SCTP entry matches. A filtered dump then lists all SCTP entries, and a
-filtered IPCTNL_MSG_CT_DELETE removes all of them.
+There is a race condition in the nf_conntrack_buckets sysctl handler.
+The implementation uses a single global variable as a temporary buffer
+to parse user input. Because sysctl handlers are not locked, a
+concurrent read or write can overwrite this shared variable after a
+writer has parsed its input but before the actual resize occurs.
 
-Compare the ports for SCTP entries as well. The SCTP port has the same
-offset as the TCP port in nf_conntrack_man_proto and in the dst union,
-so the existing comparison works unchanged.
+While this sysctl is only writable from the initial network namespace,
+the race can trigger if a monitoring daemon reads the sysctl while an
+administrator or orchestrator is writing to it.
 
-Signed-off-by: Shashank Mohan Jain <jain.sm@gmail.com>
+Fix this by removing the unnecessary global state by using a local-stack
+table instead and delegating the locking/serialization to
+nf_conntrack_hash_resize() function.
+
+Fixes: 3183ab8997a4 ("netfilter: conntrack: allow increasing bucket size via sysctl too")
+Reported-by: VEGA <vega@nebusec.ai>
+Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/netfilter/nf_conntrack_netlink.c | 1 +
- 1 file changed, 1 insertion(+)
+ net/netfilter/nf_conntrack_standalone.c | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-diff --git a/net/netfilter/nf_conntrack_netlink.c b/net/netfilter/nf_conntrack_netlink.c
-index 3faa8f0f8f35..a553102745ed 100644
---- a/net/netfilter/nf_conntrack_netlink.c
-+++ b/net/netfilter/nf_conntrack_netlink.c
-@@ -1127,6 +1127,7 @@ static int ctnetlink_filter_match_tuple(struct nf_conntrack_tuple *filter_tuple,
- 	switch (ct_tuple->dst.protonum) {
- 	case IPPROTO_TCP:
- 	case IPPROTO_UDP:
-+	case IPPROTO_SCTP:
- 		if ((flags & CTA_FILTER_FLAG(CTA_PROTO_SRC_PORT)) &&
- 		    filter_tuple->src.u.tcp.port != ct_tuple->src.u.tcp.port)
- 			return 0;
+diff --git a/net/netfilter/nf_conntrack_standalone.c b/net/netfilter/nf_conntrack_standalone.c
+index 299691d7ac1e..4492c7046755 100644
+--- a/net/netfilter/nf_conntrack_standalone.c
++++ b/net/netfilter/nf_conntrack_standalone.c
+@@ -536,27 +536,22 @@ EXPORT_SYMBOL_GPL(nf_conntrack_count);
+ /* Sysctl support */
+ 
+ #ifdef CONFIG_SYSCTL
+-/* size the user *wants to set */
+-static unsigned int nf_conntrack_htable_size_user __read_mostly;
+-
+ static int
+ nf_conntrack_hash_sysctl(const struct ctl_table *table, int write,
+ 			 void *buffer, size_t *lenp, loff_t *ppos)
+ {
++	unsigned int htable_size = READ_ONCE(nf_conntrack_htable_size);
++	struct ctl_table tmp = *table;
+ 	int ret;
+ 
+-	/* module_param hashsize could have changed value */
+-	nf_conntrack_htable_size_user = nf_conntrack_htable_size;
++	tmp.data = &htable_size;
+ 
+-	ret = proc_dointvec(table, write, buffer, lenp, ppos);
++	ret = proc_dointvec(&tmp, write, buffer, lenp, ppos);
+ 	if (ret < 0 || !write)
+ 		return ret;
+ 
+ 	/* update ret, we might not be able to satisfy request */
+-	ret = nf_conntrack_hash_resize(nf_conntrack_htable_size_user);
+-
+-	/* update it to the actual value used by conntrack */
+-	nf_conntrack_htable_size_user = nf_conntrack_htable_size;
++	ret = nf_conntrack_hash_resize(htable_size);
+ 	return ret;
+ }
+ 
+@@ -660,7 +655,6 @@ static const struct ctl_table nf_ct_sysctl_table[] = {
+ 	},
+ 	[NF_SYSCTL_CT_BUCKETS] = {
+ 		.procname       = "nf_conntrack_buckets",
+-		.data           = &nf_conntrack_htable_size_user,
+ 		.maxlen         = sizeof(unsigned int),
+ 		.mode           = 0644,
+ 		.proc_handler   = nf_conntrack_hash_sysctl,
+@@ -1156,8 +1150,6 @@ static int __init nf_conntrack_standalone_init(void)
+ 		ret = -ENOMEM;
+ 		goto out_sysctl;
+ 	}
+-
+-	nf_conntrack_htable_size_user = nf_conntrack_htable_size;
+ #endif
+ 
+ 	nf_conntrack_init_end();
 -- 
 2.47.3
 
