@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679657;
-	b=5SpF2SAly5uRxsmKSSW3eR1pVp4zX+ZuVFP+GG1fanw3rT6BK+1Atqt63npPAir/Uijp
-	 TrYSFXkNYgMWjXea5/+pJ2JYGKi/coekPjVJjwQm0OVGbu3YKVbZDN5TcDEwlrlAb+1GT
-	 QdHkftgKx6510o6WZVWCkoZbQYlgBvnCOK914rBYb1bevkffsVtkU0ZrrYJPEgN9EnefJ
-	 WNFYwlCQA9sXFaNpHCAkYTkAKkmjuQQnLcC/BZVaGka0uU4hSuHtZm78CSiIC8N1s4G6P
-	 McjoEJhpFK1yTwcks0iN7VmHwZSWxaAV+ypU0rUy3V/GLkx5sW8S6tR1qP4pKqBcaBg==
+	t=1797679659;
+	b=fc++DgZb2P9k6n2eWpy+uL3zIC+mulEKu6vzmsU1USmXvhk2Vztk5USERRzsujwDbfaL
+	 pPdQVD3/I6o2vAIWu5n0DyjvYM6whb086g0zTsy9FUtPwTb1NP+dP1OawcTNgP+e38EmH
+	 cxetdzUgxc2GWc/jmtnuANk52FEecRVoEK7jx0gPVWfmTrtxVT6EfoR0KLc545JlYE5sl
+	 sYlyq9XMOcKU4PwGyoSSVEdY14bA6KMyn7P+NOXEprk9Ddw5HjXI4m9ZpPeckVgz7GWRM
+	 MbzkmbObBUtmcDxWnkLq3744gJA5K1GfL3qAjBYukZZd8sdkpjdUTR2PL5iUDpqWQbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679657;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=N/d71MbiMMJRt1Uf94R3JT4HBWbA/riQ8MiL4jkfo8Y=;
-	b=NhgVtur4FZ4tjxF1gyuXPSzxZ5NCZoTz8h+sZ1EfLMHD5kq6jRWAD43Y6WEnO8c85VjZ
-	 PKgHOTBc4HRHU36vxX37jTj0Snwu6+h15wzpP0gOSiSTWsuvkwMOMY03+emsI5YER/rj6
-	 5zctDn/dTdbWtwvCzFS61JEKoSUxhAPbbinWNZhRzvA4xc+1YG9uSrlB5sB/CYYdaRwcO
-	 oTKNSootS9I3Ac3BYmxOtLiLOTpnjbKSWaMuHBxu8L9ypxMcqNME1oM9yqy+q0WCm9imN
-	 Mvdi9dNQJCgJd2dDbk8NDyehWszlZFNxh+Nt2J4/63P3c4+n3KIEtI58s7erHuvnPug==
+	bh=mTSmJRgQtoxi1PJ2t3mcAcyubxD5ynSsMtm79RyZWG4=;
+	b=C2gXPSw6ICQWu7J0yNhhA4qoilBWiiVc6/aHJPm+h2qeYHxO9nrCsgwPkELUVIHNEYlZ
+	 IBQ3VxMiAJaFIPeNPP3Hg6IqD3MdhGfWMRtZ79VpKs1CPhLVs5qCu8daTLcNcNd41YdGQ
+	 0dGDRVGNEDZKCiHo3g3PGCqy7TssNj73VwfKDL2wtKs2qFYPV9kHKVWZ6PTNXC59LzzV8
+	 RqIfWLKMmAN/tmCg+82KjvyTz3ZgYp0fzrPEe7Awd1O54cIlx7nvZc+USMDf3d1JZ/x52
+	 y2wAtGxwrpxrBz/ohmm8THdMJ3+ljvf3Dk1/AKb2rITvp/PcpAiyejhUgaK4AS0OVig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aL7SLW2f;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=S0Tz6NNC;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AA8D606A338
-	for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 11:27:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AA8D606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 562A5606A683
+	for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 11:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 562A5606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=aL7SLW2f
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c5552e47aa3so391469266b.3
-        for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 03:27:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=S0Tz6NNC
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c599178442fso141316766b.2
+        for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 03:27:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797679655; x=1798284455; darn=vger.kernel.org;
+        d=bairaktaris.de; s=google; t=1797679657; x=1798284457; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=N/d71MbiMMJRt1Uf94R3JT4HBWbA/riQ8MiL4jkfo8Y=;
-        b=aL7SLW2fokv+NiNdQCWovTFAUebGdZMZ88jmQ53SF0dY4ZFUOmlnWXZdh8YJJEidlr
-         VJPmGNGOByCmK/u9Wj+MoA0qa+wuWf/aq6CNEkr9KtRpqYMVUIom1T4VXfRMIN88ATz8
-         oSmh5KCGzkVe5EHus1SCDEdsLZjpbdnXpC00aygGP+amhWSZCDm4uO7UZEM+65NNNuYo
-         DGm+pArG+rtriZF/xi9ox52ySOC/l2nCP4AJXsalEDLGnFVjqIZv179QtsydcFhECzHO
-         ZAByo13XTmS8r0BmRG0r4gCFHaiwuGMeDLCSWwL9/yCFRFEvGfu2hib7gUKhkq+oIwOq
-         qgdw==
+        bh=mTSmJRgQtoxi1PJ2t3mcAcyubxD5ynSsMtm79RyZWG4=;
+        b=S0Tz6NNC0enHIVpHHTv5Ay6wjp0CSePAquyuR6VWTMz3lGE7xrJWRRlkPf2naNEG7X
+         Dzs3OG4nAtRCOPqwpCAzetITrkIqdnzEY4ESpZuN/MmcDlh0Fd/7IJ7w/mc+XUqPaflu
+         IjuRz3C4l1Ic7p6xhDwSqHoTrmSNoLuGBPEpQTqqUS4WJmxTkMB9OclUUvShCxnyuDUO
+         oq08sVEYomomynrBlgKasMj3vHtQc0iW1+d0jNUzRn4Z+IbcbJcS5f2lc2A4T+iFxT4a
+         Y7KCxBFuDl2n/QSE97fC9a+ZU2qtlf0Y94nnuVVaZ/0Pf9Fku+j6/B/ICUDdJhyuw5HU
+         Bcdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797679655; x=1798284455;
+        d=1e100.net; s=20260707; t=1797679657; x=1798284457;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=N/d71MbiMMJRt1Uf94R3JT4HBWbA/riQ8MiL4jkfo8Y=;
-        b=Tm3f3XnBAZHsxfcBuTMJweCBeJXN4WSUAAJ6SaeCQ6plaF5nlnc2AnXyuZckZv1aUf
-         mKPde/1V+bffKizbI3Dn5YOKHbsM7TBsLy1iFQxVIh23qyFpDLoF7kUDCIU1fLsSBuKa
-         i1yQgDvQTJc75Isnoacfg9Uz8cGqUrIgR59CMG8+Gt+CUh5OIzldLa69g8slESbV+DQb
-         hmOKFNzQfkXuxZeXpEJxP8+QRYEiJxFmehA1C8dXM3AK5ZnMSJ5Pm4msqmkBYMXXHVA+
-         YADeqrWENbLqoDV1dKzmbtYQlxXmOmZ2mtqAgfiLH8e4Ipu56se71iqsWXvZebQKwgvx
-         ILdQ==
-X-Gm-Message-State: AB4q+uFQQ3WOzdl6R8lKufQO07pFAbg+Jmeo37T7B7jo6/vR1glElnzy
-	fIdH1QCq98pNkIXdIamUdxwIq+FRnVHGt0SI1rz00fZJgxEDuhSbWgLggiT+vDrm1++14FmDIGH
-	2MhV404j+
-X-Gm-Gg: AZFdTZfciY+/W+/TbQF0nr//hZgww4VgKjDhrMe0oMFIKHx7qudCLiaKgkPtmtp753H
-	8eL+VLSp0Sav9MUniwIMk68a64v1BbADoAzPgjuDQWf7YvxyZ7D2B1p6JmxQr/DBq2NR1qGK96y
-	Xx47ZtcUoYvDFyKihE8V6Maylk1OQbUlY9VDm7ji4Tx8kO6a0YCsAV1g6zKUgxQbkEvvalWNMkW
-	ymsFuVAVQ4LqERXiqrXaghKIBuj/CTxo2y2VY33I0TBw/FBZxvabdzQBB1ahn3PNCXWF2RDj3YI
-	hJsYwjB5ywXxbUSU7susE93zvjhp56+ueoH8QkXrOn+N3y9SvZkWt0RkUmxKYK369GwLPW5CTx+
-	m1NzFN73XXm7uIfytPo/XgRgvjBhScQo6MsOYuymyqNw17GDa4xwdfveJRH0/LV0GHHBvmLxpMX
-	KVQrP2iZoHz2IHx8u0WQPWiHtRMhgl38fy6jOU3Tj+CQ0PD+n/q+Uu44Y25ELL1sZbzJBt4g1fi
-	xlpIMimBtXVO/mcdg97Rx0Og+pW8qQxso4cU4leYWOlIgdAF8w6ArY+r9U/zAwRqIfYaJ8HMKNN
-	1tCCBkCn4pBxXKMBDbuGsOClbcE5GYAPJ2c1R/ME5ENMP2SA0agl9tV/8i0R4VjTDBS/bALVQ0i
-	IeQhqCcUcuWWnKOA5GxnUzwgrUx5gporyyxvqtoHFwR1Kn2WfF8xprNQGb5iSY9rPuNYU4MOYek
-	CVRw8nKvYOGY4qedZgMYBZjIyN+Bny9BUREP925W3clN8SRUoMjWAzNoejQw0TE8kDEz9VFrENW
-	GGfLivFHkdkH7JHVuCa4LfyV++TL9+W3oG8mQB9TXIzJ9uJGjp8J6aAfISZ/dlbuqw5OZ83V9W3
-	Km4Aikpt8Fq8oIFGethcWWQLMocwe0tSqg==
-X-Received: by 2002:a17:906:f51e:b0:c55:8a32:26ec with SMTP id a640c23a62f3a-c599c7a8415mr69618866b.49.1797679655559;
-        Sat, 19 Dec 2026 03:27:35 -0800 (PST)
+        bh=mTSmJRgQtoxi1PJ2t3mcAcyubxD5ynSsMtm79RyZWG4=;
+        b=mvMFV/l4IcPrJVnO0jmIKvBfiSB0c8PboykTgWW6bXqTM+J1MKBLaHk65OViQ9xkMM
+         ejrd1+/OZ2t+bMhdqbb08Ag7E9pC08DfVXpzTA0N28QXACyGBt98fZY6sPGu94PTF8Dr
+         FUw0w9hbMb3JJamf54j/MyV0WxzVuu/8BODBm89lT9Ie5662ozS/zfAUmKLkr7FAmTiE
+         NNd2ol4Y5psBJd77S1RPFtRgPYM2YbKoZGAJ+CennEkjqD8BNZG2zNelU7YylzPFdn1F
+         p84cUjFTHrpN0LCPVuoLJeJAv3X1vkHVYibHR1ydldaOjXUgMy+ZXpIdApWkSlrA6p5d
+         QQ9Q==
+X-Gm-Message-State: AB4q+uEfnPz0QAxKwFqpA9UO1vqs4Gqd53oDqEIfsB7LdqHvC3yqIIm1
+	m35+Lmat4mSEM26UwbVHZDHy4tsjEdleWmLDhwa6h6dP23aWwKMhFbYyt0UalUQ91S9se66mU/6
+	7zRw2lqou
+X-Gm-Gg: AZFdTZc/JjFUiM0NGAaz/lX/qXi3Iw478tnQEXKnZE5i7aYbydT7Q12did6udbkn9Nb
+	cqJsxR5SJH2qe34Y+sjiz4e5AbNt6mUxTQ/sS59efrrLOnx++ACQFU6vLZ3lZnxHC1assHJpIqZ
+	e3iOOypV31ThhOmMJbzQKHAlCStQC33KiVCIAn96Z6gpxvHXyJFtKliyWH3foC+euIcZ0ZwBO4h
+	0UTGZfcZS9NK310t/0AF0ar1pcWLT6s077CNCwoBfBe9oHfS6EUZAuwmqM1Hc+p9sLcEpH7Vo2h
+	sbJ+1qmYbDXC3tZTaxxaagMXwegMKoy08chCD22Zj6Cd0nMmdmRTSncEEVGuawaiDVUnpJKuy4P
+	OLN9ORJbQtjm4yquLRZKeBG/Un5TaS/PdAq7j4vLtgmB2sCpVltHjP67zS86nL1nLhLMTo7x3Sz
+	mAhBB3c/Ct9Wr7CR18UE1kyj1qqvYh8KeHxjFnLr4ktqltbRbtCBYSW4X6rQEVrmLbMFSpECQvy
+	eUfQ8gwGJinY3hgILk8vgCiGMYtkC8IOcqGkULAun5NpymyfrQVyWIKZlQ4b0PdoxWAwxPXzBE4
+	qsK2Dd/KyDui1GPHEBVbVA7Zxsior43UXBiG1rZmnKE0UYMZxLcciE0LLOJZYoWAerck9eaL3Ts
+	+ONbCsmMIyep9tb51xyUyW8R4JASBiMEAFpbrXlq8H7i+0q0oMg0pI4rxCHMn1f4Tf8xEQSymaZ
+	P+SDco/7Xs3+wi0jq5jTuliDizuEv68Xhzb7q8ABSoDcCjiPiUWixRu8CPCUVxQUbyhfNCXcahV
+	h260UmgaC6xDlvLBm3z45m3GvpThdk6d66Q/hmtG7Uuz2/YLjf/6GvvLiUpMQSoq0L0S2CpO2AO
+	M3Ds9eofpNk52stCeVB7M1FoXPR6J2Gx7A==
+X-Received: by 2002:a17:907:6620:b0:c51:c6e1:3cf4 with SMTP id a640c23a62f3a-c599c1fe451mr75512866b.6.1797679656607;
+        Sat, 19 Dec 2026 03:27:36 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de47sm33560566b.70.2026.12.19.03.27.33
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de47sm33560566b.70.2026.12.19.03.27.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 03:27:34 -0800 (PST)
+        Sat, 19 Dec 2026 03:27:36 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: netfilter-devel@vger.kernel.org
 Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
@@ -103,9 +103,9 @@ Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	bridge@lists.linux.dev,
 	coreteam@netfilter.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH nf-next v12 2/3] netfilter: flowtable: tear down direct xmit flows when the fdb entry moves
-Date: Sat, 19 Dec 2026 12:27:29 +0100
-Message-ID: <20261219112730.2589380-3-julius@bairaktaris.de>
+Subject: [PATCH nf-next v12 3/3] selftests: netfilter: nft_flowtable.sh: roam a host between two bridge ports
+Date: Sat, 19 Dec 2026 12:27:30 +0100
+Message-ID: <20261219112730.2589380-4-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219112730.2589380-1-julius@bairaktaris.de>
 References: <20261219112730.2589380-1-julius@bairaktaris.de>
@@ -120,427 +120,433 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Pablo Neira Ayuso <pablo@netfilter.org>
+Move a host to another port of a bridge on the router while its flow is
+offloaded, and check that the transfer continues and is offloaded again.
+The cases are plain and vlan bridge ports, vlan ports whose real devices
+are ports of another bridge, "bridge fdb replace", a pinned and then
+deleted fdb entry, an aged out entry (the flow must stay), the plain
+case over IPv6, and a vlan_filtering bridge with untagged ports, with
+tagged plain and vlan ports, and with the router address on a vlan
+device on the bridge. Two cases give the ports vid 10 untagged while
+their pvid stays 1, with a host that tags what it sends: the router
+address on a vlan device on the bridge, and on the bridge with pvid 10.
+With "stack" the bridge port is a vlan device of another bridge, and
+with "stackout" the host moves from behind that bridge to a port of the
+outer one. Three cases check that the flow follows what the bridge
+delivers: the host's port is disabled and its vlan leaves the port
+(the flow must stop in both), and vlan_filtering is turned off before
+the host roams. In two cases the host is the remote end of an IPIP and
+an IP6IP6 tunnel on the router, whose flow transmits to the bridge port
+below the tunnel.
 
-A direct xmit flow that reaches a bridge port keeps sending to that port
-when the host moves to another port of the bridge, and packets from the
-other side keep the flow from timing out.
+Without the gc check the transfer stalls when the host moves.
 
-The gc now checks the fdb entry after nf_flow_dst_check_gc(), through
-nf_br_utils_hook, and tears the flow down when the entry points to
-another port. An entry that aged out does not tear it down, because
-offloaded packets do not refresh it. The check runs on every gc pass,
-not only once out.stale has expired: that period paces the neighbour
-probes, while a roaming host has to leave the old port at the next pass.
-
-One possibility to address this issue is to subscribe to
-SWITCHDEV_FDB_DEL_TO_DEVICE event notifications, however, this requires
-iterating over the whole flowtable whenever a fdb entry is removed.
-
-The bridge port is found from out.ifidx through the vlan devices that
-the forward path has below the port. The flow keeps the vid the forward
-path looked the fdb entry up in: a vlan that leaves the port untagged
-is in neither encap stack. The vids and the bits for a second bridge
-take the four bytes after out.stale, so struct flow_offload_tuple stays
-128 bytes and struct flow_offload 312 bytes on x86_64.
-
-The flow is also torn down when the port no longer forwards in that
-vid, where the bridge would no longer deliver either: the port left the
-forwarding state, the vlan left the port, or vlan filtering was turned
-on or off.
-
-With two bridges on the path (a third does not fit in the
-NET_DEVICE_PATH_STACK_MAX entries of a forward path), the gc goes up from
-the inner bridge through the vlan devices between them to
-the port of the outer one and checks its entry as well. This is a vlan
-device of one bridge that is a port of another: br1.100 is a port of
-br0, which has the router address, and the host moves from a port of
-br1 to a port of br0. Only br0's entry changes; br1's still points to
-the old port until it ages out.
-
-Neigh xmit flows need no fdb check: a forward path that crosses a bridge
-always makes the flow direct xmit, and a failed walk is not offloaded.
-
-Reported-by: Eric Woudstra <ericwouds@gmail.com>
-Link: https://lore.kernel.org/netfilter-devel/20250925182623.114045-1-ericwouds@gmail.com/
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-[julius@bairaktaris.de: find the bridge port below the vlan devices of the
- path, keep the vid of the fdb lookup, keep a flow whose entry aged out,
- check that the port forwards the vid, check both bridges of a stacked
- path, follow struct net_bridge_dst, build br_nf_utils.o only with the
- flowtable, call nf_flow_dst_check_gc()]
-Link: https://lore.kernel.org/netfilter-devel/20261014210256.1573072-1-pablo@netfilter.org/
 Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
 ---
- include/linux/netfilter.h             |  7 +++
- include/net/netfilter/nf_flow_table.h | 21 ++++++++-
- net/bridge/Makefile                   |  2 +
- net/bridge/br.c                       |  2 +
- net/bridge/br_nf_utils.c              | 35 ++++++++++++++
- net/bridge/br_private.h               | 13 +++++
- net/netfilter/core.c                  |  3 ++
- net/netfilter/nf_flow_table_core.c    | 68 ++++++++++++++++++++++++++-
- net/netfilter/nf_flow_table_path.c    | 27 ++++++++++-
- 9 files changed, 173 insertions(+), 5 deletions(-)
- create mode 100644 net/bridge/br_nf_utils.c
+ .../selftests/net/netfilter/nft_flowtable.sh  | 390 ++++++++++++++++++
+ 1 file changed, 390 insertions(+)
 
-diff --git a/include/linux/netfilter.h b/include/linux/netfilter.h
-index e99afc1414cd3..be85d8f68b452 100644
---- a/include/linux/netfilter.h
-+++ b/include/linux/netfilter.h
-@@ -67,6 +67,13 @@ static inline void nf_inet_addr_mask(const union nf_inet_addr *a1,
- #endif
- }
+diff --git a/tools/testing/selftests/net/netfilter/nft_flowtable.sh b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
+index 449c518bd947d..6ae84472790f8 100755
+--- a/tools/testing/selftests/net/netfilter/nft_flowtable.sh
++++ b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
+@@ -851,6 +851,396 @@ test_ipip
  
-+struct nf_br_utils {
-+	bool (*fdb_valid_dst)(const struct net_device *dev,
-+			      const unsigned char *addr, u16 vid);
-+};
+ test_bridge
+ 
++# set by setup_ns, which reuses a name it already holds
++rns1="" rnsr="" rns2=""
 +
-+extern const struct nf_br_utils __rcu *nf_br_utils_hook;
-+
- int netfilter_init(void);
- 
- struct sk_buff;
-diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-index 40b0558c227ef..20a0ce748afb7 100644
---- a/include/net/netfilter/nf_flow_table.h
-+++ b/include/net/netfilter/nf_flow_table.h
-@@ -121,6 +121,19 @@ struct flow_offload_tunnel {
- 	u8	encap_proto;
- };
- 
-+/* The vid of the fdb lookup and, with two bridges on the path, the vid of the
-+ * outer one and how to reach its port from the inner bridge.
-+ */
-+struct flow_offload_br {
-+	u32				vid:12,
-+					outer_vid:12,
-+					outer:1,
-+					link_vlans:2,
-+					link_untag:1,
-+					link_8021ad:1,
-+					inner_tag:1;
-+};
-+
- struct flow_offload_tuple {
- 	union {
- 		struct in_addr		src_v4;
-@@ -153,6 +166,8 @@ struct flow_offload_tuple {
- 					xmit_type:3,
- 					encap_num:2,
- 					needs_gso_segment:1,
-+					bridge_path:1,
-+					port_vlans:2,
- 					tun_num:2,
- 					in_vlan_ingress:2;
- 	u16				mtu;
-@@ -165,6 +180,7 @@ struct flow_offload_tuple {
- 			u8		h_source[ETH_ALEN];
- 			u8		h_dest[ETH_ALEN];
- 			u32		stale;
-+			struct flow_offload_br br;
- 		} out;
- 		struct {
- 			u32		iifidx;
-@@ -232,7 +248,10 @@ struct nf_flow_route {
- 			u32			hw_ifindex;
- 			u8			h_source[ETH_ALEN];
- 			u8			h_dest[ETH_ALEN];
--			u8			needs_gso_segment:1;
-+			struct flow_offload_br	br;
-+			u8			needs_gso_segment:1,
-+						bridge_path:1,
-+						port_vlans:2;
- 		} out;
- 		enum flow_offload_xmit_type	xmit_type;
- 	} tuple[FLOW_OFFLOAD_DIR_MAX];
-diff --git a/net/bridge/Makefile b/net/bridge/Makefile
-index 1203dc19e15c9..fc53c332246de 100644
---- a/net/bridge/Makefile
-+++ b/net/bridge/Makefile
-@@ -14,6 +14,8 @@ bridge-$(CONFIG_SYSFS) += br_sysfs_if.o br_sysfs_br.o
- 
- bridge-$(subst m,y,$(CONFIG_BRIDGE_NETFILTER)) += br_nf_core.o
- 
-+bridge-$(subst m,y,$(CONFIG_NF_FLOW_TABLE)) += br_nf_utils.o
-+
- br_netfilter-y := br_netfilter_hooks.o
- br_netfilter-$(subst m,y,$(CONFIG_IPV6)) += br_netfilter_ipv6.o
- obj-$(CONFIG_BRIDGE_NETFILTER) += br_netfilter.o
-diff --git a/net/bridge/br.c b/net/bridge/br.c
-index 76feb286acab0..65416673adcf6 100644
---- a/net/bridge/br.c
-+++ b/net/bridge/br.c
-@@ -458,6 +458,7 @@ static int __init br_init(void)
- 		goto err_out6;
- 
- 	brioctl_set(br_ioctl_stub);
-+	br_nf_utils_init();
- 
- #if IS_MODULE(CONFIG_BRIDGE_NETFILTER)
- 	pr_info("bridge: filtering via arp/ip/ip6tables is no longer available "
-@@ -486,6 +487,7 @@ static int __init br_init(void)
- 
- static void __exit br_deinit(void)
- {
-+	br_nf_utils_fini();
- 	stp_proto_unregister(&br_stp_proto);
- 	br_netlink_fini();
- 	unregister_switchdev_blocking_notifier(&br_switchdev_blocking_notifier);
-diff --git a/net/bridge/br_nf_utils.c b/net/bridge/br_nf_utils.c
-new file mode 100644
-index 0000000000000..c9a7c94d301c8
---- /dev/null
-+++ b/net/bridge/br_nf_utils.c
-@@ -0,0 +1,35 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+#include <linux/netdevice.h>
-+#include <linux/netfilter.h>
-+
-+#include "br_private.h"
-+
-+static bool nf_br_fdb_valid_dst(const struct net_device *dev,
-+				const unsigned char *addr, u16 vid)
++# Roam a host between two ports of a bridge on the router while its flow is
++# offloaded, as a station moving between two access points attached to ports
++# of one bridge. The host keeps its address and mac on a bridge of its own and
++# roams by moving that bridge's port, so only the fdb changes. With a vid the
++# bridge ports are vlan devices, whose ifindex differs from the device the
++# flow transmits on. With "replace" the router's fdb entry is sticky and the
++# move is a "bridge fdb replace". With "del" the host stays, its entry is
++# pinned to the other port and then deleted, and a ping relearns it. With
++# "age" the host stays and its entry ages out, which must not tear the flow
++# down. A flow that stays on the fast path leaves no more than a few packets
++# in the forward chain, the counter tells offloaded from slow path. The plain
++# roam also runs over IPv6, and on a vlan_filtering bridge: with untagged
++# ports ("vf"), whose fdb entries are keyed by the pvid of the port, with
++# tagged ports ("tag"), and with untagged ports and the router address on a
++# vlan device on the bridge ("upper"). "asym" and "asymkeep" give the ports
++# vid 10 untagged while their pvid stays 1 and the host tags what it sends,
++# with the router address on a vlan device on the bridge or on the bridge with
++# pvid 10. With "stack" the port of br0 is a vlan device on br1, whose ports
++# the host moves between; with "stackout" the host moves from behind br1 to a
++# port of br0. With "block" the host's port is set to the disabled state,
++# which must stop the flow. With "vdel" the host's vlan leaves its port, which
++# must stop the flow, and with "toggle" vlan_filtering is turned off before
++# the host roams. With "ipip" and "ip6tnl" the host is the remote end of a
++# tunnel on the router, and the flow through the tunnel transmits to the
++# bridge port below it.
++test_bridge_roam()
 +{
-+	const struct net_bridge_fdb_entry *f;
-+	const struct net_bridge_port *p;
++	local vid=$1 how=$2 fam=${3:-4} vf=$4 trunk=$5 tun=$6
++	local p0=sr0 p1=sr1 r0=rr0 r1=rr1 rbr=br0
++	local mac=02:00:00:09:01:99
++	local what="roaming on bridge${vf:+ with vlan_filtering}"
++	[ "$vf" = tag ] && what="$what and tagged ports"
++	[ "$vf" = upper ] && what="$what and a vlan device on the bridge"
++	[ "$vf" = asym ] && what="$what, a vlan device on the bridge"
++	[ "$vf" = asymkeep ] && what="$what and the bridge pvid"
++	[ "${vf#asym}" != "$vf" ] && what="$what untagged on ports of pvid 1"
++	what="$what${vid:+ with vlan ports}"
++	case "$how" in
++	block) what="$what, the host's port disabled" ;;
++	vdel) what="$what, the vlan leaving the port" ;;
++	toggle) what="$what, vlan_filtering turned off" ;;
++	?*) what="$what by fdb $how" ;;
++	esac
++	[ "$trunk" = trunk ] &&
++		what="$what whose real devices are ports of another bridge"
++	[ "$trunk" = stack ] && what="$what on a vlan device of another bridge"
++	[ "$trunk" = stackout ] &&
++		what="$what from a vlan device of another bridge to a port"
++	local ftdevs="rr0, rr1, rw0"
++	local hn=10.9.1 wn=10.9.2 dot=. len=24 nodad="" ip6="" srv=10.9.2.99
++	local min=10000000
++	local dev old new slow fdb lpid cpid win=2
 +
-+	p = br_port_get_check_rcu(dev);
-+	if (!p || !br_port_forwards(p, vid))
-+		return false;
++	if [ "$fam" = 6 ]; then
++		hn=dead:9:1 wn=dead:9:2 dot=:: len=64 nodad=nodad ip6=-6
++		srv="[dead:9:2::99]"
++		what="$what over IPv6"
++	fi
++	[ "$tun" = ipip ] && what="$what below an IPIP tunnel"
++	[ "$tun" = ip6tnl ] && what="$what below an IP6IP6 tunnel"
 +
-+	/* Offloaded packets do not refresh the entry, it can age out. */
-+	f = br_fdb_find_rcu(p->br, addr, vid);
++	setup_ns rns1 rnsr rns2
++	# router solicitations of the host would pass the bridge and refresh
++	# its fdb entry
++	if [ "$fam" = 4 ]; then
++		ip netns exec "$rns1" sysctl -q \
++			net.ipv6.conf.all.disable_ipv6=1 \
++			net.ipv6.conf.default.disable_ipv6=1
++	fi
 +
-+	return !f || br_fdb_dst_port(f) == p;
-+}
++	if ! ip -net "$rnsr" link add br0 type bridge \
++	     ${vf:+vlan_filtering 1} 2>/dev/null; then
++		echo "SKIP: could not add bridge for $what"
++		[ "$ret" -eq 0 ] && ret=$ksft_skip
++		return
++	fi
 +
-+static const struct nf_br_utils nf_br_utils = {
-+	.fdb_valid_dst	= nf_br_fdb_valid_dst,
-+};
++	ip link add sr0 netns "$rns1" type veth peer name rr0 netns "$rnsr"
++	ip link add sr1 netns "$rns1" type veth peer name rr1 netns "$rnsr"
++	ip link add rw0 netns "$rnsr" type veth peer name w0 netns "$rns2"
++	if [ "$trunk" = stackout ]; then
++		ip link add sr2 netns "$rns1" type veth peer name rr2 \
++			netns "$rnsr"
++		ip -net "$rns1" link set sr2 up
++		ip -net "$rnsr" link set rr2 up
++		ftdevs="$ftdevs, rr2"
++	fi
++	for dev in sr0 sr1; do
++		ip -net "$rns1" link set "$dev" up
++	done
++	for dev in rr0 rr1; do
++		ip -net "$rnsr" link set "$dev" up
++	done
 +
-+void br_nf_utils_init(void)
-+{
-+	rcu_assign_pointer(nf_br_utils_hook, &nf_br_utils);
-+}
++	if [ -n "$vid" ]; then
++		for dev in sr0 sr1; do
++			ip -net "$rns1" link add link "$dev" name "$dev.$vid" \
++				type vlan id "$vid"
++			ip -net "$rns1" link set "$dev.$vid" up
++		done
++		p0=sr0.$vid; p1=sr1.$vid
++	fi
++	if [ -n "$vid" ] && [ "${trunk#stack}" = "$trunk" ]; then
++		for dev in rr0 rr1; do
++			ip -net "$rnsr" link add link "$dev" name "$dev.$vid" \
++				type vlan id "$vid"
++			ip -net "$rnsr" link set "$dev.$vid" up
++		done
++		r0=rr0.$vid; r1=rr1.$vid
++	fi
++	if [ -n "$trunk" ]; then
++		ip -net "$rnsr" link add br1 type bridge
++		ip -net "$rnsr" link set rr0 master br1
++		ip -net "$rnsr" link set rr1 master br1
++		ip -net "$rnsr" link set br1 up
++	fi
++	if [ "${trunk#stack}" != "$trunk" ]; then
++		ip -net "$rnsr" link add link br1 name br1.$vid \
++			type vlan id "$vid"
++		ip -net "$rnsr" link set br1.$vid up
++		r0=br1.$vid; r1=br1.$vid
++	fi
++	# the host moves from behind br1 to a port of br0
++	[ "$trunk" = stackout ] && { r1=rr2; p1=sr2; }
 +
-+void br_nf_utils_fini(void)
-+{
-+	RCU_INIT_POINTER(nf_br_utils_hook, NULL);
-+}
-diff --git a/net/bridge/br_private.h b/net/bridge/br_private.h
-index 6e184fdf0f552..1fc3c44c4bdf7 100644
---- a/net/bridge/br_private.h
-+++ b/net/bridge/br_private.h
-@@ -2169,6 +2169,19 @@ struct nf_br_ops {
- };
- extern const struct nf_br_ops __rcu *nf_br_ops;
- 
-+#if IS_ENABLED(CONFIG_NF_FLOW_TABLE)
-+void br_nf_utils_init(void);
-+void br_nf_utils_fini(void);
-+#else
-+static inline void br_nf_utils_init(void)
-+{
-+}
++	ip -net "$rnsr" link set "$r0" master br0
++	[ "$r1" != "$r0" ] && ip -net "$rnsr" link set "$r1" master br0
++	ip -net "$rnsr" link set br0 up
++	if [ "$vf" = tag ]; then
++		for dev in "$r0" "$r1"; do
++			bridge -n "$rnsr" vlan add vid 10 dev "$dev"
++		done
++		bridge -n "$rnsr" vlan add vid 10 dev br0 self pvid untagged
++		for dev in "$p0" "$p1"; do
++			ip -net "$rns1" link add link "$dev" name "$dev.10" \
++				type vlan id 10
++			ip -net "$rns1" link set "$dev.10" up
++		done
++		p0=$p0.10; p1=$p1.10
++	elif [ "$vf" = upper ]; then
++		for dev in "$r0" "$r1"; do
++			bridge -n "$rnsr" vlan add vid 10 dev "$dev" \
++				pvid untagged
++		done
++		bridge -n "$rnsr" vlan add vid 10 dev br0 self
++		ip -net "$rnsr" link add link br0 name br0.10 type vlan id 10
++		ip -net "$rnsr" link set br0.10 up
++		rbr=br0.10
++	elif [ "$vf" = asym ] || [ "$vf" = asymkeep ]; then
++		# vid 10 leaves the ports untagged but is not their pvid; the
++		# host tags what it sends, so the entry is learned in vid 10.
++		for dev in "$r0" "$r1"; do
++			bridge -n "$rnsr" vlan add vid 10 dev "$dev" untagged
++		done
++		if [ "$vf" = asym ]; then
++			bridge -n "$rnsr" vlan add vid 10 dev br0 self
++			ip -net "$rnsr" link add link br0 name br0.10 \
++				type vlan id 10
++			ip -net "$rnsr" link set br0.10 up
++			rbr=br0.10
++		else
++			bridge -n "$rnsr" vlan add vid 10 dev br0 self \
++				pvid untagged
++		fi
++	fi
++	ip -net "$rnsr" addr add $hn${dot}1/$len dev $rbr $nodad
++	ip -net "$rnsr" addr add $wn${dot}1/$len dev rw0 $nodad
++	ip -net "$rnsr" link set rw0 up
++	ip netns exec "$rnsr" sysctl -q net.ipv4.ip_forward=1
++	ip netns exec "$rnsr" sysctl -q net.ipv6.conf.all.forwarding=1
 +
-+static inline void br_nf_utils_fini(void)
-+{
-+}
-+#endif
-+
- /* br_netfilter.c */
- #if IS_ENABLED(CONFIG_BRIDGE_NETFILTER)
- int br_nf_core_init(void);
-diff --git a/net/netfilter/core.c b/net/netfilter/core.c
-index 44c856c1e621c..92e9852c80c0c 100644
---- a/net/netfilter/core.c
-+++ b/net/netfilter/core.c
-@@ -814,6 +814,9 @@ static struct pernet_operations netfilter_net_ops = {
- 	.exit = netfilter_net_exit,
- };
- 
-+const struct nf_br_utils __rcu *nf_br_utils_hook;
-+EXPORT_SYMBOL_GPL(nf_br_utils_hook);
-+
- int __init netfilter_init(void)
- {
- 	int ret;
-diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index 20ab0b7b1c316..576919c60d526 100644
---- a/net/netfilter/nf_flow_table_core.c
-+++ b/net/netfilter/nf_flow_table_core.c
-@@ -6,6 +6,7 @@
- #include <linux/rhashtable.h>
- #include <linux/netdevice.h>
- #include <linux/etherdevice.h>
-+#include <linux/if_vlan.h>
- #include <net/ip.h>
- #include <net/ip6_route.h>
- #include <net/ip_tunnels.h>
-@@ -143,6 +144,9 @@ static int flow_offload_fill_route(struct flow_offload *flow,
- 		memcpy(flow_tuple->out.h_source, route->tuple[dir].out.h_source,
- 		       ETH_ALEN);
- 		flow_tuple->out.ifidx = route->tuple[dir].out.ifindex;
-+		flow_tuple->bridge_path = route->tuple[dir].out.bridge_path;
-+		flow_tuple->out.br = route->tuple[dir].out.br;
-+		flow_tuple->port_vlans = route->tuple[dir].out.port_vlans;
- 		break;
- 	case FLOW_OFFLOAD_XMIT_NEIGH:
- 		memcpy(flow_tuple->out.h_dest,
-@@ -684,6 +688,64 @@ static inline bool nf_flow_dst_check_gc(struct flow_offload *flow, int dir)
- 	return false;
- }
- 
-+static bool nf_flow_dst_valid(struct nf_flowtable *flow_table,
-+			      struct flow_offload *flow, int dir)
-+{
-+	struct flow_offload_tuple *other = &flow->tuplehash[!dir].tuple;
-+	struct flow_offload_tuple *tuple = &flow->tuplehash[dir].tuple;
-+	struct net *net = read_pnet(&flow_table->net);
-+	const struct flow_offload_br *br = &tuple->out.br;
-+	const struct nf_br_utils *br_utils;
-+	struct net_device *dev;
-+	bool valid = true;
-+	__be16 proto;
-+	int i, n;
-+
-+	if (!nf_flow_dst_check_gc(flow, dir))
-+		return false;
-+
-+	if (!tuple->bridge_path)
-+		return true;
-+
-+	rcu_read_lock();
-+	br_utils = rcu_dereference(nf_br_utils_hook);
-+	if (!br_utils)
-+		goto out;
-+
-+	dev = dev_get_by_index_rcu(net, tuple->out.ifidx);
-+	for (i = 0; dev && i < tuple->port_vlans; i++)
-+		dev = __vlan_find_dev_deep_rcu(dev, other->encap[i].proto,
-+					       other->encap[i].id);
-+
-+	valid = dev && br_utils->fdb_valid_dst(dev, tuple->out.h_dest,
-+					       br->vid);
-+	if (!valid || !br->outer)
-+		goto out;
-+
-+	/* Up from the inner bridge through the vlan devices to the port of
-+	 * the outer one. A link vlan the inner bridge untags is not in the
-+	 * encap stack, its vid is the inner bridge vid.
-+	 */
-+	dev = netdev_master_upper_dev_get_rcu(dev);
-+	if (dev && br->link_untag) {
-+		proto = br->link_8021ad ? htons(ETH_P_8021AD) :
-+					  htons(ETH_P_8021Q);
-+		dev = __vlan_find_dev_deep_rcu(dev, proto, br->vid);
++	# the host takes untagged frames into vid 10 and sends it tagged
++	host_port() {
++		ip -net "$rns1" link set "$1" master stbr
++		if [ "$vf" = asym ] || [ "$vf" = asymkeep ]; then
++			bridge -n "$rns1" vlan add vid 10 dev "$1" pvid
++			bridge -n "$rns1" vlan del vid 1 dev "$1"
++		fi
 +	}
-+	i += br->inner_tag;
-+	n = i + br->link_vlans - br->link_untag;
-+	for (; dev && i < n; i++)
-+		dev = __vlan_find_dev_deep_rcu(dev, other->encap[i].proto,
-+					       other->encap[i].id);
++	ip -net "$rns1" link add stbr type bridge
++	if [ "$vf" = asym ] || [ "$vf" = asymkeep ]; then
++		ip -net "$rns1" link set stbr type bridge vlan_filtering 1
++		bridge -n "$rns1" vlan add vid 10 dev stbr self pvid untagged
++		bridge -n "$rns1" vlan del vid 1 dev stbr self
++	fi
++	ip -net "$rns1" link set stbr address $mac
++	host_port "$p0"
++	ip -net "$rns1" link set stbr up
++	ip -net "$rns1" addr add $hn${dot}99/$len dev stbr $nodad
++	ip $ip6 -net "$rns1" route add default via $hn${dot}1
 +
-+	valid = dev && br_utils->fdb_valid_dst(dev, tuple->out.h_dest,
-+					       br->outer_vid);
-+out:
-+	rcu_read_unlock();
++	ip -net "$rns2" addr add $wn${dot}99/$len dev w0 $nodad
++	ip -net "$rns2" link set w0 up
++	ip $ip6 -net "$rns2" route add default via $wn${dot}1
 +
-+	return valid;
++	if [ -n "$tun" ]; then
++		local tn=10.9.3 wnet=$wn.0
++		[ "$fam" = 6 ] && tn=dead:9:3 wnet=$wn::
++		if ! ip -net "$rnsr" link add rtun type "$tun" \
++		     local $hn${dot}1 remote $hn${dot}99 \
++		     ${ip6:+encaplimit none}; then
++			echo "SKIP: could not add tunnel for $what"
++			[ "$ret" -eq 0 ] && ret=$ksft_skip
++			return
++		fi
++		ip -net "$rns1" link add stun type "$tun" \
++			local $hn${dot}99 remote $hn${dot}1 \
++			${ip6:+encaplimit none}
++		ip -net "$rnsr" link set rtun up
++		ip -net "$rns1" link set stun up
++		ip -net "$rnsr" addr add $tn${dot}1/$len dev rtun $nodad
++		ip -net "$rns1" addr add $tn${dot}99/$len dev stun $nodad
++		ip $ip6 -net "$rns1" route add $wnet/$len dev stun
++	fi
++
++	# no neighbour probes, so the host only sends when it receives
++	ip -net "$rnsr" neigh replace $hn${dot}99 lladdr $mac nud permanent \
++		dev $rbr
++	ip -net "$rns1" neigh replace $hn${dot}1 nud permanent dev stbr \
++		lladdr "$(ip -net "$rnsr" -br link show br0 | awk '{print $3}')"
++
++	if ! ip netns exec "$rnsr" nft -f - <<EOF
++table inet filter {
++  counter roam_repl { }
++  flowtable f1 { hook ingress priority 0; devices = { $ftdevs }; }
++  chain forward {
++    type filter hook forward priority 0; policy accept;
++    meta oif "rw0" tcp dport 12345 flow add @f1
++    meta iif "rw0" tcp sport 12345 counter name roam_repl flow add @f1
++  }
++}
++EOF
++	then
++		echo "SKIP: could not load ruleset for $what"
++		[ "$ret" -eq 0 ] && ret=$ksft_skip
++		return
++	fi
++
++	# the host discards what it receives, its socket byte counter is read
++	rx_bytes() { ip netns exec "$rns1" ss -tin "dst $srv" 2>/dev/null |
++		grep -o 'bytes_received:[0-9]*' | head -1 | cut -d: -f2; }
++	rx_started() { local n; n=$(rx_bytes); [ "${n:-0}" -gt 0 ]; }
++	# forward chain packets of the reply direction since the last call
++	slow_pkts() { ip netns exec "$rnsr" \
++			nft reset counter inet filter roam_repl |
++		grep -o 'packets [0-9]*' | cut -d' ' -f2; }
++	roam_listener_ready() {
++		ss -N "$rns2" -lnt -o "sport = :12345" | grep -q 12345
++	}
++
++	roam_stop() {
++		kill "$cpid" "$lpid" 2>/dev/null
++		wait "$cpid" "$lpid" 2>/dev/null
++	}
++
++	timeout $((SOCAT_TIMEOUT * 5)) ip netns exec "$rns2" socat -u \
++		OPEN:/dev/zero TCP$fam-LISTEN:12345,reuseaddr &
++	lpid=$!
++	if ! busywait "$BUSYWAIT_TIMEOUT" roam_listener_ready; then
++		echo "FAIL: $what: listener did not start" 1>&2
++		ret=1
++		kill "$lpid" 2>/dev/null; wait "$lpid" 2>/dev/null
++		return
++	fi
++	timeout $((SOCAT_TIMEOUT * 5)) ip netns exec "$rns1" socat -u \
++		TCP$fam:$srv:12345 OPEN:/dev/null &
++	cpid=$!
++
++	if ! busywait "$BUSYWAIT_TIMEOUT" rx_started; then
++		echo "FAIL: $what: transfer did not start" 1>&2
++		ret=1
++		roam_stop
++		return
++	fi
++	sleep 2
++	slow_pkts > /dev/null
++	old=$(rx_bytes)
++	sleep 2
++	new=$(rx_bytes)
++	slow=$(slow_pkts)
++	if [ -z "$slow" ] || [ $((${new:-0} - ${old:-0})) -lt $min ] ||
++	   [ "$slow" -gt 100 ]; then
++		echo "FAIL: $what: not offloaded before the roam:" \
++		     "$((${new:-0} - ${old:-0})) bytes," \
++		     "${slow:-no} forward chain packets" 1>&2
++		ret=1
++		roam_stop
++		return
++	fi
++
++	if [ "$how" = age ]; then
++		# ageing_time is in centiseconds
++		ip -net "$rnsr" link set br0 type bridge ageing_time 200
++		win=10
++	elif [ "$how" = del ]; then
++		bridge -n "$rnsr" fdb replace $mac dev "$r1" \
++			master static sticky
++		sleep 2
++		bridge -n "$rnsr" fdb del $mac dev "$r1" master static
++		ip netns exec "$rns1" ping $ip6 -c 2 -W 1 -q $hn${dot}1 \
++			>/dev/null 2>&1
++	elif [ "$how" = block ]; then
++		# the bridge no longer delivers there, nor may the flow; the
++		# disabled state sticks without STP and keeps the fdb
++		bridge -n "$rnsr" link set dev "$r0" state 0
++	elif [ "$how" = vdel ]; then
++		# the bridge no longer delivers to the host, nor may the flow
++		bridge -n "$rnsr" vlan del vid 1 dev "$r0"
++	else
++		# roam: move the host bridge to the other port and send on it
++		if [ "$how" = toggle ]; then
++			ip -net "$rnsr" link set br0 type bridge \
++				vlan_filtering 0
++			sleep 2
++		fi
++		if [ "$how" = replace ]; then
++			bridge -n "$rnsr" fdb replace $mac dev "$r0" \
++				master static sticky
++		fi
++		ip -net "$rns1" link set "$p0" nomaster
++		host_port "$p1"
++		ip netns exec "$rns1" ping $ip6 -c 2 -W 1 -q $hn${dot}1 \
++			>/dev/null 2>&1
++		if [ "$how" = replace ]; then
++			bridge -n "$rnsr" fdb replace $mac dev "$r1" \
++				master static sticky
++		fi
++	fi
++
++	# the bytes in flight at the roam drain within the first seconds; a
++	# stale flow delivers nothing after that, a torn down one resumes and
++	# is offloaded again.
++	sleep 4
++	old=$(rx_bytes)
++	sleep 4
++	new=$(rx_bytes)
++	slow_pkts > /dev/null
++	sleep $win
++	slow=$(slow_pkts)
++	# before the host's FIN passes the bridge and relearns the entry
++	fdb=$(bridge -n "$rnsr" fdb show br br0 | grep "$mac.*master")
++	roam_stop
++
++	if [ "$how" = vdel ] || [ "$how" = block ]; then
++		if [ $((${new:-0} - ${old:-0})) -gt 0 ]; then
++			echo "FAIL: $what: $((${new:-0} - ${old:-0})) bytes" \
++			     "delivered to a port that does not forward" 1>&2
++			ret=1
++		else
++			echo "PASS: flow offload for $what"
++		fi
++	elif [ "$how" = age ] && [ -n "$fdb" ]; then
++		echo "FAIL: $what: the host's fdb entry did not age out" 1>&2
++		ret=1
++	elif [ $((${new:-0} - ${old:-0})) -lt $min ]; then
++		echo "FAIL: $what: transfer stalled after the roam" 1>&2
++		ret=1
++	elif [ "$slow" != 0 ]; then
++		echo "FAIL: $what: $slow forward chain packets after the roam" \
++			1>&2
++		ret=1
++	else
++		echo "PASS: flow offload for $what"
++	fi
 +}
 +
- static void nf_flow_offload_gc_step(struct nf_flowtable *flow_table,
- 				    struct flow_offload *flow, void *data)
- {
-@@ -696,8 +758,10 @@ static void nf_flow_offload_gc_step(struct nf_flowtable *flow_table,
- 	if (!teardown) {
- 		if (nf_flow_has_expired(flow) ||
- 		    nf_ct_is_dying(flow->ct) ||
--		    !nf_flow_dst_check_gc(flow, FLOW_OFFLOAD_DIR_ORIGINAL) ||
--		    !nf_flow_dst_check_gc(flow, FLOW_OFFLOAD_DIR_REPLY) ||
-+		    !nf_flow_dst_valid(flow_table, flow,
-+				       FLOW_OFFLOAD_DIR_ORIGINAL) ||
-+		    !nf_flow_dst_valid(flow_table, flow,
-+				       FLOW_OFFLOAD_DIR_REPLY) ||
- 		    nf_flow_custom_gc(flow_table, flow)) {
- 			flow_offload_teardown(flow);
- 			teardown = true;
-diff --git a/net/netfilter/nf_flow_table_path.c b/net/netfilter/nf_flow_table_path.c
-index be120f026f90a..9da522bce2087 100644
---- a/net/netfilter/nf_flow_table_path.c
-+++ b/net/netfilter/nf_flow_table_path.c
-@@ -104,7 +104,10 @@ struct nft_forward_info {
- 	u8 ingress_vlans;
- 	u8 h_source[ETH_ALEN];
- 	u8 h_dest[ETH_ALEN];
--	bool needs_gso_segment;
-+	struct flow_offload_br br;
-+	u8 needs_gso_segment:1,
-+	   bridge_path:1,
-+	   port_vlans:2;
- 	enum flow_offload_xmit_type xmit_type;
- };
- 
-@@ -115,8 +118,9 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
- 			     struct nft_forward_info *info,
- 			     unsigned char *ha, struct nft_flowtable *ft)
- {
-+	struct flow_offload_br *br = &info->br;
- 	const struct net_device_path *path;
--	int i;
-+	int i, n;
- 
- 	memcpy(info->h_dest, ha, ETH_ALEN);
- 
-@@ -163,6 +167,8 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
- 				info->encap[info->num_encaps].proto =
- 					path->encap.proto;
- 				info->num_encaps++;
-+				if (info->bridge_path)
-+					info->port_vlans++;
- 			}
- 			if (path->type == DEV_PATH_PPPOE) {
- 				memcpy(info->h_dest, path->encap.h_dest, ETH_ALEN);
-@@ -174,6 +180,7 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
- 			if (is_zero_ether_addr(info->h_source))
- 				memcpy(info->h_source, path->dev->dev_addr, ETH_ALEN);
- 
-+			n = info->num_encaps;
- 			switch (path->bridge.vlan_mode) {
- 			case DEV_PATH_BR_VLAN_UNTAG_HW:
- 				if (info->num_encaps == 0)
-@@ -198,6 +205,19 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
- 			case DEV_PATH_BR_VLAN_KEEP:
- 				break;
- 			}
-+			if (info->bridge_path) {
-+				br->outer = 1;
-+				br->outer_vid = br->vid;
-+				br->link_vlans = info->port_vlans;
-+				br->link_untag = path->bridge.vlan_mode ==
-+						 DEV_PATH_BR_VLAN_UNTAG;
-+				br->link_8021ad = path->bridge.vlan_proto ==
-+						  htons(ETH_P_8021AD);
-+				br->inner_tag = info->num_encaps > n;
-+			}
-+			info->bridge_path = 1;
-+			br->vid = path->bridge.vlan_id;
-+			info->port_vlans = 0;
- 			info->xmit_type = FLOW_OFFLOAD_XMIT_DIRECT;
- 			break;
- 		default:
-@@ -283,6 +303,9 @@ static int nft_dev_forward_path(const struct nft_pktinfo *pkt,
- 	if (info.xmit_type == FLOW_OFFLOAD_XMIT_DIRECT) {
- 		memcpy(route->tuple[dir].out.h_source, info.h_source, ETH_ALEN);
- 		memcpy(route->tuple[dir].out.h_dest, info.h_dest, ETH_ALEN);
-+		route->tuple[dir].out.bridge_path = info.bridge_path;
-+		route->tuple[dir].out.br = info.br;
-+		route->tuple[dir].out.port_vlans = info.port_vlans;
- 		route->tuple[dir].xmit_type = info.xmit_type;
- 	} else if (info.xmit_type == FLOW_OFFLOAD_XMIT_NEIGH) {
- 		memcpy(route->tuple[dir].out.h_dest, info.h_dest, ETH_ALEN);
++test_bridge_roam ""
++test_bridge_roam 100
++test_bridge_roam "" replace
++test_bridge_roam "" del
++test_bridge_roam "" age
++test_bridge_roam "" "" 6
++test_bridge_roam "" "" 4 vf
++test_bridge_roam "" "" 4 tag
++test_bridge_roam 100 "" 4 tag
++test_bridge_roam 100 "" 4 "" trunk
++test_bridge_roam 100 "" 4 "" stack
++test_bridge_roam 100 "" 4 "" stackout
++test_bridge_roam "" block
++test_bridge_roam "" vdel 4 vf
++test_bridge_roam "" toggle 4 vf
++test_bridge_roam "" "" 4 upper
++test_bridge_roam "" "" 4 asym
++test_bridge_roam "" "" 4 asymkeep
++test_bridge_roam "" "" 4 "" "" ipip
++test_bridge_roam "" "" 6 "" "" ip6tnl
++
+ KEY_SHA="0x"$(ps -af | sha1sum | cut -d " " -f 1)
+ KEY_AES="0x"$(ps -af | md5sum | cut -d " " -f 1)
+ SPI1=$RANDOM
 -- 
 2.53.0
 
