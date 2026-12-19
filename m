@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797642295;
-	b=WnJSHCHNkmusD56laRhz1q8ZMA0wieh9lILkSMGNLBkmg2K42zk8iYN/KSmbAlUp5Wfy
-	 2HH1EZzhQyOq3iikcX66tW4WOMehCTDYDh4RJhZspsiMP74h0NjzavxyYKQTIAyLcnSzM
-	 mV6AzelWkScJi87HkQ+qr7dv/B17Sz6yr6rFmJ3a907GVFAX/7nIFGZ8T/gVndC3jSffW
-	 7XsDhYzD0FnFJD7CJm776ZRSE4EjElft2NxVZoZRNSQ4n+qhPTnSZCAd+Adkig+SFZ2KU
-	 B6uwXal9gWAf0gkCq+zYMpKSJtwgIeAbmcCyfIfLq8WKVvAZMw3srHf8As4aea5/Hrw==
+	t=1797642296;
+	b=zUPirJTMsU5ZgIBrD2JqfVLR7jq75TM90lrzOC30zOjIa1hZUTRzK2fO5eyC7ygPVcVU
+	 pbGQbIp0sJgDILCPErV9WWUAYdN4vQEv77YSlDeUtV7GyZ3bpEi2Ig/r1cSXo91euPzeM
+	 KCnMyb2XackWkDVt8q+l+1RUnKK1Bek08FilrgnnGCclXsxGwQ35HmUX/cgSGoML3zawx
+	 OGPaUw5yitE1DpYLdUgyhLFllcZszgnaVhzxhFaUKQa4444v7yQcQF7JJO+Fbr9nkmLZo
+	 gtISU9CmJNrwSQBGfrGyQeATUKcmYGbacxykbFcL5JT+FWJ9F/iu8o5N3Lj0tkkU0kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797642295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797642296;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=P1ISGVdssUS2Zv2YLq9ze5uY6YhKUZmLoMmA58CdAn4=;
-	b=NOVnbXrM6c8auVC5JvnUsHMHzPjVowSP9ORsLoy7GH6cJqz0H+7/c0J9A8bxnj8x51W2
-	 z39T8G+qBPUH07HXk114vr6USxF1JT3+xDkbRNwwGvWBvN3Ped6cUapffKPUAuM3hdfYP
-	 p8476OWobYeFhJ0NL/W8o8REEMMYg66D+KLKQGsJEh/iNR5PA5cyRHaCLEMgdpMToPNzc
-	 e7SXmoovnczjCBmkFEb07DGC1DIwSodQNXLs8d5A6FVSX6SiF1qIfLUrDL+pQaxhoi/dJ
-	 P5PsI46mh2ABYlaRVrS0mINpp18X6GPNNpCLq+4InWsnbGnurtlBdzXsw0Z+zhj9qKw==
+	bh=yD0bRdZ59h/fuI4cUTsKRInWq6cowq/odUm/G6hypos=;
+	b=ZkdbpGOJJbDbXuhkfA+AUIPM+G5n2ta8rYLqzyq8ckNk9N/EfMMjL1jYGf9qwjuHtd64
+	 DRQIz6ZHFl+XqvVLa59ihBY9C+YE3eRiFva7+ceor/QR0bjfrOlnomm4FJDKV9pHEu5O6
+	 Lw/JDF0w6Go30ISauPTIQvYrY4uX1kG+HUrIqmTV42V6SULHRkDULzpCA+1LsoQ0bHYQh
+	 YyFtbaApLx+pYAQg/BzBtFU79NekRj/jfIK+iik5h0ZBPnam090Sz2awxPITqxemaPU3j
+	 hwBmbgrV2TnmWokIOvBV1tnwxYseS6LrmkKu+5rwcOnkH8g6cuNFukn0NxYsRalTHOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=MfbiGSXr;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=VmUSeFbo;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE486606A334;
-	Sat, 19 Dec 2026 01:04:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE486606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD89E606A690;
+	Sat, 19 Dec 2026 01:04:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD89E606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=MfbiGSXr
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=VmUSeFbo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797642286;
-	bh=P1ISGVdssUS2Zv2YLq9ze5uY6YhKUZmLoMmA58CdAn4=;
+	s=2025; t=1797642293;
+	bh=yD0bRdZ59h/fuI4cUTsKRInWq6cowq/odUm/G6hypos=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=MfbiGSXrCwI085z0YhqUJth0LsRtRWsJVexry99/YtAVOQ+amWVCqtbbX6kHXWpoP
-	 rT9HNBQoGABxm4aHqo2f7iBtLPbL+ynYHrphRzhJhRrAKbioMt0l3IBDCY3QoTs7T8
-	 FciFz7L18gb4X+g6EwOAbbmlCflV7cKKRJ1EZIaAl4/vnRlpWzXM7wkpzWKFh3N1Zk
-	 87NSy3aUjp6XO65e9UuQYlLXE7vKVimB4lD08mhoFU25BzuPX2VIEfJALsV9XMxzsq
-	 o4nN3sAl94pxKs4LLxh01zH6xfhc9rpPNA//LZUYc2nFV5ojudQxgOHYA6eOBUgM2b
-	 aPwQOBfD4Y3og==
+	b=VmUSeFbot+Rj6nehtw5l1ruIhRaQw171B4BZo71gPBOhvdKwN0IFJRKrCMKh+mZQR
+	 hYOG9TlH8CoKA9QdNPEgBI3p+wzdemD7m+d3v9clbuWPPpn3I6KHAAsgGCO5MmSW64
+	 s6VvzEeiI1j4oPPyp2K6JaHRn//eNNaw3ZGGEi66tNJ52GGPoCbwLtwdVeY5+L7aOP
+	 hKpay10Yd7UEZskpi1pAHlUPHAEmkLdDG2fC88lEK0ZpWDjN25x9SmHiTrj4V9tfCy
+	 zpWg9e29YtGiOAO2WD9cywRJ1qYcMloDCm6Ejga2Q0xwKmIojWOyEa/JBZOZY/sPUB
+	 QCbVSYhNGDIlA==
 Received: from localhost.localdomain (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with ESMTPSA id 4C87E603AD;
-	Sat, 19 Dec 2026 02:04:46 +0100 (CET)
+	by mail.netfilter.org (Postfix) with ESMTPSA id 2D36B603B4;
+	Sat, 19 Dec 2026 02:04:53 +0100 (CET)
 From: Pablo Neira Ayuso <pablo@netfilter.org>
 To: netfilter-devel@vger.kernel.org
 Cc: davem@davemloft.net,
@@ -56,9 +56,9 @@ Cc: davem@davemloft.net,
 	horms@kernel.org,
 	fw@strlen.de,
 	ja@ssi.bg
-Subject: [PATCH net-next 01/14] netfilter: conntrack: prevent nf_conntrack_buckets race condition
-Date: Sat, 19 Dec 2026 02:04:27 +0100
-Message-ID: <20261219010440.3670534-2-pablo@netfilter.org>
+Subject: [PATCH net-next 06/14] netfilter: flowtable: remove HW_DYING bit after new pending bit
+Date: Sat, 19 Dec 2026 02:04:32 +0100
+Message-ID: <20261219010440.3670534-7-pablo@netfilter.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261219010440.3670534-1-pablo@netfilter.org>
 References: <20261219010440.3670534-1-pablo@netfilter.org>
@@ -73,84 +73,65 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Fernando Fernandez Mancera <fmancera@suse.de>
+NF_FLOW_HW_DYING is redundant since the _PENDING bit already prevents
+the GC from queuing a duplicate request to remove this flow from
+hardware. Check for NF_FLOW_HW_DEAD is unset instead and remove
+NF_FLOW_HW_DYING.
 
-There is a race condition in the nf_conntrack_buckets sysctl handler.
-The implementation uses a single global variable as a temporary buffer
-to parse user input. Because sysctl handlers are not locked, a
-concurrent read or write can overwrite this shared variable after a
-writer has parsed its input but before the actual resize occurs.
-
-While this sysctl is only writable from the initial network namespace,
-the race can trigger if a monitoring daemon reads the sysctl while an
-administrator or orchestrator is writing to it.
-
-Fix this by removing the unnecessary global state by using a local-stack
-table instead and delegating the locking/serialization to
-nf_conntrack_hash_resize() function.
-
-Fixes: 3183ab8997a4 ("netfilter: conntrack: allow increasing bucket size via sysctl too")
-Reported-by: VEGA <vega@nebusec.ai>
-Signed-off-by: Fernando Fernandez Mancera <fmancera@suse.de>
 Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/netfilter/nf_conntrack_standalone.c | 18 +++++-------------
- 1 file changed, 5 insertions(+), 13 deletions(-)
+ include/net/netfilter/nf_flow_table.h | 1 -
+ net/netfilter/nf_flow_table_core.c    | 6 +++---
+ net/netfilter/nf_flow_table_offload.c | 1 -
+ 3 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/net/netfilter/nf_conntrack_standalone.c b/net/netfilter/nf_conntrack_standalone.c
-index 299691d7ac1e..4492c7046755 100644
---- a/net/netfilter/nf_conntrack_standalone.c
-+++ b/net/netfilter/nf_conntrack_standalone.c
-@@ -536,27 +536,22 @@ EXPORT_SYMBOL_GPL(nf_conntrack_count);
- /* Sysctl support */
+diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
+index 9bb46457c192..eaaf8e06c158 100644
+--- a/include/net/netfilter/nf_flow_table.h
++++ b/include/net/netfilter/nf_flow_table.h
+@@ -186,7 +186,6 @@ enum nf_flow_flags {
+ 	NF_FLOW_TEARDOWN,
+ 	NF_FLOW_PENDING,
+ 	NF_FLOW_HW,
+-	NF_FLOW_HW_DYING,
+ 	NF_FLOW_HW_DEAD,
+ 	NF_FLOW_HW_BIDIRECTIONAL,
+ 	NF_FLOW_HW_ESTABLISHED,
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index 7bf7ba588b7e..f67e22489191 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -598,15 +598,15 @@ static void nf_flow_offload_gc_step(struct nf_flowtable *flow_table,
  
- #ifdef CONFIG_SYSCTL
--/* size the user *wants to set */
--static unsigned int nf_conntrack_htable_size_user __read_mostly;
--
- static int
- nf_conntrack_hash_sysctl(const struct ctl_table *table, int write,
- 			 void *buffer, size_t *lenp, loff_t *ppos)
- {
-+	unsigned int htable_size = READ_ONCE(nf_conntrack_htable_size);
-+	struct ctl_table tmp = *table;
- 	int ret;
+ 	if (teardown) {
+ 		if (test_bit(NF_FLOW_HW, &flow->flags)) {
+-			if (!test_bit(NF_FLOW_HW_DYING, &flow->flags))
++			if (!test_bit(NF_FLOW_HW_DEAD, &flow->flags))
+ 				nf_flow_offload_del(flow_table, flow);
+-			else if (test_bit(NF_FLOW_HW_DEAD, &flow->flags))
++			else
+ 				flow_offload_del(flow_table, flow);
+ 		} else {
+ 			flow_offload_del(flow_table, flow);
+ 		}
+ 	} else if (test_bit(NF_FLOW_HW, &flow->flags) &&
+-		   !test_bit(NF_FLOW_HW_DYING, &flow->flags)) {
++		   !test_bit(NF_FLOW_HW_DEAD, &flow->flags)) {
+ 		if (test_bit(NF_FLOW_CLOSING, &flow->flags))
+ 			nf_flow_offload_del(flow_table, flow);
+ 		else
+diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
+index 11434cfb105b..4279511c897b 100644
+--- a/net/netfilter/nf_flow_table_offload.c
++++ b/net/netfilter/nf_flow_table_offload.c
+@@ -1160,7 +1160,6 @@ void nf_flow_offload_del(struct nf_flowtable *flowtable,
+ 	if (!offload)
+ 		return;
  
--	/* module_param hashsize could have changed value */
--	nf_conntrack_htable_size_user = nf_conntrack_htable_size;
-+	tmp.data = &htable_size;
- 
--	ret = proc_dointvec(table, write, buffer, lenp, ppos);
-+	ret = proc_dointvec(&tmp, write, buffer, lenp, ppos);
- 	if (ret < 0 || !write)
- 		return ret;
- 
- 	/* update ret, we might not be able to satisfy request */
--	ret = nf_conntrack_hash_resize(nf_conntrack_htable_size_user);
--
--	/* update it to the actual value used by conntrack */
--	nf_conntrack_htable_size_user = nf_conntrack_htable_size;
-+	ret = nf_conntrack_hash_resize(htable_size);
- 	return ret;
+-	set_bit(NF_FLOW_HW_DYING, &flow->flags);
+ 	flow_offload_queue_work(offload);
  }
  
-@@ -660,7 +655,6 @@ static const struct ctl_table nf_ct_sysctl_table[] = {
- 	},
- 	[NF_SYSCTL_CT_BUCKETS] = {
- 		.procname       = "nf_conntrack_buckets",
--		.data           = &nf_conntrack_htable_size_user,
- 		.maxlen         = sizeof(unsigned int),
- 		.mode           = 0644,
- 		.proc_handler   = nf_conntrack_hash_sysctl,
-@@ -1156,8 +1150,6 @@ static int __init nf_conntrack_standalone_init(void)
- 		ret = -ENOMEM;
- 		goto out_sysctl;
- 	}
--
--	nf_conntrack_htable_size_user = nf_conntrack_htable_size;
- #endif
- 
- 	nf_conntrack_init_end();
 -- 
 2.47.3
 
