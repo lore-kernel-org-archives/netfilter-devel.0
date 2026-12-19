@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679653;
-	b=RSBks3paFJ+LUnNmDnoXULUPBABGQj6fkwpz/Fzp1WmNght3bMppoDrpGpHsycyIcq9L
-	 MSIgdpnOf/NaGqUksE18giBRE4Rx9oOkvMyNwPo3ShEn2XuRu6fJvf/U6KhI/A+vz52Ll
-	 dTBlENWStHMrTOzcUvTRqzOp21P3D+SI1FfVgnmgXrZdaS6WQICI+c+vHAhxUgAXSe2rU
-	 36qZQpBcoH8vMluuOyjpz+jdL3OsyVGIxsIiI4Plti2IqhIJoXt846XKJ6h1idEO6ctkh
-	 oQC+nHts0GyEEsRGdmtdTirDS+BcqZq/DqMm6d13qbQv1Wf8W+M76tUFhGAxXmnBXpw==
+	t=1797679655;
+	b=I1aawZikxFhQQiqox7ipmSUPIqgzfNo0iiMg3lPpA9s738uNGk/+aDO04tYqnHlMwDTO
+	 SGWutSuaprp87vdXBG0jzcrC0hbHDatmU7mOq2rSyH9b2LAGb0PiYq+f6zqHVpJ3fHzUa
+	 7loNo3fglGX/wo0/NzgNcUzV/YLqv2KsKMJHLmLHmPcJzmMwCa7XxaYN2TcRBVtQ+I6o9
+	 CXY/lhBxTb1BABTAjcddeEmp/l0YryHNzVkYW32om1aQFESURyx3GOhvWv+F0hPD8eknV
+	 3HuhhIx0jET5vfiQRPVIdT8AMkoQHD3YhcCcL73b1SkdSAKj7MckLZrRSsZltXnRhvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679655;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=nEiwh9PHq9gpyqzd1sA38+M0syBudOf8gDvWs70FuZM=;
-	b=41hW3j6+w8yeV1mNMW9j7rhEvubf2obtLAhLleEka+iyxRYULyWlf15zJol2o/Ga0A+Y
-	 gzuwQwDRq2JPkx5HZFdJGdsQ60OqP+UTU5054thqa2xQlCesZPYEJifuuiRGtc3oXabHa
-	 /2l3u7bqMqnzbLWGr4qL9/dzVvkIXgyaQEPVKQD9ZSJ88sv/PXJQe1nMSXmF5gKvor9eF
-	 a2LcXUfpnxJ6/mDqHTrWiQ0zYWWbu6sQYgie80a9o6T4OGRJGkSD6W+E2fY+XVLvCu1+J
-	 aJOmRfcIgl5VfRpe+YGG97cmTIX7CKKFZHbNLTia6+hwfYOErTVatjDMw65vxVgBPZQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qxp0s4vldk7BnbtRPknzBIqKw2EY/0xyl6ozc28aPko=;
+	b=Pa3eXeQUQfmHobfNQHbUk5XvWMQM3Wk41OFhMENXivu/8iLEnGnQdyIwBN0/5UwTa9K/
+	 FN2Flp6rX8yJ9I+YsXy/wVkq6OO4QraDay7d7Ng1pVWvTd4UiMxAQQVgDU8ICyUaFt2hP
+	 p0toUQf74AfclaAL/W2G9LffokD0QqbLEwpyusDA2QJ2eJGe+da5n5waBsSz5CVTUssVr
+	 hrXRQHucIJzCth9PFBafUxOgIpwRkcBGWcLwk0mmTufTGMLgCEUXPhT9LEe3+0ivXdJ3f
+	 t7gdCJb5z3zAbEn2sOybZR4dHDplX9C+tRaaY3hFhhacj/uw0LZC1GSYfAHzUVsXj9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bairaktaris.de;
 	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fIkXf4sG;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=kK1BbD47;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE7BD606A332
-	for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 11:27:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE7BD606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4D71606A682
+	for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 11:27:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4D71606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=fIkXf4sG
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c55e785b41fso405580466b.2
-        for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 03:27:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=kK1BbD47
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b7ddb99db4so3483912a12.0
+        for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 03:27:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797679651; x=1798284451; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nEiwh9PHq9gpyqzd1sA38+M0syBudOf8gDvWs70FuZM=;
-        b=fIkXf4sGp7wvq57AfCj0eBT4eSZJZnetSdIBNziQwH+mgjBfKyrNm14IovIbIIQGyV
-         yfl8EobMcR+ZmBxSowm0BAs9WAFrR+WRvOVPbSLKCze4uaqmAAFmNoUduS2gY3Nt7GW9
-         6AT6rTEonRIFqijMSadFG5wPcAN0Akh4e2zxmAv6GTvU8NyDED0ckJy21t6c4w+tnLKw
-         9mauQmNGvjeCjEc9yjlA7yF1WoGiIRREmJ+qkROEjJAwnkg6QkQVzHcQB2Gyj20uB1+s
-         XGtrfMzrlRrwFxrXBhTBqHIwoZ94MTRHQrAk1YFFAUsJ33I1VT22P9XdfL5BuPK4SZDt
-         if2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797679651; x=1798284451;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=bairaktaris.de; s=google; t=1797679653; x=1798284453; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nEiwh9PHq9gpyqzd1sA38+M0syBudOf8gDvWs70FuZM=;
-        b=bS3mMbmj3M510Fh/SfbNh4oLwhxGGvosFP4SJKaQGuKlcEjasKYtNiV9eqgNLmHwPT
-         B+6zSTGGdIAHqGIVhlZzMgq6RBG0Y/kISPdNqpGPrkX++pCwDYFu5AxrcIM7coFSVKF5
-         XkiYQ7nvWFPtdw792QNkApM2fZh9XNMCROzJ8rieW5IUkwssrgTXIsm6WQ0M0fiv5Wg/
-         uliq0nPWKapS4DhnAk0TNdP1OKnUWRCYngdfAgyoYOkwHNlYlJPgB/Z/W/5B3wfNRD+7
-         O+/i/GWMlsAvAGRO33FWBf2XkEMDD4CBsOm455Am0UwLO5r0Q9YkxzneTFNbMsLiyTNb
-         XzBw==
-X-Gm-Message-State: AB4q+uFYfkXBrxvXbQmmBiAwMIPItEpIln8fw74GZHwHD95+wLeWV1Dn
-	Dk8W00Q5TZpkMC8KLV635K8skwXHp/69hEnund4mWLCWQ3i0H2xvTB2Yvzocv3PeHkPWb1p61UF
-	rYoe6gj/I
-X-Gm-Gg: AZFdTZfy2sJIu8aGJPLqM0bGk+ZCJfWrALx++Tt3q0AT5I/vHoz8wk+Yzhz+4iwWslO
-	xwVxDW8/tYCuxE+NOk2rKtRINK+OXqML1p3JaeaeTWuc/FaIJn5L66U8BWZDm/kQ4DrmPHzk9Px
-	QNiZjkjJZHCRn8hdOjouIN6Z1D78MvL8XoPtrjWi9YO1SX1OEhV8lx3/g3RvTvUlxH1YHea7JLn
-	wvjjp3C//Q9bhPzgjG18OjeJcxB1zvXlXwIfTrbjV9v+Uwnc/FhMGwDvTf6e/AkQEEGGs9BNPa1
-	0p+hyv2TWPDIntsQp3hwBRdryHLXQb3QBpOZdoioitffPwcQrNhuELRkqQSXI/ok60bBgDPz2cA
-	1NxFY/257II6pqCDgIWMD/OYSjJcWoeNixs9hymn3Y8X3JySWdW2HACZfXkI0poB0d4TDOcAck9
-	tIkiz6qq+u1nsyKTJkYHUCQQh/Ca6o3nLUD/4Lt4UJ8J5Vm3JjrHvTTlZX5M4xJBE8IFZQLjjTO
-	6Eus9GrL5WCXF2hSbRW40hl3BQW9c2LjZ/eGbNaZtBBHge9SBfjl6CCn/GcPq5H4C8eM1QfG68Y
-	m5qpMj+ece3MBWCbQHVhnPb/iToFgiHvmfrgFKjhFYv5/pKVfOd7tDYUqB3eXC/tz5O3eJQw/xs
-	uGbgLmi4UliTmtI3IiEzKpTT1huX8iuQd9Np+gBZu4pkNl5BTompP7ba2NX4f6AAiNdTT2T3Xl7
-	Ij+5ITiOpxkHp28x/u05ErpH8H4kAvHN0SsKxCxreE7u9p4EDN04909d5WsSiGaTAifdd3llLh3
-	bNcLm7UOs5Hnly3TkQCe4/SvrhOonN4JX0edAQPD5xNceALNhbgdjWl7wLkpCx7Dmzb2IY7tr3H
-	nrPIB2uwFgVxUTG8w29xETEDo40kGy35wg==
-X-Received: by 2002:a17:907:3e10:b0:c34:e9fe:82ed with SMTP id a640c23a62f3a-c599c68f6e7mr70443966b.28.1797679651300;
-        Sat, 19 Dec 2026 03:27:31 -0800 (PST)
+        bh=qxp0s4vldk7BnbtRPknzBIqKw2EY/0xyl6ozc28aPko=;
+        b=kK1BbD47HesasBZCe7Sc5WhU5oRp4dCwUoMXfE1O9x0SpazGrIoRd3Wmwsdrs4ZPjB
+         3H73B/VzVXF4v3sOhz5k+kOxjvgVpyQFs5fQdWOYrO+RcH0CNPg1NSHsm3Jc14FSnxjN
+         Sw3NqvCya278EQzcmrXLa4SbADi+l2kPBELfRYvc0pIzPBRlhjb4rhveGXpRvf0/kSyC
+         WSue6hLDYi/1acmWx19Jk59Lrc7Z8AoCBIAraZf2Mif79eQlzyl/7sZaRV/kEHRWxghw
+         yK+5ymH7zhGQjKBRnK/RY8HFf+9hfwjejichDL+l1MOLqSUXNrfOV0rqlOng1xHD5QVT
+         M07Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797679653; x=1798284453;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qxp0s4vldk7BnbtRPknzBIqKw2EY/0xyl6ozc28aPko=;
+        b=uC5exv+1GA00U7JTY4oXYU8N/H8UPYZPRIJMg8PCpcqrC+ydWffVIWwvpLHv99Pdnd
+         XyDKadfnim23rFJ4PLcoHWJn1BNaromkH/YrsmnrO4mtRiCGb0/m/2IlACZxIppjTU3W
+         XJLvytUOJ5MnwkA4X4IN4Rev2DzRJ4d9FntDSQ5d4RFlNsKDsF9LvKgyu4KsFV9uRzVq
+         nscxL93k9BRuW+/Yvrgd73wGe2gTQ+DfBUjXvrmNlCbzT6MQBzeyIkL36+gjIz6eQ0NS
+         u9K3wk0TUTrNIhGmxDPMQ1yth80L4GLVuuZ3+TvDy2pcfjFZqW4SyDbDVIdv8LwG5A3C
+         pZMA==
+X-Gm-Message-State: AB4q+uEwHdpuZHMVh+111huQ0NRRaF9IO0LF5Gp1ejqe4UtyddspRM2U
+	Pj3KPbDOgQGTTh22oDf8/rL3WKU5P8uxnLeUKDn+0rsWdFzUfpopPtNjt8hfj+MsGreobsL1Zll
+	dLxn8npRZ
+X-Gm-Gg: AZFdTZcWBR7DRlIDgcQ2eT376B4kB2ObvCpDQHqd/apb1f++DPY9SYMHfv/s409/7t5
+	vQltYbyNf3Hdl5Wx0Ms2v6Mw7CMnUUmqLXvSfv9JvwHv/8n+n3i9BGMNn9g0AhCrbtDFl2HNklN
+	ldquXzzwcOL/QG5Q2g8Qojzn2AeJYbzG0E15Ml6z9NatAOzkVbhi99aWJgqZL/PQv3SYKD6Gn3t
+	lbxrc6xNY8tWhgwhe+CH4c5CHtmCAHpyidFEYuXqf0dAtZavt6ImpZvJS0jZ08b69E+pIKR2MZ1
+	d7VrF0hT0xHaB54ANntZbqbbE7YYDF3YnIJWGNyki0n0rlaQFRHqJK+RboTOT0tN4Kdt1Qth8s4
+	SptoDZCFH0ETPN6JqTitm3F6KCyS/BZfPE0ps6niONF4hkuarilNmm8WJlQr+ubIKUyY03cDy45
+	f8IwGdOQxM6y9Ah9Gp1fLJ1CLXzAn0BETxFBlgWVtWN3yk+6BW8QidWU4PPyl3B1mFPFiQj2yGX
+	2pjTLFTQk9OnS1FPMHGx2Iyxj9zit86oJb+WV8aowDcC9qHk5joOhuvyJ3NW/CpAY62FbxWxyFG
+	KsjvN/cZP6yZCjZM88a55B8jcqiHLrVjYymAk4lcp2kqGNYtmQPXhtutnMX5nLiJvBUUJ41tjMM
+	4uA6liIpIHt9DlzDJF2hfueW9kOE4HXr/3zZFwV8A8isF8QdPdVs7ULV3ajz8rrRZBQHKejRq5Z
+	3OI6YIc+XaRYVXge7/IukEIZE+ykHGwvPm44mF646Tg1QUanGZNR84kFnB5ja90rYWX1BaG9tr4
+	ZU+4zvwY3Oe45jYLDLloYHIimxSoY593FfarpCfs7NkUitkokPNJdxAdLK+iYWDhC8vsXSarJ8f
+	eXYKGMM2vlyLdNvUoheNMvmIBS/VRyOMew==
+X-Received: by 2002:a17:907:660a:b0:c55:455d:18d1 with SMTP id a640c23a62f3a-c599c739334mr68127666b.35.1797679653034;
+        Sat, 19 Dec 2026 03:27:33 -0800 (PST)
 Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de47sm33560566b.70.2026.12.19.03.27.28
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65de47sm33560566b.70.2026.12.19.03.27.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 03:27:30 -0800 (PST)
+        Sat, 19 Dec 2026 03:27:32 -0800 (PST)
 From: Julius Bairaktaris <julius@bairaktaris.de>
 To: netfilter-devel@vger.kernel.org
 Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
@@ -101,10 +103,12 @@ Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	bridge@lists.linux.dev,
 	coreteam@netfilter.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH nf-next v12 0/3] netfilter: flowtable: tear down bridged flows on layer 2 roaming
-Date: Sat, 19 Dec 2026 12:27:27 +0100
-Message-ID: <20261219112730.2589380-1-julius@bairaktaris.de>
+Subject: [PATCH nf-next v12 1/3] net: bridge: fill a forward path only to a port that forwards
+Date: Sat, 19 Dec 2026 12:27:28 +0100
+Message-ID: <20261219112730.2589380-2-julius@bairaktaris.de>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261219112730.2589380-1-julius@bairaktaris.de>
+References: <20261219112730.2589380-1-julius@bairaktaris.de>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -116,162 +120,84 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A flowtable flow that transmits straight to a bridge port keeps sending
-to the old port when the host moves to another port, for example a Wi-Fi
-station roaming between access points.
+br_fill_forward_path() resolves the destination port from the fdb and
+checks only that the vlan exists on it. A port in STP blocking, learning
+or disabled state, or an MST vlan that is not forwarding on it, still
+gets a path, so the flowtable transmits straight to a port the bridge
+itself does not deliver to (should_deliver()).
 
-The series depends on Pablo's "netfilter: flowtable: cache destination
-hw address for XMIT_NEIGH type" (v15 3/4), which is not in nf-next yet:
-https://lore.kernel.org/netfilter-devel/20261217004214.3393410-3-pablo@netfilter.org/
-It is based on nf-next-26-12-19 (d0d3b08e29cb), which has the other
-three patches of v15, with 3/4 applied on top. 4/4 went in before it,
-so only the context in nf_flow_queue_xmit4/6() differs from the posted
-patch. The fdb check is done next to its nf_flow_dst_check_gc().
+Add br_port_forwards(), the port and vlan part of should_deliver(), and
+fill a path only to a port it accepts.
 
-Patch 1 is a bridge fix the series needs: br_fill_forward_path() fills a
-path to a port that does not forward (STP blocking or disabled, an MST
-vlan not forwarding), so the flowtable transmits where the bridge would
-not. Patch 2 makes the gc tear a flow down when the fdb entry moves or
-the port no longer forwards in its vid. It is Pablo's patch with my
-changes on top: it keeps his authorship, his Signed-off-by from his
-posting and a note of what I changed. Patch 3 adds selftest cases.
+Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+---
+ net/bridge/br_device.c  |  2 +-
+ net/bridge/br_forward.c | 26 ++++++++++++++++++++++++++
+ net/bridge/br_private.h |  1 +
+ 3 files changed, 28 insertions(+), 1 deletion(-)
 
-The gc finds the bridge port from out.ifidx through the vlan devices of
-the path and the bridge from the port, and looks the entry up in the vid
-the forward path used, which the tuple keeps in out.br. With two bridges
-on the path it also checks the outer one. struct flow_offload_tuple
-stays 128 bytes and struct flow_offload 312 bytes on x86_64: the vids
-and the outer bridge bits take the four bytes after out.stale. A gc pass
-over 2000 flows, 1021 of them offloaded to a bridge port, took 200 to
-222 us with the series and 117 to 125 us without it (median of each of
-three runs, no debug options), and no flow was torn down.
-
-Florian's "netfilter: flowtable: revalidate cached bridge destinations
-during GC" (net-next v4 4/8) also tears down a flow whose bridge port
-changed, for a path through one bridge without vlans, by walking
-dev_fill_forward_path() again; this series checks the fdb entry in the
-vid of the flow, through vlan devices and two bridges, and the
-forwarding state of the port. This series does not check the source
-MAC; Gleb's "expire stale direct source MACs" (RFC nf-next v3) does, and
-Florian's patch does for its case.
-
-Tested on nf-next d0d3b08e29cb with v15 3/4 in an x86_64 guest with
-KASAN and PROVE_LOCKING: nft_flowtable.sh passes three runs out of
-three, including the twenty roaming cases in both of its passes, with
-no KASAN or lockdep report. Without this series every roaming case but
-"del" and "age" fails, the two tunnel cases included. net/netfilter and
-net/bridge build without warnings with W=1 (x86_64 allmodconfig), each
-patch on its own, and with BRIDGE_VLAN_FILTERING off.
-
-I used Claude (Anthropic) to help write these patches.
-
-Changes in v12:
-- rebased onto nf-next and Pablo's xmit series v15: the gc checks the
-  fdb entry after nf_flow_dst_check_gc(), on every pass rather than when
-  out.stale expires
-- the vid of the fdb lookup and the outer bridge state are one 32-bit
-  bitfield (struct flow_offload_br) in the four bytes left after
-  out.stale, so the tuple does not grow
-- patch 2 says what two stacked bridges are for (Pablo's question on
-  v11: a vlan device of one bridge that is a port of another) and why no
-  third one fits
-- patch 1: br_port_forwards() has kernel-doc
-
-Changes in v11:
-- rebased onto nf-next and Pablo's xmit series: the gc checks the fdb
-  entry after his nf_flow_dst_check_gc()
-- selftest: the host roams below an IPIP and an IP6IP6 tunnel on the
-  router; Pablo's series offloads such a flow as direct xmit to the
-  bridge port
-
-Changes in v10:
-- the tuple keeps the vid of the fdb lookup (out.bridge_vid) instead of
-  the bridge_vlan bit and the port pvid: a bridge vlan that leaves the
-  port untagged is popped from the encap stack (DEV_PATH_BR_VLAN_UNTAG)
-  or never pushed (DEV_PATH_BR_VLAN_KEEP), so v9 looked in the pvid of
-  the port, which is another vlan when the untagged one is not the pvid,
-  and kept the stale flow (Sashiko). This answers Pablo's v7 question on
-  bridge_vid: no bit can recover that vid
-- the gc also tears the flow down when the port stops forwarding in its
-  vid (STP blocking or a disabled port, a vlan removed from the port,
-  vlan_filtering toggled); v9 kept sending to a disabled port and in a
-  vlan removed from the port. The new patch 1 keeps the forward path
-  from recreating such a flow
-- with two stacked bridges the gc checks the outer one too; v9 checked
-  only the bridge of the transmit port and missed a move on the outer
-- selftest: vid 10 untagged on ports of pvid 1 through a vlan device on
-  the bridge and through the bridge pvid; a move from behind the inner
-  to a port of the outer bridge; the host's port disabled; the vlan
-  leaving the port; vlan_filtering turned off before a roam
-- selftest: the IPv4 roaming cases turn IPv6 off on the host, whose
-  router solicitations crossed the bridge and refreshed the entry the
-  "age" case waits to expire (2 of 8 runs failed)
-- selftest: lines wrapped to 80 columns, namespace names initialised
-  (NIPA checkpatch and shellcheck on v9)
-- Cc coreteam and linux-kselftest (NIPA cc_maintainers on v9)
-
-Changes in v9:
-- reset port_vlans at each bridge in the forward path, so the gc checks
-  the bridge the flow transmits on: with a vlan device of one bridge
-  enslaved to another, v8 counted the vlans below both bridges, looked
-  up the bridge port from the wrong device and read past encap[]
-  (Sashiko)
-- selftest: a bridge port that is a vlan device of another bridge
-- selftest: the roaming cases give socat five times SOCAT_TIMEOUT, as
-  roam_stop() ends it; on a loaded host a case took 109 s and the 60 s
-  timeout ended the transfer before the check
-- authorship: Pablo's patch is credited as such, with his sign-off from
-  his posting and a note of my changes, instead of Co-developed-by; his
-  paragraph on the switchdev notifier alternative is back in the commit
-  message
-- rebased onto current nf-next
-
-Changes in v8:
-- drop bridge_ifidx and bridge_vid (Pablo): the bridge port is found
-  from out.ifidx through the vlan devices below the port, the vid comes
-  from the encap stack (bridge_vlan bit) or is the pvid of an untagged
-  port of a vlan_filtering bridge
-- the fdb check sits in nf_flow_dst_valid() next to nf_flow_dst_check(),
-  the hook is fdb_valid_dst() again, and the comments Pablo pointed out
-  are gone
-
-v11: https://lore.kernel.org/netfilter-devel/20261121205535.1888592-1-julius@bairaktaris.de/
-v10: https://lore.kernel.org/netfilter-devel/20261115005555.645727-1-julius@bairaktaris.de/
-v9: https://lore.kernel.org/netfilter-devel/20261108155344.35845-1-julius@bairaktaris.de/
-v8: https://lore.kernel.org/netfilter-devel/20261017235849.1066624-1-julius@bairaktaris.de/
-v7: https://lore.kernel.org/netfilter-devel/20261014235628.197976-1-julius@bairaktaris.de/
-v6: https://lore.kernel.org/netfilter-devel/20261004171605.3544792-1-julius@bairaktaris.de/
-v5: https://lore.kernel.org/netfilter-devel/20260914072541.897040-1-julius@bairaktaris.de/
-Pablo's patch: https://lore.kernel.org/netfilter-devel/20261014210256.1573072-1-pablo@netfilter.org/
-
-Julius Bairaktaris (2):
-  net: bridge: fill a forward path only to a port that forwards
-  selftests: netfilter: nft_flowtable.sh: roam a host between two bridge
-    ports
-
-Pablo Neira Ayuso (1):
-  netfilter: flowtable: tear down direct xmit flows when the fdb entry
-    moves
-
- include/linux/netfilter.h                     |   7 +
- include/net/netfilter/nf_flow_table.h         |  21 +-
- net/bridge/Makefile                           |   2 +
- net/bridge/br.c                               |   2 +
- net/bridge/br_device.c                        |   2 +-
- net/bridge/br_forward.c                       |  26 ++
- net/bridge/br_nf_utils.c                      |  35 ++
- net/bridge/br_private.h                       |  14 +
- net/netfilter/core.c                          |   3 +
- net/netfilter/nf_flow_table_core.c            |  68 ++-
- net/netfilter/nf_flow_table_path.c            |  27 +-
- .../selftests/net/netfilter/nft_flowtable.sh  | 390 ++++++++++++++++++
- 12 files changed, 591 insertions(+), 6 deletions(-)
- create mode 100644 net/bridge/br_nf_utils.c
-
-
-base-commit: d0d3b08e29cba02a8816d3e1e6091d80ac2aa244
-prerequisite-message-id: <20261217004214.3393410-3-pablo@netfilter.org>
-prerequisite-patch-id: 6061547e1c64ac7b36667cf221d7b1eef9152db7
+diff --git a/net/bridge/br_device.c b/net/bridge/br_device.c
+index 0a1ce9e59a4d4..f5860e88dbe95 100644
+--- a/net/bridge/br_device.c
++++ b/net/bridge/br_device.c
+@@ -402,7 +402,7 @@ static int br_fill_forward_path(struct net_device_path_ctx *ctx,
+ 		return -1;
+ 
+ 	dst = br_fdb_dst_port(f);
+-	if (!dst)
++	if (!dst || !br_port_forwards(dst, path->bridge.vlan_id))
+ 		return -1;
+ 
+ 	if (br_vlan_fill_forward_path_mode(br, dst, path))
+diff --git a/net/bridge/br_forward.c b/net/bridge/br_forward.c
+index 321e63495548c..3015b28905bd4 100644
+--- a/net/bridge/br_forward.c
++++ b/net/bridge/br_forward.c
+@@ -31,6 +31,32 @@ static bool should_deliver_vlan(const struct br_fwd_dst *fwd,
+ 	return br_allowed_egress(nbp_vlan_group_rcu(fwd->port), skb);
+ }
+ 
++/**
++ * br_port_forwards - whether a bridge port forwards a frame in a vlan
++ * @p: the destination port
++ * @vid: the vlan of the frame, 0 without vlan filtering
++ *
++ * The port and vlan part of should_deliver(), for a frame filtered at input.
++ * Called under RCU.
++ *
++ * Return: true if @p forwards a frame in @vid.
++ */
++bool br_port_forwards(const struct net_bridge_port *p, u16 vid)
++{
++	struct net_bridge_vlan *v;
++
++	if (!br_mst_is_enabled(p) && p->state != BR_STATE_FORWARDING)
++		return false;
++
++	if (!br_opt_get(p->br, BROPT_VLAN_ENABLED))
++		return !vid;
++
++	v = br_vlan_find(nbp_vlan_group_rcu(p), vid);
++
++	return v && br_vlan_should_use(v) &&
++	       br_vlan_state_allowed(br_vlan_get_state(v), false);
++}
++
+ /* Don't forward packets to originating port or forwarding disabled */
+ static __always_inline bool should_deliver(const struct br_fwd_dst *fwd,
+ 					   const struct sk_buff *skb)
+diff --git a/net/bridge/br_private.h b/net/bridge/br_private.h
+index 4125289f72648..6e184fdf0f552 100644
+--- a/net/bridge/br_private.h
++++ b/net/bridge/br_private.h
+@@ -1054,6 +1054,7 @@ int br_dev_queue_push_xmit(struct net *net, struct sock *sk, struct sk_buff *skb
+ void br_forward(struct net_bridge_dst dst, struct sk_buff *skb,
+ 		bool local_rcv, bool local_orig);
+ int br_forward_finish(struct net *net, struct sock *sk, struct sk_buff *skb);
++bool br_port_forwards(const struct net_bridge_port *p, u16 vid);
+ void br_flood(struct net_bridge *br, struct net_bridge_vlan *v,
+ 	      struct sk_buff *skb, enum br_pkt_type pkt_type,
+ 	      bool local_rcv, bool local_orig);
 -- 
 2.53.0
 
