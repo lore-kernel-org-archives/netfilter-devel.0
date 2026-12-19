@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679852;
-	b=rHXodil2Pt3QmoW9wSPNdjkhwJcEBomiui4yZTx3h4qFgjagmwtArlgo/zJVaXj7sGx0
-	 YT+PFFLwRyHSR7DMW4JVs6xNvtkDeO95Ll0z6yePB/Gc4CyPtdl0/Y9Rh3ItzvyxeltMn
-	 hTulB6nOpuBMdqQ/EJSvywxEKphy+yROfWXd6zrIaq1lZmRaUTE9zHoB5rZbiYmQIC7HC
-	 pj+OFtF0pHs0Q3qu4AiMddbkTQMvD/YwiybLsX6KMFr8F8MnlF4BQv9LkYyExerqKQHld
-	 FCbg5sO6iSXJDwXo7qxPPEDxa2sHwAi08uS4XqqfSFgtVgGTeSDm3u21ujbYQ/IzKGQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679852;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=AO8Jwu/nIVcZkiOfs0BAmPlZCnfGNg3EpCeHUUnhBx4=;
-	b=dpqSiZJs2L9R7qzu0RT1F3EXavroJNMRjavXNwJzxlhb2CrMx67tr23k3BtGdKec77rG
-	 JM1/+1o1uDmbTeViBVRhc/Srlg2NYA5tXeR2zzaTsH85k07MleuSN2dblviPczEQ/RkDv
-	 aDlC4PtXt10N/ix6Z74r9TEBApxoG+AVL1aL5PWx3idhPeL4qmgHlLcbOa1L3L89vdj0U
-	 GOEvk+HQXCrq57987kPOQOzi6KKZSrNtZe10sLWVE3z4LTk1qRs8S59VIBHgZGZmPA+iy
-	 L8BqJX7yYXgzPVsQpv4kJnuyFAf8i49y3nhH2xVpA2ig4AsYTECdZ46wcfsQmiyWlGw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bairaktaris.de;
-	spf=pass smtp.mailfrom=bairaktaris.de;
-	dkim=pass header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=RwnVIiJ0;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797683377;
+	b=PEw3Qin+9zFKonbVt7Hjzqxw7pZlIHHTJ3/aP29yni8xkvLnrbDEHfnNbXuk16wpik+e
+	 E3xGa6JNKLrfIfd8/AAdIl43/wcHBlcaCAKwGO3li2VGIWQtO3giI6zYpRKGYu34q313z
+	 bIp+gEK/VdLbszLZXuYnVIFwarHDYw7mwufaBOByiru86+4Of6uZiwS80TThojdOhFoSL
+	 mpNvUzJpJjQXA5kTGr4am4+hCtsQmvT2o5cAm/Oh1deZsFNbU3xY05wQa06RF37I9FDwT
+	 ziPn/TGNZ6qkKn2xKktsh+1HgNIG6nUlKO73VeBUZx6uMx/ox+D101zVI4aORoimEaQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797683377;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=c74Nbb9q9po+JoPT7oiImxHaGsNEfcsT5lTRiQDqjEk=;
+	b=Qk12XrxXmdADUuGqd3Isz7Pc6diSX/7F0pj53pdn6mqtHYx7xs45u76IsFCpux2nlDpH
+	 GEZEw6j7HO8u3DcVeNxFU9tuz6W/XJqVpP5AtRbLv0jjbbFVjjRmVVmuIc59KQBR47Xs3
+	 6x+BpQgXSJKwGt3f/6Em8WH4Epf1DcmGaXmeZJGmSBAeu+fwP9Y2R+rxTUtX5yimT4cCT
+	 0rbN6penvmdzhrf1Xj/Uy5kvRG/RdIXicZBPCWCMt0iXayA8TFwq4fq9kluZS2R7zkMDn
+	 jdSgPlkjYtcXIaWGay7MaW7A7KCGDiNtCI0cqlnKW707CA3Pfilq3hfluA6V7J0a13Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fhi7JEIB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFAD606A33F;
+	Sat, 19 Dec 2026 12:29:37 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fhi7JEIB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797683377;
+	b=ucto3F8hNUrIjrp2LvS90wvNvwWGBMkf5M+5RcszPIHQ5OJ9+o2iNUDHERQ6f7c1neEW
+	 iZFnvuGAsF1wSEpZNg55UUJYrydL/GfFG4Kr+cymrvjbehaWz4SNcHE+IA3HvxiLx/mbI
+	 7JT+Beg4eAR2IZ4mH+fgUZ01Q+CZDZzy8lUiQR9i2J0AfrBDcES4uLqpbEZWjMqllkGG6
+	 hp1pC+ewP9kA2ij4ZFf3dGxH/YaW5bMS9obL1jNuzYmE6o8gOkFYWiHAm4gBjt1Q4E6+0
+	 WRiO/89NjeV1dLuoeitjDJFp3FyCLP6KB8m4Q2vAEURrGpcVWNDIOzny+QgrinRaD+Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797683377;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=c74Nbb9q9po+JoPT7oiImxHaGsNEfcsT5lTRiQDqjEk=;
+	b=An5hqlnNg66P8NtMnbHM3zpw9yaRz0laivcn8kws/kdpLwrofqYZaCoCxN8P1FVTKeI0
+	 pHVS78FudpFARRV00qXMK5NcNMm9ifM8TNbZKeKCRNGAKI2ALzAO1UlwlDFtZcnbyX5B2
+	 nVRcv7Jyi08tisYWFis3i+72eCWE2SiRMkwo+RDL6RrJtRR7Lz0OGBnQwAiyEr47HQ/Dy
+	 WToYrUcZFm+TRTRJlmmlw2ibKHnHqUfs6p2Y5WWK/pyE8Mf/4nYCd+Tnjf4FNZuLrhvLC
+	 uzX2j0IneOiKDEMoYTL126r0t64b909HUD1w82FcDW448zFklytgeefr7SrTwNDRkeg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09CEB606A338
-	for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 11:30:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09CEB606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bairaktaris.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bairaktaris.de header.i=@bairaktaris.de header.a=rsa-sha256 header.s=google header.b=RwnVIiJ0
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fffso3152185a12.3
-        for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 03:30:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bairaktaris.de; s=google; t=1797679850; x=1798284650; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=AO8Jwu/nIVcZkiOfs0BAmPlZCnfGNg3EpCeHUUnhBx4=;
-        b=RwnVIiJ0jcqbUy5h+tfS0vGZySGPiu98zPGYNF4QjogzbS6S8Yxhy4RML+6hW2nRg1
-         NH9BCKH7Eb3GJM/zySHtlTByoeS0D5pjZ+4BaB5yq8xL2kcEYbyE2qF6TevsOJYHeoVF
-         uJ2hFytj1MWiJ8kLzFmGY86vsPQJ5akfwSW7Fxx3PTKbKyHYiyqkGnCT+4FLi2lASrH8
-         g0y/IvN+I6+p5ErPTPcK8IdwKuEHD1NuaSyTPbW+UaltNe8XkQlYf1J6NdssadExdlL8
-         GZN2e4nmvQu7tC3SH47aFNXmxBlJi9lk974GUhmv9wWYEz4ZeO9qAGar93/ztBqHqBYL
-         s3zg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797679850; x=1798284650;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=AO8Jwu/nIVcZkiOfs0BAmPlZCnfGNg3EpCeHUUnhBx4=;
-        b=G2p7VtWxl0vgNbHjbNtcS5wUNvp6r5m7XYJLmRHG69Or8Xb6yILlSo/EUgScAiaMU1
-         uhSk9Iq4Mtltkoj3cGDfmhaSH12yrvagsvF4xXiqtOCqz7FVBnNqAqK2V0Gy3SIA+W+H
-         GXVLJAOXJHnnidtrFOHsNVGsDpIq4VuapVhsk6YQlP5fKWrr69/Lc0P1KcrEpSCVZPix
-         lt6KJmKM1XJSUIys9gwjqaA4T/sp4h9aC4pxBGBqvSGdU2Y9znrtyXvpvJ8m76+YNqDy
-         W6LL2NhCGg6GFn5NLLXJxxoqmdUwR5mQ34sXDV3nnhTNY3rHpzDEg9jb/eQYswj9MPHr
-         aRhw==
-X-Gm-Message-State: AB4q+uFZlcDY5WPGtj7ErakuVll0JLT2rQwaoEPJt0nj38AHkkJP010v
-	dfo6cFHKOOnPIlu3zQH4mtx3Z4pikv86s+wjs+wH5NRhA4v0JuatTggJsWxQE0Gb/t8XMPPffLC
-	G3twiF7/3
-X-Gm-Gg: AZFdTZf6EYNJhY8kCodd/VwKs2ryTfp6mmWxC0TL4uSK9XiiOGp81VCgApunkC0iFUD
-	0kfcoFXT0Y99nsisvoexXXlkj5DQk1/zJTKhI9KXoDBdxQDhmMC6JGjracLduSWnaPREwbgx043
-	eEwpadFcIEDaXX+8AdZrcyuFAevqUcyIGEJF+JOTkTiGsSZoeqiOoOsDwdSMsNMQn/BlV3k0N5k
-	ua4eS7T0SJD/I7oi9VYzPwus2c6fATACmekmnqDj+zQaWb7zPoN+VWH5vzfbVl6r+kJjAsH/9ck
-	FLPzVbhNhLd6WDNxFETYiRN0bxuYqdNQjO4YzxIoCcpMPVbL3rCcXIRzGPL25JuHha/wfezZWaQ
-	PsRwtuQvzgtM9qgz7WJkBX5/jNH8wOOseXoRecbgfOw41qNqVeFpjXrDzhu2VeO58E+/kgE0ZJe
-	0xgwXgTQ2Uc94tbG0kYjN5QaCWfc56yYN8eDFspS1NeDHiww2ahW+aubu2KqRF/BlusAdfHcGQu
-	c4mKFvERdhQ3tP9Pdvfl3X7tIAlur9ALww9ytIsC9t6LYM+LWJzWrUI2DMI0dJT4mrhLEqGS8yQ
-	VbYQlSVaErJybn69qQGQUiZ0cGhLTimhxGHnnSs4tSnA/G7zn3pP1lnLTix7Lviu8zQoB0wCXCH
-	AgFPIh14pJ890LaJenJyAzcIf9dTfxyGUI0XIcPE+bLsnLhjeXOiHnnXqrVm4EVfI/bimJ0AjSl
-	V8IxrkcbuS5rlC2j6Rj8aYDEwE5NBtHUJLUVnrpYsY6JtsVNwhs+AhzVzd7VYaz5egmq84cFZQc
-	H5zW/oPTVNIIuUPvmGG5bH5VcEXau6Hd20utz7EMd5+NYgrJLK2iyCxIm/x0WXGjhk3lJ+rGU+8
-	Kt14g6d/BLO+7AfrFqwa/FwnLDF6D3NuUw==
-X-Received: by 2002:a17:907:94c5:b0:c55:7046:e095 with SMTP id a640c23a62f3a-c599c20de4emr75372566b.2.1797679850388;
-        Sat, 19 Dec 2026 03:30:50 -0800 (PST)
-Received: from Desktop.tail070c67.ts.net ([185.152.146.51])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374fdsm34057666b.62.2026.12.19.03.30.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 03:30:49 -0800 (PST)
-From: Julius Bairaktaris <julius@bairaktaris.de>
-To: netfilter-devel@vger.kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Felix Fietkau <nbd@nbd.name>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	Shuah Khan <shuah@kernel.org>,
-	coreteam@netfilter.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH nf v3 4/4] selftests: netfilter: nft_flowtable.sh: cover the bridge pvid kept on a port
-Date: Sat, 19 Dec 2026 12:30:41 +0100
-Message-ID: <20261219113041.2591059-5-julius@bairaktaris.de>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219113041.2591059-1-julius@bairaktaris.de>
-References: <20261219113041.2591059-1-julius@bairaktaris.de>
+	by smtp.kernel.org (Postfix) with ESMTPS id 873A71F000DB;
+	Sat, 19 Dec 2026 12:29:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797683377;
+	bh=c74Nbb9q9po+JoPT7oiImxHaGsNEfcsT5lTRiQDqjEk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Fhi7JEIB1C40zmQFEaYOo4397cvbeXWd9jJFnVXsY+5EoVKbsYEypSVXs0dXme1nR
+	 IPtu4rSDK0a4wCjEt2hqM1v1IaouqJzhpXxjBkt/eQnugxQUbv+JDEpIk+TDlzxfD4
+	 PLHY8SPgzMEBsNHTyibPOEIxvxlY9XdZrTIz0DVCVthASyMoEciVjkLkxkMYDaAMK0
+	 ioBtr06A5r3sG0yAiqopn0xwNfZqCpL3bA7XbuAyIgTPWL22uwrcCOwt+FdYBWZw7g
+	 Iw9Oq05wNnfo5BjILZ/dSN8bG4nPkxJeto0IuTeOQM2KI3pZaynfM73ybznDAusWNf
+	 esEp+2qjKz0rw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 148A655895;
+	Sat, 19 Dec 2026 12:29:36 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 12:29:34 +0000
+Subject: [PATCH RFC nf-next v4 2/2] selftests: netfilter: check source MAC
+ changes on a bridged flow
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -115,116 +83,195 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-mt7620-nf-flowtable-mac-submit-20261209-v4-2-2a13a3149ca8@gmail.com>
+References: <20261219-mt7620-nf-flowtable-mac-submit-20261209-v4-0-2a13a3149ca8@gmail.com>
+In-Reply-To: <20261219-mt7620-nf-flowtable-mac-submit-20261209-v4-0-2a13a3149ca8@gmail.com>
+To: netfilter-devel@vger.kernel.org, 
+ Pablo Neira Ayuso <pablo@netfilter.org>, 
+ Willem de Bruijn <willemb@google.com>
+Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, 
+ coreteam@netfilter.org, "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+ netdev@vger.kernel.org, Shuah Khan <shuah@kernel.org>, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797683374; l=5083;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=EedS3mzKIVG64h6snGPM2X8bHB4Ki2lhRlCiGbTmYuM=;
+ b=0/UK67egdLH5W3G8yzPQAAM8Ir0zFnuvmvDlhPpXIWRgKYs7aS8cabJiYugHeI8g5YfdhWWis
+ D35cURpSc2BCEahXSrKq0xHg5rmqD+abhA4IJ6kOFVZ/EGTmFznuY9U
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Add a case with the address on the vlan filtering bridge br0 itself,
-whose PVID is VLAN 10, and veth0 an untagged member of VLAN 10. ns1
-sends its frames tagged with VID 10 and receives the replies untagged.
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-With VLAN 10 the PVID of veth0 as well, the flow is offloaded. With PVID
-20 on veth0, an untagged frame from veth0 belongs to VLAN 20, so the
-flow must not be offloaded and both forward counters see the whole file.
-Once br0 has VLAN 20 untagged as well and ns1 sends untagged, such a
-frame reaches br0 untagged and the flow is offloaded again. The forward
-path looks ns1 up in VLAN 10, which its untagged frames do not teach the
-bridge, so the case flushes the learnt entries and adds a static one.
+Add the bridged source address regression to nft_flowtable.sh. Route a
+TCP stream through two bridges and change one bridge address while the
+connection is offloaded. Update the peer neighbour entry, then check
+the Ethernet source address at the receiver and the forwarding counter
+on the router. Both directions use direct transmit so a cached dst in
+the opposite direction cannot conceal the bug.
 
-All cases run for IPv4 and IPv6.
+The old source address counter continues growing on the unpatched
+kernel. It stops with the fix, while the new address counter grows.
+Use the existing test script and avoid a conntrack userspace dependency.
+OpenAI Codex (GPT-6) assisted with the test and QEMU runs.
 
-Signed-off-by: Julius Bairaktaris <julius@bairaktaris.de>
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- .../selftests/net/netfilter/nft_flowtable.sh  | 72 +++++++++++++++++++
- 1 file changed, 72 insertions(+)
+ .../selftests/net/netfilter/nft_flowtable.sh       | 128 +++++++++++++++++++++
+ 1 file changed, 128 insertions(+)
 
 diff --git a/tools/testing/selftests/net/netfilter/nft_flowtable.sh b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-index 5b3d0c92a5727..a99683f87a00b 100755
+index 449c518bd947..b062d735a480 100755
 --- a/tools/testing/selftests/net/netfilter/nft_flowtable.sh
 +++ b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-@@ -972,12 +972,84 @@ ip -net "$nsr1" addr add dead:1::1/64 dev veth0 nodad
- ip -net "$nsr1" link set up dev veth0
- }
+@@ -29,6 +29,134 @@ log_netns=$(sysctl -n net.netfilter.nf_log_all_netns)
+ checktool "nft --version" "run test without nft tool"
+ checktool "socat -h" "run test without socat"
  
-+# Another test:
-+# the address is on the vlan filtering bridge br0 itself, whose pvid is
-+# VLAN 10, and veth0 sends VLAN 10 untagged.  ns1 sends frames tagged with
-+# VID 10 and gets them back untagged.
-+test_bridge_self_pvid() {
-+local mac
++# Both paths must use direct transmit. A cached dst in the opposite
++# direction could otherwise invalidate the flow on a route change.
++test_bridge_source_mac()
++(
++	set -e
++	local old=02:00:00:10:00:01
++	local new=02:00:00:10:00:02
 +
-+if ! bridge -V >/dev/null 2>&1 ||
-+   ! ip -net "$nsr1" link add name br0 type bridge vlan_filtering 1 \
-+     vlan_default_pvid 0 2>/dev/null; then
-+	echo "SKIP: could not add vlan filtering bridge"
-+	[ "$ret" -eq 0 ] && ret=$ksft_skip
-+	return
++	local client="" server="" router=""
++	setup_ns client server router || exit $?
++	trap cleanup_all_ns EXIT
++
++	skip()
++	{
++		echo "SKIP: $*"
++		exit "$ksft_skip"
++	}
++
++	setup_link()
++	{
++		local ns=$1 i=$2 mac=$3
++
++		ip link add "port$i" netns "$router" type veth peer name eth0 \
++			netns "$ns" || skip "cannot create veth pair"
++		ip -n "$ns" link set eth0 up
++		ip -n "$ns" addr add "10.0.$i.2/24" dev eth0
++		ip -n "$ns" route add default via "10.0.$i.1"
++		ip -n "$router" link add "br$i" address "$mac" type bridge ||
++			skip "cannot create bridge"
++		ip -n "$router" link set "port$i" master "br$i"
++		ip -n "$router" link set "port$i" up
++		ip -n "$router" addr add "10.0.$i.1/24" dev "br$i"
++		ip -n "$router" link set "br$i" up
++	}
++
++	packets()
++	{
++		ip netns exec "$client" nft list counter ip test "$1" |
++			awk '/packets/ { print $2 }'
++	}
++
++	setup_link "$client" 1 "$old"
++	setup_link "$server" 2 02:00:00:20:00:01
++	ip netns exec "$router" sysctl -qw net.ipv4.ip_forward=1
++	ip netns exec "$client" ping -c 1 -W 2 10.0.2.2 >/dev/null
++
++	ip netns exec "$router" nft -f - <<-RULES || skip "cannot set up flowtable"
++	table ip test {
++		counter slow {}
++		flowtable ft {
++			hook ingress priority 0
++			devices = { port1, port2 }
++		}
++		chain transit {
++			type filter hook forward priority 0
++			meta l4proto tcp counter name slow flow add @ft
++		}
++	}
++	RULES
++
++	ip netns exec "$client" nft -f - <<-RULES || skip "cannot set up MAC counters"
++	table ip test {
++		counter before {}
++		counter after {}
++		chain input {
++			type filter hook input priority 0
++			tcp dport 12345 ether saddr $old counter name before
++			tcp dport 12345 ether saddr $new counter name after
++		}
++	}
++	RULES
++
++	ip netns exec "$client" socat -u TCP4-LISTEN:12345 OPEN:/dev/null &
++	wait_local_port_listen "$client" 12345 tcp
++	ip netns exec "$server" sh -c '
++		while printf "%4096s" x; do sleep 0.05; done
++	' | ip netns exec "$server" socat -u STDIN TCP4:10.0.1.2:12345 &
++
++	# shellcheck disable=SC2329 # called by the wait helper
++	slow_packets()
++	{
++		ip netns exec "$router" nft list counter ip test slow |
++			awk '/packets/ { print $2 }'
++	}
++
++	# A growing receiver counter with no new forwarded packets in the
++	# slow path demonstrates offload without relying on conntrack-tools.
++	# shellcheck disable=SC2329 # called by the wait helper
++	offloaded()
++	{
++		local start
++
++		start=$(slow_packets) || return 1
++		[ -n "$start" ] &&
++			slowwait_for_counter 2 5 packets "$1" >/dev/null &&
++			[ "$(slow_packets)" = "$start" ]
++	}
++
++	if ! slowwait 10 offloaded before; then
++		echo "FAIL: no offloaded traffic with the initial source MAC"
++		exit 1
++	fi
++
++	ip -n "$router" link set br1 address "$new"
++	ip -n "$client" neigh replace 10.0.1.1 lladdr "$new" nud permanent dev eth0
++
++	if ! slowwait 10 offloaded after; then
++		echo "FAIL: no offloaded traffic with the new source MAC"
++		exit 1
++	fi
++
++	last=$(packets before)
++	if ! slowwait_for_counter 5 5 packets after >/dev/null ||
++	   [ "$(packets before)" != "$last" ]; then
++		echo "FAIL: stale source MAC after flow replacement"
++		exit 1
++	fi
++	echo "PASS: offloaded TCP flow uses the new bridge source MAC"
++)
++
++if [ "$#" -eq 0 ]; then
++	test_bridge_source_mac
++	rc=$?
++	if [ "$rc" -ne 0 ] && [ "$rc" -ne "$ksft_skip" ]; then
++		exit "$rc"
++	fi
 +fi
-+ip -net "$ns1" link add name br0 type bridge \
-+	vlan_filtering 1 vlan_default_pvid 0
-+ip -net "$nsr1" addr flush dev veth0 scope global
-+ip -net "$nsr1" link set veth0 master br0
-+ip -net "$nsr1" link set up dev br0
-+bridge -n "$nsr1" vlan add vid 10 dev br0 pvid untagged self
-+ip -net "$nsr1" addr add 10.0.1.1/24 dev br0
-+ip -net "$nsr1" addr add dead:1::1/64 dev br0 nodad
-+ip netns exec "$nsr1" sysctl net.ipv4.conf.br0.forwarding=1 > /dev/null
 +
-+ip -net "$ns1" addr flush dev eth0 scope global
-+ip -net "$ns1" link set eth0 master br0
-+ip -net "$ns1" link set up dev br0
-+bridge -n "$ns1" vlan add vid 10 dev eth0 pvid
-+bridge -n "$ns1" vlan add vid 10 dev br0 pvid untagged self
-+ip -net "$ns1" addr add 10.0.1.99/24 dev br0
-+ip -net "$ns1" addr add dead:1::99/64 dev br0 nodad
-+ip -net "$ns1" route replace default via 10.0.1.1
-+ip -net "$ns1" route replace default via dead:1::1
-+ip -net "$ns2" route add default via dead:2::1
-+
-+bridge -n "$nsr1" vlan add vid 10 dev veth0 pvid untagged
-+test_bridge_xfer "bridge self pvid, tagged from ns1"
-+
-+# veth0 sends VLAN 10 untagged, but its pvid is VLAN 20: an untagged
-+# frame from veth0 is not in VLAN 10, so no flow.
-+bridge -n "$nsr1" vlan add vid 10 dev veth0 untagged
-+bridge -n "$nsr1" vlan add vid 20 dev veth0 pvid untagged
-+test_bridge_xfer "bridge self pvid, other port pvid" slow
-+
-+# br0 has VLAN 20, the pvid of veth0, untagged as well: an untagged frame
-+# from veth0 reaches br0 untagged, so the flow is offloaded.  ns1 sends
-+# its frames untagged.  The forward path looks ns1 up in VLAN 10, the pvid
-+# of br0, which its untagged frames do not teach the bridge: replace the
-+# entry learnt above with a static one.
-+bridge -n "$nsr1" vlan add vid 20 dev br0 untagged self
-+bridge -n "$ns1" vlan add vid 10 dev eth0 pvid untagged
-+ip -net "$nsr1" link set dev br0 type bridge fdb_flush
-+mac=$(ip netns exec "$ns1" cat /sys/class/net/br0/address)
-+bridge -n "$nsr1" fdb add "$mac" dev veth0 vlan 10 master static
-+test_bridge_xfer "bridge self pvid, port pvid untagged on br0"
-+
-+# restore test topology
-+ip -net "$nsr1" link delete br0 type bridge
-+ip -net "$ns1" link delete br0 type bridge
-+ip -net "$ns2" route del default via dead:2::1
-+
-+ip -net "$ns1" addr add 10.0.1.99/24 dev eth0
-+ip -net "$ns1" route add default via 10.0.1.1
-+ip -net "$ns1" addr add dead:1::99/64 dev eth0 nodad
-+ip -net "$ns1" route add default via dead:1::1
-+ip -net "$nsr1" addr add 10.0.1.1/24 dev veth0
-+ip -net "$nsr1" addr add dead:1::1/64 dev veth0 nodad
-+ip -net "$nsr1" link set up dev veth0
-+}
-+
- test_ipip
+ setup_ns ns1 ns2 nsr1 nsr2
  
- test_bridge
- 
- test_bridge_vlan_pvid
- 
-+test_bridge_self_pvid
-+
- KEY_SHA="0x"$(ps -af | sha1sum | cut -d " " -f 1)
- KEY_AES="0x"$(ps -af | md5sum | cut -d " " -f 1)
- SPI1=$RANDOM
+ cleanup() {
+
 -- 
 2.53.0
+
 
