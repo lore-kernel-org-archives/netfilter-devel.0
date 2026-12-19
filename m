@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797687326;
-	b=ujmW25p/lddKnWy9drJ7fZqugW/ZKq4bWZIjahMq3uefCBdA9NuDVjzb9GNlSH+QH4gB
-	 OKb6IJ9OUGJFHXVQoJ2caWKpXwWVzZCdu2Pyub9ithnqIfoxlAq2VSqeSwjG75byXUqiE
-	 /hP5gXFpdJMsi556kaoBnFvjnUqabJbhVBlCVcaaOYT3cAwXGs+de9fM5rfPmpv1nUti+
-	 iWl0slW71Ny2uQRt50qwPVdO427+5OGl1KTqxmxOcu5xdd6FG1MMu8+OVZ7+R705lRaxt
-	 uim2ZV1dblFzpuF3gBng/NJ6NfZUksngJVvmzCcAtd4NxPTA8ccDG4eONG7Q8yn0cuA==
+	t=1797687331;
+	b=Mpv1SmJ4HU/hjVoFU8j6IQzuvEsr2vxR19Ty5uKQzrlFkEFPOfUWLAkfOP/INe1tyQKp
+	 o/Q5DLJQR6XYoji4+/EUw4mcDmWcK3QTJn2h3588XE83NU/2j8TyODvflWwpN48mymVrw
+	 n3Jo2oWN7AfcAm7cj6Yj0baYFKQPU3/HuWFEuzz1LlNmZC969yK22HMhpkS69FmIcfmvQ
+	 uprlGtD3p5HYIwynZ1H5VkL4ID4JLmRV6E3bFrxlAqZa3aCHxrcdVRZNZuPOl6SrLOuQT
+	 evrHTEdc2hKLLyTlvjvJ4TrRQJ5G9novVuzsD0B5JjomVo2yGmEmZXjA6lt/42Tan4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687326;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687331;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=81+Dlh/4or32l7prJw+AfInbPQFv/KGruMnDI+w3tWE=;
-	b=g+Ppry8Xjrwq564PSb/TPxaQ+HJAoEWNInpcj4QdhHf+2YslK2ygTAky1XoAYgb7B2Sz
-	 w7ryij+R1dIG+JmSYoHFjTX0hitAjK2Rp18+8uUu6Wbq5ZR1QXQoiijkLGRpgiVIlyY/6
-	 uKlw2y33N/8Zmp2zdpJdBX/u8A0A8nTXBs9hW3MCkafbfafAYvRcx8PwzE52/72GWKQvh
-	 vzW4KpyHmwW4fFqEPMZ5x7ZjrLoQKaS9zXbTerto2YJGdgb6lW6hCWLlsZJ6yUUuFUmPm
-	 4kby3Oza13dse6oo9Or4VRsI4F7l8bh6kTrwd8aC0+96xtMJf3y8mKgd2e5SBZ2QF4A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=gn8ZTdJexdQm4n4nqABH504ONuqi1UYzJJl8cegXoq8=;
+	b=n83+/6tCRu4JdGC+YB3lDrUOE36SZyP8HSx4C2cOINHg33rqW1m+1GzTfnQ4SJ1uH2GC
+	 95VFmKb4J9ri/mGxqzYEHBv1aO7+3MzjaA2/r5ONKuOn5dTzjz8JLW+7JCoXS6NLvHBao
+	 pb7AfLaanZAitnNrUS0cAD/8z7sH5xB/UpS13kfNbvsvMolXOfsnuor8c5ZbtITfqd1ef
+	 32mHXbOOAZ0NGTLtmXabOhO0DtpET1R3gizEEVfIlgInIh2L5FCtATexxqLBIpvWKVy1W
+	 jFoylYKw0LJfjZkWQq1rlwSaWnwyU0B190B4JqaNp5Qtkj8AaZTR+/vlKSgXO4YR9KQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="TRL+m/6u";
-	arc=none smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+LTYuYD;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84F95606A32F
-	for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 13:35:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84F95606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7582606A32F
+	for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 13:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7582606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TRL+m/6u
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c566b9e2899so496458266b.0
-        for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 05:35:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=t+LTYuYD
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c56b64846dbso351446366b.1
+        for <netfilter-devel@vger.kernel.org>; Sat, 19 Dec 2026 05:35:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797687325; x=1798292125; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=81+Dlh/4or32l7prJw+AfInbPQFv/KGruMnDI+w3tWE=;
-        b=TRL+m/6uie5+LEsm+upNwkQsXiAv4Zv51a2KZwP2PLLMksy3khtZR9zB2klMfJue/i
-         y9L1BfpcvGai9sMqhNgg3cKIQIYbbFvlCuDGx7eZqugg2KHZWAaAIgvJQ0teymsiQExf
-         DnSs9Df5TT+nNxKBVUCIMzMbau/VZK8h4C2f9N1QCY70+Xm7rU61XuEINxDkytWNz8PS
-         cCK9CWmmQtvTZ7vJyXe/ZicEvlBDRaA7ww8+lZX84sxuhNqFm8xMn5fPSz2SFX50GLUr
-         h2Ko9o99PBjMYot3MSiIAPV7SCYF3W0QIrPY37xxeAJtO8oRGUcTfqAX7/Yu+VCPAsec
-         oL1A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797687325; x=1798292125;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797687329; x=1798292129; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=81+Dlh/4or32l7prJw+AfInbPQFv/KGruMnDI+w3tWE=;
-        b=IIPzNZUfvoFgXcFGWh0huJ81/HiLIcwiDYPwwhk8n/6VxJ1Crx8fOTFSlCUHD4HQyv
-         mIYvFTCGOVxH2WSdF0sor0UfwkdtjWxbS97/YzZOXmPA6k7G3gOYZVbaaiU8A+XYzIqu
-         onp6sY3Km0Z0NInD56dd+LqP1wFlXinqZmiRvrXLiWV8r/HWvU0CDjXxH8a5z6l41hSs
-         lWSpCNyTAwhSSwJnMvY2+ZI6/5sQddqhH34fnDOQzqb5p0KKMlc2dsPB5zud9ngLKmgG
-         Lp5/nY6fT08rmaMYRnsdToSORel5cXXJ4XRT8TXmTxgpdsAAiCBBWbA+MIe0YJGsRgnF
-         Ns4g==
-X-Forwarded-Encrypted: i=1; AL+hErHR3D6DAz3ClsGZQQpWDbjforq5yb0nIKMGSMthLyQ1TGRZFDAjjvxG6NFkGs4ehBNu6fC4/g9llcO4bDaq0/w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFBierYC6jSnqv5CCsX3pQIYKsoTVb87TRjlqPl6tFpwMondDbW
-	78WMvWMu3AKdCXRj13HqaIp0BeQxdc9ndwn6av+MPfFH2JD0P0tYTRKC
-X-Gm-Gg: AZFdTZd77lb7F0cVP0JOJVBQJrla5P6Jhj/rgBaOsrgthossX1Q3iCEae9CKSqsWRTA
-	lc1zwQUOycWVlnOZ7l6a2s17uCe8rITQNnVDsb9ALtyxWPYqkjL3LxqnFoNFO6BYps9NwO/glZ8
-	glT8qBkPVgteIDNtLtUjgUGd9FrAkTXskS7c+n/v2hfsgm8TOeJtrRiKxakFclVYUCV2NFS5Pw8
-	8ud46L2Q9Xaf/hkybV6UNftX/yIx0BZt28TO7Ht+Mz4/r1ssFPAjq+UfHCaEHupCkAq77VASnVI
-	t8U/pSHuuywhA9Bsrn7ixaK3ZTjiWl08JWz0RTzsuobO7GWCogDqKxIvKhYn9RvdmWjvYK5FqTB
-	H7Oy6bL6C0YqqSJLCxr9xubYFiBhLRRSsMMneL4HlpfZtGsMyuYSqP54WRPhOkoZHNRWjEBHS7y
-	G3pWRPrKVbLW5AcUz1YLWkMiQUW850K0NMBegTKThvox2jo8hjYVMZm7UE32i4XjyR2kGVxSQ8R
-	QbG9hs2QSv1dUVk5smMbROEd2/xRKuxGqYpQ8jOhaYM+czvJlqjdG0D65Wl+SCnsNi8Kvd5xI9g
-	qbrInKewGPoUtng1V3bMZM0dUPBGi/Y2FsIGHuZwXN3++SwRGezloInn4A==
-X-Received: by 2002:a17:907:7287:b0:c55:cec3:2258 with SMTP id a640c23a62f3a-c599c6da5ccmr96757966b.33.1797687324679;
-        Sat, 19 Dec 2026 05:35:24 -0800 (PST)
+        bh=gn8ZTdJexdQm4n4nqABH504ONuqi1UYzJJl8cegXoq8=;
+        b=t+LTYuYDj+Onalkuou+I/UxypDXChOk1yfpLRaeLUOurUTyELXG6DfJJLubEYjYs1v
+         RLbpCsS2ADaej6+q0S0pvUk0VnWR0FTsEr1ZIjTcy3z+xWzRKzfrGQBaEMoKrC6tKfUx
+         2tWrLlsqM3drhhKiBCnm21C4TWAeOlrhiJwV7ItmRkfFHsMcB/6yxhxDIfPIk6wmzq4k
+         WHjNapGyiQbGW3ZvH5230aAtlAmWBOuNgQHxPN3qjaDbhZ+9SDMzx+8yvEpV5+/pzRsX
+         WHOQeFIRFLLhtfBO5FZ+kWy17SBjPvHBMVhrVAXHexlSNJL4wQxJetIw0D4izZY1R2BF
+         EbXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797687329; x=1798292129;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gn8ZTdJexdQm4n4nqABH504ONuqi1UYzJJl8cegXoq8=;
+        b=IC12K4eqfrRdz0HKWkh76Qbmhx2oPKZYs/Dw/29m9oy2mdJYnPj1PC+lGxdnR34tH9
+         XG6Ic/jp4MykGgn+EbUUDHSRBbfTSl4v4Zw5nAierwIAcTEiPjB/xu6zzLahSF/OtEPN
+         P91tWb9wYbRg9pz/KlA3P92/OI8PMqQ5CsESPpV4TtCgLujJH+QtdyE4agjhDFrmLVsG
+         WZUYKlXDIY+XA8dCw/+TR5eXP5YyyZStBggqpTyOdYlilaevpBp+dLntao7MFEzkEuqL
+         xe023gVOV3c29NonBChYqpSNUKwi2cxPW+LEtDFF68BGzFOugZ9MQnSAvKyOFpiSqmJL
+         1B5Q==
+X-Forwarded-Encrypted: i=1; AL+hErFaOICubjrTYfGi8Mih0YjaeW2+HgCxbs2vikV7yJJ7SGMNzdwnL8g1NLKw2SxdJCrJxWGIEQeS3tgPGimGPXs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHP8zN12S/tDgzzV8ZpcMqak6YDhllda4fMXC4O+R5rqDYxz1vO
+	CMh1XGznOU5mPu7VtehBR3v3X91hM3TSAEqXzRKXsmowNcugo0V7zx9b
+X-Gm-Gg: AZFdTZfmJge+DyFiXyQprks3FATM3HXkX4AwcLB/zin9gvf5g3c/h2kPxjcBAO7VJxR
+	sp55rNCkKv0HsuUBhWhkk2y8rIZA/3iT+TlOx8+p0HnaY3w06Dikt1Ewk8wyEPqT6MOiEpmxG7I
+	Y842zukh3hA6QMZXJKscnxaGQav6ILLDsIY/kDZgqi5MaJizyNh+KP+oTQar51Detr/daZkV5HH
+	gI0V5FfVCu2MN/Qvh1sm6MGpuV/ZNHg6S/AHOiQfc+ee23QkHvWDXHGJ2pWkVKSXtvJBHV2zyvn
+	DUyK5VDzJxqI39CFO+W3vW6X7lB3hrFDrz3rM1gztYjH4V79A8Q8rd9mBx/2xpv3J8wCxvUAx0i
+	LN4pfTvrABUT53P2YxI1R1sJ07coAEqxS0Lo7YT6QC9GGFr7Wfi9cW7af4P8mf40dVE8WsC3tgl
+	UHpxWbApEbpvUcc5A2rMtaIc7AzGAGFAyVeFtrRWFUC/KyzOJzO5oFvm2xFeGcxdDP4DKMk+C5A
+	tY1Klo7VoRAlwYqZQX0tefRX57cAAdN0AE36NwTGTb4a8RbGrXr/qbfk9+Gp3YfCsahLoZt8XuR
+	haXLZCD/GMmtrZUfhiKD4OQN4+NtVbHxqpx/f6mFds0WVDkzpLJdfzO6xw==
+X-Received: by 2002:a17:907:394d:b0:c55:7294:38b3 with SMTP id a640c23a62f3a-c599c53e807mr89965266b.4.1797687328979;
+        Sat, 19 Dec 2026 05:35:28 -0800 (PST)
 Received: from debian13.wyjok.lan ([185.12.23.230])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6326besm40854266b.50.2026.12.19.05.35.23
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6326besm40854266b.50.2026.12.19.05.35.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 05:35:24 -0800 (PST)
+        Sat, 19 Dec 2026 05:35:28 -0800 (PST)
 From: =?UTF-8?q?Mateusz=20Trzesi=C5=84ski?= <matjss3346@gmail.com>
 To: pablo@netfilter.org,
 	fw@strlen.de
@@ -87,10 +88,12 @@ Cc: phil@nwl.cc,
 	florian.fainelli@broadcom.com,
 	netfilter-devel@vger.kernel.org,
 	coreteam@netfilter.org
-Subject: [PATCH nf v2 0/3] netfilter: flowtable: follow the xfrm policies and route changes
-Date: Sat, 19 Dec 2026 13:33:32 +0000
-Message-ID: <20261219133335.1600025-1-matjss3346@gmail.com>
+Subject: [PATCH nf v2 1/3] netfilter: flowtable: look up the xfrm policies after NAT
+Date: Sat, 19 Dec 2026 13:33:33 +0000
+Message-ID: <20261219133335.1600025-2-matjss3346@gmail.com>
 X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261219133335.1600025-1-matjss3346@gmail.com>
+References: <20261219133335.1600025-1-matjss3346@gmail.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -103,69 +106,127 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This puts my two submissions from yesterday together, and adds a fix for
-a third problem, the most serious one: if the outbound xfrm policy
-matches only after NAT, all packets after the first ones leave in
-plaintext (patch 1). This is the normal case on a router that is an
-IPsec client with the LAN behind the tunnel address. Software offload is
-enough.
+If NAT changes the source of a packet, nf_xfrm_me_harder() looks up the
+xfrm policies again with the new addresses and ports. nft_flow_route()
+does not: it takes the dst that the packet has in the forward hook,
+before source NAT, and for the other direction it only does a route
+lookup. So the flow gets a plain route, and all packets after the first
+ones leave in plaintext.
 
-Patch 2 lets flows notice route and policy changes with the offload flag.
-Patch 3 drops plaintext packets that should have come through IPsec.
+This happens for example on a router that is an IPsec client, with the
+LAN behind the tunnel address: the outbound policy matches only after
+NAT. It also happens if the first packet that reaches the flowtable
+comes from the other side and did not arrive through IPsec.
 
-v2:
-- Patch 1 is new.
-- Patch 2 was 2/2 of "netfilter: flowtable: notice route and policy
-  changes with hw offload". Patch 1/2 is dropped, because Pablo's "GC
-  skips dst check for flows in teardown state" fixes the same.
-- Patch 3 was sent alone. It now also handles policies for one output
-  device.
-- Links: https://lore.kernel.org/netfilter-devel/20261218194245.2895380-1-matjss3346@gmail.com/
-  https://lore.kernel.org/netfilter-devel/20261218224237.3839932-1-matjss3346@gmail.com/
+Look up the xfrm policies for both directions when the flow is set up,
+with the addresses and ports that the packets leave with. Flows that go
+through IPsec then use FLOW_OFFLOAD_XMIT_XFRM as before. If a policy
+blocks the packets, or there is no state yet, leave the flow to the
+normal path.
 
-Tested on nf main (7.4-rc5) in UML with UDP over IPv4 and IPv6, with and
-without the offload flag, and compared with the same traffic without a
-flowtable: policies that match before or after source NAT, destination
-NAT and a changed source port, blocking policies, tunnels in one and both
-directions, xfrm interfaces, flows in a VLAN or through a bridge, and
-policies and routes that change during the flow. nft_flowtable.sh passes.
+An AI assistant (Claude) helped to find the bug, write the patch and
+test it.
 
-On a Banana Pi BPI-RV2 (6.18 backport) as an IPsec client, 3998 of 4000
-packets left in plaintext before, and TCP did not work. Now all leave as
-ESP, and TCP is faster than without the flowtable (about 300 and 250
-Mbit/s against 238 and 198).
-
-Not covered:
-- Packets that the hardware forwards are not checked by patch 3. A flow
-  whose outbound route goes through IPsec is not offloaded to the
-  hardware, but one that only has an inbound policy can be.
-- For flows in an IPIP or IP6IP6 tunnel, patch 3 checks only the outer
-  addresses.
-
-On top of Pablo's pending series, patch 1 conflicts in the list of
-includes only.
-
-Patch 2 overlaps with work in progress:
-- With Pablo's draft that stops forcing XMIT_DIRECT for hardware offload
-  [1], patch 2 is only needed for flows through a bridge. Without it, such
-  a flow still kept the old path after an IPv6 route change.
-- Florian Fainelli's series [2] also keeps the dst in these flows, but for
-  validation by the driver only: nf_flow_dst_check() skips it. From
-  reading the code, it does not fix this, and it changes the same lines.
-
-[1] https://lore.kernel.org/netfilter-devel/ayRKFa0zncpZr51_@chamomile/
-[2] https://lore.kernel.org/netfilter-devel/20261217192457.2164510-4-florian.fainelli@broadcom.com/
-
-Mateusz Trzesiński (3):
-  netfilter: flowtable: look up the xfrm policies after NAT
-  netfilter: flowtable: hold the dst in all direct xmit flows
-  netfilter: flowtable: check the inbound xfrm policy
-
- net/netfilter/nf_flow_table_core.c | 12 +++---
- net/netfilter/nf_flow_table_ip.c   | 33 ++++++++++++++
+Fixes: a3c90f7a2323 ("netfilter: nf_tables: flow offload expression")
+Signed-off-by: Mateusz Trzesiński <matjss3346@gmail.com>
+---
  net/netfilter/nf_flow_table_path.c | 69 ++++++++++++++++++++++++++++++
- 3 files changed, 107 insertions(+), 7 deletions(-)
+ 1 file changed, 69 insertions(+)
 
+diff --git a/net/netfilter/nf_flow_table_path.c b/net/netfilter/nf_flow_table_path.c
+index 841f099434d9..e19ca8689ff9 100644
+--- a/net/netfilter/nf_flow_table_path.c
++++ b/net/netfilter/nf_flow_table_path.c
+@@ -10,6 +10,7 @@
+ #include <linux/netfilter/nf_tables.h>
+ #include <net/ip.h>
+ #include <net/inet_dscp.h>
++#include <net/xfrm.h>
+ #include <net/netfilter/nf_tables.h>
+ #include <net/netfilter/nf_tables_core.h>
+ #include <net/netfilter/nf_conntrack_core.h>
+@@ -269,6 +270,62 @@ static int nft_dev_forward_path(const struct nft_pktinfo *pkt,
+ 	return 0;
+ }
+ 
++/* Look up the xfrm policy for the packets of this direction as they leave the
++ * box: with the addresses and ports after NAT, like nf_xfrm_me_harder() does
++ * for each packet. Consumes the reference on dst.
++ */
++static struct dst_entry *nft_flow_xfrm_lookup(const struct nft_pktinfo *pkt,
++					      const struct nf_conn *ct,
++					      struct dst_entry *dst,
++					      enum ip_conntrack_dir dir)
++{
++#ifdef CONFIG_XFRM
++	const struct nf_conntrack_tuple *tuple = &ct->tuplehash[!dir].tuple;
++	struct flowi fl = {
++		.flowi_oif	= dst->dev->ifindex,
++		.flowi_mark	= pkt->skb->mark,
++		.flowi_proto	= tuple->dst.protonum,
++	};
++	struct dst_entry *path = dst;
++	union flowi_uli *uli;
++
++	if (dst_xfrm(dst))
++		path = ((struct xfrm_dst *)dst)->route;
++
++	switch (nft_pf(pkt)) {
++	case NFPROTO_IPV4:
++		fl.u.ip4.saddr = tuple->dst.u3.ip;
++		fl.u.ip4.daddr = tuple->src.u3.ip;
++		uli = &fl.u.ip4.uli;
++		break;
++	case NFPROTO_IPV6:
++		fl.u.ip6.saddr = tuple->dst.u3.in6;
++		fl.u.ip6.daddr = tuple->src.u3.in6;
++		uli = &fl.u.ip6.uli;
++		break;
++	default:
++		return dst;
++	}
++
++	switch (tuple->dst.protonum) {
++	case IPPROTO_TCP:
++	case IPPROTO_UDP:
++		uli->ports.sport = tuple->dst.u.all;
++		uli->ports.dport = tuple->src.u.all;
++		break;
++	}
++
++	if (path != dst) {
++		dst_hold(path);
++		dst_release(dst);
++	}
++
++	return xfrm_lookup(nft_net(pkt), path, &fl, NULL, 0);
++#else
++	return dst;
++#endif
++}
++
+ int nft_flow_route(const struct nft_pktinfo *pkt, const struct nf_conn *ct,
+ 		   struct nf_flow_route *route, enum ip_conntrack_dir dir,
+ 		   struct nft_flowtable *ft)
+@@ -308,6 +365,18 @@ int nft_flow_route(const struct nft_pktinfo *pkt, const struct nf_conn *ct,
+ 		return -ENOENT;
+ 	}
+ 
++	this_dst = nft_flow_xfrm_lookup(pkt, ct, this_dst, dir);
++	if (IS_ERR(this_dst)) {
++		dst_release(other_dst);
++		return -ENOENT;
++	}
++
++	other_dst = nft_flow_xfrm_lookup(pkt, ct, other_dst, !dir);
++	if (IS_ERR(other_dst)) {
++		dst_release(this_dst);
++		return -ENOENT;
++	}
++
+ 	nft_default_forward_path(route, this_dst, dir);
+ 	nft_default_forward_path(route, other_dst, !dir);
+ 
 -- 
 2.47.3
 
