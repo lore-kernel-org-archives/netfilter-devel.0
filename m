@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797731465;
-	b=xFoTgQFpFLoO0YPEZUmX42sy2XViA06wGpPmEEGqY9QLkSOh6fLyDkCp/aOFWnxSSewh
-	 sRSEB4zEPf5Ftuv09dkhml1Aa10T+hF722djUY/gf+VODhwSwKexPB559msHyUzW6SOfT
-	 yjSyiVapAt3aHn7r1GSBDPrF4kCOV+pxr4dnduATW7h+dC/rvnk84A28uufUWehTsVdjC
-	 jik+wI3KIbkBhffrORZw+NNitLCRz1Dk/CGP1xOASaXk+ijIDCWBhL2SwpwGYd+vME3VL
-	 jfncM0vbTiV4+3g7SpLad4kfF+Vq8SnrZK7pArb7uDj+mWvvu5amFMHX+RdqFQlikxw==
+	t=1797731467;
+	b=lmFH4HnrMiCE34a7dASd/wHWvnYtrSTv3HVNbb/gH5H0tz/JmrwW2C3jQI2VmSKpbskT
+	 No6CUCuA5aF4dH606Sz+9OHpeIRI8gGn01sCDpPS1CZSsF5rIDedeC9ztqX7fss+zA+dr
+	 688BKrSD5Xyz9Eu4GsXo02vQO0AI09pv8qQ14GtuJfTyElmxaNxxcWnhnefUMd3lTd+9q
+	 2b2gctAeEd5B1cFuIolZYhlnsFB7WEv1NKPKWAH4vYU4x3/NKB0z20hSuwySFvGy75ub8
+	 x5gb0bsPPX1ePJyIXPgrlykVMMD4fKK1Ronwqesut4P4awet7SRDkegc6vns7m/uAbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797731465;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797731467;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=bc1F6al46TSfBBnNyIE2X2tB0qIEWb7bjHk2gtxMj5c=;
-	b=RxT3YXKWToR8+ZKJ4rxO5LCpkrPlzdllauU3GDLFIncYSKnXG9L35DYpmzRT8JckmQhf
-	 S6ArRJax/MF3B8l7kMsURLiGAKpQUf9u8+WEN0r52aiAW3MKDYRzHYi2NZjz1NdSuNyB8
-	 QScCiTMaxppYAhFUz17m7zUiLWVYP42LMydxmTrTvSE8PtmUaZgrBJDQLpbVDGpEbaXO6
-	 QqeCzR1GIUzhGSsQSeWoBWs5MYdR/5uOp11meKhMSEkR/YLg0pZvVuorYVV7LpmpA85CD
-	 htV06POFjadFHljlfHZqpUhx3wJzuQ9ppajHHDi4K4cnDbx7uuRQgTngOcYRKGJ9UgQ==
+	bh=kJZ1OXCvuWMrdsyMqlqXD8INTkFL7CS+9hFjzx4vi20=;
+	b=0OpoCST9XdcTyGBXZ3m1yUeAV2N0Jwzlblp0hbdrZVn9/IgPC7rcWdcXe2nCOu//gfX2
+	 JzIY8gXBR2iRohGtThXgTbvlj7fRwfoPSjG4B8TC05/Q0UCY7xL5RepbbDeWOYmpZqt1u
+	 HZj5spPDu3bj35nE+0LF3pRcKIuQ1p5e7rCurskz6NRigqEhfXPNulEmIutGpSwfyqirV
+	 qNUMNmpTQdUX0AM8PAtAKrmM8EK6guLe/spBIzUMMAgoGvumENH9buA567bFpty+LZ6Jl
+	 qGn6HqNFr8onWjV2DQaA3/M2e4ULIxh8+1giEa8ZPZGL3d69noFwTspjjSM9coLC8Dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2vOoPFY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjt08tFt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3306606A338;
-	Sun, 20 Dec 2026 01:51:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30437606A33C;
+	Sun, 20 Dec 2026 01:51:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2vOoPFY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 028B41F000D9;
-	Sun, 20 Dec 2026 01:51:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mjt08tFt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CCD71F000DB;
+	Sun, 20 Dec 2026 01:51:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797731464;
-	bh=bc1F6al46TSfBBnNyIE2X2tB0qIEWb7bjHk2gtxMj5c=;
+	s=k20260515; t=1797731466;
+	bh=kJZ1OXCvuWMrdsyMqlqXD8INTkFL7CS+9hFjzx4vi20=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=P2vOoPFYN41Ls5JEr9yjBMYxx5Ha0ajBg4HgvTSa6dI4My5dYfw8EaDHHZMf07fFr
-	 jZYOa2wl10YT+FSOw9bFGnlfJ5TJOJ0c0x3d0Dhck4Ox3lNBQI1kw3ME20VUAS5ycb
-	 KtuWSTI9SZ+snKvlqb+55WEaLyUxVUoUndUvbXK9H6YSgtYT7FUfmS8bqXs16CNQRU
-	 VCpxE/odq8wp/vIB1+M4+/+tYQt6VUCzxY2xBubjVQD6Y8DOlBYLyWXKNwcY884BkO
-	 VrlOdVGVnw/Nac8CSgpK73A3WL/6N2ab/fiqPLHfidZZ8JFT7IOFN4qXjaIoKBodSA
-	 hzzUt30REMxBA==
-Subject: Re: [PATCH net-next 04/14] netfilter: ctnetlink: support port filters
- for SCTP
+	b=Mjt08tFtwGZ60lfFzRpeQpLx5KBDihcvshkZd95T2LxgtIYkAH8kNcxkQPE4+Vat0
+	 B9ouosCn+OXPYtKsCuq6SLbdkuUzBGEZ7WknQ+pa62tg5dG83MmoSSrL+h39tpUgaf
+	 BbzQ3fwgdyU9j+ngee8jmDLGrRQ11GIGc5C8Zcj1/+giTcaX/mEUBNAJ/GOmaofZMJ
+	 xgT3czGem2LuNKeJiEOZTCYFvuTaEXxDJdI0yuskq9j4rdZ9oQuprC/E/Nq88vuH3d
+	 yl3WBRJ24gYkzySF2QKojCO6c6Kh8qNhlcUahltJewiJzEWNkOUEVDjnI3trUdi8f1
+	 H+QVJ3yYJ54VA==
+Subject: Re: [PATCH net-next 11/14] netfilter: nft_ct: validate hook and
+ priority for ct zone set
 From: netdev-bot+sashiko@kernel.org
 To: pablo@netfilter.org
 Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net,
  netdev@vger.kernel.org, kuba@kernel.org, pabeni@redhat.com,
  edumazet@kernel.org, horms@kernel.org, fw@strlen.de, ja@ssi.bg
-Date: Sun, 20 Dec 2026 01:51:03 +0000
-Message-ID: <179773146355.3147.7072905100193255755@kernel.org>
-In-Reply-To: <20261219010440.3670534-5-pablo@netfilter.org>
-References: <20261219010440.3670534-5-pablo@netfilter.org>
-X-sashiko-severity: High
+Date: Sun, 20 Dec 2026 01:51:05 +0000
+Message-ID: <179773146580.3147.12397989241403769720@kernel.org>
+In-Reply-To: <20261219010440.3670534-12-pablo@netfilter.org>
+References: <20261219010440.3670534-12-pablo@netfilter.org>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
@@ -64,10 +64,10 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -75,114 +75,133 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [High] The fix is incomplete because GRE has the same bug the patch
-  fixes for SCTP.
-- [Low] The commit message describes a user-visible bug that destroys
-  state, yet the patch has no Fixes: tag.
+- [Medium] The new nft_ct_set_zone_validate() in net/netfilter/nft_ct.c
+  makes the kernel reject 'ct zone set' rulesets that load today.
 
 --
 
-netfilter: ctnetlink: support port filters for SCTP
+netfilter: nft_ct: validate hook and priority for ct zone set
 
-This commit adds IPPROTO_SCTP to the protonum switch in
-ctnetlink_filter_match_tuple(). With it, CTA_PROTO_SRC_PORT and
-CTA_PROTO_DST_PORT filters are compared for SCTP conntrack entries.
-Before this, those filters were accepted for SCTP but never compared, so
-filtered dumps and filtered deletes matched every SCTP entry.
+This adds a .validate callback for the "ct zone set" expression. The
+callback limits the expression to prerouting/output base chains
+(prerouting only for bridge) with a priority before conntrack, and
+rejects NAT chains and families other than ip, ip6, inet and bridge. The
+patch carries Fixes: edee4f1e9245 ("netfilter: nft_ct: add zone id set
+support").
 
-> netfilter: ctnetlink: support port filters for SCTP
->
-> The kernel side filtering of ctnetlink compares CTA_PROTO_SRC_PORT and
-> CTA_PROTO_DST_PORT only for TCP and UDP entries. The SCTP l4proto parses
-> these attributes into the filter tuple, so a filter such as "protonum
-> SCTP, src port X" is accepted, but the port is not compared and every
-> SCTP entry matches. A filtered dump then lists all SCTP entries, and a
-> filtered IPCTNL_MSG_CT_DELETE removes all of them.
+> diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
+> index 5a8db55920364..7a1661a2189c6 100644
+> --- a/net/netfilter/nft_ct.c
+> +++ b/net/netfilter/nft_ct.c
 
-[Severity: Low]
-Should this patch carry a Fixes: tag?
+[ ... ]
 
-The commit message describes a bug: a filtered delete meant for one SCTP
-port removes every SCTP conntrack. The subject reads like a new feature,
-though, and there is no Fixes: tag, so stable trees may not pick this up.
+> @@ -755,6 +756,46 @@ static const struct nft_expr_ops nft_ct_set_ops = {
+>  };
+>  
+>  #ifdef CONFIG_NF_CONNTRACK_ZONES
+> +static int nft_ct_set_zone_validate(const struct nft_ctx *ctx,
+> +				    const struct nft_expr *expr)
+> +{
+> +	unsigned int hooks;
+> +	int err;
+> +
 
-The TCP/UDP-only switch in ctnetlink_filter_match_tuple() comes from
-commit cb8aa9a3affb ("netfilter: ctnetlink: add kernel side filtering for
-dump"). That commit limited port filtering to TCP and UDP flows. It did
-not reject port flags for other protocols whose l4proto parses them.
+[ ... ]
 
-Would something like this fit:
+> +	switch (ctx->family) {
+> +	case NFPROTO_IPV4:
+> +	case NFPROTO_IPV6:
+> +	case NFPROTO_INET:
+> +		hooks = (1 << NF_INET_PRE_ROUTING) | (1 << NF_INET_LOCAL_OUT);
+> +		break;
+> +	case NFPROTO_BRIDGE:
+> +		hooks = (1 << NF_INET_PRE_ROUTING);
+> +		break;
+> +	default:
+> +		return -EOPNOTSUPP;
+> +	}
+> +
+> +	err = nft_chain_validate_hooks(ctx->chain, hooks);
+> +	if (err)
+> +		return err;
+> +
+> +	if (nft_is_base_chain(ctx->chain)) {
+> +		const struct nft_base_chain *basechain = nft_base_chain(ctx->chain);
+> +
+> +		if (basechain->type->type == NFT_CHAIN_T_NAT ||
+> +		    basechain->ops.priority >= NF_IP_PRI_CONNTRACK)
+> +			return -EOPNOTSUPP;
+> +	}
 
-Fixes: cb8aa9a3affb ("netfilter: ctnetlink: add kernel side filtering for dump")
+[Severity: Medium]
 
-Or would the later commit that added CTA_FILTER support to the flush path
-be the better reference?
+Will nft_ct_set_zone_validate() reject rulesets that work reliably today?
+The patch has a Fixes: tag, so it will likely be backported to stable.
+Two cases look affected.
 
-> diff --git a/net/netfilter/nf_conntrack_netlink.c b/net/netfilter/nf_conntrack_netlink.c
-> index 3faa8f0f8f35e..a553102745ed6 100644
-> --- a/net/netfilter/nf_conntrack_netlink.c
-> +++ b/net/netfilter/nf_conntrack_netlink.c
-> @@ -1127,6 +1127,7 @@ static int ctnetlink_filter_match_tuple(struct nf_conntrack_tuple *filter_tuple,
->  	switch (ct_tuple->dst.protonum) {
->  	case IPPROTO_TCP:
->  	case IPPROTO_UDP:
-> +	case IPPROTO_SCTP:
->  		if ((flags & CTA_FILTER_FLAG(CTA_PROTO_SRC_PORT)) &&
->  		    filter_tuple->src.u.tcp.port != ct_tuple->src.u.tcp.port)
->  			return 0;
+The first case is inet ingress. For NFPROTO_INET the hook mask does not
+include NF_INET_INGRESS. A chain like this one:
 
-[Severity: High]
-Does GRE have the same over-match that this patch fixes for SCTP?
+  table inet t {
+    chain c {
+      type filter hook ingress device X priority P;
+      ct zone set 1;
+    }
+  }
 
-In nf_conntrack_proto_gre.c, nf_conntrack_l4proto_gre uses the same
-shared port helpers as SCTP:
+now fails in nft_chain_validate_hooks() with -EOPNOTSUPP. Before this
+patch, nft_ct_set_init()->nf_ct_netns_get(net, NFPROTO_INET) succeeded
+and the rule loaded.
 
-	.tuple_to_nlattr = nf_ct_port_tuple_to_nlattr,
-	.nlattr_tuple_size = nf_ct_port_nlattr_tuple_size,
-	.nlattr_to_tuple = nf_ct_port_nlattr_to_tuple,
-	.nla_policy	 = nf_ct_port_nla_policy,
+The commit message says:
 
-So a CTA_FILTER request with protonum IPPROTO_GRE and the PROTO_SRC_PORT
-or PROTO_DST_PORT flags is accepted along this path:
+  "Such rulesets were accepted before, but only worked as a side effect
+   of hook ordering."
 
-ctnetlink_alloc_filter()
-  ctnetlink_parse_tuple_filter()
-    ctnetlink_parse_tuple_proto()
-      nf_ct_port_nlattr_to_tuple()
+Is that accurate? Inet ingress runs from the netdev ingress path. That
+path always comes before ip_rcv() and the PRE_ROUTING hooks.
 
-nf_ct_port_nlattr_to_tuple() stores the value in src/dst.u.tcp.port,
-which aliases gre.key, and then returns 0.
+So the template that nft_ct_set_zone_eval() attaches always reaches the
+defrag hook at -400. There, nf_ct_defrag_user() reads the zone from it:
 
-The switch in ctnetlink_filter_match_tuple() still has no IPPROTO_GRE case
-and no default. GRE entries therefore skip the comparison and the function
-returns 1.
+  zone_id = nf_ct_zone_id(nf_ct_zone(ct), CTINFO2DIR(ctinfo));
 
-That would mean a filtered dump for "protonum GRE, port X" lists every
-GRE conntrack. A filtered IPCTNL_MSG_CT_DELETE would delete every GRE
-conntrack in the netns, through this path:
+The template then also reaches nf_conntrack_in(). This order is fixed by
+the packet path, so these setups seem to work every time.
 
-ctnetlink_del_conntrack()
-  ctnetlink_flush_conntrack()
-    nf_ct_iterate_cleanup_net()
+The second case is a priority of exactly NF_IP_PRI_CONNTRACK (-200). For
+the bridge family, -200 is NF_BR_PRI_FILTER_BRIDGED, i.e. "priority
+filter". Bridge conntrack prerouting is registered at the same priority
+in nf_ct_bridge_hook_ops:
 
-The commit message's reasoning about the same offset also holds for
-gre.key. It is a __be16 at the same offset in the union. Nothing else in
-the series appears to handle GRE.
+  .priority	= NF_IP_PRI_CONNTRACK,
 
-A related case is a protonum that resolves to an l4proto without
-nlattr_to_tuple. One example is the generic l4proto, used for GRE when
-CONFIG_NF_CT_PROTO_GRE is disabled. There, ctnetlink_parse_tuple_proto()
-neither parses nor rejects the port flags:
+nf_hook_entries_grow() places a newly registered hook in front of
+existing hooks with the same priority:
 
-	l4proto = nf_ct_l4proto_find(tuple->dst.protonum);
+  if (inserted || reg->priority > orig_ops[i]->priority) {
 
-	if (likely(l4proto->nlattr_to_tuple)) {
+On a first load, nf_tables_addchain() registers the chain hook before
+the rule's init registers the bridge conntrack hooks. Conntrack then runs
+first and the rule has no effect.
 
-Those filters are silently ignored as well.
+Bridge conntrack may already be registered, for example on a ruleset
+reload while the old rules still hold the netns reference. In that case
+the new chain goes first and the rule takes effect. The new check rejects
+these configurations too, and the commit message does not mention them.
 
-Would it make sense to add IPPROTO_GRE to this case list too? The other
-option is to reject proto filter flags that ctnetlink_filter_match_tuple()
-cannot handle for the given protonum.
+An nft batch is atomic, so one rejected "ct zone set" rule stops the
+whole ruleset from loading. After a stable update, could a host come up
+without its firewall, where before the worst case was a rule that
+silently did nothing?
+
+Separately, ingress is not the only placement where defrag sees the
+zone. Prerouting/output chains below -400 (like iptable_raw's
+raw_before_defrag) are still accepted, and they also run before defrag.
+
+Could NF_INET_INGRESS stay allowed for inet? If not, could the commit
+message mention the rejected cases, given the stable backport?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219010440.3670534-2-pablo%40netfilter.org
