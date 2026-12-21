@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797858318;
-	b=eAmnqNi3bYYSgVlf+CJQFwYQGBJJJLoQHm+D/4bHZPFyQ0JtaOLYaTTYCl1Tq4Dh6mFL
-	 LMUTj/TIEcF3kbGkgaZvC2T/gBV/yDF4iBiszdqx2QjJzLfkB3gBNJbSMmVamaj7KV5tv
-	 VuVUFLi2BLv874PNifflvWiFJtICyO6EvJwU2DItfBJlyms2fllrhbsjV/2CcFS9/Snis
-	 mI3yMVCPmjGJfWZSSrt/ayeCR0LcbZlP39NGphXLfNQPmA8pdAy+wBGwnJo6opgAvw44Y
-	 BTCzWpxLgoaBYnyBrjOSfUpw0AZ7Iwa3JDOZ55o/mJCbGyI1UaA/dAQKPb5xMHPpf6w==
+	t=1797861331;
+	b=LtyCkUjBne7LBhiSap5UZHTU0yrixZ/NiQVhegQ98zq7E7AuPNPHHfqvc+Wv+zsIk4Ib
+	 e6P/FCkIwb/Kp3rOs/uY+L76IUOKPxXSXJQ02tj8gVgirQBYSM+0ETTOlbZH6TtjeBPLr
+	 pv8Wxwtxb4cfo18FMhXyXCyy6ceK2qxChsCnIq5ajnCJLIO3UD48ZFxTFHA5B3sh6ndrB
+	 C2VKQ5MfImxb8Em1wgZ2toE/rcCVe4Myv8DNcj+7+tsSuBsXx4GfhEVdcjHWL3SsU2ztP
+	 Zyf1dv/q1nuPBwB7I8EzH++cCdEUpZ7XJJ8kG8+IRT/ml/1Zl+MKM79n3+YNVzn/7TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797858318;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861331;
 	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
 	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Spam-Status:
-	 X-Spam-Checker-Version;
-	bh=cDXrvwqkjg6w9KMsQsxmu8ORDblRGGx0kb7XQbf8GLs=;
-	b=vQN+cQTL7xHkWSGL+pSqG1sfThmhUzBnuVqSg/BRzJsE2ddDmO6X+kUP5Mgo8g28cqGK
-	 eJalT1esUZknpN0enAm+As4OPQazvXkVDH3B3cxCSrUXmigxkO8/Roda68rCHQzNCVuED
-	 zmU6Re7ol7UtpGdblUFIesDUxMrnPoFlXXXFL0zAF8QK6MTZEJgs5iu6w9rFs/ReMkW2t
-	 SfogejO0uHmHI+MCSC3kpDxPSlteaSUBzvd6cSoOZ5I6w1tLK+6p+M8fk1RLTryRwBXF2
-	 Z4UVFN7/d57crxHQTZ7370rKWASKsn8CltkegroBxHoATmSxNEg9HwQwYYpK/0zWeog==
+	 In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=OBzi+XUQ4OqcNsjmtD+7WI6WWbSFqqD0N6qaI6DNAd8=;
+	b=aH/mH+TFSQEIhn4IgpS0w+7QT9FxF6UAc6bQIKhA59/v8JKv9S6JrqSGXnQ5hF6a9wMv
+	 r4labf891qqsPTN+9NzYyPUW0zFh8G/BzHuzAqtDhSTWbNZBy0VcBt8eINmDwyZ4gDAn+
+	 m3Z5M3jIgwLw7pS4ZZ2KpVFX1iUO5f/aT1yWtqSt8pvtyre3IcMn8vGMt7zYM1nOODRQK
+	 JfLt/wJnVWBfNYDc5m4tTrchLoCR9DbRkEjCz3NddvdnL0WlXibaX7DrG4IKgeXYOdPJC
+	 Q9K7Cf1s2zUmXv2HUlnFMkgEOVlF5q7PQ7297+71UuETlYa0PnSwrga3PoHy8yO64Rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=netfilter.org;
 	spf=pass smtp.mailfrom=netfilter.org;
-	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=vLMvRvyq;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=cUAmdUtb;
 	arc=none smtp.remote-ip=217.70.190.124
 Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1143D606A31A
-	for <netfilter-devel@vger.kernel.org>; Mon, 21 Dec 2026 13:05:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1143D606A31A
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 59E00606A334
+	for <netfilter-devel@vger.kernel.org>; Mon, 21 Dec 2026 13:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E00606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=vLMvRvyq
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=cUAmdUtb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
-	s=2025; t=1797858316;
-	bh=cDXrvwqkjg6w9KMsQsxmu8ORDblRGGx0kb7XQbf8GLs=;
+	s=2025; t=1797861328;
+	bh=OBzi+XUQ4OqcNsjmtD+7WI6WWbSFqqD0N6qaI6DNAd8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=vLMvRvyqKfDelGXBwF8ZTUKhsyWSGZIUa3NkGn2Vx7lJs72EeRLOzho/3sUMBMb9B
-	 3/gLIzofMjQRVf0HfNBFP3CyGvZMaY1Z93M7cGNl/+F4Of7RLqbe2CCNwiX5d/GuyD
-	 I9r3/qbGAXg8K8Am8j5Zpa4wC0nlW7wp4ZtlJs9F/ZI+PTdSPEqM0yxyUVExNcviXR
-	 iVvpuK3zWU2lQevDtY+Hal5L8fjlhSLSXwBDKCfVvmCEH+db1+FXaSFe6N8ucigv/O
-	 9XWTbNfEcU9haDLqdVUHeFXuqoPWpymemMuOuybmwXJRLkguGSnbqnSqn00zui5cCS
-	 NQtlKD5RsGhyQ==
+	b=cUAmdUtb6/m9q9nOt+s27FlQGi410vx0/Tp1TwAVCwgcEys7f+j5LRnsPVrQ3Y77z
+	 ru/q3u3FXeaFn94WunHaD6RPNqKzQfPh+UssHTXdAgVNJylmM5gOShlxBSbAjse1qS
+	 f1byaWgzPuMBEeQdOoE8Xm/HNa0DbR0Ao672nKzoe0Z3OIRFBH0Ju56obWV7XM2MHQ
+	 BDILVyVVLie8eOqNINg/TC9XzFwDek7DaaHSG5U/fsmChVljWrmVPrpWEsHWYmPh5X
+	 wdzmoTnrux4ne9K6q5dwOjJBjyUtSDJt4e5/p4puV9Jx5H//Q77tmo4g5CFIepkFPK
+	 7+/dFhE/pAzyQ==
 Received: from netfilter.org (mail-agni [217.70.190.124])
-	by mail.netfilter.org (Postfix) with UTF8SMTPSA id 4741C6005A;
-	Mon, 21 Dec 2026 14:05:16 +0100 (CET)
-Date: Mon, 21 Dec 2026 14:05:13 +0100
+	by mail.netfilter.org (Postfix) with UTF8SMTPSA id CC15B6007B;
+	Mon, 21 Dec 2026 14:55:28 +0100 (CET)
+Date: Mon, 21 Dec 2026 14:55:26 +0100
 From: Pablo Neira Ayuso <pablo@netfilter.org>
-To: =?utf-8?B?5YiYIOemuemTrQ==?= <liuyuming918@outlook.com>
+To: CLS Labs <cls-labs@protonmail.com>
 Cc: "netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>
-Subject: Re: [REPORT][UPDATE] nft_inner stale parse context: DROP-rule bypass
- demonstrated
-Message-ID: <aykkCV4qcZ3L4ZNE@chamomile>
-References: <MW4PR20MB539807932554E6DD17095B569D5A2@MW4PR20MB5398.namprd20.prod.outlook.com>
+Subject: Re: [PING] [RFC] nftables: Irreversible ruleset lockdown until reboot
+Message-ID: <aykvzuV4B0pN8lsJ@chamomile>
+References: <GU_4oHCpG4KRgWwbjGOCAUBqKyDOJAgwAZP0i7ZYTZIhhU4zKRbMhnrELnimPygg0YiTEbMCYzCxPP3n5vBY7k_FbtpzQnno87QTxmic1-w=@protonmail.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -66,31 +64,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <MW4PR20MB539807932554E6DD17095B569D5A2@MW4PR20MB5398.namprd20.prod.outlook.com>
+In-Reply-To: <GU_4oHCpG4KRgWwbjGOCAUBqKyDOJAgwAZP0i7ZYTZIhhU4zKRbMhnrELnimPygg0YiTEbMCYzCxPP3n5vBY7k_FbtpzQnno87QTxmic1-w=@protonmail.com>
 
-On Sun, Dec 20, 2026 at 10:58:26AM +0000, 刘 禹铭 wrote:
-> Hello netfilter maintainers,
+On Fri, Dec 18, 2026 at 05:36:18PM +0000, CLS Labs wrote:
+> Hi,
 > 
-> Follow-up to my earlier report today, "[REPORT] netfilter: nft_inner: stale per-CPU parse context across different flags/hdrsize". I extended the dynamic PoC to use a real drop verdict. The stale cache can bypass an intended nftables DROP rule, not merely produce a counter mismatch.
+> Following up on this RFC submitted on December 11 [1].
 > 
-> Same 128-byte IPv4/UDP packet as before; X=11223344 at wire36, Y=deadbeef at wire70, inner IPv4 saddr at wire62=0a000001. Rules were accepted via raw NFTA_INNER_EXPR attributes and ended with counter drop:
+> Could an irreversible ruleset lockdown mechanism be
+> implemented in nftables and considered for upstream inclusion?
 > 
-> 1. ABDROP: A(type VXLAN, hdrsize8, flags HDRSIZE|LL=0x3, reads network+12==10.0.0.1) followed by B(same type/hdrsize, flags HDRSIZE|TH=0x9, reads transport+0==11223344), then drop.
+> I would like to encourage a technical discussion on this
+> proposal, including potential implementation strategies,
+> design considerations and the next steps towards integration.
 
-Please, stop filling up nonsensical reports.
+I'm missing how this feature make it your box more secure.
 
->    - A-only and B-only each match this packet when evaluated freshly.
->    - With A before B, B reuses A's inner_thoff=70 and reads Y instead of X, so B's cmp breaks the rule.
->    - Observed: rule counter 0 packets/0 bytes, sendto did not return EPERM, UDP receiver on loopback:4789 printed RECEIVED=100 wire_len=128. The packet should have been dropped but reached user space.
-> 
-> 2. ASDROP positive control: A followed by a second expression with the same flags0x3/hdrsize8 reading Y at offset70, then drop.
->    - Observed: counter 1 packet/128 bytes, sendto returned Operation not permitted, receiver printed RECEIVED=0. This confirms the drop verdict and receiver path work when the parse configurations agree.
-> 
-> Thus an administrator's multi-condition inner DROP rule can fail to match and allow a crafted packet through when a prior same-type inner expression uses different flags/hdrsize. The cache key omission is the same one described in my first message. Prerequisites remain CAP_NET_ADMIN/raw netlink to install those differing inner configurations, and the final payload read is still bounded by skb_copy_bits; this is a filtering-logic bypass, not a memory-corruption claim.
-> 
-> The full updated archive (source for ABDROP/ASDROP, UDP receiver, logs, English report, SHA256SUMS) has been sent as nft-inner-stale-context-submission-v2.zip to cve@kernel.org with the supplementary CVE request. I can send the source attachments to the list as well if preferred.
-> 
 > Regards,
-> Liu Yuming
-> liuyuming918@outlook.com
+> CLS Labs
+> 
+> [1] https://lore.kernel.org/netfilter-devel/6AAtjtjRQQfT7abOHBd0W98W5tV0yNGDl-ExUxgt_gXHJp1JsxP4dxnGEiNK0dNYyOhlTjHZJyRTls7JnGIdyEdYBg3NKRRy30uyJfuu_GA=@protonmail.com/
+> 
