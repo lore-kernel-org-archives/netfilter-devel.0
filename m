@@ -1,45 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797867901;
-	b=yaR1f/jqU8Y/yELYs1Ec9wbxMJm8lLxHLuiRQwBj6FtCUYeMRvxOm/FPIWp2u/XE5+RU
-	 xvNcpHFVITMfVnIVDh5UOULm+cZbplkYynCBksnGUbHwJS1FOeR8rusZ94jRLlQKrW3jE
-	 xWAIrRwvyZszpi/TflPsQ2ooG9ca897SVxgqdFDt28lPUVEK83i2Ika3CqqdpbRkNN1NE
-	 oqd2Ky/+DVDrK1GGKgaGqMwDNDL86GljzBfrPwq+06Siwybq1k7slEgYZTXGcEUfmR5Rn
-	 jbq0h74JFBKwr0Egcord8l+BRDw1MsID8Rl1xDBFzOUOs4tboklkvA592VkaeWumLow==
+	t=1797873361;
+	b=Sz959rp3Yd5zlIPUu2w9fbwejha5VK1K+ePEEy54I7u2sk+KoVb2D2av+DVPCsfdHWwo
+	 4Her8LcvEmAzzMAB+tuojBlMZQbU+yiCn3W7iWEikeAEHb6YUOb0tAtxKXeNm0YR5pgyT
+	 u32/q3qIvewZuq8QP8m3SHPuyOM12y0POp8q/Nt8ePe6A6phy4JYVDXGr5qTO0jUS2G6o
+	 P4Z3AiApyI45jfyh9qY3cpGdD8bgPjQAS7w0xP+89WWXQ5s41+SvfpqBp//cJ3WNyrIJ8
+	 J69JSRCpqFBh34NpYyCTkaMmRFjFDEmm29wyCyuZ6FEGcay7ET3CFr1l7fwHPgtm6tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797867901;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0NTE1uBF5yHM7mwHD0YQb+HZR03C5TsJpyHWcSup/Xs=;
-	b=cS2QaGYfPF3PN2L9u1b4SdiWBDIRkmfCosQe55vD4aSfNbCQkpBvIRUm4ysytNAYAn7Y
-	 rDOxJWJhNWfe1CN8xzC+FtjEmjviaI8auOtEg6Exi7CZ/R5Az4llq+XJTnlNaFoZg8B+G
-	 un9/GoQ/7946SWLuNTofe8/a2qGjn+T7TRyk7RhlC2EFhSHByBrjbZa7tgMF9dsBiAMU/
-	 oz/DHvobS35gdoj/0GkPlR1t3mZgmbF4F1D5SSiwqyc0yZBgHN/XffstTkzEcx3vB7DP4
-	 tNR7V/q7CK39LpBBbO/TxEDmyJxVyS0gwOaokWoCscGAOy2UAbdc9TEFMGGvUjRo1OQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873361;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
+	 X-stable-base:Content-Type:Content-Transfer-Encoding;
+	bh=xSzRJ9cBZ0PO27tC+e9MH4MHyRh3AwCGI2Va5CgHg3k=;
+	b=sbINj+hzxi+IijqUAFbs4Uk82v/PPzi5hs0uCDHluzQsJUiEGFN1ig/ggzbHO+PVNWxH
+	 zDneAop3oDqe+KS30d4tEF3bbw0cbngotRHe71BuwRK+w7kS6GKqUNwVDTV2T/NfajaZb
+	 ueVe5CGgba7Mz0r5gLuWXGSgt7TXnRfHYeHU3A7m5oTANKYpIIWXJI+R94hHK+i8t+Cvz
+	 mDPYMtLRbYViDb8E0nXRJbTgwOqZ14M9FVUMvYoxkg8aXPge06cJd9hPob2x3e1H5kdVb
+	 Y7yi20HodUKPX1VAPHDBHjxU4iOgIwUo0J6C4bxaiikw6yTJn+1qYwSg382kJoFUuIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=strlen.de;
-	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
-	arc=none smtp.remote-ip=91.216.245.30
-Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.216.245.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9VhAO8s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9EC5606A31A
-	for <netfilter-devel@vger.kernel.org>; Mon, 21 Dec 2026 15:45:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9EC5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
-Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 93E8760461; Mon, 21 Dec 2026 16:44:52 +0100 (CET)
-From: Florian Westphal <fw@strlen.de>
-To: <netfilter-devel@vger.kernel.org>
-Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH conntrack-tools 2/2] build: enable -Wformat-security and -Wformat-signedness
-Date: Mon, 21 Dec 2026 16:44:38 +0100
-Message-ID: <20261221154438.24643-3-fw@strlen.de>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221154438.24643-2-fw@strlen.de>
-References: <20261221154438.24643-2-fw@strlen.de>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE12606BA79;
+	Mon, 21 Dec 2026 17:16:01 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9VhAO8s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2D8C1F000D9;
+	Mon, 21 Dec 2026 17:15:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873361;
+	bh=xSzRJ9cBZ0PO27tC+e9MH4MHyRh3AwCGI2Va5CgHg3k=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=O9VhAO8sBoOVCFEkCEN8z46+5Qii7f0F4iYsfifHjobYBAdBvKdqF1C9xzs57sanc
+	 N9JpVx09k22AASmTqP62OiqrfbqYcnJflyMvjfPTBERYWSXOpslY16jYmvnirmhAm7
+	 enrN9Q+xNX1xIcv9kWP9baA9IdcWuZTAh3S2InW2AOrrz+oA+wu9YldpgdTJXCbYq/
+	 fq4Lc0rCjgQ5nF1TxhTZOkDS1NpBuQkVcTMrJR0zSI1GF9uSNex+536eyr9OZhNsLO
+	 zs5FHkm4rjr81GIZh/9kOxuvncznPliNWT6Vza6z8ERaMIloTkTLILi8UE4YdjkjT+
+	 pIAsWSH8pEcbQ==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Sasha Levin <sashal@kernel.org>,
+	kadlec@netfilter.org,
+	fw@strlen.de,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3] netfilter: nf_tables: use GFP_KERNEL_ACCOUNT
+Date: Mon, 21 Dec 2026 11:50:05 -0500
+Message-ID: <20261221171316.1184659-90-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -49,383 +70,373 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that dlog() and exit_error() carry the printf format attribute,
--Wformat can check their call sites.  Plain -Wall does not flag
-signedness mismatches or non-literal format strings without
-arguments, so enable -Wformat-security and -Wformat-signedness to
-extend the format checking.
+From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-Fix all warnings the new flags uncover:
+[ Upstream commit e8609e8d56fb83e407098ffbe21c068fd5e6cbf9 ]
 
-- %lu used for signed time_t/suseconds_t (commit duration logs)
-- %u/%d mismatches with int/unsigned arguments: pid and signal
-  numbers, cidr in the config parser, helper queue numbers and
-  policy values, cpu stats counter, stats of global conntrack
-  entries, and the ftp/tns/rpc helper debug output
-- int constants and enum values passed to %u without cast
-- %.* precision argument passed as unsigned int
-- read_config_yy.y: %u/%d mismatches in dlog() calls
+GFP_KERNEL_ACCOUNT is preferred these days for memcg, replace
+GFP_KERNEL by GFP_KERNEL_ACCOUNT.
 
-Signed-off-by: Florian Westphal <fw@strlen.de>
+Just a few leftover in nft_ct and the pipapo set backend,
+including alloc_percpu() calls.
+
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- Make_global.am       |  1 +
- src/cache-ct.c       |  2 +-
- src/cache-exp.c      |  2 +-
- src/conntrack.c      |  4 ++--
- src/cthelper.c       |  6 +++---
- src/helpers/ftp.c    | 10 +++++-----
- src/helpers/rpc.c    | 14 +++++++-------
- src/helpers/tns.c    |  6 +++---
- src/process.c        |  2 +-
- src/read_config_yy.y | 12 ++++++------
- src/run.c            | 10 +++++-----
- src/sync-mode.c      |  2 +-
- 12 files changed, 36 insertions(+), 35 deletions(-)
 
-diff --git a/Make_global.am b/Make_global.am
-index 80842493a4ad..8f3cc6516d34 100644
---- a/Make_global.am
-+++ b/Make_global.am
-@@ -2,6 +2,7 @@ AM_CPPFLAGS = -I$(top_srcdir)/include
+LLM Generated explanations, may be completely bogus:
+
+**Backport `e8609e8d56fb` to the checked-out v7.3.6 tree.** Five
+allocations made during nftables configuration still omit the memory-
+cgroup charge. Two of them allocate a pointer for every possible CPU, so
+the accounting error grows with the machine’s CPU count. The patch
+applies cleanly. I compiled both affected objects before and after
+applying it and verified that all five allocator calls gained exactly
+the accounting flag. [Upstream
+commit](https://git.kernel.org/netdev/net-next/c/e8609e8d56fb)
+
+### Phase 1 — Commit message
+
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `netfilter: nf_tables`. Verb `use`. The stated
+intent is to apply `GFP_KERNEL_ACCOUNT` to remaining conntrack and
+PIPAPO allocations. |
+| 1.2 Tags | The sole trailer is `Signed-off-by: Pablo Neira Ayuso
+<pablo@netfilter.org>`. There are no reporter, tester, reviewer,
+acknowledgement, link, `Fixes`, or stable trailers. |
+| 1.3 Body | The author identifies allocations left out of memcg
+accounting, including `alloc_percpu()` calls. The message gives no
+affected version, observed failure, reproducer, or test result. |
+| 1.4 Hidden fix | The wording describes a preference, but the flags
+have different behavior. The local allocation guide requires accounting
+for untrusted allocations triggered from userspace. These five
+allocations contribute to an nftables configuration’s memory footprint.
+[Local allocation guidance](/home/sasha/linux-cve/Documentation/core-
+api/memory-allocation.rst:53) |
+
+### Phase 2 — Diff and allocation behavior
+
+**2.1 Record:** Two files, four functions, five allocation sites.
+`net/netfilter/nft_ct.c` changes by **+3/−2** and
+`net/netfilter/nft_set_pipapo.c` by **+3/−3**. Total **+6/−5**.
+
+**2.2 Record:**
+
+| Function and allocation | Before → after |
+|---|---|
+| `nft_ct_timeout_parse_policy()` | The temporary netlink attribute-
+pointer table uses the `kzalloc_objs()` default → explicitly requests
+accounting. The parser frees the table before returning. |
+| `nft_ct_timeout_obj_init()` | The protocol-specific timeout policy
+uses plain `GFP_KERNEL` → requests accounting. The policy survives
+successful initialization and is retained by the timeout object. |
+| `pipapo_clone()` | The working copy’s per-CPU scratch-pointer
+allocation uses `alloc_percpu()` → uses `alloc_percpu_gfp()` with
+accounting. |
+| `nft_pipapo_init()` | Both the initial match structure with its field
+array and the per-CPU scratch pointers gain accounting. The separately
+allocated scratch buffers were already charged. |
+
+**2.3 Record:** This fixes resource accounting. `GFP_KERNEL_ACCOUNT`
+adds `__GFP_ACCOUNT` to `GFP_KERNEL`. The local per-CPU allocator checks
+that bit before charging the active non-root object cgroup. Its charge
+includes the allocation size multiplied by `num_possible_cpus()`. [GFP
+definitions](/home/sasha/linux-cve/include/linux/gfp_types.h:372) ·
+[Per-CPU charge](/home/sasha/linux-cve/mm/percpu.c:1616) · [Charge size
+calculation](/home/sasha/linux-cve/mm/percpu-internal.h:153)
+
+**2.4 Record:** The change is surgical. Allocation sizes, ownership,
+cleanup, locking, and packet evaluation are unchanged. A cgroup unable
+to fund a charge can now encounter an allocation failure during
+configuration. Each changed site already handles allocation failure.
+
+### Phase 3 — Git history
+
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `7e0b2b57f01d` introduced both timeout allocations with
+`GFP_KERNEL`, first released in v4.19. `3c4287f62044` introduced the
+PIPAPO match allocation and both unaccounted per-CPU allocations, first
+released in v5.6. Later commits `bf4afc53b77a` and `323bbfcf1ef8` made
+the default GFP argument implicit. `76313d1a4aa9` changed the scratch-
+pointer type. All five omissions are present at local HEAD. |
+| 3.2 `Fixes` target | No `Fixes` trailer to follow. The introducing
+diffs and release ancestry were checked directly. |
+| 3.3 Related history | `33758c891479` established nftables accounting
+to protect hosts running memcg-restricted containers. `69e687cea79f`
+subsequently charged omitted objects, including PIPAPO lookup tables,
+mapping tables, scratch buffers, and the clone header. Both commits are
+ancestors of local HEAD. The candidate covers allocations those fixes
+missed. |
+| 3.4 Author | The local `MAINTAINERS` file names Pablo Neira Ayuso as a
+Netfilter maintainer. He authored `69e687cea79f` and the adjacent
+`x_tables` and `nfnetlink` accounting changes. [Netfilter
+maintainers](/home/sasha/linux-cve/MAINTAINERS:18837) |
+| 3.5 Dependencies | The adjacent changes affect other files. All
+allocation interfaces used here exist in v7.3.6. The candidate compiled
+on its own. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4 dig` matched **nf-next v3 3/8** by
+patch ID. Its revision listing was incomplete, so I compared the
+archived submissions. V2 dropped the change to
+`nft_ct_tmpl_alloc_pcpu()`. V3 added the two PIPAPO per-CPU sites. The
+later net-next posting has the same patch ID as v3 and the commit. I
+found no patch-specific objection or stable nomination in the retrieved
+threads. [Initial posting](https://lore.kernel.org/netfilter-
+devel/20260821143827.183963-3-pablo@netfilter.org/) ·
+[v2](https://lore.kernel.org/netfilter-
+devel/20260903113413.1122606-3-pablo@netfilter.org/) ·
+[v3](https://lore.kernel.org/netfilter-
+devel/20260907185552.1422008-3-pablo@netfilter.org/) |
+| 4.2 Reviewers | `b4 dig -w` identified Pablo and `netfilter-
+devel@vger.kernel.org` on the matched posting. Independent review or
+testing was not documented in the messages I retrieved. |
+| 4.3 Bug report | There is no linked report or named reporter. I could
+not verify a production incident or an affected-user count. |
+| 4.4 Series context | The net-next cover letter describes a broader
+Netfilter memcg accounting effort. This patch was forwarded as 4/8. Its
+two files can be changed independently of the other patches. [Cover lett
+er](https://lore.kernel.org/netdev/20260911084437.1838161-1-
+pablo@netfilter.org/) · [Forwarded
+patch](https://lore.kernel.org/netfilter-
+devel/20260911084437.1838161-5-pablo@netfilter.org/) |
+| 4.5 Stable discussion | List-filtered searches for the candidate
+subject and PIPAPO accounting found no stable-specific nomination,
+objection, or reason to exclude it. Archive access was intermittent, so
+this finding is limited to the messages retrieved. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record: |
+|---|---|
+| 5.1 Functions | `nft_ct_timeout_parse_policy()`,
+`nft_ct_timeout_obj_init()`, `pipapo_clone()`, and `nft_pipapo_init()`.
+|
+| 5.2 Callers | The timeout object’s `.init` callback calls the policy
+parser. Both generic and AVX2 PIPAPO set types use `nft_pipapo_init()`.
+`pipapo_maybe_clone()` calls `pipapo_clone()` when insertion,
+deactivation, or an update walk needs a working copy. |
+| 5.3 Callees | The timeout paths parse nested attributes, call the
+protocol’s `nlattr_to_obj` callback, and retain the initialized policy.
+PIPAPO initialization publishes the match structure. Cloning allocates
+the per-CPU pointers before constructing the working tables. [Timeout
+implementation](/home/sasha/linux-cve/net/netfilter/nft_ct.c:844) ·
+[Clone](/home/sasha/linux-cve/net/netfilter/nft_set_pipapo.c:1431) ·
+[Set initialization](/home/sasha/linux-
+cve/net/netfilter/nft_set_pipapo.c:2282) |
+| 5.4 Reachability | Netlink delivers the configuration request
+synchronously to `nfnetlink_rcv()`. Its batch dispatcher reaches the
+nftables object, set, and element callbacks. The sender needs
+`CAP_NET_ADMIN` in the user namespace owning the socket’s network
+namespace. These allocations occur during ruleset configuration, outside
+packet lookup. [Capability check](/home/sasha/linux-
+cve/net/netfilter/nfnetlink.c:659) · [Namespace
+scope](/home/sasha/linux-cve/net/netlink/af_netlink.c:899) |
+| 5.5 Similar code | The generic nftables set and object allocations
+already request accounting. `nft_counter` uses the same
+`alloc_percpu_gfp(..., GFP_KERNEL_ACCOUNT)` pattern. PIPAPO already
+charges its larger scratch buffers and lookup tables. [Counter
+allocation](/home/sasha/linux-cve/net/netfilter/nft_counter.c:72) ·
+[PIPAPO scratch allocation](/home/sasha/linux-
+cve/net/netfilter/nft_set_pipapo.c:1221) |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record: |
+|---|---|
+| 6.1 Local code | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. Both target files match the candidate’s parent byte-for-
+byte. All five original allocation expressions are present. |
+| 6.2 Backport difficulty | `git apply --check --index` passed. The
+unchanged upstream diff also applied to a temporary copy and compiled
+with `CONFIG_MEMCG`, `CONFIG_SMP`, `CONFIG_NF_TABLES`, `CONFIG_NFT_CT`,
+and `CONFIG_NF_CONNTRACK_TIMEOUT` enabled. No adjustment is required. |
+| 6.3 Equivalent fixes | The earlier accounting commits are present.
+Inspection of the five live allocation expressions confirms that none
+receives the candidate’s charge through its existing flags or helper
+default. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **IMPORTANT.** The affected subsystem is the
+nftables configuration path for conntrack timeout objects and PIPAPO
+sets. Its impact is specific to users of those facilities. |
+| 7.2 Activity | The latest 20 local `net/netfilter` commits include
+nftables, flowtable, conntrack, and IPVS fixes. Recent history in the
+two target files includes PIPAPO transaction recovery and timeout-object
+lifetime fixes. Neither resolves the accounting omission. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using kernel memory accounting where a non-
+root cgroup configures nftables timeout objects or PIPAPO sets. The
+timeout path additionally depends on conntrack timeout support. |
+| 8.2 Trigger | Ordinary creation of the relevant object or set, or a
+PIPAPO modification that needs a clone. The omission is deterministic
+and requires namespace-scoped network administration privileges.
+Deployment frequency is unverified. |
+| 8.3 Severity | **MEDIUM.** The verified consequence is that the
+cgroup’s recorded and limited memory usage omits these allocations. The
+persistent cost grows with object count, and the per-CPU portion also
+grows with possible CPU count. A crash, host OOM, or privilege
+escalation attributable to these five sites was not established. |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
+restores enforcement of an existing resource limit. The main
+compatibility effect is that a ruleset operation near its cgroup limit
+can now face reclaim or allocation failure for memory it previously
+obtained without a charge. [Memory-limit semantics](/home/sasha/linux-
+cve/Documentation/admin-guide/cgroup-v2.rst:1403) |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is the verified accounting
+gap, its persistence across object lifetimes, the per-CPU cost, the
+established nftables accounting policy, and the clean build and apply
+checks. The evidence limiting urgency is that the larger PIPAPO buffers
+are already charged and no incident was documented. Runtime behavior
+under a constrained cgroup and the magnitude in production remain
+unmeasured.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | **PASS** | Source inspection, two
+target-object builds, and a before/after compiled-code comparison
+verified the flag change at all five calls. Testing was compile-time. |
+| Fixes a real user-affecting bug | **PASS** | Memory allocated by
+reachable nftables configuration operations escapes the intended cgroup
+charge. |
+| Important issue | **PASS** | The omission weakens enforcement of a
+configured memory limit. This is a resource-isolation issue of medium
+severity. |
+| Small and contained | **PASS** | +6/−5 across two Netfilter files, 53
+diff lines including context and headers. |
+| No new feature or API | **PASS** | All accounting and allocator
+interfaces already exist in the target. |
+| Applies to this tree | **PASS** | Exact preimages, clean indexed apply
+check, and successful isolated build on v7.3.6. |
+
+**9.3 Record:** No device-ID, quirk, device-tree, build, or
+documentation exception applies. The ordinary correctness-fix criteria
+cover this patch.
+
+**9.4 Record:** The independently verified effect on cgroup accounting
+justifies backporting the upstream patch unchanged to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, HEAD, Makefile version, and `git
+describe`. Located the exact upstream subject with path-limited history
+and read the full commit message and trailers. |
+| 2 | Read `git show --numstat`, every hunk, the surrounding functions,
+and the slab, GFP, and per-CPU helper definitions. Confirmed five flag
+changes and existing failure handling. |
+| 3 | Ran line-limited `git blame`, inspected the original and
+intervening diffs, and checked release-tag and HEAD ancestry with `git
+merge-base --is-ancestor`. Reviewed path-limited file, author, function,
+and accounting history and the Netfilter `MAINTAINERS` entry. |
+| 4 | Ran `b4 dig` in match, revisions, recipients, and mbox modes.
+Direct web access failed and the mbox fetch returned HTTP 503. Recovered
+the messages with read-only `lei` queries, compared revision diffs and
+patch IDs, and read the forwarded cover letter and thread. Some direct
+stable-archive queries failed or timed out. Successful list-filtered
+searches returned no matching discussion. |
+| 5 | Semcode was unavailable. Used local source searches and function-
+body inspection to trace synchronous netlink delivery, the privilege
+check, callback registrations, clone callers, allocator hooks, and
+sibling accounting patterns. |
+| 6 | Compared HEAD with the candidate parent for both files and ran
+`git apply --check --index`. Built patched and unpatched x86-64 objects
+with the relevant options enabled. `objdump` comparison found exactly
+five changed allocator flag arguments, each differing only by the
+accounting bit. The temporary build was removed. |
+| 7 | Read the Netfilter Kconfig, Makefile, maintainer entry, and latest
+20 path-limited subsystem commits to verify scope and activity. |
+| 8 | Checked the per-CPU size formula, slab and per-CPU charging
+conditions, object lifetimes, and cgroup `memory.max` documentation.
+Runtime impact and incident frequency remain unverified. |
+| 9 | Checked the local stable rules, upstream ancestry, patch size, and
+`checkpatch.pl` result. Checkpatch produced no diagnostics. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:7) |
+
+**YES**
+
+ net/netfilter/nft_ct.c         | 5 +++--
+ net/netfilter/nft_set_pipapo.c | 6 +++---
+ 2 files changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/net/netfilter/nft_ct.c b/net/netfilter/nft_ct.c
+index 9dbf127df9c81..3c4c2faa73984 100644
+--- a/net/netfilter/nft_ct.c
++++ b/net/netfilter/nft_ct.c
+@@ -848,7 +848,8 @@ nft_ct_timeout_parse_policy(void *timeouts,
+ 	struct nlattr **tb;
+ 	int ret = 0;
  
- AM_CFLAGS = -std=gnu99 -W -Wall \
- 	-Wmissing-prototypes -Wwrite-strings -Wfloat-equal -Wshadow -Wpointer-arith -Wbad-function-cast -Wsign-compare -Waggregate-return -Wmissing-declarations -Wredundant-decls -Wnested-externs -Winline -Wstrict-prototypes -Wundef \
-+	-Wformat-security -Wformat-signedness \
- 	-Wno-unused-parameter ${LIBNFNETLINK_CFLAGS} ${LIBMNL_CFLAGS} \
- 	${LIBNETFILTER_CONNTRACK_CFLAGS} \
- 	${LIBNETFILTER_CTTIMEOUT_CFLAGS} \
-diff --git a/src/cache-ct.c b/src/cache-ct.c
-index f38642c10a46..196ee1d7b015 100644
---- a/src/cache-ct.c
-+++ b/src/cache-ct.c
-@@ -301,7 +301,7 @@ static int cache_ct_commit(struct cache *c, struct nfct_handle *h, int clientfd)
- 			dlog(LOG_NOTICE, "%u entries can't be "
- 					 "committed", commit_fail);
+-	tb = kzalloc_objs(*tb, l4proto->ctnl_timeout.nlattr_max + 1);
++	tb = kzalloc_objs(*tb, l4proto->ctnl_timeout.nlattr_max + 1,
++			  GFP_KERNEL_ACCOUNT);
  
--		dlog(LOG_NOTICE, "commit has taken %lu.%06lu seconds", 
-+		dlog(LOG_NOTICE, "commit has taken %ld.%06ld seconds",
- 				res.tv_sec, res.tv_usec);
- 
- 		/* prepare the state machine for new commits */
-diff --git a/src/cache-exp.c b/src/cache-exp.c
-index 972ecab416b0..5cbe5261eb94 100644
---- a/src/cache-exp.c
-+++ b/src/cache-exp.c
-@@ -264,7 +264,7 @@ cache_exp_commit(struct cache *c, struct nfct_handle *h, int clientfd)
- 			dlog(LOG_NOTICE, "%u expectations can't be "
- 					 "committed", commit_fail);
- 
--		dlog(LOG_NOTICE, "commit has taken %lu.%06lu seconds",
-+		dlog(LOG_NOTICE, "commit has taken %ld.%06ld seconds",
- 			res.tv_sec, res.tv_usec);
- 
- 		/* prepare the state machine for new commits */
-diff --git a/src/conntrack.c b/src/conntrack.c
-index c8f94e5af8ee..3eee565c6fd1 100644
---- a/src/conntrack.c
-+++ b/src/conntrack.c
-@@ -2431,7 +2431,7 @@ static int display_proc_conntrack_stats(void)
- 			token = strtok(NULL, " ");
- 		}
- 
--		printf("cpu=%-4u\t", cpu);
-+		printf("cpu=%-4d\t", cpu);
- 		for (i = 0; i < max; i++)
- 			printf("%s=%u ", output[i], value[i]);
- 		printf("\n");
-@@ -2712,7 +2712,7 @@ static int nfct_global_stats_cb(const struct nlmsghdr *nlh, void *data)
- 	mnl_attr_parse(nlh, sizeof(*nfg), nfct_stats_global_attr_cb, tb);
- 
- 	if (tb[CTA_STATS_GLOBAL_ENTRIES]) {
--		printf("%d\n",
-+		printf("%u\n",
- 			ntohl(mnl_attr_get_u32(tb[CTA_STATS_GLOBAL_ENTRIES])));
+ 	if (!tb)
+ 		return -ENOMEM;
+@@ -934,7 +935,7 @@ static int nft_ct_timeout_obj_init(const struct nft_ctx *ctx,
  	}
- 	return MNL_CB_OK;
-diff --git a/src/cthelper.c b/src/cthelper.c
-index f133e4b06c7d..90fc5b0ff39f 100644
---- a/src/cthelper.c
-+++ b/src/cthelper.c
-@@ -393,8 +393,8 @@ static int cthelper_setup(struct ctd_helper_instance *cur)
- 	nfct_helper_attr_set_u32(t, NFCTH_ATTR_STATUS,
- 					NFCT_HELPER_STATUS_ENABLED);
  
--	dlog(LOG_NOTICE, "configuring helper `%s' with queuenum=%d and "
--			 "queuelen=%d", cur->helper->name, cur->queue_num,
-+	dlog(LOG_NOTICE, "configuring helper `%s' with queuenum=%u and "
-+			 "queuelen=%u", cur->helper->name, cur->queue_num,
- 			 cur->queue_len);
+ 	timeout = kzalloc(sizeof(struct nf_ct_timeout) +
+-			  l4proto->ctnl_timeout.obj_size, GFP_KERNEL);
++			  l4proto->ctnl_timeout.obj_size, GFP_KERNEL_ACCOUNT);
+ 	if (timeout == NULL) {
+ 		ret = -ENOMEM;
+ 		goto err_proto_put;
+diff --git a/net/netfilter/nft_set_pipapo.c b/net/netfilter/nft_set_pipapo.c
+index 978bb0c011068..a40f9d952184c 100644
+--- a/net/netfilter/nft_set_pipapo.c
++++ b/net/netfilter/nft_set_pipapo.c
+@@ -1441,7 +1441,7 @@ static struct nft_pipapo_match *pipapo_clone(struct nft_pipapo_match *old)
+ 	new->field_count = old->field_count;
+ 	new->bsize_max = old->bsize_max;
  
- 	for (j=0; j<CTD_HELPER_POLICY_MAX; j++) {
-@@ -416,7 +416,7 @@ static int cthelper_setup(struct ctd_helper_instance *cur)
- 		nfct_helper_policy_attr_set_u32(p, NFCTH_ATTR_POLICY_MAX,
- 					cur->helper->policy[j].expect_max);
+-	new->scratch = alloc_percpu(*new->scratch);
++	new->scratch = alloc_percpu_gfp(*new->scratch, GFP_KERNEL_ACCOUNT);
+ 	if (!new->scratch)
+ 		goto out_scratch;
  
--		dlog(LOG_NOTICE, "policy name=%s expect_timeout=%d expect_max=%d",
-+		dlog(LOG_NOTICE, "policy name=%s expect_timeout=%u expect_max=%u",
- 			cur->helper->policy[j].name,
- 			cur->helper->policy[j].expect_timeout,
- 			cur->helper->policy[j].expect_max);
-diff --git a/src/helpers/ftp.c b/src/helpers/ftp.c
-index 2b345340a70b..1c9ab8a0cabf 100644
---- a/src/helpers/ftp.c
-+++ b/src/helpers/ftp.c
-@@ -82,12 +82,12 @@ static int try_number(const char *data, size_t dlen, uint32_t array[],
- 			   terminator and we're finished. */
- 			if (*data == term && i == array_size - 1)
- 				return len;
--			pr_debug("Char %u (got %u nums) `%u' unexpected\n",
-+			pr_debug("Char %u (got %d nums) `%d' unexpected\n",
- 				 len, i, *data);
- 			return 0;
- 		}
- 	}
--	pr_debug("Failed to fill %u numbers separated by %c\n",
-+	pr_debug("Failed to fill %d numbers separated by %c\n",
- 		 array_size, sep);
- 	return 0;
- }
-@@ -343,7 +343,7 @@ static int nf_nat_ftp_fmt_cmd(enum nf_ct_ftp_type type,
- 	case NF_CT_FTP_PASV:
- 		return snprintf(buffer, buflen, "%u,%u,%u,%u,%u,%u",
- 				tmp.c[0], tmp.c[1], tmp.c[2], tmp.c[3],
--				port >> 8, port & 0xFF);
-+				(unsigned)(port >> 8), (unsigned)(port & 0xFF));
- 	case NF_CT_FTP_EPRT:
- 		return snprintf(buffer, buflen, "|1|%u.%u.%u.%u|%u|",
- 				tmp.c[0], tmp.c[1], tmp.c[2], tmp.c[3], port);
-@@ -373,7 +373,7 @@ static unsigned int nf_nat_ftp(struct pkt_buff *pkt,
- 	struct nf_conntrack *nat_tuple;
- 	uint16_t initial_port;
+@@ -2298,14 +2298,14 @@ static int nft_pipapo_init(const struct nft_set *set,
+ 	if (field_count > NFT_PIPAPO_MAX_FIELDS)
+ 		return -EINVAL;
  
--	pr_debug("FTP_NAT: type %i, off %u len %u\n", type, matchoff, matchlen);
-+	pr_debug("FTP_NAT: type %u, off %u len %u\n", type, matchoff, matchlen);
+-	m = kmalloc_flex(*m, f, field_count);
++	m = kmalloc_flex(*m, f, field_count, GFP_KERNEL_ACCOUNT);
+ 	if (!m)
+ 		return -ENOMEM;
  
- 	/* Connection will come from wherever this packet goes, hence !dir */
- 	cthelper_get_addr_dst(ct, !dir, &newip);
-@@ -503,7 +503,7 @@ ftp_helper_cb(struct pkt_buff *pkt, uint32_t protoff,
- 		goto out_update_nl;
+ 	m->field_count = field_count;
+ 	m->bsize_max = 0;
  
- 	pr_debug("conntrack_ftp: match `%.*s' (%u bytes at %u)\n",
--		 matchlen, pktb_network_header(pkt) + dataoff + matchoff,
-+		 (int)matchlen, pktb_network_header(pkt) + dataoff + matchoff,
- 		 matchlen, ntohl(th->seq) + matchoff);
- 
- 	/* We refer to the reverse direction ("!dir") tuples here,
-diff --git a/src/helpers/rpc.c b/src/helpers/rpc.c
-index d8e49036b307..eaad46935992 100644
---- a/src/helpers/rpc.c
-+++ b/src/helpers/rpc.c
-@@ -138,7 +138,7 @@ rpc_parse_call(const uint32_t *data, uint32_t offset, uint32_t datalen,
- 	p = IXDR_GET_INT32(data);
- 	if (p != SUPPORTED_RPC_VERSION) {
- 		pr_debug("RPC CALL: wrong rpcvers %u != %u\n",
--			 p, SUPPORTED_RPC_VERSION);
-+			 p, (unsigned)SUPPORTED_RPC_VERSION);
- 		return -1;
- 	}
- 	/* Skip non-portmap requests */
-@@ -169,7 +169,7 @@ rpc_parse_call(const uint32_t *data, uint32_t offset, uint32_t datalen,
- 		 r, p, datalen, offset);
- 	if (p > MAX_AUTH_BYTES) {
- 		pr_debug("RPC CALL: invalid sized cred %u > %u\n",
--			 p, MAX_AUTH_BYTES);
-+			 p, (unsigned)MAX_AUTH_BYTES);
- 		return -1;
- 	}
- 	r = ROUNDUP(p);
-@@ -186,7 +186,7 @@ rpc_parse_call(const uint32_t *data, uint32_t offset, uint32_t datalen,
- 		 r, p, datalen, offset);
- 	if (p > MAX_AUTH_BYTES) {
- 		pr_debug("RPC CALL: invalid sized verf %u > %u\n",
--			 p, MAX_AUTH_BYTES);
-+			 p, (unsigned)MAX_AUTH_BYTES);
- 		return -1;
- 	}
- 	r = ROUNDUP(p);
-@@ -269,7 +269,7 @@ rpc_reply(uint32_t *data, uint32_t offset, uint32_t datalen,
- 	/* Check accepted request */
- 	if (p != MSG_ACCEPTED) {
- 		pr_debug("RPC REPL: not accepted %u != %u\n",
--			 p, MSG_ACCEPTED);
-+			 p, (unsigned)MSG_ACCEPTED);
- 		return -1;
- 	}
- 	/* Check and skip verifier */
-@@ -284,7 +284,7 @@ rpc_reply(uint32_t *data, uint32_t offset, uint32_t datalen,
- 		 r, p, datalen, offset);
- 	if (p > MAX_AUTH_BYTES) {
- 		pr_debug("RPC REPL: invalid sized verf %u > %u\n",
--			 p, MAX_AUTH_BYTES);
-+			 p, (unsigned)MAX_AUTH_BYTES);
- 		return -1;
- 	}
- 	r = ROUNDUP(p);
-@@ -300,7 +300,7 @@ rpc_reply(uint32_t *data, uint32_t offset, uint32_t datalen,
- 	p = IXDR_GET_INT32(data);
- 	if (p != SUCCESS) {
- 		pr_debug("RPC REPL: not success %u != %u\n",
--			 p, SUCCESS);
-+			 p, (unsigned)SUCCESS);
- 		return -1;
- 	}
- 	/* Get port */
-@@ -381,7 +381,7 @@ rpc_helper_cb(struct pkt_buff *pkt, uint32_t protoff,
- 	/* Check direction */
- 	if (!((rm_dir == CALL && dir == MYCT_DIR_ORIG)
- 	      || (rm_dir == REPLY && dir == MYCT_DIR_REPL))) {
--		pr_debug("RPC: rm_dir != dir %u != %u\n", rm_dir, dir);
-+		pr_debug("RPC: rm_dir != dir %u != %u\n", rm_dir, (unsigned)dir);
- 		goto out;
- 	}
- 
-diff --git a/src/helpers/tns.c b/src/helpers/tns.c
-index 5f7ea3a578b5..76d87e3613c5 100644
---- a/src/helpers/tns.c
-+++ b/src/helpers/tns.c
-@@ -89,12 +89,12 @@ static int try_number(const char *data, size_t dlen, uint32_t array[],
- 			   terminator and we're finished. */
- 			if (*data == term && i == array_size - 1)
- 				return len;
--			pr_debug("Char %u (got %u nums) `%c' unexpected\n",
-+			pr_debug("Char %u (got %d nums) `%c' unexpected\n",
- 				 len, i, *data);
- 			return 0;
- 		}
- 	}
--	pr_debug("Failed to fill %u numbers separated by %c\n",
-+	pr_debug("Failed to fill %d numbers separated by %c\n",
- 		 array_size, sep);
- 	return 0;
- }
-@@ -112,7 +112,7 @@ static int get_port(const char *data, size_t dlen, char delim,
- 			if (tmp_port == 0 || tmp_port > 65535)
- 				break;
- 			cmd->u.port = htons(tmp_port);
--			pr_debug("get_port: return %d\n", tmp_port);
-+			pr_debug("get_port: return %u\n", tmp_port);
- 			return i + 1;
- 		} else if (data[i] >= '0' && data[i] <= '9') {
- 			tmp_port = tmp_port*10 + (uint32_t)data[i] - '0';
-diff --git a/src/process.c b/src/process.c
-index 47f14da27249..8ab81716098c 100644
---- a/src/process.c
-+++ b/src/process.c
-@@ -85,7 +85,7 @@ void fork_process_dump(int fd)
- 
- 	list_for_each_entry(this, &process_list, head) {
- 		size += snprintf(buf + size, sizeof(buf) - size,
--				 "PID=%u type=%s\n",
-+				 "PID=%d type=%s\n",
- 				 this->pid,
- 				 this->type < CTD_PROC_MAX ?
- 				 process_type_to_name[this->type] : "unknown");
-diff --git a/src/read_config_yy.y b/src/read_config_yy.y
-index a116b0b690e4..1e37f3db9895 100644
---- a/src/read_config_yy.y
-+++ b/src/read_config_yy.y
-@@ -138,7 +138,7 @@ logfile_bool : T_LOG T_OFF
- logfile_path : T_LOG T_PATH_VAL
- {
- 	if (strlen($2) > FILENAME_MAXLEN) {
--		dlog(LOG_ERR, "LogFile path is longer than %u characters",
-+		dlog(LOG_ERR, "LogFile path is longer than %d characters",
- 		     FILENAME_MAXLEN);
- 		exit(EXIT_FAILURE);
- 	}
-@@ -193,7 +193,7 @@ syslog_facility : T_SYSLOG T_STRING
- lock : T_LOCK T_PATH_VAL
- {
- 	if (strlen($2) > FILENAME_MAXLEN) {
--		dlog(LOG_ERR, "LockFile path is longer than %u characters",
-+		dlog(LOG_ERR, "LockFile path is longer than %d characters",
- 		     FILENAME_MAXLEN);
- 		exit(EXIT_FAILURE);
- 	}
-@@ -739,7 +739,7 @@ unix_options:
- unix_option : T_PATH T_PATH_VAL
- {
- 	if (strlen($2) >= UNIX_PATH_MAX) {
--		dlog(LOG_ERR, "Path is longer than %u characters",
-+		dlog(LOG_ERR, "Path is longer than %d characters",
- 		     UNIX_PATH_MAX - 1);
- 		exit(EXIT_FAILURE);
- 	}
-@@ -1260,7 +1260,7 @@ filter_address_item : T_IPV4_ADDR T_IP
- 		*slash = '\0';
- 		cidr = atoi(slash+1);
- 		if (cidr > 32) {
--			dlog(LOG_WARNING, "%s/%d is not a valid network, "
-+			dlog(LOG_WARNING, "%s/%u is not a valid network, "
- 			     "ignoring", $2, cidr);
- 			free($2);
- 			break;
-@@ -1431,7 +1431,7 @@ stat_logfile_bool : T_LOG T_OFF
- stat_logfile_path : T_LOG T_PATH_VAL
- {
- 	if (strlen($2) > FILENAME_MAXLEN) {
--		dlog(LOG_ERR, "stats LogFile path is longer than %u characters",
-+		dlog(LOG_ERR, "stats LogFile path is longer than %d characters",
- 		     FILENAME_MAXLEN);
- 		exit(EXIT_FAILURE);
- 	}
-@@ -1655,7 +1655,7 @@ helper_type: T_HELPER_POLICY T_STRING '{' helper_policy_list '}'
- 		break;
- 	}
- 	if (strlen($2) > CTD_HELPER_NAME_LEN) {
--		dlog(LOG_ERR, "Helper Policy is longer than %u characters",
-+		dlog(LOG_ERR, "Helper Policy is longer than %d characters",
- 		     CTD_HELPER_NAME_LEN);
- 		exit(EXIT_FAILURE);
- 	}
-diff --git a/src/run.c b/src/run.c
-index a4184874e920..fc2050716b5f 100644
---- a/src/run.c
-+++ b/src/run.c
-@@ -91,7 +91,7 @@ static void child(int foo)
- 
- 		switch(WTERMSIG(status)) {
- 		case SIGSEGV:
--			dlog(LOG_ERR, "child process (pid=%u) has aborted, "
-+			dlog(LOG_ERR, "child process (pid=%d) has aborted, "
- 				      "received signal SIGSEGV (crashed)", ret);
- 			STATE(stats).child_process_failed++;
- 			STATE(stats).child_process_error_segfault++;
-@@ -99,15 +99,15 @@ static void child(int foo)
- 		case SIGINT:
- 		case SIGTERM:
- 		case SIGKILL:
--			dlog(LOG_ERR, "child process (pid=%u) has aborted, "
--				      "received termination signal (%u)",
-+			dlog(LOG_ERR, "child process (pid=%d) has aborted, "
-+				      "received termination signal (%d)",
- 				      ret, WTERMSIG(status));
- 			STATE(stats).child_process_failed++;
- 			STATE(stats).child_process_error_term++;
- 			break;
- 		default:
--			dlog(LOG_NOTICE, "child process (pid=%u) "
--					 "received signal (%u)", 
-+			dlog(LOG_NOTICE, "child process (pid=%d) "
-+					 "received signal (%d)",
- 					 ret, WTERMSIG(status));
- 			STATE(stats).child_process_failed++;
- 			break;
-diff --git a/src/sync-mode.c b/src/sync-mode.c
-index 29bedd654fed..c5469ccc647f 100644
---- a/src/sync-mode.c
-+++ b/src/sync-mode.c
-@@ -607,7 +607,7 @@ static int local_handler_sync(int fd, int type, void *data)
- 		break;
- 	case RESET_TIMERS:
- 		if (!alarm_pending(&STATE_SYNC(reset_cache_alarm))) {
--			dlog(LOG_NOTICE, "flushing conntrack table in %d secs",
-+			dlog(LOG_NOTICE, "flushing conntrack table in %u secs",
- 					 CONFIG(purge_timeout));
- 			add_alarm(&STATE_SYNC(reset_cache_alarm),
- 				  CONFIG(purge_timeout), 0);
+-	m->scratch = alloc_percpu(struct nft_pipapo_scratch *);
++	m->scratch = alloc_percpu_gfp(struct nft_pipapo_scratch *, GFP_KERNEL_ACCOUNT);
+ 	if (!m->scratch) {
+ 		err = -ENOMEM;
+ 		goto out_scratch;
 -- 
-2.56.1
+2.53.0
 
