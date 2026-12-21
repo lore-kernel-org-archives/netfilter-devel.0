@@ -1,66 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874831;
-	b=2yoDQ40Ka3ZQZDPuhkPhta6zhORpJ/5enehvgUVFR6JTI1zRWJdhgB+jOrwYsLAYuWi7
-	 J49OCO9Tk+pZ5cp421JT9Y72Xy9tnCvCgt1aMqk2eNll0lX3Kc6hDxmXQi41EOOrzQUwo
-	 ksIUrcGLLuoogtc0YSLUQw5aF7R4UMbXZykcNdI8APoQFe6Kqdz6biG8A9tHyZtxXDePd
-	 uRn7W/woWzGVIGJ+szmVeTao2YR1KvK5QQd1NhgnZBzZUo0UYwu2FvEUOZ/CaTEBb2gxo
-	 yNQUnHoEgQf+cARUsG15zqA6PutHHgqeDAXABXwS9/6jz8OHMffCLQC2McwJUbfHVjw==
+	t=1797876890;
+	b=VimySKpMTPt+Suwt22p+TyAVrLc926YTn1gZGO+eXTFBNb+b0/k6Mfw5soNRNpzIdl9m
+	 YnHrFMZEDahFk6PJ8D3ejwXzyuaPU3bTF63KNXoScHYr6oJfWFWxQvZBvDnUmgwPq9Wyt
+	 F86BUPTc2+ErNo95ORHp++EimCIVrc3/qZGOHibqoV5lWcegex5/d+6Mafh54PDm14w9J
+	 OnAxL/xd41yBDhYSDS/ut8g4TQSnCO/gCpj9jPX6zfRKgOgicodFsABklJV6tn51lSLpc
+	 MzNx0BQAR55FhiHGrz+6dntk04eLshpA383FnhTmf621f5M9siW7ZSlFRxkMzTF2+VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874831;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
-	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=1obtnU8ussIOfFTzPmsa7nX++AJXjofBKIkDBpoMsD0=;
-	b=t8l9uQnIm5IAvxkemO1Zy/SiL3dolIXJ1QGQOKKnoNGqePCHjTHBbGJbMNWrNf9FnSgF
-	 eSYCOSbgfv4RSBAkosImfiMyUFpxvCXArmLRzxS2RPhqILHxIAUWL/+CIQtZZ8kIErVG9
-	 ZCtANucM29WTlv6Qc/3K/7o5KJtcevfJCdw0GTyiJyMIJ9mdsMBSvQEMTMc9t/nTVbzIw
-	 rVV76+bTGFDlb0azaRM98A3Kj3qvdyeh52ZyDY+vUHGz3yyISLq72nYtUhL8xtD2u34tr
-	 ZKi5NpHE4WyJWybBEOrLBJq8qoVaPdkEj9w3b8nmTlqwBalntq7L9mFyWzMvPsWDOyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797876890;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=mFp4FnPQKly8qeb2rI+N6/yehDwquOsd5FwlzM1jnv8=;
+	b=4UwyQjl8TvHmMmaj1PWePQq7xDhsToeih/kIUd7uoGQDoYvAuOrVsKalp/B8tmbk1Cdx
+	 w/HFUCTVomS9s4u132NncnJOG6Phuqw4vc3dm3O9f3uYx43v/YrkkM74RcbczML8JowrN
+	 74BNUNa6V77yCNHs4mm75+J+5wZTu529Zj+eHRAfC1izFPYesdwi92N4VLKCnxu1puDS8
+	 RfgQAwnCOUxoYwVM7HivWopVfHQuvBT+68LrWt1zWyZJb6Htun+ZnFy8UMHwk1YNET7Er
+	 ZB+OI+Zrx1V1dX/Xo8P+7sE1mEVgi18YfBn8uY1XmAKJ7kc7p8UC4M6M9/aVRNedfYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRpxRqc+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXwj65H5;
+	arc=none smtp.remote-ip=209.85.222.41
+Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A0960726CD;
-	Mon, 21 Dec 2026 17:40:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D0C606A68F
+	for <netfilter-devel@vger.kernel.org>; Mon, 21 Dec 2026 18:14:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40D0C606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aRpxRqc+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 888631F000DA;
-	Mon, 21 Dec 2026 17:40:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874831;
-	bh=1obtnU8ussIOfFTzPmsa7nX++AJXjofBKIkDBpoMsD0=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=aRpxRqc+gpUs0F1mZPrxJYw7ZsmtQeXSS960YNAkrNL88MHL1uTSrrKt77cFNu5hc
-	 1/sYiiVasMdbPFR+1apvUqGd5Y+rkgnbyPTTCFKCI1iDthA7bW420Ug40Ir4M5EFvF
-	 W5hoG8boEHRARwBsTDwVvSm8/qGK7rXmtEt67u8hi9lZINaDauPxgHl0IV8QrPyc5F
-	 0SX9XEI3KDXn34xqkR7uPqEY1goIkux32Y8cIKgBDr5yIK70z2z6XuXkfdZ90hDqDL
-	 1CHhctPjYGUOpCRLjqyjTVbTi6GyLPX2Oac/RiZac7NAayW9xakTMLIJdv4L5Nma2z
-	 4n+huYbRXPfZw==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Sasha Levin <sashal@kernel.org>,
-	kadlec@netfilter.org,
-	fw@strlen.de,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] netfilter: conncount: use GFP_KERNEL_ACCOUNT
-Date: Mon, 21 Dec 2026 12:03:20 -0500
-Message-ID: <20261221171316.1184659-885-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXwj65H5
+Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-990a39ba4fbso1007686241.0
+        for <netfilter-devel@vger.kernel.org>; Mon, 21 Dec 2026 10:14:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797876889; x=1798481689; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mFp4FnPQKly8qeb2rI+N6/yehDwquOsd5FwlzM1jnv8=;
+        b=gXwj65H5MAqdJXQ+/H4ChnQhuYvLtZpxfpQ3Xx3sFLGY9ftjXNXNjvHXTntyE2eVU9
+         zfkFdyIpn4wbRTx8q9esQKj5lPPMwbdAvc8b/G6mLgffbj6FKVxRGiu2IaNYjn3nUwQ2
+         ezj+cT7jjNPacn4WB5FtjC1vsdM5kGpb4A/LRDtcomhkxvgxNpFyTgR28/3ppk65vqlv
+         hBrcFVoRc226rgzpFM9OZvp1FZvjR3mz4y5Xgoy29jpLHP0sXEtuRk5Xja6HbunytfV3
+         pTB1Tpx/OUgxKKQZNtTBAwph93msHPvh+fMpg2HpASoN+jLcq9tqSfD+/6V1bV/BnTPi
+         4+5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797876889; x=1798481689;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mFp4FnPQKly8qeb2rI+N6/yehDwquOsd5FwlzM1jnv8=;
+        b=GKZHMtau1tX8FO+QsxvUiH96kB5itvdvVw33oBe1PAaAX2BeHOK8jpGLgQ6OCEA68i
+         gQnD1/xI5mistx0ZxnTldG4rPHY/t8a0htQafee9LxgwLYXKkMbeK4T1mGZ4ZBRn3J37
+         ZKHxeUMNB2UB+gx8hAWEVTOGPAb8SQOzzE01odobgnsTL/Wz4DnUmDR2Dze1YSpJDqH0
+         LrGVUh5ulbi3ZzeUQphSrLjBdgnUVho5ldmpT45NEd1lt+HHdKrlUJv7Wym8GaYCpjha
+         5gV4w5pz2zGXvib2AOcjQpPnj6YNPypz+J/osvFh6g/HjKvQTy/xLKG7bP9RjxFREAnQ
+         I1kg==
+X-Gm-Message-State: AB4q+uFCfMfRP3l4BuHQVmhGFVCVeWQg1C04ijlw3twezRRqrbIBTJ40
+	S4BMeQKUvutnla/L+aLa2BJJnLURlcpPO5trYGX6hGQgxrNmR5hCJ37Mai4TtQ==
+X-Gm-Gg: AZFdTZelFTYz0uFj5lSRvD633dDpKlcoNTQ1pMR7HmU0CBTRh1krxqm6zabJ3qbJfSN
+	fSS/NVD9T1z126w97RzmVjhpWJP+ufvOLL06moouwt0G4XmooCjkuaDikhvzLr2bUkTq2GJgPJA
+	RhHnZV3N3xrod9OxALSDy3OXDELbOzimGvLam61eHCU/LUenMk+dTdGSkuhAC+rq+PxpfxGSsli
+	JVFM2xOTL67xCXyi3S6FKrnHdY+VSzyw8/tNXI2JkEKKKZ002vKGYpZLA45ndFGPsggHYvxlZY5
+	PfkFdp0dZaIp4nL75xS1iTu46O6+t6HlWyskHQq9FiRbQVa/U+fFyIHLVIpE3AJf0LEESPYxSNW
+	eZgihvvIoiArs8aA2wrrs2zQveWTbPyYRIWAVgLJOgmbe/XOzmhsqzHuLCdgqjbRbOK6ggV1Eui
+	8Nouk79hLtqk4UN9kzTSJ7FrEAvQD4E4qkfL7yd/daWm9VlpFCm2NDpopx4Xcdt4aqgudyKzcn8
+	ggk6Qtyp+xKRJ7uZK3mXFv33beY0njSckKIlhzci7It0SnaKWaOh05M6oum0kgw+8W3k4WutIE+
+	ppv8mFhp+UzKEzeXFO1KQa1gBypjeG8sTZibJo+zcIN1hrKU4AbDVpf68eY+XCnPaBYDsbZ/9JH
+	arV/psfOgauaREIdjJKNiKBfS4sITZJNV7HUquqGgStkkM1aOB6n42EXm3dvlGPLAvuJqx9CTnE
+	4vKdwpuSVvqTRWXBosrmB6fy/vGBDwc9EtsaPBnOtHr2QYBpDrPuHnxkwF
+X-Received: by 2002:a05:6102:f9c:b0:7a5:7282:1994 with SMTP id ada2fe7eead31-7dd90846cfcmr1944051137.7.1797876888943;
+        Mon, 21 Dec 2026 10:14:48 -0800 (PST)
+Received: from localhost.localdomain (pool-174-112-219-186.cpe.net.cable.rogers.com. [174.112.219.186])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a359247d3asm2172830241.8.2026.12.21.10.14.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 10:14:48 -0800 (PST)
+From: admardare@gmail.com
+To: netfilter-devel@vger.kernel.org
+Cc: Adrian Mardare <admardare@gmail.com>
+Subject: [PATCH] Fix memory leak in trace_print_verdict
+Date: Mon, 21 Dec 2026 13:14:24 -0500
+Message-Id: <20261221181424.463057-1-admardare@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -70,310 +93,39 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Pablo Neira Ayuso <pablo@netfilter.org>
+From: Adrian Mardare <admardare@gmail.com>
 
-[ Upstream commit 0e28586ee444ae85513c09a7a211483c540df9f5 ]
+The trace_print_verdict in nftables package does an unnecessary
+xstrdup call instead of using the original trace owned pointer.
+This leads to a memory leak per verdict printed.
 
-GFP_KERNEL_ACCOUNT is preferred these days for memcg, replace
-GFP_KERNEL by GFP_KERNEL_ACCOUNT.
+Fix it by using the trace-owned string directly.
+nftnl_trace_get_str() returns a pointer owned by the trace object.
+constant_expr_alloc() imports the bytes into its own value and does not
+retain the pointer.
+expr_free() frees the verdict and its constant expression, and nftnl_trace_free()
+later frees the original string. So there is no xstrdup() copy necessary.
 
-Allocate the internal nf_conncount datastructure via
-GFP_KERNEL_ACCOUNT.
-
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Signed-off-by: Adrian Mardare <admardare@gmail.com>
 ---
-
-LLM Generated explanations, may be completely bogus:
-
-**Backport `0e28586ee444` to the checked-out v7.3.6 tree.** Each xtables
-`connlimit` match allocates a private connection-counting table that
-lives until the match is destroyed. Open vSwitch also allocates one
-during network-namespace setup. On this tree, those allocations omit the
-memory-cgroup charge. In the x86-64 configuration I built, each request
-was **4,184 bytes**. The patch applies cleanly, and the only change in
-the compiled initializer is the accounting flag. [Allocation
-site](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:695) · [Kernel
-allocation guidance](/home/sasha/linux-cve/Documentation/core-
-api/memory-allocation.rst:53)
-
-## Phase 1 — Commit message
-
-- **1.1 Record:** The subsystem is `netfilter: conncount`. The action is
-  “use `GFP_KERNEL_ACCOUNT`” for the internal conncount allocation.
-- **1.2 Record:** The sole trailer is `Signed-off-by: Pablo Neira Ayuso
-  <pablo@netfilter.org>`. The commit identifies no reporter, tester,
-  independent reviewer, `Fixes:` target, link, or stable nomination.
-- **1.3 Record:** The author describes the allocation flag and gives
-  memcg accounting as the reason. The message supplies no incident,
-  crash, reproducer, or affected version. [Posted
-  patch](https://lists.openwall.net/netdev/2026/09/11/149)
-- **1.4 Record:** The understated wording covers a correctness fix. The
-  local allocator defaults to `GFP_KERNEL`, while the kernel’s
-  allocation guide calls for charging untrusted userspace-triggered
-  allocations. The xtables caller makes the omission concrete. [Default
-  allocation flag](/home/sasha/linux-cve/include/linux/gfp.h:18) ·
-  [xtables caller](/home/sasha/linux-
-  cve/net/netfilter/xt_connlimit.c:98)
-
-## Phase 2 — Diff
-
-- **2.1 Record:** One file, `net/netfilter/nf_conncount.c`, one
-  insertion and one deletion. The single hunk modifies
-  `nf_conncount_init()`.
-- **2.2 Record:** After validating the key length, the initializer
-  previously called `kvzalloc_obj(*data)`. It now passes
-  `GFP_KERNEL_ACCOUNT`. Allocation failure still returns
-  `ERR_PTR(-ENOMEM)`. Successful allocation proceeds to the same root
-  and work-item initialization. [Initializer](/home/sasha/linux-
-  cve/net/netfilter/nf_conncount.c:685)
-- **2.3 Record:** The defect is missing kernel-memory accounting.
-  `GFP_KERNEL_ACCOUNT` adds `__GFP_ACCOUNT` to `GFP_KERNEL`, charging
-  the allocation to the active cgroup context when accounting is
-  enabled. `kvzalloc` supplies zeroing in both cases. [GFP
-  definition](/home/sasha/linux-cve/include/linux/gfp_types.h:372) ·
-  [Zeroing allocation](/home/sasha/linux-cve/include/linux/slab.h:1359)
-- **2.4 Record:** The change is surgical. Its behavioral consequence is
-  that a cgroup’s memory limit can now affect this setup allocation.
-  Both direct callers handle allocation failure. The compiled
-  initializer has identical control flow before and after the patch.
-  [xtables error handling](/home/sasha/linux-
-  cve/net/netfilter/xt_connlimit.c:98) · [Open vSwitch error
-  handling](/home/sasha/linux-cve/net/openvswitch/conntrack.c:1621)
-
-## Phase 3 — Git history
-
-- **3.1 Record:** Blame attributes the current `kvzalloc_obj` line to
-  `eae341ecfc24`, first present in v7.2-rc1. The accounting omission is
-  older. `625c556118f3` introduced the shared backend with
-  `kmalloc(sizeof(*data), GFP_KERNEL)` in the v4.16 cycle. Its diff also
-  shows that the predecessor in `xt_connlimit` used `GFP_KERNEL`. Both
-  commits are ancestors of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. I verified the backend’s
-  origin from blame, the introducing diff, and release ancestry.
-- **3.3 Record:** Recent file history includes per-instance locks,
-  sequence counters, garbage collection, and tuple-comparison fixes. The
-  candidate belongs to a wider accounting series. Its one hunk applies
-  independently.
-- **3.4 Record:** Pablo Neira Ayuso is a listed Netfilter maintainer.
-  His adjacent commits changed allocation flags in x_tables, nfnetlink,
-  nf_tables, synproxy, sysctl, and NAT. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:18837) · [Series cover
-  letter](https://lists.openwall.net/netdev/2026/09/11/154)
-- **3.5 Record:** No prerequisite is missing. The local tree has the
-  allocation helper, its explicit-flags form, and the flag itself. The
-  isolated build used this patch alone.
-
-## Phase 4 — Mailing lists
-
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. The recovered
-  submissions were v1 **10/10** on August 21, v2 **7/8** on September 3,
-  and v3 **7/8** on September 7. All three contain the same conncount
-  change. The September 11 net-next posting also matches. I found no
-  conncount-specific objection, requested change, or independent test in
-  the recovered messages. [Original v3
-  submission](https://lore.kernel.org/netfilter-
-  devel/20260907185552.1422008-7-pablo@netfilter.org/) · [Net-next
-  posting](https://lists.openwall.net/netdev/2026/09/11/149)
-- **4.2 Record:** `b4 dig -w` identified Pablo and `netfilter-
-  devel@vger.kernel.org`. The net-next posting also copied `netdev` and
-  Netfilter maintainer Florian Westphal. The recipient lists establish
-  who received it. I found no independent review endorsement. [Posting
-  headers](https://lists.openwall.net/netdev/2026/09/11/149)
-- **4.3 Record:** There is no linked bug or reporter to follow. I could
-  not verify a production incident or a count of affected users.
-- **4.4 Record:** The cover letter describes a group of Netfilter memcg-
-  accounting changes. The other patches edit separate allocation sites.
-  [Cover letter](https://lists.openwall.net/netdev/2026/09/11/154)
-- **4.5 Record:** I could not verify a stable-specific nomination or
-  objection. The direct stable archive search returned HTTP 403, the
-  alternate b4 query returned 404, and the indexed search produced no
-  relevant stable discussion.
-
-## Phase 5 — Code semantics
-
-- **5.1 Record:** `nf_conncount_init()` is the only modified function.
-- **5.2 Record:** A tree-wide C call-site search found two direct
-  callers. `connlimit_mt_check()` allocates state per xtables match.
-  `ovs_ct_limit_init()` allocates state per network namespace when Open
-  vSwitch conntrack and conncount support are active.
-  [xtables](/home/sasha/linux-cve/net/netfilter/xt_connlimit.c:78) ·
-  [Open vSwitch](/home/sasha/linux-cve/net/openvswitch/conntrack.c:1600)
-- **5.3 Record:** The initializer allocates the object, initializes 256
-  roots, obtains a hash seed, and initializes GC work.
-  `nf_conncount_destroy()` disables the work, destroys the trees, and
-  calls `kvfree(data)`. The omitted charge therefore lasts for the
-  object’s lifetime. [Object layout](/home/sasha/linux-
-  cve/net/netfilter/nf_conncount.c:35) ·
-  [Destruction](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:736)
-- **5.4 Record:** IPv4 and IPv6 table replacement validate each match
-  through `xt_check_match()`, which invokes its `checkentry` callback.
-  The Open vSwitch per-net callback calls `ovs_ct_init()`, then
-  `ovs_ct_limit_init()`. Both are setup paths. Packet processing uses
-  the previously allocated state. [xtables dispatch](/home/sasha/linux-
-  cve/net/netfilter/x_tables.c:563) · [Open vSwitch per-net
-  setup](/home/sasha/linux-cve/net/openvswitch/datapath.c:2711)
-- **5.5 Record:** The enclosing xtables table allocation already uses
-  `GFP_KERNEL_ACCOUNT`. Native nftables connlimit also charges its
-  separately allocated list during initialization. The candidate covers
-  the shared backend object only. Packet-path tuple and tree-node
-  allocations are separate sites. [xtables table](/home/sasha/linux-
-  cve/net/netfilter/x_tables.c:1278) · [Native nftables
-  list](/home/sasha/linux-cve/net/netfilter/nft_connlimit.c:74) ·
-  [Packet-path allocations](/home/sasha/linux-
-  cve/net/netfilter/nf_conncount.c:465)
-
-## Phase 6 — Local applicability
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The uncharged allocation is present at line 695.
-  [Local source](/home/sasha/linux-cve/net/netfilter/nf_conncount.c:695)
-- **6.2 Record:** The working file, `HEAD` blob, and candidate parent
-  blob all matched `4292c3d9addde`. `git apply --check --index` passed.
-  Applying the candidate in an isolated copy produced the expected
-  `eca7a8d330ce6` blob. No adjustment is required.
-- **6.3 Record:** I found no equivalent local fix. The file-history
-  search’s “accounting” hit, `35d8deb80c30`, concerns counting network
-  connections. The allocation itself still uses the default flags.
-
-## Phase 7 — Subsystem
-
-- **7.1 Record:** **IMPORTANT.** This is Netfilter connection-counting
-  infrastructure shared with Open vSwitch. The affected population is
-  limited to configurations and operations that instantiate this object.
-  [Netfilter build selection](/home/sasha/linux-
-  cve/net/netfilter/Makefile:81) · [Open vSwitch configuration
-  guard](/home/sasha/linux-cve/net/openvswitch/conntrack.c:2045)
-- **7.2 Record:** The local 20-commit Netfilter history shows active
-  maintenance across conntrack, flowtables, nftables, and IPVS. The
-  file-specific history independently establishes that this allocation
-  policy predates the recent work.
-
-## Phase 8 — Impact and risk
-
-- **8.1 Record:** The users who benefit are those relying on kernel-
-  memory accounting for cgroups whose tasks configure xtables connlimit
-  matches or initialize the affected Open vSwitch namespace state.
-- **8.2 Record:** The charge is omitted on each qualifying
-  initialization, without a race or traffic prerequisite. Legacy rule
-  configuration requires `CAP_NET_ADMIN` in the relevant user namespace.
-  Network-namespace creation has its own namespace-relative capability
-  check. A host-unprivileged process can consequently reach the relevant
-  setup where namespace policy grants those capabilities. Deployment
-  frequency is unverified. [IPv4 capability check](/home/sasha/linux-
-  cve/net/ipv4/netfilter/ip_tables.c:1618) · [IPv6 capability
-  check](/home/sasha/linux-cve/net/ipv6/netfilter/ip6_tables.c:1632) ·
-  [Namespace capability check](/home/sasha/linux-
-  cve/kernel/nsproxy.c:221)
-- **8.3 Record:** **MEDIUM.** The verified failure is under-accounting
-  of resident kernel memory against the active cgroup’s budget. The
-  x86-64 build requested 4,184 bytes per object, so the omission grows
-  with the number of live objects. I found no evidence of a crash, host
-  OOM, or data corruption attributable to this site. [Memory-controller
-  limit semantics](/home/sasha/linux-cve/Documentation/admin-
-  guide/cgroup-v2.rst:1403)
-- **8.4 Record:** **Moderate benefit, low regression risk.** The patch
-  restores enforcement for a repeatable allocation with a lifetime
-  controlled by configuration. The main compatibility consequence is
-  that setup under a tight memory limit can encounter allocation
-  failure. Both callers already propagate the error and unwind their
-  preceding setup.
-
-## Phase 9 — Stable decision
-
-- **9.1 Record:** The case for backporting rests on a verified
-  accounting omission, two reachable callers, existing error handling,
-  an exact source match, and a successful build. The limiting evidence
-  is the absence of a verified field incident or live memcg test. The
-  resource-accounting defect is directly visible in the code and
-  compiled allocator arguments.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:10)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both versions compiled.
-Disassembly and compile-time assertions verified the exact allocator
-flag change. Testing was at object-code level. |
-| Fixes a real user-affecting bug | PASS | A persistent allocation made
-on behalf of a cgroup omits its charge. |
-| Important issue | PASS | The omission weakens enforcement of a
-configured memory limit and accumulates across live instances. |
-| Small and contained | PASS | One allocation argument in one function.
-|
-| No new feature or API | PASS | Uses existing allocator and memcg
-behavior. |
-| Applies to this tree | PASS | Exact preimage, successful apply check,
-and successful patched-object build. |
-
-- **9.3 Record:** No exception category applies. This qualifies as a
-  resource-accounting correction.
-- **9.4 Record:** Backport the individual commit to v7.3.6. Its benefit
-  is independent of the other Netfilter accounting patches.
-
-## Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the subject with a path-limited Git search. `git show -s
---format=fuller` verified the author, body, and sole trailer. |
-| 2 | Compared the supplied blobs and checked `git show --numstat`. Read
-the local initializer, `default_gfp`, `kvzalloc_obj`, `kvzalloc`, and
-`GFP_KERNEL_ACCOUNT`. Together they establish the one-line scope,
-retained zeroing, and added charge. |
-| 3 | Ran line-limited blame, inspected both historical diffs, and
-checked ancestry against `HEAD` and release boundaries. Path-limited
-file, function, and author histories established the related changes.
-`MAINTAINERS` confirmed the author’s role. |
-| 4 | Ran `b4 dig` by hash and with `-a`, `-w`, and `-m`. The initial
-lookup encountered HTTP 503. The retry recovered a patch-ID match.
-Compared the three archived hunks, v3 mailbox, net-next posting, and
-cover letter. The direct stable-list check remained inconclusive. |
-| 5 | Semcode was unavailable. Used `git grep` and source inspection for
-both callers, callback registration, permission checks, allocation and
-destruction, sibling allocations, and the separate packet path. |
-| 6 | Checked `git describe`, `HEAD`, Makefile version, working-file
-hash, both commit blobs, the index-aware apply check, and local file
-history. All source-applicability checks passed. |
-| 7 | Checked Kconfig, Makefile selections, Open vSwitch guards, and the
-20 most recent path-limited Netfilter commits. |
-| 8 | Read the slab and page charging paths and cgroup documentation.
-Built baseline and patched `nf_conncount.o` in an isolated x86-64 copy
-with `CONFIG_MEMCG=y` and `CONFIG_NETFILTER_CONNCOUNT=y`. Initial
-partial-checkout builds lacked build-support headers. After restoring
-them, both builds passed. `objdump` showed a 4,184-byte request and a
-single changed immediate, `0xdc0` to `0x400dc0`. Compile-time assertions
-verified that the difference is exactly `__GFP_ACCOUNT`. |
-| 9 | Compared the findings with the checked-out stable rules. Live
-memcg behavior, deployment frequency, a production incident, and a
-stable-list endorsement remain unverified. None is assumed in the
-decision. |
-
-**YES**
-
- net/netfilter/nf_conncount.c | 2 +-
+ src/trace.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/netfilter/nf_conncount.c b/net/netfilter/nf_conncount.c
-index 4292c3d9addde..eca7a8d330ce6 100644
---- a/net/netfilter/nf_conncount.c
-+++ b/net/netfilter/nf_conncount.c
-@@ -692,7 +692,7 @@ struct nf_conncount_data *nf_conncount_init(struct net *net, unsigned int keylen
- 	    keylen == 0)
- 		return ERR_PTR(-EINVAL);
+diff --git a/src/trace.c b/src/trace.c
+index 051cc12d..73d0dab0 100644
+--- a/src/trace.c
++++ b/src/trace.c
+@@ -64,7 +64,7 @@ static void trace_print_verdict(const struct nftnl_trace *nlt,
  
--	data = kvzalloc_obj(*data);
-+	data = kvzalloc_obj(*data, GFP_KERNEL_ACCOUNT);
- 	if (!data)
- 		return ERR_PTR(-ENOMEM);
- 
+ 	verdict = nftnl_trace_get_u32(nlt, NFTNL_TRACE_VERDICT);
+ 	if (nftnl_trace_is_set(nlt, NFTNL_TRACE_JUMP_TARGET)) {
+-		chain = xstrdup(nftnl_trace_get_str(nlt, NFTNL_TRACE_JUMP_TARGET));
++		chain = nftnl_trace_get_str(nlt, NFTNL_TRACE_JUMP_TARGET);
+ 		chain_expr = constant_expr_alloc(&netlink_location,
+ 						 &string_type,
+ 						 BYTEORDER_HOST_ENDIAN,
 -- 
-2.53.0
+2.34.1
 
