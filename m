@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931261;
-	b=Y6rfVNy42tSVG231pyNFN4Fh+G+QulHOPROd4JgkHJGwJuxX7JalxaRdkOC/ZdvUedPr
-	 Lz3anmazcTV+TihDqwcVjXVE34lVzltooQZ45NDtHmurGIqcwASdEhV0SKQp1vyBHRQFC
-	 LdvLUpXjDkOMw7TvQwWmj23ObFKXtMjn/W6RCjOIElQGoCy2EoE6cOtYOgBlJ4E3kpmZ8
-	 kw6Fl9ICCIgxK3P58Hm26Q33gtgDXVmRNNZA12RfdLhO80MaWRK+qeKrNlgkjf9cRVMIl
-	 NMCdXDTv9JWsDxkUYHly7bxOf+hHKjRaG0KH8jaWlyGlxb5f2n4ETMHWZYaNPjEx//A==
+	t=1797931270;
+	b=ImP5rRckxTdrY2uOPEKDn/nGZnZ9SYDznJn3Zgdwxjz+ON8KWBx+ydjahQtWnsMIVy3k
+	 bTMeUcbRnhJhR/flXDNmeKzSu4RZfL7JHx2nNW26EET2UTSNtAWVMsZay3AyEg0Px1/Ex
+	 hnSDXiNMvzDNv8tvP2377pdBxxD78nmTEzqBfZuLisraGQ4IuA7fbE/05xD/zpkq4y3nv
+	 Uz3ukJQVQx+D4+fbWn74F284M5phFK1Rf/oUKo//49a+HPAKtsyEEeG1gKtCbdA5gqFs2
+	 1z79awR9IxHWbAV7dTHUeQwf+PvSIDhOGLRC6AKxv8js1ZOMrAFP9RCQQuiGiu21dSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931261;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931270;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JZyyxJ4kE0bRaop4ZNwCayXl9r0C3hoK4oG/nbDyRW4=;
-	b=T2DfiQqX3v6ZUQ/dJ1p1krKzYJk/q8Xmr6lbJrFgk5aNi/T2KhRtgV0c+RI8ykymrN7L
-	 wmtw0qamGiqTVtYF2h8b/qMD1gduW7p66OA0XP3gXrgK0ZnrN5HUBpFuOJjWWmEQNIq7C
-	 vkrZWoFpSt+yOtkl+9Y6EbOl05wlyXB2VsdoGXFAXFLm78Id+nQS+kf8ymJjYWM93Ob30
-	 mdp6DUbECWQVSRseuzrTFHesi+/f8jUrsQx86xLYMTurCzTIXhkIQ+Qsp0WCAW/KAoYb5
-	 oG1zCsIR9p3xTKS59vjAD+EfgA+iWFuwCRr2wJcJytplLDkKdYn0APbjNCaF8wAcfUQ==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LvXu3C3IdZDkq813IO8VKyy3hI8F9a+sAeAvzV8RiKE=;
+	b=WbTNGLLgegAWAHjL+l+e2swOquBFl9cQSi/xwEuRAJE+ZtuFxHf4RykhA2YD/wIyKFWg
+	 DUjaxIykk/G/AcslWZKgvCP+AREi7P2dSa6IUidzoIQ14rWsv4jFusDw8PkMCRU5r3Hhs
+	 gW3oA6Zaliwywg2QL6h06oQQl05RBvwB7DkP9YC48Rt/SPpdcGNgMQrIsbPdC66FIh57+
+	 8nZ3v8D4pNfiwdxOadrZadUYFuDFP93BDB02nboP4aK9kVE6/6xt1678XqxyxWLbJpK2h
+	 SmnV6I/avrhM9KvVbAOILTglo/zrqHjzN0Gqq4KSSy0d5vss1NaqRXEHWvr59eRWemQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=totVTQ1B;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=tRc8IAmc;
 	arc=none smtp.remote-ip=111.22.67.139
 Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id B96D8606A31A;
-	Tue, 22 Dec 2026 09:20:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B96D8606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 10EB2606A31A;
+	Tue, 22 Dec 2026 09:21:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10EB2606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=totVTQ1B
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=tRc8IAmc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=totVTQ1BqJJqnUlhGIaD6ik17y9ZRuSfYu+Zky3LkdCZhLB+O/DNrcM6Ao1mxPoCzIHxw3We3hCoD
-	 yjqQIf/DGqM91MSsa5t7qA6ZOd5x9Li6QTtr+KvVVF2lVvCrxy8CbdMnaR3ScGca7qaz7cvcN6DLlS
-	 ouIyAQmWLGZ7PJ0M=
+	b=tRc8IAmccIFPPJz3qqgQLhJl14xb3eYKALrnnodhsGlYOnRwl1rlJFrFhovuQiGLXBld1AdNwqNOz
+	 XOpofqHLqR3WUrwq8maosItaBUbhvsEkvFn0j+vRWuDnRcHUZDwiO8zDrJYCj1o7mD88wlkkFruyMz
+	 xi8K4doTAGxVDiJA=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b2a40fa139-4bf26;
-	Tue, 22 Dec 2026 17:20:58 +0800 (CST)
-X-RM-TRANSID:2ee96b2a40fa139-4bf26
+	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b2a4102df6-22e07;
+	Tue, 22 Dec 2026 17:21:06 +0800 (CST)
+X-RM-TRANSID:2ee16b2a4102df6-22e07
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
-Received:from localhost.localdomain (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b2a40f3ae4-af060;
-	Tue, 22 Dec 2026 17:20:58 +0800 (CST)
-X-RM-TRANSID:2ee26b2a40f3ae4-af060
+Received:from  (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b2a40f3ae4-af080;
+	Tue, 22 Dec 2026 17:21:06 +0800 (CST)
+X-RM-TRANSID:2ee26b2a40f3ae4-af080
 From: lvjunyu <lvjunyu@cmss.chinamobile.com>
 To: davem@davemloft.net,
 	edumazet@kernel.org,
@@ -61,11 +61,18 @@ Cc: netdev@vger.kernel.org,
 	pablo@netfilter.org,
 	netfilter-devel@vger.kernel.org,
 	bpf@vger.kernel.org,
-	lvjunyu@cmss.chinamobile.com
-Subject: [PATCH RFC net-next 0/5] net: handle LCO complete checksums in inet_proto_csum_replace*()
-Date: Tue, 22 Dec 2026 17:20:45 +0800
-Message-ID: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
+	lvjunyu@cmss.chinamobile.com,
+	Aaron Conole <aconole@redhat.com>,
+	Eelco Chaudron <echaudro@redhat.com>,
+	Ilya Maximets <i.maximets@ovn.org>,
+	dev@openvswitch.org,
+	Florian Westphal <fw@strlen.de>
+Subject: [PATCH RFC net-next 3/5] net: do not mangle a zero UDP checksum to CSUM_MANGLED_0
+Date: Tue, 22 Dec 2026 17:20:48 +0800
+Message-ID: <20261222092050.523576-4-lvjunyu@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
+References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -77,69 +84,195 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This is the shared-helpers fix for the LCO checksum issue.  It
-supersedes the netfilter-local workaround series ("netfilter: Fix
-stale outer UDP checksum on VXLAN encapsulated packets"): those
-caller-level fixes stay correct on their own, but landing both would
-create churn, and Ralf Lici independently suggested fixing the root
-cause in the helpers during review of the netfilter series
-(https://lore.kernel.org/netfilter-devel/20261216173654.894971-1-ralf@mandelbit.com/).
+Several callers rewrite the UDP checksum through
+inet_proto_csum_replace*() under CHECKSUM_PARTIAL even when the check
+field is zero, and turn a zero result into CSUM_MANGLED_0:
 
-The seed semantics of inet_proto_csum_replace*() under
-CHECKSUM_PARTIAL is kept for the actual offload target and for the
-SKB_GSO_UDP_TUNNEL_CSUM seed.  A field that is neither holds a
-complete checksum - the LCO state of a locally generated encapsulated
-packet, a fraglist GRO aggregation, or a UDP header embedded in an
-ICMP error - and is updated in place; a zero field is a nocheck
-tunnel and stays zero.  The offload target test runs first, so the
-common non-encapsulated path does not touch skb_shinfo.
+	if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
+		inet_proto_csum_replace*(&uh->check, ...);
+		if (!uh->check)
+			uh->check = CSUM_MANGLED_0;
+	}
 
-An audit of all 55 in-tree callers is included in the patch: the
-behaviour only changes for CHECKSUM_PARTIAL skbs where the updated
-field is not the offload target and does not carry a GSO tunnel
-seed - the states that produce a wrong or stale outer UDP checksum
-today.  Seed users (TCP sequence adjustment and friends) are
-bit-identical, and the GRO/GSO segmentation helpers are unaffected.
-inet_proto_csum_replace2() is a wrapper and the BPF
-bpf_l4_csum_replace() helper forwards to these functions, both get
-the fix for free.
+Now that the helpers leave a zero field alone under CHECKSUM_PARTIAL -
+a nocheck tunnel, GENEVE by default - this turns the disabled
+checksum into 0xffff, which the peer rejects: 0xffff is a valid
+checksum value, not the "no checksum" marker.  Before the previous
+patch the nocheck tunnel was broken as well: a pseudo-header update
+left the address delta in the field, and a port update left the zero
+that was then mangled to 0xffff.
 
-The netfilter workarounds can be simplified away once this lands; a
-follow-up will take care of that, and of the remaining same-pattern
-callers (act_nat, OVS actions, IPVS, nft_payload) which this fix
-covers already.
+Keep the unconditional update for CHECKSUM_PARTIAL, since a zero seed
+at the offload target still has to track pseudo-header changes, but
+apply CSUM_MANGLED_0 only when the field was nonzero before the
+update, i.e. when the checksum is enabled.  The non-PARTIAL path is
+untouched: a zero field is still skipped there.
 
-Testing: the netns/vxlan repro of the original report (netfilter
-path) plus a matrix of {checksum on/off} x {GSO on/off} x {v4/v6}
-planned for the follow-up; the caller audit covers the static side.
+Affected callers: openvswitch (update_ip_l4_checksum(),
+update_ipv6_checksum()), tc act_nat, ila_csum_adjust_transport(), and
+the netfilter flowtable (nf_flow_nat_ip_udp(),
+nf_flow_nat_ipv6_udp(), nf_flow_nat_port_udp()).
 
-Comments welcome, in particular on the seed-state discrimination
-and the nocheck handling.
+nf_nat is not affected: __udp_manip_pkt() already skips the update
+when the check field is zero.  bpf_l4_csum_replace() is not affected
+either: with BPF_F_MARK_MANGLED_0 and without BPF_F_MARK_ENFORCE it
+returns early on a zero checksum.
 
-Ralf Lici <ralf@mandelbit.com> is Cc'd, he offered to review this
-approach.
+Cc: Aaron Conole <aconole@redhat.com>
+Cc: Eelco Chaudron <echaudro@redhat.com>
+Cc: Ilya Maximets <i.maximets@ovn.org>
+Cc: dev@openvswitch.org
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: Florian Westphal <fw@strlen.de>
+Cc: netfilter-devel@vger.kernel.org
+Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+---
+ net/ipv6/ila/ila_common.c          |  5 +++--
+ net/netfilter/nf_flow_table_core.c |  6 ++++--
+ net/netfilter/nf_flow_table_ip.c   | 12 ++++++++----
+ net/openvswitch/actions.c          | 10 ++++++----
+ net/sched/act_nat.c                |  6 ++++--
+ 5 files changed, 25 insertions(+), 14 deletions(-)
 
-Suggested-by: Ralf Lici <ralf@mandelbit.com>
-
-lvjunyu (5):
-  net: update complete checksums in inet_proto_csum_replace*()
-  docs: checksum-offloads: describe inet_proto_csum_replace*() behaviour
-  net: do not mangle a zero UDP checksum to CSUM_MANGLED_0
-  netfilter: nft_payload: fix L4 csum update for CHECKSUM_PARTIAL
-  ipvs: use inet_proto_csum_replace*() for CHECKSUM_PARTIAL updates
-
- .../networking/checksum-offloads.rst          | 21 ++++++
- net/core/utils.c                              | 67 ++++++++++++++++---
- net/ipv6/ila/ila_common.c                     |  5 +-
- net/netfilter/ipvs/ip_vs_proto_tcp.c          | 25 +++----
- net/netfilter/ipvs/ip_vs_proto_udp.c          | 25 +++----
- net/netfilter/nf_flow_table_core.c            |  6 +-
- net/netfilter/nf_flow_table_ip.c              | 12 ++--
- net/netfilter/nft_payload.c                   | 18 ++++-
- net/openvswitch/actions.c                     | 10 +--
- net/sched/act_nat.c                           |  6 +-
- 10 files changed, 142 insertions(+), 53 deletions(-)
-
+diff --git a/net/ipv6/ila/ila_common.c b/net/ipv6/ila/ila_common.c
+index b78179bfc4c7..615f220cdc24 100644
+--- a/net/ipv6/ila/ila_common.c
++++ b/net/ipv6/ila/ila_common.c
+@@ -95,13 +95,14 @@ static void ila_csum_adjust_transport(struct sk_buff *skb,
+ 		if (likely(pskb_may_pull(skb, nhoff + sizeof(struct udphdr)))) {
+ 			struct udphdr *uh = (struct udphdr *)
+ 					(skb_network_header(skb) + nhoff);
++			__sum16 old_check = uh->check;
+ 
+-			if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
++			if (old_check || skb->ip_summed == CHECKSUM_PARTIAL) {
+ 				ip6h = ipv6_hdr(skb);
+ 				diff = get_csum_diff(ip6h, p);
+ 				inet_proto_csum_replace_by_diff(&uh->check, skb,
+ 								diff, true, true);
+-				if (!uh->check)
++				if (old_check && !uh->check)
+ 					uh->check = CSUM_MANGLED_0;
+ 			}
+ 		}
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index 2aa2647ed9df..58ee1f2a7642 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -639,12 +639,14 @@ static void nf_flow_nat_port_udp(struct sk_buff *skb, unsigned int thoff,
+ 				 __be16 port, __be16 new_port)
+ {
+ 	struct udphdr *udph;
++	__sum16 old_check;
+ 
+ 	udph = (void *)(skb_network_header(skb) + thoff);
+-	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
++	old_check = udph->check;
++	if (old_check || skb->ip_summed == CHECKSUM_PARTIAL) {
+ 		inet_proto_csum_replace2(&udph->check, skb, port,
+ 					 new_port, false);
+-		if (!udph->check)
++		if (old_check && !udph->check)
+ 			udph->check = CSUM_MANGLED_0;
+ 	}
+ }
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index 19cafae748ab..fd9c9ca1c69c 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -56,12 +56,14 @@ static void nf_flow_nat_ip_udp(struct sk_buff *skb, unsigned int thoff,
+ 			       __be32 addr, __be32 new_addr)
+ {
+ 	struct udphdr *udph;
++	__sum16 old_check;
+ 
+ 	udph = (void *)(skb_network_header(skb) + thoff);
+-	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
++	old_check = udph->check;
++	if (old_check || skb->ip_summed == CHECKSUM_PARTIAL) {
+ 		inet_proto_csum_replace4(&udph->check, skb, addr,
+ 					 new_addr, true);
+-		if (!udph->check)
++		if (old_check && !udph->check)
+ 			udph->check = CSUM_MANGLED_0;
+ 	}
+ }
+@@ -948,12 +950,14 @@ static void nf_flow_nat_ipv6_udp(struct sk_buff *skb, unsigned int thoff,
+ 				 struct in6_addr *new_addr)
+ {
+ 	struct udphdr *udph;
++	__sum16 old_check;
+ 
+ 	udph = (void *)(skb_network_header(skb) + thoff);
+-	if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
++	old_check = udph->check;
++	if (old_check || skb->ip_summed == CHECKSUM_PARTIAL) {
+ 		inet_proto_csum_replace16(&udph->check, skb, addr->s6_addr32,
+ 					  new_addr->s6_addr32, true);
+-		if (!udph->check)
++		if (old_check && !udph->check)
+ 			udph->check = CSUM_MANGLED_0;
+ 	}
+ }
+diff --git a/net/openvswitch/actions.c b/net/openvswitch/actions.c
+index 7691f262294d..d82035119316 100644
+--- a/net/openvswitch/actions.c
++++ b/net/openvswitch/actions.c
+@@ -336,11 +336,12 @@ static void update_ip_l4_checksum(struct sk_buff *skb, __be32 addr,
+ 		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
+ 						sizeof(struct udphdr)))) {
+ 			struct udphdr *uh = udp_hdr(skb);
++			__sum16 old_check = uh->check;
+ 
+-			if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
++			if (old_check || skb->ip_summed == CHECKSUM_PARTIAL) {
+ 				inet_proto_csum_replace4(&uh->check, skb,
+ 							 addr, new_addr, true);
+-				if (!uh->check)
++				if (old_check && !uh->check)
+ 					uh->check = CSUM_MANGLED_0;
+ 			}
+ 		}
+@@ -379,11 +380,12 @@ static void update_ipv6_checksum(struct sk_buff *skb, u8 l4_proto,
+ 		if (likely(!skb_ensure_writable(skb, skb_transport_offset(skb) +
+ 						sizeof(struct udphdr)))) {
+ 			struct udphdr *uh = udp_hdr(skb);
++			__sum16 old_check = uh->check;
+ 
+-			if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
++			if (old_check || skb->ip_summed == CHECKSUM_PARTIAL) {
+ 				inet_proto_csum_replace16(&uh->check, skb,
+ 							  addr, new_addr, true);
+-				if (!uh->check)
++				if (old_check && !uh->check)
+ 					uh->check = CSUM_MANGLED_0;
+ 			}
+ 		}
+diff --git a/net/sched/act_nat.c b/net/sched/act_nat.c
+index a201979ac7cf..600c0cf2d16c 100644
+--- a/net/sched/act_nat.c
++++ b/net/sched/act_nat.c
+@@ -192,16 +192,18 @@ TC_INDIRECT_SCOPE int tcf_nat_act(struct sk_buff *skb,
+ 	case IPPROTO_UDP:
+ 	{
+ 		struct udphdr *udph;
++		__sum16 old_check;
+ 
+ 		if (!pskb_may_pull(skb, ihl + sizeof(*udph) + noff) ||
+ 		    skb_try_make_writable(skb, ihl + sizeof(*udph) + noff))
+ 			goto drop;
+ 
+ 		udph = (void *)(skb_network_header(skb) + ihl);
+-		if (udph->check || skb->ip_summed == CHECKSUM_PARTIAL) {
++		old_check = udph->check;
++		if (old_check || skb->ip_summed == CHECKSUM_PARTIAL) {
+ 			inet_proto_csum_replace4(&udph->check, skb, addr,
+ 						 new_addr, true);
+-			if (!udph->check)
++			if (old_check && !udph->check)
+ 				udph->check = CSUM_MANGLED_0;
+ 		}
+ 		break;
 -- 
 2.43.0
 
