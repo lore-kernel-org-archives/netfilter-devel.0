@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931449;
-	b=aeYkA/QKPdjMv+k5BoQhjtLr0rzGh2ssElx974AVE9eundENUfYOjJKjzM2cT96A3CCR
-	 ZN4ONF2wN66yiZ3e/b1ORvmOiBikGj9I3VBNpqK9h7OLKWfA91/nGLEdBgXR5PO+xYm16
-	 dioHynY6MTHOG37l+49D9U/QrSFzpG1v8h9XizuRZWpxBzw7yxk/ljL2ixjV9lkrMhwjX
-	 sAc1XgnASm5Luwq2GcpPJbZQAAwZIgbYASU2bGr3aC6hMEpq63n4ffNY91+6TusP7qE4R
-	 VMCyRqs15nfXY2ZliiXIE5XtKox+OsjwhyT0f9HpNB5Wl+vHetgcEEcKnamDDjHsKeQ==
+	t=1797942056;
+	b=zrsPMRn07WaQkBfgKPa8Tll4IvpcohEojdk0LV6N0m3n2IpPHzWUN8lQ2elvae+6XV69
+	 Dnc7ti5aGSuc1OO5abmtXvISiPBMAa9/ILXzGXNIzmcCZ70YZY/fQWTC2HFDIcKGuSNW0
+	 nzhJFrNjUo3sOEPSB5UrlmJ8lbuiZWZgWfjsu+NjXf0jd9X7nPfB0Xpc0VPnnAjV+g19d
+	 6UdSg8TJLkj95Fve9nuZmhWmI8bg4T/bXqdcpp9qksd9fP0RHPbu4YFAV8AwfLGrK5tEp
+	 V5kdg9BRClVUEqE/guqc9BBf14SkqW+EVdf1QLO+BTgJI/0qGbdnEdt871O1hiiOX+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931449;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:Auto-Submitted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	b=dtGLdbXUfGhsF2KZUOj/YoO+FPLDKYTYkFGhUrWWru/4bfX/x/rZvQUGp/uBXepdiBX6
-	 8xeCk1yYi498dtjhejK/FXYSKUlkt/9TsvtXv5+5q5f1JjhCLTelKKWwWQUF1KiXERT2V
-	 KIbcsUiptrBzUzLv6LH/QaHqvz034D8PutAin9utsZx3Y5MSQIPI6vimjdsIZc5XxuHde
-	 GKnNZEzpDb33qX9D5kyTd1RP/49lLazjmxPCMitb48Kd80kl7hFR7CdsQcgnsYKw3uRVh
-	 uFvXK+nGqUmWzfleiGip0oyc30nYztgRth4Qzt1iE8ilMEf8D7Wr0C/YsG13VrBuQ1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797942056;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=NSLCY8WDs2ulaw7HvsNJ+8U5NrT4NWcBLSJ3iWpyIwg=;
+	b=1Wdc1SrVdP226+CPd549rxNC/2ttyqq4fz8bTplhpQlp702IRCERDxE/aV0jU0USmL2F
+	 PFoxBAum6gdB1C1/tIAr739N+xMj8ydTloCK+fFXBGinr2Dzu+qxMU3o3rkAR7cOPTUl7
+	 JYji0G4Na87EKmynnAfzFsJnifbNGww7cvP6cjxhJocdTZ5F62itO741LEqgH2O6w0yUA
+	 VefqDcgzfcWCtZ3jWWLkCxdJN9frv2aqr3A/TBxn76KVk8VazKfJTghKxEMEo+V7uwyVz
+	 c5gTr7IT9KeP8lyt69mgd6W9Ut6CyK0cAapKmSpy0KqTsPDJOhs2xkRlRfYyCLiGP/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="I2FG+/8F";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XzFtqfau;
+	arc=none smtp.remote-ip=95.215.58.169
+Received: from mta1.migadu.com (out-169.mta1.migadu.com [95.215.58.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0158B606A31A;
-	Tue, 22 Dec 2026 09:24:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE1BE606A31A
+	for <netfilter-devel@vger.kernel.org>; Tue, 22 Dec 2026 12:20:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE1BE606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2FG+/8F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03F3A1F000D9;
-	Tue, 22 Dec 2026 09:24:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797931448;
-	bh=Ps3dmenyy5Kz+Ld8FFyPnRbKN1BblcpmGxOsdgzLlkg=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=I2FG+/8FdAe7mmjsPw1JdNF4lISBAeG8VwOfAyWR7ua/CcJCm8nzuI7tGrfl0rb62
-	 vAFs1n6zleQ5NkA10Kp9Z1OyqC/9CPaEyaDkApuF3V/THJpLhUeY+IUVZqv7hjR1Eq
-	 koKGmsF+J5UjdX9de6Ub8LIVfFXH/TQPquv+4Ayz+MOyORem1KZjuWzSr2NlzevTKG
-	 L3JxcB8L3y1vH8wQTjEPctw5b0k3DsUh1euKVCpIsUjtwIqS1y2fFcjWicqF2ctk2J
-	 Z6i1nAoLE8+Yyrwocra0T8pDgrn0NhoNDtR5QQVe2L3Prf33iHPb48rSn26FBgnpLX
-	 eP++mwzeSCvkg==
-From: netdev-bot+sinfo@kernel.org
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, netdev@vger.kernel.org, ralf@mandelbit.com,
- horms@kernel.org, pablo@netfilter.org, netfilter-devel@vger.kernel.org,
- bpf@vger.kernel.org
-Subject: Re: [PATCH RFC net-next 0/5] net: handle LCO complete checksums in
- inet_proto_csum_replace*()
-Date: Tue, 22 Dec 2026 09:24:07 +0000
-Message-ID: <179793144755.3287.8970372967792482144@kernel.org>
-In-Reply-To: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XzFtqfau
+X-Envelope-To: netfilter-devel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=sLMnHpV993TioP3uUwpgUrj9frg/Qf6mR7NylGq6QA4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797942054; v=1; x=1798546854;
+ b=XzFtqfauZCs7zz2r/XhG2sachrgef8IVBb3Fn3+Nnmy/HDoHYIfS268KeVkMDXh2pEjX3gM/
+ UgDbHR9sxeuqrelqyA7glDQwAPEmdKjG5qutTaNGjLnp2efbK+0mr+ke9Ho8uQNn1o0B2i8OCRb
+ Xvem+ppdqyBIumsdQldPIgP0=
+X-Envelope-To: netfilter-devel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2dd21250c36a25d2;
+	Tue, 22 Dec 2026 12:20:43 +0000
+X-Mizu-Trace-ID: 2dd21250c36a25d2
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: netfilter-devel@vger.kernel.org
+Subject: [PATCH nf] netfilter: nft_exthdr: fix reading past the end of an IPv4 option
+Date: Tue, 22 Dec 2026 20:20:03 +0800
+Message-ID: <20261222122003.85994-1-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -64,22 +61,62 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Hi!
+An IPv4 RR option looks like this:
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+   0      1        2         3..6     7..10
+  +------+--------+---------+--------+--------+
+  | type | length | pointer | addr1  | addr2  | ...
+  +------+--------+---------+--------+--------+
 
- - Whether the issue was actually triggered, or is only theoretical
-   (e.g. found by LLM and not proven at runtime). If it was triggered
-   please include the symptoms, like the stack trace or kernel messages.
+"ip option rr addr 10.0.0.1 drop" is expected to compare addr1 with
+10.0.0.1. nft_exthdr_ipv4_eval() gets the start of the option from
+ipv4_find_option(), adds priv->offset (3) and copies priv->len (4)
+bytes from the skb.
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+However, an RR option with no address at all, e.g. "07 03 04", is
+valid and __ip_options_compile() accepts it. In this case the 4 bytes
+are copied from whatever follows the option, so the rule is matched
+against bytes that do not belong to the RR option.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
+All the options handled here carry their length in the second byte.
+Check priv->offset + priv->len against it before the copy, like
+nft_exthdr_tcp_eval() already does.
+
+Found by an LLM while reviewing an internal commit that uses
+"ip option".
+
+Fixes: dbb5281a1f84 ("netfilter: nf_tables: add support for matching IPv4 options")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+ net/netfilter/nft_exthdr.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/net/netfilter/nft_exthdr.c b/net/netfilter/nft_exthdr.c
+index 861bab93f435..a2f85a75b489 100644
+--- a/net/netfilter/nft_exthdr.c
++++ b/net/netfilter/nft_exthdr.c
+@@ -144,6 +144,7 @@ static void nft_exthdr_ipv4_eval(const struct nft_expr *expr,
+ 	u32 *dest = &regs->data[priv->dreg];
+ 	struct sk_buff *skb = pkt->skb;
+ 	unsigned int offset;
++	u8 optlen;
+ 	int err;
+ 
+ 	if (skb->protocol != htons(ETH_P_IP))
+@@ -156,6 +157,11 @@ static void nft_exthdr_ipv4_eval(const struct nft_expr *expr,
+ 	} else if (err < 0) {
+ 		goto err;
+ 	}
++
++	if (skb_copy_bits(skb, offset + 1, &optlen, sizeof(optlen)) < 0 ||
++	    priv->offset + priv->len > optlen)
++		goto err;
++
+ 	offset += priv->offset;
+ 
+ 	if (nft_skb_copy_to_reg(pkt->skb, offset, dest, priv->len) < 0)
 -- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+2.43.0
+
