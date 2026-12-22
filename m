@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=151.80.46.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797900256;
-	b=ohvj9G2AOMGuqV2xL0ymsiPq8sqB5XSf1vURek/Z76cYuxgcMHVSIp7kQhGMm1UCsZkM
-	 scFs3ZFVOTxtGBWZFah/hGpPm/q57S01iGGqX4zveMnXXzf0T8McZ8BhufAqI0xdVgKw4
-	 tbzwlmugzYvybdWMkxZKXhxManXX68HdXIUwMTGjK8i3AmNCabzG5X2HbK0+gLOB8cfjh
-	 XYvq/qkARakuPiTLOeW3baKZIA2tmvYUFYIPoUIYhzIB44K1+jPDOi3OMfKniIdL1BPCo
-	 OPvuvNF3J1D519uXRB4kjmmGXoIKBb1qPIPwJT1Sch5MsXRShtH4YVKFY/5yQ6rFWPA==
+	t=1797907206;
+	b=iYOw4c5kAd9mSkM8aBsshPbkfQYF/2+aR5H36H18rxEOU5lt2YAv1ZdMGDRWwcIsmCvC
+	 XZ9LvpgM3ftbr3EL1eqwz+LFc/a3IJtmZIZ2bGBpGcH4jEVq4a2gWW/A04CMZWjQOdTK8
+	 Y6yJhdyjDtykfdNbFRxOkn3uNADvqczuL/VjRlmkcHPpyJCSREnZIkkWkA0yF8QuVsTUI
+	 CqnBIe2iELDqmo3qC7dvofufeDUQ4Cn4DVJ+xszLSmJ8g7lEpU8d9UjCm3zzm2AtozNUK
+	 vSLwRHtr1ByLB2aE0VtHi4qeuKAmrI4eXLEUiD6FxWfDllS12f9N3udkS/F0Q3qcdZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797900256;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=74c7fCQc6gPAmriyLVe+AxyeV/AvQ89g2K+stXT8LsA=;
-	b=hY2airgW0G0/aSiTqSgo/rS4GGvPYaZ52bsAM3owftGaDHtwBQP2ZLJHoLjtA5MRnIjQ
-	 DvQjQs87hCkWacghPSTAxct2V/Q5UlSC/jSucPlmRF+6jMIiiv2bOaERCYQsg/AJMTl8S
-	 q6Vr3P9xjV45pOY9xqavlLIfh0MLidyd45Hd/H6g3XEyJPCivbyEvynwZ1iX+jgLW4QyB
-	 vyjZI/fb156XYmhx5GqwMt7tVZhONTuNc7NQ0On/CnTAKvLvhCXB8FXZq8cABAxbWdngS
-	 pege7Ia943CRhWM1p3NuvkcsQpqL4WN2vclVu29IewfPXR3O8SMELvFJWyNbrrip8UA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907206;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=G8NPKg/GzP2ZoEUg6mbJAKRznIpu2kx8vPDnw0Uhjzk=;
+	b=t/akkXlu3fjKQV4KVs7vwH3DttA4uwb6FxTCED1ZlyHzfkYqnN4eFJKVERkIU3h0maP1
+	 9DS3zo7JOc4yyLdKca+JfshHOWRDEsYLYUsU2UmabT/Jikr2+EovxkICjrHI4qx1sxVcT
+	 yAtF4EntrLMmBIXg8CTfONU/kgMSO6eeoHwdJOO7DHS7Gzx+clEGuiiBoYNc7rEoqkhpO
+	 e+rfBaZG+mWtVJMHkW6PQIL6SoK8tSc24QjQw5C42DndW+kZwHJCHaKi9BWHOa52yAebX
+	 v2eiQs/L9jQvJy8GncO7yiSNpjZIla5dpSZLpgUg3W+90NMmnNtXN84EmxNnMB+kdbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=nwl.cc;
-	spf=pass smtp.mailfrom=nwl.cc;
-	dkim=pass header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=V5ysu4H4;
-	arc=none smtp.remote-ip=151.80.46.58
-Received: from orbyte.nwl.cc (orbyte.nwl.cc [151.80.46.58])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX9tsEaz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FB1606A31A
-	for <netfilter-devel@vger.kernel.org>; Tue, 22 Dec 2026 00:44:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15FB1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nwl.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nwl.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6717606A33D;
+	Tue, 22 Dec 2026 02:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=V5ysu4H4
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nwl.cc;
-	s=mail2022; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
-	To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=74c7fCQc6gPAmriyLVe+AxyeV/AvQ89g2K+stXT8LsA=; b=V5ysu4H4bm+d2DtEcNMFeW15ms
-	wX9zoS5VFFXOgoxZULsYkCdm2zvOj0so6io0XdmcrYjIUkBCtAEKGgCeRdSMORcQgIwzTy2NhF6gF
-	6+py2YbOia7BsVIz5CqnDonoRoMTVIorAcVaDuQ9kvjMo09Pb0MUamxtJFx1jVBL1yizX+hFyzvAe
-	ywQFsaqDRw2OdNnAroPpOTK006J83MQi7rYEpxP/ukrt/GJWd/v7Rct8JUwtu0cYzvSG56FE3ZCZH
-	NZFBXQXrYh0+eNBo0D4S/ZKnxgw3VCm/2chJWgnaEgie0LoW2ZuPFFyYUW5rHF9rqqdtFmiYAJuOR
-	O1rGTsyg==;
-Authentication-Results: mail.nwl.cc;
-	iprev=pass (localhost) smtp.remote-ip=::1
-Received: from localhost ([::1] helo=tia)
-	by orbyte.nwl.cc with esmtp (Exim 4.100.2)
-	(envelope-from <phil@nwl.cc>)
-	id 1xfnz5-000000039hV-1E1M
-	for netfilter-devel@vger.kernel.org;
-	Tue, 22 Dec 2026 01:44:07 +0100
-From: Phil Sutter <phil@nwl.cc>
-To: netfilter-devel@vger.kernel.org
-Subject: [nft PATCH v2] tests: shell: packetpath/meta_time: Fix for corner-case date
-Date: Tue, 22 Dec 2026 01:42:00 +0100
-Message-ID: <20261222004403.145551-1-phil@nwl.cc>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX9tsEaz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 281971F000D9;
+	Tue, 22 Dec 2026 02:40:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797907206;
+	bh=G8NPKg/GzP2ZoEUg6mbJAKRznIpu2kx8vPDnw0Uhjzk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FX9tsEazMhfYof6qihP2l+QM4bZd8vZSrm3XjyqwJ+bpoS9vMWcEbBg/067vfCaYL
+	 wBusiuMud0lkY0H3Mw2FVoSGHgspiZySgDJgLW7Px2/yMj4xhIXfwnoSsjbunoI2v4
+	 GjyIuw3CTMJtNwma5/sZr5MYj4OySiiayhhBU/zAiVHNOlsQAnN8fb7OCoAvdYPCVr
+	 Gs66rxKGufx/RH66Jdfpsvt5lCqLa2E623Cgb1+DpSqfXVtKuPXnjYUZgDViwyo9Ql
+	 Y7Yfhi3PX4G+bo7Dsbuj+ewAR9Tsrc8z9mcTq7oVV75L/CvBa5ruQTYEKG5fX1S/2d
+	 lWC+2obeI4R4g==
+Subject: Re: [PATCH v6 1/2] netfilter: nf_nat: Fix stale outer UDP checksum on
+ VXLAN encapsulated packets
+From: netdev-bot+sashiko@kernel.org
+To: lvjunyu@cmss.chinamobile.com
+Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc,
+ netfilter-devel@vger.kernel.org, netdev@vger.kernel.org,
+ coreteam@netfilter.org, stable@vger.kernel.org, kuba@kernel.org
+Date: Tue, 22 Dec 2026 02:40:05 +0000
+Message-ID: <179790720566.3133.16978575382806044617@kernel.org>
+In-Reply-To: <20261217112931.303806-2-lvjunyu@cmss.chinamobile.com>
+References: <20261217112931.303806-2-lvjunyu@cmss.chinamobile.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -67,62 +63,150 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-Right now the call to generate an in-range start time misbehaves:
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-| % date
-| Sun Dec 20 01:46:55 PM CET 2026
-| % date -d "-1 years +10 days" +%G-%m-%d" "%H:%M:%S
-| 2026-12-30 13:33:43
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-The one year negative offset seems to be ignored. Interestingly, this
-depends on the number of days positive offset:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-| % for i in {7..13}; do
-|      date -d "-1 years +$i days" "+$i:  %G-%m-%d %H:%M:%S"
-| done
-| 7:  2025-12-27 13:51:18
-| 8:  2025-12-28 13:51:18
-| 9:  2026-12-29 13:51:18
-| 10:  2026-12-30 13:51:18
-| 11:  2026-12-31 13:51:18
-| 12:  2026-01-01 13:51:18
-| 13:  2026-01-02 13:51:18
+- [Medium] netfilter: nf_nat: toggle ip_summed in __udp_manip_pkt()
+  instead of net/core
+- [Low] The commit as applied has no Signed-off-by trailer.
+- [Low] The new comment in __udp_manip_pkt()
+  (net/netfilter/nf_nat_proto.c) says that 'LCO skbs carry a complete…
 
-Turns out this seems to be an issue with "%G" format string which
-behaves odd at least around new year's eve. Use the more common "%Y"
-instead.
+--
 
-Fixes: b5145809b1bb8 ("tests: shell: add packetpath test for meta time expression.")
-Signed-off-by: Phil Sutter <phil@nwl.cc>
----
-Changes since v1:
-- Identified and fixed format string instead of trying to avoid the
-  issue (which might even fail in a few days from now)
----
- tests/shell/testcases/packetpath/meta_time | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+netfilter: nf_nat: Fix stale outer UDP checksum on VXLAN encapsulated packets
 
-diff --git a/tests/shell/testcases/packetpath/meta_time b/tests/shell/testcases/packetpath/meta_time
-index 9bddccbd80cee..786e01c6f1819 100755
---- a/tests/shell/testcases/packetpath/meta_time
-+++ b/tests/shell/testcases/packetpath/meta_time
-@@ -35,12 +35,12 @@ gen_out_of_range_day()
- 
- gen_in_range_time()
- {
--	echo \"$(date -d "-1 years +10 days" +%G-%m-%d" "%H:%M:%S)\"-\"$(date -d "+2 days" +%G-%m-%d" "%H:%M:%S)\"
-+	echo \"$(date -d "-1 years +10 days" +%Y-%m-%d" "%H:%M:%S)\"-\"$(date -d "+2 days" +%Y-%m-%d" "%H:%M:%S)\"
- }
- 
- gen_out_of_range_time()
- {
--	echo \"$(date -d "-20 seconds" +%G-%m-%d" "%H:%M:%S)\"-\"$(date -d "-10 seconds" +%G-%m-%d" "%H:%M:%S)\"
-+	echo \"$(date -d "-20 seconds" +%Y-%m-%d" "%H:%M:%S)\"-\"$(date -d "-10 seconds" +%Y-%m-%d" "%H:%M:%S)\"
- }
- 
- $NFT -f - <<-EOF
+This patch changes __udp_manip_pkt() so that it detects when the UDP check
+field is not the CHECKSUM_PARTIAL offload target. This covers LCO
+VXLAN-encapsulated packets and UDP headers embedded in ICMP errors. In that
+case ip_summed is temporarily set to CHECKSUM_NONE, so that the address and
+port deltas are applied to a complete checksum and not to a seed.
+
+> Fixes: 179bc67f69b6 ("net: local checksum offload for encapsulation")
+> Cc: stable@vger.kernel.org
+
+[Severity: Low]
+The applied commit seems to have no Signed-off-by: tag, since the message
+ends at the Cc: stable line above.
+
+In the posted patch the Signed-off-by: line comes after the first "---"
+separator, below the v2 to v6 changelog and the lore links. git am treats
+everything after the first "---" as notes, so it dropped the sign-off along
+with the changelog.
+
+The follow-up commit "netfilter: nf_flow_table: Fix stale outer UDP
+checksum in the fastpath" also has no Signed-off-by: in the tree.
+
+Could the Signed-off-by: be moved above the first "---" and the series
+resent?
+
+> diff --git a/net/netfilter/nf_nat_proto.c b/net/netfilter/nf_nat_proto.c
+> index 64b9bac228eae..eefa4ed8fbdf9 100644
+> --- a/net/netfilter/nf_nat_proto.c
+> +++ b/net/netfilter/nf_nat_proto.c
+> @@ -54,9 +54,26 @@ __udp_manip_pkt(struct sk_buff *skb,
+>  		portptr = &hdr->dest;
+>  	}
+>  	if (do_csum) {
+> +		/* LCO skbs carry a complete checksum despite
+> +		 * CHECKSUM_PARTIAL, as does any check field that is not
+> +		 * the offload target; temporarily flip it to CHECKSUM_NONE
+> +		 * so the helpers update the complete checksum.
+> +		 */
+> +		bool lco = skb->ip_summed == CHECKSUM_PARTIAL &&
+> +			   !skb_is_gso(skb) &&
+> +			   skb_checksum_start(skb) + skb->csum_offset !=
+> +			   (unsigned char *)&hdr->check;
+
+[Severity: Low]
+This isn't a bug, but is the comment accurate for GSO UDP tunnel skbs?
+
+The comment says that any check field that is not the offload target holds
+a complete checksum. For GSO skbs, udp_set_csum() in net/ipv4/udp.c writes
+a pseudo-header seed into the outer header instead:
+
+net/ipv4/udp.c:udp_set_csum() {
+    ...
+	} else if (skb_is_gso(skb)) {
+		uh->check = ~udp_v4_check(len, saddr, daddr, 0);
+    ...
+}
+
+udp6_set_csum() does the same. In both cases csum_start still points at the
+inner transport header. So the outer check field is not the offload target,
+but it holds a seed rather than a complete checksum.
+
+The predicate handles this with !skb_is_gso(skb), but the comment does not
+mention the exclusion. Only the commit message does.
+
+Could the comment be narrowed to non-GSO skbs, or say why GSO skbs are
+excluded? Otherwise a later edit that follows the comment might drop the
+!skb_is_gso() term and corrupt the seed that the UDP tunnel GSO
+segmentation path relies on.
+
+> +
+> +		if (lco)
+> +			skb->ip_summed = CHECKSUM_NONE;
+> +
+>  		nf_csum_update(skb, iphdroff, &hdr->check, tuple, maniptype);
+
+[Severity: Medium]
+The commit message already names the root cause. In net/core/utils.c,
+inet_proto_csum_replace4(), inet_proto_csum_replace16() and
+inet_proto_csum_replace_by_diff() look only at skb->ip_summed to decide
+how to treat *sum. Under CHECKSUM_PARTIAL they assume *sum is an
+uncomplemented pseudo-header seed. They do this even when sum is not
+the field at skb_checksum_start(skb) + skb->csum_offset.
+
+Flipping skb->ip_summed to CHECKSUM_NONE around the helper calls in
+__udp_manip_pkt() fixes only this caller. The follow-up flowtable patch
+repeats the same toggle in nf_flow_nat_port_udp(),
+nf_flow_nat_ip_udp() and nf_flow_nat_ipv6_udp().
+
+The other users of these helpers still corrupt the outer checksum of a
+locally generated LCO VXLAN or Geneve packet:
+
+  - tcf_nat_act() in net/sched/act_nat.c
+  - update_ip_l4_checksum() and update_ipv6_checksum() in
+    net/openvswitch/actions.c
+  - bpf_l4_csum_replace() in net/core/filter.c
+  - ila_csum_adjust_transport() in net/ipv6/ila/ila_common.c
+
+nft_payload and the IPVS UDP SNAT/DNAT handlers open-code the same
+ip_summed test.
+
+This file has the same gap. tcp_manip_pkt(), icmp_manip_pkt() and
+icmpv6_manip_pkt() make the same nf_csum_update() and
+inet_proto_csum_replace2() calls without this check. A TCP or ICMP
+header embedded in a CHECKSUM_PARTIAL ICMP error is the case the commit
+message cites for UDP. Isn't its check field also not the offload
+target?
+
+The effect is a bad L4 checksum and drops at the peer, not a crash.
+But the patch is tagged for stable, so the per-caller toggles would
+spread through stable trees and become redundant once the helpers are
+fixed.
+
+Could the helpers in net/core/utils.c be fixed directly instead? They
+could check whether sum is the offload target before taking the
+CHECKSUM_PARTIAL branch.
+
+If the caller-local approach stays, could the target pointer comparison
+come before !skb_is_gso(skb)? As written, every CHECKSUM_PARTIAL skb
+reads skb_shinfo(), which is on a separate cacheline. That read happens
+even in the common case where hdr->check is the offload target and the
+comparison alone would short-circuit.
+
+[ ... ]
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261217112931.303806-1-lvjunyu%40cmss.chinamobile.com
