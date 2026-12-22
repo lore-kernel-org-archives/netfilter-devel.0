@@ -1,89 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=151.80.46.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797876890;
-	b=VimySKpMTPt+Suwt22p+TyAVrLc926YTn1gZGO+eXTFBNb+b0/k6Mfw5soNRNpzIdl9m
-	 YnHrFMZEDahFk6PJ8D3ejwXzyuaPU3bTF63KNXoScHYr6oJfWFWxQvZBvDnUmgwPq9Wyt
-	 F86BUPTc2+ErNo95ORHp++EimCIVrc3/qZGOHibqoV5lWcegex5/d+6Mafh54PDm14w9J
-	 OnAxL/xd41yBDhYSDS/ut8g4TQSnCO/gCpj9jPX6zfRKgOgicodFsABklJV6tn51lSLpc
-	 MzNx0BQAR55FhiHGrz+6dntk04eLshpA383FnhTmf621f5M9siW7ZSlFRxkMzTF2+VQ==
+	t=1797900256;
+	b=ohvj9G2AOMGuqV2xL0ymsiPq8sqB5XSf1vURek/Z76cYuxgcMHVSIp7kQhGMm1UCsZkM
+	 scFs3ZFVOTxtGBWZFah/hGpPm/q57S01iGGqX4zveMnXXzf0T8McZ8BhufAqI0xdVgKw4
+	 tbzwlmugzYvybdWMkxZKXhxManXX68HdXIUwMTGjK8i3AmNCabzG5X2HbK0+gLOB8cfjh
+	 XYvq/qkARakuPiTLOeW3baKZIA2tmvYUFYIPoUIYhzIB44K1+jPDOi3OMfKniIdL1BPCo
+	 OPvuvNF3J1D519uXRB4kjmmGXoIKBb1qPIPwJT1Sch5MsXRShtH4YVKFY/5yQ6rFWPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797876890;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=mFp4FnPQKly8qeb2rI+N6/yehDwquOsd5FwlzM1jnv8=;
-	b=4UwyQjl8TvHmMmaj1PWePQq7xDhsToeih/kIUd7uoGQDoYvAuOrVsKalp/B8tmbk1Cdx
-	 w/HFUCTVomS9s4u132NncnJOG6Phuqw4vc3dm3O9f3uYx43v/YrkkM74RcbczML8JowrN
-	 74BNUNa6V77yCNHs4mm75+J+5wZTu529Zj+eHRAfC1izFPYesdwi92N4VLKCnxu1puDS8
-	 RfgQAwnCOUxoYwVM7HivWopVfHQuvBT+68LrWt1zWyZJb6Htun+ZnFy8UMHwk1YNET7Er
-	 ZB+OI+Zrx1V1dX/Xo8P+7sE1mEVgi18YfBn8uY1XmAKJ7kc7p8UC4M6M9/aVRNedfYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797900256;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=74c7fCQc6gPAmriyLVe+AxyeV/AvQ89g2K+stXT8LsA=;
+	b=hY2airgW0G0/aSiTqSgo/rS4GGvPYaZ52bsAM3owftGaDHtwBQP2ZLJHoLjtA5MRnIjQ
+	 DvQjQs87hCkWacghPSTAxct2V/Q5UlSC/jSucPlmRF+6jMIiiv2bOaERCYQsg/AJMTl8S
+	 q6Vr3P9xjV45pOY9xqavlLIfh0MLidyd45Hd/H6g3XEyJPCivbyEvynwZ1iX+jgLW4QyB
+	 vyjZI/fb156XYmhx5GqwMt7tVZhONTuNc7NQ0On/CnTAKvLvhCXB8FXZq8cABAxbWdngS
+	 pege7Ia943CRhWM1p3NuvkcsQpqL4WN2vclVu29IewfPXR3O8SMELvFJWyNbrrip8UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXwj65H5;
-	arc=none smtp.remote-ip=209.85.222.41
-Received: from mail-ua1-f41.google.com (mail-ua1-f41.google.com [209.85.222.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=nwl.cc;
+	spf=pass smtp.mailfrom=nwl.cc;
+	dkim=pass header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=V5ysu4H4;
+	arc=none smtp.remote-ip=151.80.46.58
+Received: from orbyte.nwl.cc (orbyte.nwl.cc [151.80.46.58])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D0C606A68F
-	for <netfilter-devel@vger.kernel.org>; Mon, 21 Dec 2026 18:14:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40D0C606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15FB1606A31A
+	for <netfilter-devel@vger.kernel.org>; Tue, 22 Dec 2026 00:44:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15FB1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=nwl.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nwl.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gXwj65H5
-Received: by mail-ua1-f41.google.com with SMTP id a1e0cc1a2514c-990a39ba4fbso1007686241.0
-        for <netfilter-devel@vger.kernel.org>; Mon, 21 Dec 2026 10:14:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797876889; x=1798481689; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mFp4FnPQKly8qeb2rI+N6/yehDwquOsd5FwlzM1jnv8=;
-        b=gXwj65H5MAqdJXQ+/H4ChnQhuYvLtZpxfpQ3Xx3sFLGY9ftjXNXNjvHXTntyE2eVU9
-         zfkFdyIpn4wbRTx8q9esQKj5lPPMwbdAvc8b/G6mLgffbj6FKVxRGiu2IaNYjn3nUwQ2
-         ezj+cT7jjNPacn4WB5FtjC1vsdM5kGpb4A/LRDtcomhkxvgxNpFyTgR28/3ppk65vqlv
-         hBrcFVoRc226rgzpFM9OZvp1FZvjR3mz4y5Xgoy29jpLHP0sXEtuRk5Xja6HbunytfV3
-         pTB1Tpx/OUgxKKQZNtTBAwph93msHPvh+fMpg2HpASoN+jLcq9tqSfD+/6V1bV/BnTPi
-         4+5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797876889; x=1798481689;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mFp4FnPQKly8qeb2rI+N6/yehDwquOsd5FwlzM1jnv8=;
-        b=GKZHMtau1tX8FO+QsxvUiH96kB5itvdvVw33oBe1PAaAX2BeHOK8jpGLgQ6OCEA68i
-         gQnD1/xI5mistx0ZxnTldG4rPHY/t8a0htQafee9LxgwLYXKkMbeK4T1mGZ4ZBRn3J37
-         ZKHxeUMNB2UB+gx8hAWEVTOGPAb8SQOzzE01odobgnsTL/Wz4DnUmDR2Dze1YSpJDqH0
-         LrGVUh5ulbi3ZzeUQphSrLjBdgnUVho5ldmpT45NEd1lt+HHdKrlUJv7Wym8GaYCpjha
-         5gV4w5pz2zGXvib2AOcjQpPnj6YNPypz+J/osvFh6g/HjKvQTy/xLKG7bP9RjxFREAnQ
-         I1kg==
-X-Gm-Message-State: AB4q+uFCfMfRP3l4BuHQVmhGFVCVeWQg1C04ijlw3twezRRqrbIBTJ40
-	S4BMeQKUvutnla/L+aLa2BJJnLURlcpPO5trYGX6hGQgxrNmR5hCJ37Mai4TtQ==
-X-Gm-Gg: AZFdTZelFTYz0uFj5lSRvD633dDpKlcoNTQ1pMR7HmU0CBTRh1krxqm6zabJ3qbJfSN
-	fSS/NVD9T1z126w97RzmVjhpWJP+ufvOLL06moouwt0G4XmooCjkuaDikhvzLr2bUkTq2GJgPJA
-	RhHnZV3N3xrod9OxALSDy3OXDELbOzimGvLam61eHCU/LUenMk+dTdGSkuhAC+rq+PxpfxGSsli
-	JVFM2xOTL67xCXyi3S6FKrnHdY+VSzyw8/tNXI2JkEKKKZ002vKGYpZLA45ndFGPsggHYvxlZY5
-	PfkFdp0dZaIp4nL75xS1iTu46O6+t6HlWyskHQq9FiRbQVa/U+fFyIHLVIpE3AJf0LEESPYxSNW
-	eZgihvvIoiArs8aA2wrrs2zQveWTbPyYRIWAVgLJOgmbe/XOzmhsqzHuLCdgqjbRbOK6ggV1Eui
-	8Nouk79hLtqk4UN9kzTSJ7FrEAvQD4E4qkfL7yd/daWm9VlpFCm2NDpopx4Xcdt4aqgudyKzcn8
-	ggk6Qtyp+xKRJ7uZK3mXFv33beY0njSckKIlhzci7It0SnaKWaOh05M6oum0kgw+8W3k4WutIE+
-	ppv8mFhp+UzKEzeXFO1KQa1gBypjeG8sTZibJo+zcIN1hrKU4AbDVpf68eY+XCnPaBYDsbZ/9JH
-	arV/psfOgauaREIdjJKNiKBfS4sITZJNV7HUquqGgStkkM1aOB6n42EXm3dvlGPLAvuJqx9CTnE
-	4vKdwpuSVvqTRWXBosrmB6fy/vGBDwc9EtsaPBnOtHr2QYBpDrPuHnxkwF
-X-Received: by 2002:a05:6102:f9c:b0:7a5:7282:1994 with SMTP id ada2fe7eead31-7dd90846cfcmr1944051137.7.1797876888943;
-        Mon, 21 Dec 2026 10:14:48 -0800 (PST)
-Received: from localhost.localdomain (pool-174-112-219-186.cpe.net.cable.rogers.com. [174.112.219.186])
-        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-9a359247d3asm2172830241.8.2026.12.21.10.14.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:14:48 -0800 (PST)
-From: admardare@gmail.com
+	dkim=pass (2048-bit key, unprotected) header.d=nwl.cc header.i=@nwl.cc header.a=rsa-sha256 header.s=mail2022 header.b=V5ysu4H4
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=nwl.cc;
+	s=mail2022; h=Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:
+	To:From:Sender:Reply-To:Cc:Content-Type:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=74c7fCQc6gPAmriyLVe+AxyeV/AvQ89g2K+stXT8LsA=; b=V5ysu4H4bm+d2DtEcNMFeW15ms
+	wX9zoS5VFFXOgoxZULsYkCdm2zvOj0so6io0XdmcrYjIUkBCtAEKGgCeRdSMORcQgIwzTy2NhF6gF
+	6+py2YbOia7BsVIz5CqnDonoRoMTVIorAcVaDuQ9kvjMo09Pb0MUamxtJFx1jVBL1yizX+hFyzvAe
+	ywQFsaqDRw2OdNnAroPpOTK006J83MQi7rYEpxP/ukrt/GJWd/v7Rct8JUwtu0cYzvSG56FE3ZCZH
+	NZFBXQXrYh0+eNBo0D4S/ZKnxgw3VCm/2chJWgnaEgie0LoW2ZuPFFyYUW5rHF9rqqdtFmiYAJuOR
+	O1rGTsyg==;
+Authentication-Results: mail.nwl.cc;
+	iprev=pass (localhost) smtp.remote-ip=::1
+Received: from localhost ([::1] helo=tia)
+	by orbyte.nwl.cc with esmtp (Exim 4.100.2)
+	(envelope-from <phil@nwl.cc>)
+	id 1xfnz5-000000039hV-1E1M
+	for netfilter-devel@vger.kernel.org;
+	Tue, 22 Dec 2026 01:44:07 +0100
+From: Phil Sutter <phil@nwl.cc>
 To: netfilter-devel@vger.kernel.org
-Cc: Adrian Mardare <admardare@gmail.com>
-Subject: [PATCH] Fix memory leak in trace_print_verdict
-Date: Mon, 21 Dec 2026 13:14:24 -0500
-Message-Id: <20261221181424.463057-1-admardare@gmail.com>
-X-Mailer: git-send-email 2.34.1
+Subject: [nft PATCH v2] tests: shell: packetpath/meta_time: Fix for corner-case date
+Date: Tue, 22 Dec 2026 01:42:00 +0100
+Message-ID: <20261222004403.145551-1-phil@nwl.cc>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -95,37 +69,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Adrian Mardare <admardare@gmail.com>
+Right now the call to generate an in-range start time misbehaves:
 
-The trace_print_verdict in nftables package does an unnecessary
-xstrdup call instead of using the original trace owned pointer.
-This leads to a memory leak per verdict printed.
+| % date
+| Sun Dec 20 01:46:55 PM CET 2026
+| % date -d "-1 years +10 days" +%G-%m-%d" "%H:%M:%S
+| 2026-12-30 13:33:43
 
-Fix it by using the trace-owned string directly.
-nftnl_trace_get_str() returns a pointer owned by the trace object.
-constant_expr_alloc() imports the bytes into its own value and does not
-retain the pointer.
-expr_free() frees the verdict and its constant expression, and nftnl_trace_free()
-later frees the original string. So there is no xstrdup() copy necessary.
+The one year negative offset seems to be ignored. Interestingly, this
+depends on the number of days positive offset:
 
-Signed-off-by: Adrian Mardare <admardare@gmail.com>
+| % for i in {7..13}; do
+|      date -d "-1 years +$i days" "+$i:  %G-%m-%d %H:%M:%S"
+| done
+| 7:  2025-12-27 13:51:18
+| 8:  2025-12-28 13:51:18
+| 9:  2026-12-29 13:51:18
+| 10:  2026-12-30 13:51:18
+| 11:  2026-12-31 13:51:18
+| 12:  2026-01-01 13:51:18
+| 13:  2026-01-02 13:51:18
+
+Turns out this seems to be an issue with "%G" format string which
+behaves odd at least around new year's eve. Use the more common "%Y"
+instead.
+
+Fixes: b5145809b1bb8 ("tests: shell: add packetpath test for meta time expression.")
+Signed-off-by: Phil Sutter <phil@nwl.cc>
 ---
- src/trace.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes since v1:
+- Identified and fixed format string instead of trying to avoid the
+  issue (which might even fail in a few days from now)
+---
+ tests/shell/testcases/packetpath/meta_time | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/src/trace.c b/src/trace.c
-index 051cc12d..73d0dab0 100644
---- a/src/trace.c
-+++ b/src/trace.c
-@@ -64,7 +64,7 @@ static void trace_print_verdict(const struct nftnl_trace *nlt,
+diff --git a/tests/shell/testcases/packetpath/meta_time b/tests/shell/testcases/packetpath/meta_time
+index 9bddccbd80cee..786e01c6f1819 100755
+--- a/tests/shell/testcases/packetpath/meta_time
++++ b/tests/shell/testcases/packetpath/meta_time
+@@ -35,12 +35,12 @@ gen_out_of_range_day()
  
- 	verdict = nftnl_trace_get_u32(nlt, NFTNL_TRACE_VERDICT);
- 	if (nftnl_trace_is_set(nlt, NFTNL_TRACE_JUMP_TARGET)) {
--		chain = xstrdup(nftnl_trace_get_str(nlt, NFTNL_TRACE_JUMP_TARGET));
-+		chain = nftnl_trace_get_str(nlt, NFTNL_TRACE_JUMP_TARGET);
- 		chain_expr = constant_expr_alloc(&netlink_location,
- 						 &string_type,
- 						 BYTEORDER_HOST_ENDIAN,
+ gen_in_range_time()
+ {
+-	echo \"$(date -d "-1 years +10 days" +%G-%m-%d" "%H:%M:%S)\"-\"$(date -d "+2 days" +%G-%m-%d" "%H:%M:%S)\"
++	echo \"$(date -d "-1 years +10 days" +%Y-%m-%d" "%H:%M:%S)\"-\"$(date -d "+2 days" +%Y-%m-%d" "%H:%M:%S)\"
+ }
+ 
+ gen_out_of_range_time()
+ {
+-	echo \"$(date -d "-20 seconds" +%G-%m-%d" "%H:%M:%S)\"-\"$(date -d "-10 seconds" +%G-%m-%d" "%H:%M:%S)\"
++	echo \"$(date -d "-20 seconds" +%Y-%m-%d" "%H:%M:%S)\"-\"$(date -d "-10 seconds" +%Y-%m-%d" "%H:%M:%S)\"
+ }
+ 
+ $NFT -f - <<-EOF
 -- 
-2.34.1
+2.56.1
 
