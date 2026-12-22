@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797931272;
-	b=s8fm2DvupSEyeJ1fDucsEttkWAAhqM6uN5z7DGqHebnXgz1eJ6zfLZ3YkLagKmIAnyIP
-	 WYTc0PFnMDLPZzYeFmLFopfBNoMVDHYQtbT5A+x30Nf9gqToI/O4CTulq68679f7CguED
-	 +m/eAPR3j0wQzLow569Kc00FXggXbTTB0SKkWIoOMoAVitT2JD/p4eFSMYiVcpY0D7yrJ
-	 TKI3qfNwesB9NvjZUUtAlJLZQc2SMISf4ECUD6nz/hUiQ5cca+EGbEx79WgjBrjA+LlYv
-	 jvPyviXdPdqppXwmlz7eUBygJ2Uf39Nt4FD7xZGdVi1v53D/maKj7pOeFJmJcWDunkw==
+	t=1797931273;
+	b=QZWH0N/KH+cMFa3478Nhhq5I/JKzQrexMawfDwP2lB9BOpvbhqhc+OmAiAe4sPm/eVtR
+	 RR1BEWoWrxDsA/tc4zfWn1aDsRiHczzh6R+vHpstFlqAiAUavQpNGVNqfI+4a6oH39g19
+	 nMjC5B7kq5NLSPsPoeXejoT2Ffd9K2a1tJdk6iPD1xa2X58dAkxP8fZ5W4nzXzZH9AfM/
+	 LORhEZDRdcTJzLrOhSDowBjlBGVFi0wnNkzk2JPNQfBA1G6uftOq56jEzfea7mT6G9uir
+	 kLJJJxoPRvb33l1S1lizNpxRapyN6+s30zu81yIR6mliXplO6o8sL1LuBkPzhzZuRPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797931272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931273;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
 	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=89tXyb/9iUwcT4NKnWLIPXk2cjdbKn6eZ/XN25mZFTg=;
-	b=DL7XEe79+bOh9gbYvG2BFjhbtB/bPBWaXJnAWlN5cL8wIq3IuvgikgzN839lsFN5zOhS
-	 wdmGMvOBmnVUca43QnqGZS4Z2UiC1QuciYWaqiK3V3dtOSYT1H0AXVyCunnOtUIRpR/Kc
-	 GzYeXD5eU7I1gu/TrvbsAlIWvT5IvYYeJdTIdNgOCmCCVVeuIZNV2QSZ6/E9N7Ig7zY3f
-	 rE/oYsKkOg7zAj6+CFg4iLbd5yZu2a+a9IKUD1/szge2bVpMw2147XnR4cr8lnWB78DWd
-	 Up6o10hjL10E3GwflXgEayc4PuvPniCXaCN2F509aMqIj5sx9tYbarMt4wQum9+U5kA==
+	bh=g9oZ7U+Livha45WnqPv+KErv0Z+KTtm9zHIibzX+CKs=;
+	b=C/cWw+BOXaC6hQ7N8Wndsv4yNwwcvFxbBAdyJCutWgqdC6w34UWlz146IJS2pa7T8Nrf
+	 Q4m79wOLJNh+3R6wLuJwg+eKl48BJMPtKYMFIpN3+jlUKNRPUL2kuw383hhIdfR73ATEY
+	 w5qjI1rOwBnmeGX3vUs2hzAPp1BCIR/oMRJ5Pn8djLJeiP75rjAng58sFSJbuLD3uW7R7
+	 BFc6KSV9181FljLeLX/TBOpmp66uanPUzYv+GecR6loDvm15sPwBz6JFOz22QK44z532v
+	 3FHBcleEdU5U6vBpoUqQXiNi9aL5bB3hRPQp2mIosFthQ1Y7gTDNMW1gTfHBnp/C3Qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="pV/VI6A0";
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EF99606A680;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=xScU3H1L;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F1CC3606A337;
 	Tue, 22 Dec 2026 09:21:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EF99606A680
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1CC3606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=pV/VI6A0
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=xScU3H1L
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=pV/VI6A0AgAk3CISGr7/K0n8iXW2lBCXZCzX/Sc+sPK349WtLGWvU09c1AgTNONX8yoMsSq0Tb3ER
-	 7ZE9ULEfmaevnoh/hMgEXHdmS6z0EBkYhjrLGrME5tAS8uazgmklhGycTiGwIL4TSjqZ/CP2bw1maa
-	 6J3kCLKWKBiOkOcE=
+	b=xScU3H1LQuagTygZ7J1AcWJAdNrmrSyBeddbAU84v/FLy+4Qv7FSzHWeRAAn4BC7koHFlbGl8lSiO
+	 cz6/IQKRZfKJhCqYp5hU8tIACUGngLT3C5BVbCA+v+OmaWhpjGMJtyY011ZJLJXEeQ5wIjIhD7CzD+
+	 x9FvZRuY/IDcsPVo=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b2a4104df8-22e09;
-	Tue, 22 Dec 2026 17:21:08 +0800 (CST)
-X-RM-TRANSID:2ee16b2a4104df8-22e09
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b2a40ffb82-825c6;
+	Tue, 22 Dec 2026 17:21:03 +0800 (CST)
+X-RM-TRANSID:2ee26b2a40ffb82-825c6
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from  (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b2a40f3ae4-af083;
-	Tue, 22 Dec 2026 17:21:08 +0800 (CST)
-X-RM-TRANSID:2ee26b2a40f3ae4-af083
+	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b2a40f3ae4-af076;
+	Tue, 22 Dec 2026 17:21:02 +0800 (CST)
+X-RM-TRANSID:2ee26b2a40f3ae4-af076
 From: lvjunyu <lvjunyu@cmss.chinamobile.com>
 To: davem@davemloft.net,
 	edumazet@kernel.org,
@@ -61,11 +61,10 @@ Cc: netdev@vger.kernel.org,
 	pablo@netfilter.org,
 	netfilter-devel@vger.kernel.org,
 	bpf@vger.kernel.org,
-	lvjunyu@cmss.chinamobile.com,
-	Florian Westphal <fw@strlen.de>
-Subject: [PATCH RFC net-next 4/5] netfilter: nft_payload: fix L4 csum update for CHECKSUM_PARTIAL
-Date: Tue, 22 Dec 2026 17:20:49 +0800
-Message-ID: <20261222092050.523576-5-lvjunyu@cmss.chinamobile.com>
+	lvjunyu@cmss.chinamobile.com
+Subject: [PATCH RFC net-next 1/5] net: update complete checksums in inet_proto_csum_replace*()
+Date: Tue, 22 Dec 2026 17:20:46 +0800
+Message-ID: <20261222092050.523576-2-lvjunyu@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
 References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
@@ -80,66 +79,170 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nft_payload_l4csum_update() open-codes the CHECKSUM_PARTIAL branch of
-inet_proto_csum_replace_by_diff(): it applies the seed formula to the
-layer 4 checksum field unconditionally, assuming the field holds the
-uncomplemented pseudo-header seed at the offload target.
+inet_proto_csum_replace4(), inet_proto_csum_replace16() and
+inet_proto_csum_replace_by_diff() update a transport checksum field
+after a header rewrite.  Under CHECKSUM_PARTIAL they assume the field
+passed in *sum is the offload target described by
+csum_start/csum_offset and holds the uncomplemented pseudo-header
+seed that the NIC folds into the final checksum: with pseudohdr they
+update the seed, without pseudohdr they do nothing and rely on the
+NIC recomputing the covered range.
 
-That does not hold for a locally generated encapsulated packet (LCO):
-csum_start points at the inner transport header while the outer UDP
-checksum is complete.  Rewriting the outer addresses through a payload
-set with the L4 checksum flag then corrupts the outer checksum with a
-delta of the wrong sign, and a nocheck tunnel gets its zero checksum
-replaced by the delta.
+That assumption is incomplete.  The field can hold a complete
+checksum while the skb is CHECKSUM_PARTIAL:
 
-Under CHECKSUM_PARTIAL this function is only reached for a rewrite of
-the network header (nft_payload_set_eval() skips it for transport
-header and inner header writes), i.e. for a pseudo-header change, so
-the pseudo-header flag is always set.
+  - locally generated encapsulated packets (LCO): udp_set_csum()
+    writes the complete outer UDP checksum while csum_start points
+    at the inner transport header
+  - a fraglist GRO aggregation of CHECKSUM_PARTIAL skbs (a locally
+    generated stream re-injected through tap, for instance):
+    udp4/6_gro_complete() takes the is_flist path without rewriting
+    the outer checksum into a seed, so the complete checksum is
+    carried over onto the aggregated GSO skb
+  - a transport header embedded in an ICMP error, with ip_summed
+    referring to the ICMP checksum
 
-Delegate the CHECKSUM_PARTIAL branch to the helper, which updates a
-complete checksum in place and leaves a disabled checksum zero.  The
-non-PARTIAL branch, including its skb->csum handling, is unchanged.
-The seed case produces the same value as before; the field is now
-made writable before the update because the helper writes in place.
+Rewriting the outer addresses or ports of such a packet through the
+helpers either corrupts the checksum (pseudohdr applies the seed
+formula to a complete checksum, so the delta ends up with the wrong
+sign) or drops the update (no pseudohdr, no-op), and the peer drops
+the packet with a bad outer UDP checksum.  The netfilter NAT path
+and the flowtable fastpath carry local workarounds today; act_nat,
+the OVS actions, IPVS and nft_payload have the same problem.
 
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: Florian Westphal <fw@strlen.de>
-Cc: netfilter-devel@vger.kernel.org
+Distinguish the three states under CHECKSUM_PARTIAL: *sum is the
+offload target, or the outer UDP check of a GSO tunnel
+(SKB_GSO_UDP_TUNNEL_CSUM - set by udp_tunnel_handle_offloads() and
+by tunnel GRO, in both cases together with a seed), or neither.  In
+the first two cases keep the seed semantics.  In the last case the
+field holds a complete checksum and it is updated in place with
+csum_replace*(), matching the non-PARTIAL path; a zero field stays
+zero, which under CHECKSUM_PARTIAL means the checksum is disabled (a
+nocheck tunnel).
+
+The non-PARTIAL path is unchanged and still rewrites a zero field,
+so callers keep their zero check for it, and callers that turn a
+zero result into CSUM_MANGLED_0 must not do so when the field was
+zero before the update; the follow-up patches adjust the in-tree
+callers.
+
+The offload target test runs first, so the common non-encapsulated
+path does not touch skb_shinfo.
+
+An audit of the 54 direct in-tree callers (plus the
+inet_proto_csum_replace2() wrapper, which forwards to
+inet_proto_csum_replace4()) shows the behaviour only changes for
+CHECKSUM_PARTIAL skbs where the updated field is not the offload
+target and does not carry a GSO tunnel seed: the states that produce
+a wrong or stale outer UDP checksum today.  Seed users such as TCP
+sequence adjustment are bit-identical, and the GRO/GSO segmentation
+helpers are unaffected.  The BPF bpf_l4_csum_replace() helper
+forwards to these functions and gets the fix for free.
+
+This is the shared-helpers fix that supersedes the netfilter-local
+workarounds (the nf_nat and flowtable series of the same author);
+those can be simplified away once this lands.
+
+Suggested-by: Ralf Lici <ralf@mandelbit.com>
+Fixes: 179bc67f69b6 ("net: local checksum offload for encapsulation")
+Cc: Ralf Lici <ralf@mandelbit.com>
 Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
 ---
- net/netfilter/nft_payload.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ net/core/utils.c | 67 +++++++++++++++++++++++++++++++++++++++++-------
+ 1 file changed, 58 insertions(+), 9 deletions(-)
 
-diff --git a/net/netfilter/nft_payload.c b/net/netfilter/nft_payload.c
-index 5b76af68b704..6dbb0fa06862 100644
---- a/net/netfilter/nft_payload.c
-+++ b/net/netfilter/nft_payload.c
-@@ -742,8 +742,22 @@ static int nft_payload_l4csum_update(const struct nft_pktinfo *pkt,
- 					      tsum);
- 		}
- 	} else {
--		sum = ~csum_fold(csum_add(csum_sub(csum_unfold(sum), fsum),
--					  tsum));
-+		/* Under CHECKSUM_PARTIAL this is only reached for a network
-+		 * header rewrite, i.e. a pseudo-header change.  Let the
-+		 * helper tell the seed at the offload target apart from a
-+		 * complete checksum (LCO, fraglist GRO) and from a disabled
-+		 * one.  It writes the field in place, so make it writable
-+		 * first; skb_ensure_writable() may move skb->data.
+diff --git a/net/core/utils.c b/net/core/utils.c
+index dd86913988f4..51d35a261056 100644
+--- a/net/core/utils.c
++++ b/net/core/utils.c
+@@ -432,10 +432,33 @@ void inet_proto_csum_replace4(__sum16 *sum, struct sk_buff *skb,
+ 			skb->csum = ~csum_add(csum_sub(~(skb->csum),
+ 						       (__force __wsum)from),
+ 					      (__force __wsum)to);
+-	} else if (pseudohdr)
+-		*sum = ~csum_fold(csum_add(csum_sub(csum_unfold(*sum),
+-						    (__force __wsum)from),
+-					   (__force __wsum)to));
++	} else if (sum == (__sum16 *)(skb_checksum_start(skb) +
++				      skb->csum_offset) ||
++		   skb_shinfo(skb)->gso_type & SKB_GSO_UDP_TUNNEL_CSUM) {
++		/* *sum is the offload target, or the outer UDP check of a
++		 * GSO tunnel: it holds the uncomplemented pseudo-header
++		 * seed that the NIC (or the segmentation path) folds into
++		 * the final checksum.  Update the seed for pseudo-header
++		 * fields; other fields lie within the recomputed range.
 +		 */
-+		if (skb_ensure_writable(skb, l4csum_offset + sizeof(sum)))
-+			return -1;
-+
-+		inet_proto_csum_replace_by_diff((__sum16 *)(skb->data +
-+							   l4csum_offset),
-+						skb, csum_sub(tsum, fsum),
-+						true,
-+						pkt->state->pf == NFPROTO_IPV6);
-+		return 0;
- 	}
++		if (pseudohdr)
++			*sum = ~csum_fold(csum_add(csum_sub(csum_unfold(*sum),
++									(__force __wsum)from),
++							    (__force __wsum)to));
++	} else {
++		/* *sum is not the offload target and does not carry a GSO
++		 * tunnel seed: it holds a complete checksum - the LCO state
++		 * of a locally generated encapsulated packet, a fraglist
++		 * GRO aggregation, or a transport header embedded in an
++		 * ICMP error - or zero when the tunnel has the outer
++		 * checksum disabled.  Update a nonzero checksum in place,
++		 * keep a zero field zero; a zero checksum of a protocol
++		 * that has no nocheck mode is indistinguishable from the
++		 * latter and is left alone too.
++		 */
++		if (*sum)
++			csum_replace4(sum, from, to);
++	}
+ }
+ EXPORT_SYMBOL(inet_proto_csum_replace4);
  
- 	if (skb_ensure_writable(skb, l4csum_offset + sizeof(sum)) ||
+@@ -467,9 +490,23 @@ void inet_proto_csum_replace16(__sum16 *sum, struct sk_buff *skb,
+ 	if (skb->ip_summed != CHECKSUM_PARTIAL) {
+ 		*sum = csum_fold(csum_partial(diff, sizeof(diff),
+ 				 ~csum_unfold(*sum)));
+-	} else if (pseudohdr)
+-		*sum = ~csum_fold(csum_partial(diff, sizeof(diff),
+-				  csum_unfold(*sum)));
++	} else if (sum == (__sum16 *)(skb_checksum_start(skb) +
++				      skb->csum_offset) ||
++		   skb_shinfo(skb)->gso_type & SKB_GSO_UDP_TUNNEL_CSUM) {
++		/* Offload target or GSO tunnel seed, see
++		 * inet_proto_csum_replace4().
++		 */
++		if (pseudohdr)
++			*sum = ~csum_fold(csum_partial(diff, sizeof(diff),
++						       csum_unfold(*sum)));
++	} else {
++		/* Complete checksum (LCO/fraglist/ICMP-embedded) or zero
++		 * (nocheck), see inet_proto_csum_replace4().
++		 */
++		if (*sum)
++			*sum = csum_fold(csum_partial(diff, sizeof(diff),
++						      ~csum_unfold(*sum)));
++	}
+ }
+ EXPORT_SYMBOL(inet_proto_csum_replace16);
+ 
+@@ -480,8 +517,20 @@ void inet_proto_csum_replace_by_diff(__sum16 *sum, struct sk_buff *skb,
+ 		csum_replace_by_diff(sum, diff);
+ 		if (skb->ip_summed == CHECKSUM_COMPLETE && pseudohdr && !ipv6)
+ 			skb->csum = ~csum_sub(diff, skb->csum);
+-	} else if (pseudohdr) {
+-		*sum = ~csum_fold(csum_add(diff, csum_unfold(*sum)));
++	} else if (sum == (__sum16 *)(skb_checksum_start(skb) +
++				      skb->csum_offset) ||
++		   skb_shinfo(skb)->gso_type & SKB_GSO_UDP_TUNNEL_CSUM) {
++		/* Offload target or GSO tunnel seed, see
++		 * inet_proto_csum_replace4().
++		 */
++		if (pseudohdr)
++			*sum = ~csum_fold(csum_add(diff, csum_unfold(*sum)));
++	} else {
++		/* Complete checksum (LCO/fraglist/ICMP-embedded) or zero
++		 * (nocheck), see inet_proto_csum_replace4().
++		 */
++		if (*sum)
++			csum_replace_by_diff(sum, diff);
+ 	}
+ }
+ EXPORT_SYMBOL(inet_proto_csum_replace_by_diff);
 -- 
 2.43.0
 
