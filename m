@@ -1,76 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.234
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798048830;
-	b=3sp1V/cZ+eAv/HRuhImyZSIAX6u80IdGXPyRUL54ni0r5F7Wd6cuEEfvvKgfRpL6ZSux
-	 aAZ/U0zPchtQc8BrJ2LUd5F+MA6IkRl6OOzMTBxNLKg704eYoFHroaQoALkFdIFMJr88w
-	 iBiwRqm1/t+BbzS9ZQzrdtQr6HBRHjzKYNDFDSx9bAGl+SlQUWPmaoOdB1+E5j1sURBge
-	 5zrdzokgWXVBiFzc3Ddz4fGZeRRf31oMmMM6BlUtby8yTWz0BJJofB4fivsV0Ab5n4j1p
-	 6Wd9fgQ4drqSz2OqWp3lF/7qmFl9k24yB+g2RjdlKomjRYPpQDZg2W5AGzrsY1vvaLw==
+	t=1798060000;
+	b=L5AtnuOjL8jU6pd/pg8O2rV4sRxyA6v73POo8muk2nKZJc/NTbaFBsR2OYWX+OgG1US0
+	 dl52l3ha7CERAvoH/Fjnn0PcW4J0pY2sP6SNNMWxlBAEqNwngMO+omqlqIuyuQtHJga2c
+	 uUoeJn64JYIEo0wDB69L3xI8tNZlJbW7Wb8G4fNTfPZec7qBv5hrmHm5m5TBEnTGJo+B2
+	 rQLG8k7D9zoeYIQtx88MTkh9l6JRsSgPQdLK6BZAZVzOWimh3XuGct9pr2ab44DLoEinm
+	 qAH0GUrPGEnXSlzyLN0cXnHu+LOTEntIIE+DJ/Zj/xZvheWkz5gaGUlvRSSpZjTV35A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798048830;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Subject:From:To:Cc:Date:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
-	 References:X-Mailer:Thread-Index:Thread-Topic:X-Original-Mailer:
-	 X-Wm-Sent-Timestamp:Message-ID:Feedback-ID:X-SES-Outgoing;
-	bh=k+6zlbCkZmp/7C4PG4lel1JxrGMZJUvx9V5fSzl4LTA=;
-	b=RFlDzCl5GP0a+3v37mDGzaQD/82PuznIgL+CvPXcXP0vPftWupQ8F1n8Slq5nYwzEHC0
-	 1gLrMzVLae2v+BF8rtbHP8innWX3P1me4y64UIV9hrARtscwaYTyDToeyhGOhy3MxtzYZ
-	 E6tDpyRXMcfvXmSIRlJZOb8y3bFVWA7ipgfmFk2qasN7gtVBsSp1/Jv+ZfBznzqEqdI5n
-	 U/sUzd/ZezPsbUpQH1XvclfOKQjyhQi9ZNBYBXJqZQcZ6dLevjOGuavLdd7Bk7ZoMOVLD
-	 C1QvgvU9JC485wOfJUMw1e0u4dha1gFf53vEg2pElwaNy5bKv3ZZZQx+aPAzhv0q7pg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798060000;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
+	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
+	 Content-Type;
+	bh=FGv1a5A4+8rUES9jtSH4fjulnL8psRviGyMPeOJc73s=;
+	b=3Ax2pvYBwO2xER49n4ViLllIcOjlnXngNcdnMefFS5i29I9rM87Wx2y970K0xRngsFP1
+	 YAc/Q+aIqf0Zjl6ptfF46UlhB7Vy+fcPe9JbUdrYyRxRBoAvzQ1Dapq877Jw2tsiJ5kfJ
+	 XpMka6KTOxcDB+8MVMq8b1LdqP85nKggY5hnuK8tHls6OgeK48hb9FnxTVzSTfNAcmn3Z
+	 oWDdsn073uDp1uLLl53LhaMQ3fue2qcBmc9XnJvyJybQSX0xyd1EWIDNn45V32Kaz9pWS
+	 jkt27N3CkjqHAPTEJXFSkGQnznltVxlaOLrMOLGXaE47Ik5zD22GmV0S8kLifv7lPlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morkel.me;
-	spf=pass smtp.mailfrom=mail.morkel.me;
-	dkim=pass header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=zuzuqRi1;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=A8tpBhdm;
-	arc=none smtp.remote-ip=54.240.27.234
-Received: from a27-234.smtp-out.us-west-2.amazonses.com (a27-234.smtp-out.us-west-2.amazonses.com [54.240.27.234])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=ssi.bg;
+	spf=pass smtp.mailfrom=ssi.bg;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=v9eNbljw;
+	arc=none smtp.remote-ip=193.238.174.39
+Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E27606A333;
-	Wed, 23 Dec 2026 18:00:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E27606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=morkel.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.morkel.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C28606A31A;
+	Wed, 23 Dec 2026 21:06:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0C28606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=zuzuqRi1;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=A8tpBhdm
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=7oifpgmfn7jta425joldfbiugvoaoocy; d=morkel.me; t=1798041897;
-	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id;
-	bh=m+rGCAVOz5WrwgwipFneag4Vf2Qbdga5mqb/dOVtf98=;
-	b=zuzuqRi1MIeYV+vT8/uhVW9uqzxXgNzM9ikok90K8INa/yJpa0X4aNSk6yNOyh9W
-	7WpZ5j0pinb5zpUc/5X3pKNk4RS5Ahy/XqhvSoW3Ca3WQahQR1ThLBX3pJisdOBN3YR
-	ZnfDUAqIksI/0tY3SGPbMB1ptcQVmrVM2HQy6VEk=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798041897;
-	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id:Feedback-ID;
-	bh=m+rGCAVOz5WrwgwipFneag4Vf2Qbdga5mqb/dOVtf98=;
-	b=A8tpBhdmz5aace28zAIq0/gmg0ss6MebKrzBbTN/3pO3AF6cB3O6SMhL52yZ2cQY
-	GhUGaKyoR/ChxdrADfO8+ZlFhUNMb8MsNWfz5/NBP/CNmCm0ceTEJt/IAfQVsTiaqIn
-	6UyJOrYDKi61JUAbwEjTIDHd34w8voValjH0sGTQ=
-Subject: Re: [PATCH nf-next v4 0/8] Add IPv4 over IPv6 and SIT flowtable SW
- acceleration
-From: =?UTF-8?Q?John_Morkel?= <john@morkel.me>
-To: =?UTF-8?Q?Lorenzo_Bianconi?= <lorenzo.bianconi@oss.qualcomm.com>
-Cc: =?UTF-8?Q?Pablo_Neira_Ayuso?= <pablo@netfilter.org>, 
-	=?UTF-8?Q?Florian_Westphal?= <fw@strlen.de>, 
-	=?UTF-8?Q?Phil_Sutter?= <phil@nwl.cc>, 
-	=?UTF-8?Q?JohnsonRan?= <johnsonrano@gmail.com>, 
-	=?UTF-8?Q?David_S=2E_Miller?= <davem@davemloft.net>, 
-	=?UTF-8?Q?Eric_Dumazet?= <edumazet@kernel.org>, 
-	=?UTF-8?Q?Jakub_Kicinski?= <kuba@kernel.org>, 
-	=?UTF-8?Q?Paolo_Abeni?= <pabeni@redhat.com>, 
-	=?UTF-8?Q?Simon_Horman?= <horms@kernel.org>, 
-	=?UTF-8?Q?David_Ahern?= <dsahern@kernel.org>, 
-	=?UTF-8?Q?Ido_Schimmel?= <idosch@nvidia.com>, 
-	=?UTF-8?Q?Shuah_Khan?= <shuah@kernel.org>, 
-	=?UTF-8?Q?netfilter-devel=40vg?= =?UTF-8?Q?er=2Ekernel=2Eorg?= <netfilter-devel@vger.kernel.org>, 
-	=?UTF-8?Q?coreteam=40netfilter=2Eorg?= <coreteam@netfilter.org>, 
-	=?UTF-8?Q?netdev=40vger=2Ekernel=2Eorg?= <netdev@vger.kernel.org>, 
-	=?UTF-8?Q?linux-kselftest=40vger=2Ekernel=2Eorg?= <linux-kselftest@vger.kernel.org>
-Date: Wed, 23 Dec 2026 16:04:57 +0000
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=v9eNbljw
+Received: from mx.ssi.bg (localhost [127.0.0.1])
+	by mx.ssi.bg (Potsfix) with ESMTP id 8135422A3B;
+	Wed, 23 Dec 2026 23:06:29 +0200 (EET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
+	:content-type:content-type:date:from:from:in-reply-to:message-id
+	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
+	 bh=FGv1a5A4+8rUES9jtSH4fjulnL8psRviGyMPeOJc73s=; b=v9eNbljwOD6M
+	wbNtsdPhKJatVmGTRKDcla8y15Upu6AuAmkp6gkU0XY8ntrlubiUQha/N1d7xXJE
+	z2WuStA20vfo9HF3gYXqpMCj47IOizWvfLCuBeTctw58nNzG22nyzS+nFCOjJH/7
+	WmjSa4O0hHogRflhf5HVxd1sIPWzcDgcXB0rhc4Eh6oC8rONWkCZsHWjrx/Z/YHu
+	fszxd1WqG/JUmSLHHUBozt2M0BN5+yE6ZYqlh+Oisn/5PW/+2alaTJnB8BwF87IU
+	H9VL80qFT+pdmBOLMnbYibCOnUgbSoQOI7KrlNW9p83r0WrnhPjpW+/QFs3NnN7K
+	EY8neHrKSyg9tRQ2ddbQ57+lZ9ApFUWFLp0h5ewrr2ILhNfYJs5kU1rW2MVEGrwR
+	I77VDfvx8U7LP1KjSeBVgrhKRXN5eiPhPG9eSfz8y/BraxTs3nox5HMcJYtd8JxL
+	ICvvJLdeLMmONwhJD0p23GIfhQU2qDPpjGbvtQZQDUkD4nD8cEtnD2HYzdJBn3JE
+	js8r9088bzB4AUvBPS3cO+rvyUEUiNFgB5AK2HzJV52JQcK2MF0qqZWGh2SnJjfb
+	jkpnLTgZsWZybuwAfeMghlwgpfIyWadtcPv2wG4QLKGMhKNXRyreU6b1oVjvMNsd
+	vq/lrIMXeSoetjzFuzU+XpeaBHnozkQ=
+Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
+	by mx.ssi.bg (Potsfix) with ESMTPS;
+	Wed, 23 Dec 2026 23:06:29 +0200 (EET)
+Received: from ja.ssi.bg (unknown [213.16.62.126])
+	by box.ssi.bg (Potsfix) with ESMTPSA id 223EE609F9;
+	Wed, 23 Dec 2026 23:06:29 +0200 (EET)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BNL6G87084365;
+	Wed, 23 Dec 2026 23:06:16 +0200
+Date: Wed, 23 Dec 2026 23:06:16 +0200 (EET)
+From: Julian Anastasov <ja@ssi.bg>
+To: James Sawyer <james@jamessawyer.co.uk>
+cc: Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>,
+        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+        netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
+        netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+        linux-kernel <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH nf] ipvs: use a keyed hash for the LBLC and LBLCR
+ caches
+In-Reply-To: <20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk>
+Message-ID: <e505a1cd-a1ce-f49c-ff3e-74b07740658a@ssi.bg>
+References: <20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -79,62 +84,215 @@ List-Subscribe: <mailto:netfilter-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: 
- <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com>
-References: 
- <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com> 
- <20261223160438.24867-1-john@morkel.me>
-X-Mailer: Amazon WorkMail
-Thread-Index: AQHdkvdZP80XY0QMQGqk/Lk9Gfkh8Q==
-Thread-Topic: [PATCH nf-next v4 0/8] Add IPv4 over IPv6 and SIT flowtable SW
- acceleration
-X-Original-Mailer: git-send-email 2.54.0
-X-Wm-Sent-Timestamp: 1798041895
-Message-ID: <010101a2a3a60889-c8f6fa1e-8d83-450a-a0f8-9b10a1de23c7-000000@us-west-2.amazonses.com>
-Feedback-ID: ::1.us-west-2.An468LAV0jCjQDrDLvlZjeAthld7qrhZr+vow8irkvU=:AmazonSES
-X-SES-Outgoing: 2026.12.23-54.240.27.234
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 
-Hi Lorenzo,=0D=0A=0D=0AThanks for working on this. My ISP provides IPv6 o=
-nly through 6rd, and=0D=0AI'm working on tunnel offload for the Airoha AN=
-7581, so I'm keen to see=0D=0ASIT support go in. I tested v4 in QEMU (arm=
-64, KASAN and lockdep), as=0D=0Aposted and rebased onto Pablo's v15 [1]. =
-nft_flowtable.sh passes on v4=0D=0Aas posted.=0D=0A=0D=0AI ran into two p=
-roblems.=0D=0A=0D=0A1) SIT and 4in6 lose data with "flags offload".=0D=0A=
-=0D=0AI tried a 20 MB TCP transfer over each tunnel. With v4 as posted,=0D=
-=0Athe receiver got no data over SIT and only 2,816 bytes over 4in6.=0D=0A=
-Without v4 both transfers completed.=0D=0A=0D=0AJohnsonRan reported the s=
-ame data loss on 4in6 [2]. With v4, h_dest=0D=0Astays zero for both tunne=
-ls.=0D=0A=0D=0APablo's v15 3/4 fixes this for 4in6. SIT still fails becau=
-se 7/8=0D=0Anever fills in h_dest. With 3/4 applied, SIT loses data witho=
-ut the=0D=0Aflag too.=0D=0A=0D=0AThere's another problem when the flag is=
- off. The gc check in 3/4=0D=0Atakes the address family from the inner pa=
-cket, but the cached dst=0D=0Ais the outer route. As JohnsonRan reported =
-[3], 4in6 flows get torn=0D=0Adown every 30 s. On SIT, KASAN reports an o=
-ut-of-bounds read in=0D=0Anf_flow_dst_check_neigh().=0D=0A=0D=0AI applied=
- JohnsonRan's gc fix [3] and copied the next hop lookup from=0D=0Aipip_fi=
-ll_forward_path() into ipip6_tunnel_fill_forward_path().=0D=0AWith both c=
-hanges on top of 3/4, all these tests passed.=0D=0A=0D=0AIf 3/4 goes in f=
-irst, could you include both changes in v5=3F=0D=0A=0D=0A2) 7/8 breaks so=
-ftware offload for some sit devices.=0D=0A=0D=0AOn nf-next, a flow into a=
- sit device listed in the flowtable is=0D=0Aoffloaded, and the device bui=
-lds the outer header. 7/8 returns=0D=0A-EOPNOTSUPP for "tos inherit", 6rd=
-, 6to4 and ISATAP, so those flows go=0D=0Aback to the slow path. OpenWrt'=
-s firewall lists these devices, so its=0D=0A6rd users would lose offload.=
-=0D=0A=0D=0ACould ipip6_tunnel_fill_forward_path() just end the path on t=
-he sit=0D=0Adevice in these cases=3F=0D=0A=0D=0A        path->type =3D DE=
-V_PATH_ETHERNET;=0D=0A        path->dev =3D ctx->dev;=0D=0A        ctx->d=
-ev =3D NULL;=0D=0A        return 0;=0D=0A=0D=0AI tried this on top of the=
- changes in 1) without "flags offload".=0D=0AAll four were offloaded agai=
-n and nft_flowtable.sh passed.=0D=0A=0D=0AI can send patches for both iss=
-ues. I'm happy to test v5 too.=0D=0A=0D=0AI'd also like to add 6rd and 6t=
-o4 support to the tunnel path once=0D=0Ayour series is in.=0D=0A=0D=0ADis=
-claimer: An AI coding assistant wrote and ran the tests and helped=0D=0Aw=
-ith drafting this mail, but I reviewed all the output.=0D=0A=0D=0AThanks=0D=
-=0AJohn=0D=0A=0D=0A[1] https://lore.kernel.org/netfilter-devel/2026121700=
-4214.3393410-1-pablo@netfilter.org/=0D=0A[2] https://lore.kernel.org/netf=
-ilter-devel/179751081706.6107.14132563313416466562@gmail.com/=0D=0A[3] ht=
-tps://lore.kernel.org/netfilter-devel/CAJobxikNqyuP36uH3BbmY_984JTURwxO6S=
-3255q3j_QQ2he-8w@mail.gmail.com/=0D=0A
+
+	Hi James,
+
+On Wed, 23 Dec 2026, James Sawyer via B4 Relay wrote:
+
+> From: James Sawyer <james@jamessawyer.co.uk>
+> 
+> ip_vs_lblc_hashkey() and ip_vs_lblcr_hashkey() pick the cache bucket
+> with hash_32() of the packet's destination address. hash_32() has no
+> key, and an IPv6 address is first folded by XOR-ing its four words, so
+> anyone who can send traffic through a fwmark LBLC/LBLCR service can
+> choose destinations that all land in one of the 1024 buckets. Commit
+> 2a3c3de660f9 ("ipvs: bound LBLCR and LBLC cache growth") caps the cache
+> at max_size * 3 / 2 = 24576 entries, but one bucket can hold all of
+> them.
+> 
+> A packet for an uncached destination walks its bucket twice: in
+
+	... and calls ip_vs_lblc_hashkey() 3 times. Can we call
+ip_vs_lblc_hashkey() once and to use the bucket id as argument to
+ip_vs_lblc_get(), ip_vs_lblc_new() and ip_vs_lblc_hash() ?
+Because siphash can cost tens of cycles... Same for LBLCR.
+
+> ip_vs_lblc_get() under RCU and again in ip_vs_lblc_new() under
+> svc->sched_lock. Once the cache is full no entry is added, so the same
+> uncached destinations can be sent again and again.
+> 
+> Measured on a 2 vCPU x86_64 VM running a 7.0 stable kernel that has the
+> cap, with the modules rebuilt from v7.0 sources plus the cap (and plus
+> this patch for the "patched" rows). The service is fwmark-based with the
+> usual "local 0/0" policy route, the cache is pre-filled with 24576
+> entries, and each figure is the mean ip_vs_*_schedule() time over 2000
+> new destinations:
+> 
+>                    spread over buckets   all in one bucket
+>   LBLC                     4.2 us              970 us
+>   LBLC, patched            5.2 us              5.4 us
+>   LBLCR                    6.1 us             1028 us
+>   LBLCR, patched           6.3 us              6.6 us
+> 
+> Unpatched, about 1000 one-byte UDP datagrams per second keep a CPU busy
+> in softirq.
+> 
+> Hash the whole address with siphash and a random per-table key, as the
+> connection table already does.
+> 
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+> ---
+>  net/netfilter/ipvs/ip_vs_lblc.c  | 21 ++++++++++++---------
+>  net/netfilter/ipvs/ip_vs_lblcr.c | 21 ++++++++++++---------
+>  2 files changed, 24 insertions(+), 18 deletions(-)
+> 
+> diff --git a/net/netfilter/ipvs/ip_vs_lblc.c b/net/netfilter/ipvs/ip_vs_lblc.c
+> index e1111c3b2721..949cb270664f 100644
+> --- a/net/netfilter/ipvs/ip_vs_lblc.c
+> +++ b/net/netfilter/ipvs/ip_vs_lblc.c
+> @@ -42,7 +42,8 @@
+>  #include <linux/kernel.h>
+>  #include <linux/skbuff.h>
+>  #include <linux/jiffies.h>
+> -#include <linux/hash.h>
+> +#include <linux/random.h>
+> +#include <linux/siphash.h>
+>  
+>  /* for sysctl */
+>  #include <linux/fs.h>
+> @@ -99,6 +100,7 @@ struct ip_vs_lblc_entry {
+>   */
+>  struct ip_vs_lblc_table {
+>  	struct rcu_head		rcu_head;
+> +	siphash_key_t		hash_key;	/* hash key for bucket */
+>  	struct hlist_head	bucket[IP_VS_LBLC_TAB_SIZE];  /* hash bucket */
+>  	struct timer_list       periodic_timer; /* collect stale entries */
+>  	struct ip_vs_service	*svc;		/* pointer back to service */
+> @@ -145,16 +147,16 @@ static inline void ip_vs_lblc_del(struct ip_vs_lblc_entry *en)
+>   *	Returns hash value for IPVS LBLC entry
+>   */
+>  static inline unsigned int
+> -ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
+> +ip_vs_lblc_hashkey(const struct ip_vs_lblc_table *tbl, int af,
+> +		   const union nf_inet_addr *addr)
+>  {
+> -	__be32 addr_fold = addr->ip;
+> -
+>  #ifdef CONFIG_IP_VS_IPV6
+>  	if (af == AF_INET6)
+> -		addr_fold = addr->ip6[0]^addr->ip6[1]^
+> -			    addr->ip6[2]^addr->ip6[3];
+> +		return siphash(&addr->in6, sizeof(addr->in6), &tbl->hash_key) &
+> +		       IP_VS_LBLC_TAB_MASK;
+>  #endif
+> -	return hash_32(ntohl(addr_fold), IP_VS_LBLC_TAB_BITS);
+> +	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
+> +	       IP_VS_LBLC_TAB_MASK;
+>  }
+>  
+>  
+> @@ -165,7 +167,7 @@ ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
+>  static void
+>  ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
+>  {
+> -	unsigned int hash = ip_vs_lblc_hashkey(en->af, &en->addr);
+> +	unsigned int hash = ip_vs_lblc_hashkey(tbl, en->af, &en->addr);
+>  
+>  	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
+>  	atomic_inc(&tbl->entries);
+> @@ -177,7 +179,7 @@ static inline struct ip_vs_lblc_entry *
+>  ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
+>  	       const union nf_inet_addr *addr)
+>  {
+> -	unsigned int hash = ip_vs_lblc_hashkey(af, addr);
+> +	unsigned int hash = ip_vs_lblc_hashkey(tbl, af, addr);
+>  	struct ip_vs_lblc_entry *en;
+>  
+>  	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
+> @@ -356,6 +358,7 @@ static int ip_vs_lblc_init_svc(struct ip_vs_service *svc)
+>  		return -ENOMEM;
+>  
+>  	svc->sched_data = tbl;
+> +	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
+>  	IP_VS_DBG(6, "LBLC hash table (memory=%zdbytes) allocated for "
+>  		  "current service\n", sizeof(*tbl));
+>  
+> diff --git a/net/netfilter/ipvs/ip_vs_lblcr.c b/net/netfilter/ipvs/ip_vs_lblcr.c
+> index dfb5bf83750d..61df7b323c3f 100644
+> --- a/net/netfilter/ipvs/ip_vs_lblcr.c
+> +++ b/net/netfilter/ipvs/ip_vs_lblcr.c
+> @@ -41,7 +41,8 @@
+>  #include <linux/jiffies.h>
+>  #include <linux/list.h>
+>  #include <linux/slab.h>
+> -#include <linux/hash.h>
+> +#include <linux/random.h>
+> +#include <linux/siphash.h>
+>  
+>  /* for sysctl */
+>  #include <linux/fs.h>
+> @@ -269,6 +270,7 @@ struct ip_vs_lblcr_entry {
+>   */
+>  struct ip_vs_lblcr_table {
+>  	struct rcu_head		rcu_head;
+> +	siphash_key_t		hash_key;	/* hash key for bucket */
+>  	struct hlist_head	bucket[IP_VS_LBLCR_TAB_SIZE];  /* hash bucket */
+>  	atomic_t                entries;        /* number of entries */
+>  	int                     max_size;       /* maximum size of entries */
+> @@ -308,16 +310,16 @@ static inline void ip_vs_lblcr_free(struct ip_vs_lblcr_entry *en)
+>   *	Returns hash value for IPVS LBLCR entry
+>   */
+>  static inline unsigned int
+> -ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
+> +ip_vs_lblcr_hashkey(const struct ip_vs_lblcr_table *tbl, int af,
+> +		    const union nf_inet_addr *addr)
+>  {
+> -	__be32 addr_fold = addr->ip;
+> -
+>  #ifdef CONFIG_IP_VS_IPV6
+>  	if (af == AF_INET6)
+> -		addr_fold = addr->ip6[0]^addr->ip6[1]^
+> -			    addr->ip6[2]^addr->ip6[3];
+> +		return siphash(&addr->in6, sizeof(addr->in6), &tbl->hash_key) &
+> +		       IP_VS_LBLCR_TAB_MASK;
+>  #endif
+> -	return hash_32(ntohl(addr_fold), IP_VS_LBLCR_TAB_BITS);
+> +	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
+> +	       IP_VS_LBLCR_TAB_MASK;
+>  }
+>  
+>  
+> @@ -328,7 +330,7 @@ ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
+>  static void
+>  ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
+>  {
+> -	unsigned int hash = ip_vs_lblcr_hashkey(en->af, &en->addr);
+> +	unsigned int hash = ip_vs_lblcr_hashkey(tbl, en->af, &en->addr);
+>  
+>  	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
+>  	atomic_inc(&tbl->entries);
+> @@ -340,7 +342,7 @@ static inline struct ip_vs_lblcr_entry *
+>  ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
+>  		const union nf_inet_addr *addr)
+>  {
+> -	unsigned int hash = ip_vs_lblcr_hashkey(af, addr);
+> +	unsigned int hash = ip_vs_lblcr_hashkey(tbl, af, addr);
+>  	struct ip_vs_lblcr_entry *en;
+>  
+>  	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
+> @@ -518,6 +520,7 @@ static int ip_vs_lblcr_init_svc(struct ip_vs_service *svc)
+>  		return -ENOMEM;
+>  
+>  	svc->sched_data = tbl;
+> +	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
+>  	IP_VS_DBG(6, "LBLCR hash table (memory=%zdbytes) allocated for "
+>  		  "current service\n", sizeof(*tbl));
+>  
+> 
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261223-ipvs-lblc-siphash-059070ac322e
+> 
+> Best regards,
+> --  
+> James Sawyer <james@jamessawyer.co.uk>
+
+Regards
+
+--
+Julian Anastasov <ja@ssi.bg>
+
