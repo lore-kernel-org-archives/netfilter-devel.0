@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798014561;
-	b=PaBwo/a1qXg7Gvf1+e6Mw/yK8n3UvvQnJTbEHAYG9J6jjLIX5qAq8jR/IqnK5CWEf19x
-	 SXQMSRPkieagxzIye00BwsfdyWKjQbJC6H6WwXaIAP8S2YqHXHi/LePC464vM2BC9GhsG
-	 9baOdISLzgumhORuwqEk0ePA/kYif7lziM0rlB87t9LQOhw3OT98hMWq9fdoUqmJIqBFx
-	 hbOf5NOx5crnzyvCcbQiOQFX71Hlegr2dx5awxGaayZCfvxu422a56DQNZAffFRe0bAUn
-	 OnVkheTKAUrwaaSA+eyJmHeStDG5/pL/sh991zg1DXXjF9V9T4Zwu9yPsY+2TbS4rdg==
+	t=1798014560;
+	b=j1ZnnyYLtogOVjIMT/fLL9JMfrre8MChY266R+6+M6F73M7MYJOlPkI2Ugtp+ICHuh3E
+	 rL2+ta9ojSguHX1XEYSZhVO6OD42pGKSYjRKO4Bh7J3X8OwCiMyd1+efc7Nf4uEqJP+NC
+	 gocmKRkKljUTKOV2R+tYgTAm//Fnjwievncx1q5qLCYbX/Ve9dfvffP/W0j79rikjdEg5
+	 srbvO6wGRh2oM8RksXrCjgSq3dE2opoVu8W1pO4ECzvwc5pQnP8D9GUpVjtKasfW7MmnP
+	 /+8n/fAPPkHgPFw0ZHfydNAfY60F/tL/p80GKEAXeEwAEMvd1Uxd7S1xjNnugjyy/YA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798014561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798014560;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5gYoqD2/Bq3BmUxCazKQ7YYwdIA9pAYto6usO3+RiVY=;
-	b=OezOi8gNj22j3xL6xr8R1IGFz+ONFzvH+QIKNlCsKGO1ftyVLfqoIcPL4hc+AL6kEfyT
-	 pvt8Zjy6+MqeyTscaGjRxNDTLTVaSBSCOqFFjjuAEOg8goWtrnmOWwly88I3EPNYJT0iE
-	 6OZikOEy8Bns+IiFgQ3m5WGumI7hgZ95+LNZQ95cWV41LmuEGwIiBHWm2HQWAdJQ5+QRT
-	 bEFYU3pfhsms6PKheL8ClK1U9ctgAYGsEhzKivxOXKfxnZfZL95Xlk31bgvl9Bvhthbi+
-	 0tzBf+x8wG6LJt9sagqcs9MqmQBr4PYGRrdgdIyRCLTYqO1PoFj/e9pPRKBX4xsm7JA==
+	bh=pPspJeGXJMI2xUZ/8ICiGahHa6lZPsbdBY6S11q28q8=;
+	b=F0wTEDjQWpUgRY5SEHZcY59ezBNHWTjqCvhpi1H9uY+iHsaQ2YfZ96zsg/qatookkwDE
+	 9crwVGAVGhZdMG0NT7X5/fnfV0z5THeFpsct5rP+v76ukfeqKQjNnaCOd6Egv9M/VzIG1
+	 OHjmvHHzMIk0yXjp1Vob1SgUwS+EavMtDiQXyPXewfiKkmXc33sPxi9aSIJwLwf1iQBk2
+	 2Mg0YgPWg1oGg5W/XI0jmLL8qmkLAY4133i9qyZuY4MIOoGV3VCGOMXWXMMtEj6jsU4F7
+	 WM1cH1yKoi8Ga7hQhqKr9+KIqGK9BcgaUjGRfLKgDU8XDeVeK6n8ZFqCqHsnO4OPF5g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7p2ihEq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="o2Hd/uln";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFDD606A337;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D65E4606A339;
 	Wed, 23 Dec 2026 08:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W7p2ihEq
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o2Hd/uln
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798014560;
-	b=g7bA7nGropfDOc/VbPdRcVFCbSLvkPNgOy82uKJHVjnVNe9WSxXyAYNnvW06A0y8gc+x
-	 UmaricaA7/WtmFvPs4zNX8F69GKpRTjQ61ifdMs8YGbUnr5PQjmRxg3UnQLk2O53KASMe
-	 a9yKULoPNJjg0Y5Utm3v0zxNO7TpE9mQZheDTswtsfku0qtvIDctFB2vn4EosWLcO5XDV
-	 iju/lrSu/w9b0Ny4nQH/c2nikQy2ww9xMjd0BEIY5MYZ1NuL8PKzi6U6rU8VOGiRwRcvx
-	 T/mv+h/Vow+aeWZGqAdzHzLWGAlfq4PmePUcppvrXzq2t0/HtCPKEx6xL+uUGC1QYzw==
+	b=GscS8f6ZQ/iBtLFCvrRCYEsols7Msj9i8/OB9VtmKQTb47gHO2XsyqWFubWc1pJH4W1E
+	 I0K171uPeMhmvUuBnTzrX9DRQKvUMohzNaDlLdc2/PEChX6y+BF2MOOoJh0OZkqNmaBWG
+	 1IhNiDRk60Cpbqg1vlpkb6wo59ddyehi7BattzYdDhmbXZT9LvR4ccsWRUNxiAmWhal/+
+	 +DtD42ZvIWptmm0b1rKuufGpxZppE7rUZzolZgl3WZwCdtQkUvz9bQ+hleh5vOJqi9bTp
+	 MxLMf9e8kOHy9NT5M73+POASxiT5mINxLLSgLGiZz/MLjUElIli12q0d/IgAo77ivQQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798014560;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5gYoqD2/Bq3BmUxCazKQ7YYwdIA9pAYto6usO3+RiVY=;
-	b=iFAkerWizUh0DpweG8vC/4zJCgHL09MXTtDZyqH4PWDg6GpMxlf7w9meYFYZ5yBI07NS
-	 LW4WpUPJp84the1wgnKYdz0RGpGifqYmcp7H03iOPlXgAsj+zkyZw2CegLa/AwyKzk9/9
-	 WGQSgVpYpFZ9JESGUMmI656AwtZ/JEkhrJ0KtGqxIF/r/5T7KgZXccA3l+D1Nooei9WCh
-	 DQSEYkMPs7AI1fk6VK355iAbqzGDOB3GoBm4pJVY6xWJz+9rUSlOB4K/3xTX0t8jDZkJY
-	 rBO9C0/qAW6MwruJE0KpCJ2dl7L2ndtLCOTzYN/r4/5MFtIfJi7t1/grYxUKqBIiBjQ==
+	bh=pPspJeGXJMI2xUZ/8ICiGahHa6lZPsbdBY6S11q28q8=;
+	b=zYkk9TxiyWlGUsgbodkS/d9FJ66woylDSEwdYgD3ZxzTPmQRdP57enIFmLFTAP1wdAkE
+	 UNC8hbr0JY1RVlJP4uyQi9we0zsW9mE4SwYLCLCUGfYl9mEex5o2FLJ1ZNz7x7tRV0hqb
+	 NBbapSk87wpjx9RYHyDHzcsj4jUUg9iq1MFjEoFngNHfPy0PjJR6vfA4lhE01wfAOtpnU
+	 Lr+nkKva9CHbZ3XJBVzCjN3NeGgKe27NolFEQSODzOK/HE1nIlt4mMiRmiflLUSjg0F+m
+	 061FBLDjSp5EDAWnfQcksRaSM+v6gGARDgAC4UGGTFyXGIhZIUQlhLd7LyFmzwoGobQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 19D631F000DC;
-	Wed, 23 Dec 2026 08:29:20 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CCFAB1F000DB;
+	Wed, 23 Dec 2026 08:29:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798014560;
-	bh=5gYoqD2/Bq3BmUxCazKQ7YYwdIA9pAYto6usO3+RiVY=;
+	bh=pPspJeGXJMI2xUZ/8ICiGahHa6lZPsbdBY6S11q28q8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=W7p2ihEqzixkHG/X027jdbdjMkmHFBzetEPLibya/7m/Bkhm+cbfoB5DDKBVOdiZ7
-	 9i702XxaWSPDqKF7CieISdLDafUgXSdiS5+Ox4KFOT91uT3VunUYs1tOXlBUvPCyKC
-	 7heufhMMdluq5fvsrycwNZ8eq9hSkqoVtPtv/8pwvJ548oe3blM0wlylzssgHcr3YU
-	 oL9+B8gFsDrRdyALWN81j+4QK4l+koM4SwuuC3Kr/YCf70g4UZAuniVPAQ1RrzyN2h
-	 8oK82yAfUAi3L2aFQVveS5bBNAYIntVFJco9qgYUWWh5vb959JtKRz10bOGpgWqrKc
-	 p1Az/LxPJH/DA==
+	b=o2Hd/ulnh3M/qbEzKLqXwiR6RUFgFgXyHkvCn2ODDhIUSAbbmeqKXrNmUSH/XsWMc
+	 my9TadMRnP18SrSRWy4GYVl9y1JvARBsJ8LaS3hDmjb61woaz719U9jl9cc/62N2vF
+	 EOFi5e3izLMSYEt710T9jS+es3hN1vP4qNvTH03/pOqxtjB5IK0WHJotHiK3JUiMpJ
+	 0V857dMM33Urxnnq+iPMBbu+1j719IrZh5iJKdXDNhSsd6EWx7Prc2K+eby1vVEhqF
+	 jKt41nsNw6HaeMhvqHDU00dWkGI6an2dwQAFD4qbsKFZ5Ae+f9Q/xoLo8YqggV/Lf0
+	 7pF63satJhCuw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F85356E96;
+	by lkml.kernel.org (Postfix) with ESMTP id 5EB3056E92;
 	Wed, 23 Dec 2026 08:29:19 +0000 (UTC)
 From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Wed, 23 Dec 2026 08:29:16 +0000
-Subject: [PATCH RFC nf-next v5 2/2] selftests: netfilter: check source MAC
- changes on a bridged flow
+Date: Wed, 23 Dec 2026 08:29:15 +0000
+Subject: [PATCH RFC nf-next v5 1/2] netfilter: flowtable: expire direct
+ flows with a stale source MAC
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-mt7620-nf-flowtable-mac-submit-20261209-v5-2-e66747d525dc@gmail.com>
+Message-Id: <20261223-mt7620-nf-flowtable-mac-submit-20261209-v5-1-e66747d525dc@gmail.com>
 References: <20261223-mt7620-nf-flowtable-mac-submit-20261209-v5-0-e66747d525dc@gmail.com>
 In-Reply-To: <20261223-mt7620-nf-flowtable-mac-submit-20261209-v5-0-e66747d525dc@gmail.com>
 To: netfilter-devel@vger.kernel.org, 
@@ -100,11 +100,11 @@ Cc: Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
  Julius Bairaktaris <julius@bairaktaris.de>, 
  Gleb Pesin <dormancygrace@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798014558; l=5978;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798014558; l=10534;
  i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=sGxbb72SpMd1ncu9pySTbdyga7C6GtwuTBVYLcKxh88=;
- b=kZkR/W0jsVt4lrSrGIJWdjgWnnr6CWyOaHKlNAqr88+nUxqwoDxZJSiiLqQR4YGAkzTBnPJPi
- AnfP2t//2m1COtwIGdhZ8yBMCHBlvtGlr0qReiAW4iWrFwVuHInuMGJ
+ bh=jih3If2dogyd6TtM0KSj4OC2S9EIgDjPnI0jc7K1XeY=;
+ b=re4bhLkacKtZxoZfja4NnOImLajyKHmHRUS84ylu3pLOU0WKWOIbDIDc8e/ky21OB7Z4e/jf1
+ 4T3rzc9x8qGCHFCRAV/R2sF9tHaNvYrgz1laN4G+msEW5AzabBtnwAY
 X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
  pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
 X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
@@ -115,190 +115,293 @@ Content-Transfer-Encoding: 7bit
 
 From: Gleb Pesin <dormancygrace@gmail.com>
 
-Add the bridged source address regression to nft_flowtable.sh. Route a
-TCP stream through two bridges and change one bridge address while the
-connection is offloaded. Update the peer neighbour entry, then check
-the Ethernet source address at the receiver and the forwarding counter
-on the router. Both directions use direct transmit so a cached dst in
-the opposite direction cannot conceal the bug.
+Direct transmit caches the source address when resolving the forwarding
+path. Hardware offload uses the same address for its rewrite actions. A
+busy flow can keep using a bridge's old address after the peer updates
+its neighbour entry.
 
-Repeat the test with a VLAN upper on the bridge. The VLAN device
-supplies the source address in this case.
+Remember which Ethernet device supplied the source address for each
+direct direction. Reject paths whose source device is outside the
+flowtable's network namespace.
 
-The old source address counter continues growing on the unpatched
-kernel. It stops with the fix, while the new address counter grows.
-Use the existing test script and avoid a conntrack userspace dependency.
-Record skip and failure status and let the remaining subtests run.
-OpenAI Codex (GPT-6) assisted with the test and QEMU runs.
+Group Ethernet address changes and unregister events by ifindex in
+32 per-net generation counters. Sample the counter before copying the
+address. When GC sees a different generation, look up the source under
+RCU and tear down the flow if the address is stale or the device has
+gone away. Collisions cause extra checks but do not invalidate flows
+with matching addresses.
 
+Keep the counters separate from adjacent cache lines. On the common
+GC path use a relaxed load. Order the device lookup after a counter
+change with smp_acquire__after_ctrl_dep().
+
+Only routed flows with a recorded source need this check. Use their
+conntrack namespace, keeping generic table teardown independent of
+the lifetime of the namespace. The notifier does not wait for GC.
+Frames can still use the old address until GC and hardware teardown
+complete.
+
+OpenAI Codex (GPT-6) assisted with the code and tests.
+
+Fixes: 7a27f6ab4135 ("netfilter: flowtable: use dev_fill_forward_path() to obtain egress device")
+Link: https://lore.kernel.org/netfilter-devel/6b2253e9.4d0c2b3a.33b95a.0002.GAE@google.com/
 Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
- .../selftests/net/netfilter/nft_flowtable.sh       | 152 +++++++++++++++++++++
- 1 file changed, 152 insertions(+)
+ include/net/netfilter/nf_flow_table.h |  5 +++-
+ include/net/netns/flow_table.h        | 14 +++++++++++
+ net/netfilter/nf_flow_table_core.c    | 47 ++++++++++++++++++++++++++++++++++-
+ net/netfilter/nf_flow_table_path.c    | 36 ++++++++++++++++++---------
+ net/netfilter/nf_tables_api.c         | 10 ++++++++
+ 5 files changed, 98 insertions(+), 14 deletions(-)
 
-diff --git a/tools/testing/selftests/net/netfilter/nft_flowtable.sh b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-index 449c518bd947..9378254f4fd5 100755
---- a/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-+++ b/tools/testing/selftests/net/netfilter/nft_flowtable.sh
-@@ -29,6 +29,158 @@ log_netns=$(sysctl -n net.netfilter.nf_log_all_netns)
- checktool "nft --version" "run test without nft tool"
- checktool "socat -h" "run test without socat"
+diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
+index 7cdd8f7256ba..2d8848f34e73 100644
+--- a/include/net/netfilter/nf_flow_table.h
++++ b/include/net/netfilter/nf_flow_table.h
+@@ -200,6 +200,8 @@ struct flow_offload {
+ 	u16					type;
+ 	u32					timeout;
+ 	struct rcu_head				rcu_head;
++	u32					src_ifindex[FLOW_OFFLOAD_DIR_MAX];
++	u32					src_genid[FLOW_OFFLOAD_DIR_MAX];
+ };
  
-+# Both paths must use direct transmit. A cached dst in the opposite
-+# direction could otherwise invalidate the flow on a route change.
-+test_bridge_source_mac()
-+(
-+	set -e
-+	local client_dev=eth0 router_dev=br1
-+	local vlan=$1
-+	local old=02:00:00:10:00:01
-+	local new=02:00:00:10:00:02
-+
-+	if [ "$vlan" = vlan ]; then
-+		client_dev=vlan10
-+		router_dev=br1.10
-+	fi
-+
-+	local client="" server="" router=""
-+	setup_ns client server router || exit $?
-+	trap cleanup_all_ns EXIT
-+
-+	skip()
-+	{
-+		echo "SKIP: $*"
-+		exit "$ksft_skip"
-+	}
-+
-+	setup_link()
-+	{
-+		local ns=$1 i=$2 mac=$3
-+		local upper=br$i bridge_mac=$3
-+
-+		ip link add "port$i" netns "$router" type veth peer name eth0 \
-+			netns "$ns" || skip "cannot create veth pair"
-+		ip -n "$ns" link set eth0 up
-+		if [ "$vlan" = vlan ]; then
-+			ip -n "$ns" link add link eth0 name vlan10 type vlan id 10 ||
-+				skip "cannot create VLAN"
-+			ip -n "$ns" link set vlan10 up
-+			bridge_mac=02:00:00:30:00:0$i
-+			upper=br$i.10
-+		fi
-+		ip -n "$ns" addr add "10.0.$i.2/24" dev "$client_dev"
-+		ip -n "$ns" route add default via "10.0.$i.1"
-+		ip -n "$router" link add "br$i" address "$bridge_mac" type bridge ||
-+			skip "cannot create bridge"
-+		ip -n "$router" link set "port$i" master "br$i"
-+		ip -n "$router" link set "port$i" up
-+		ip -n "$router" link set "br$i" up
-+		if [ "$vlan" = vlan ]; then
-+			ip -n "$router" link add link "br$i" name "$upper" \
-+				address "$mac" type vlan id 10
-+			ip -n "$router" link set "$upper" up
-+		fi
-+		ip -n "$router" addr add "10.0.$i.1/24" dev "$upper"
-+	}
-+
-+	packets()
-+	{
-+		ip netns exec "$client" nft list counter ip test "$1" |
-+			awk '/packets/ { print $2 }'
-+	}
-+
-+	setup_link "$client" 1 "$old"
-+	setup_link "$server" 2 02:00:00:20:00:01
-+	ip netns exec "$router" sysctl -qw net.ipv4.ip_forward=1
-+	ip netns exec "$client" ping -c 1 -W 2 10.0.2.2 >/dev/null
-+
-+	ip netns exec "$router" nft -f - <<-RULES || skip "cannot set up flowtable"
-+	table ip test {
-+		counter slow {}
-+		flowtable ft {
-+			hook ingress priority 0
-+			devices = { port1, port2 }
-+		}
-+		chain transit {
-+			type filter hook forward priority 0
-+			meta l4proto tcp counter name slow flow add @ft
-+		}
-+	}
-+	RULES
-+
-+	ip netns exec "$client" nft -f - <<-RULES || skip "cannot set up MAC counters"
-+	table ip test {
-+		counter before {}
-+		counter after {}
-+		chain input {
-+			type filter hook input priority 0
-+			tcp dport 12345 ether saddr $old counter name before
-+			tcp dport 12345 ether saddr $new counter name after
-+		}
-+	}
-+	RULES
-+
-+	ip netns exec "$client" socat -u TCP4-LISTEN:12345 OPEN:/dev/null &
-+	wait_local_port_listen "$client" 12345 tcp
-+	ip netns exec "$server" sh -c '
-+		while printf "%4096s" x; do sleep 0.05; done
-+	' | ip netns exec "$server" socat -u STDIN TCP4:10.0.1.2:12345 &
-+
-+	# shellcheck disable=SC2329 # called by the wait helper
-+	slow_packets()
-+	{
-+		ip netns exec "$router" nft list counter ip test slow |
-+			awk '/packets/ { print $2 }'
-+	}
-+
-+	# A growing receiver counter with no new forwarded packets in the
-+	# slow path demonstrates offload without relying on conntrack-tools.
-+	# shellcheck disable=SC2329 # called by the wait helper
-+	offloaded()
-+	{
-+		local start
-+
-+		start=$(slow_packets) || return 1
-+		[ -n "$start" ] &&
-+			slowwait_for_counter 2 5 packets "$1" >/dev/null &&
-+			[ "$(slow_packets)" = "$start" ]
-+	}
-+
-+	if ! slowwait 10 offloaded before; then
-+		echo "FAIL: no offloaded traffic with the initial source MAC"
-+		exit 1
-+	fi
-+
-+	ip -n "$router" link set "$router_dev" address "$new"
-+	ip -n "$client" neigh replace 10.0.1.1 lladdr "$new" nud permanent dev "$client_dev"
-+
-+	if ! slowwait 10 offloaded after; then
-+		echo "FAIL: no offloaded traffic with the new source MAC"
-+		exit 1
-+	fi
-+
-+	last=$(packets before)
-+	if ! slowwait_for_counter 5 5 packets after >/dev/null ||
-+	   [ "$(packets before)" != "$last" ]; then
-+		echo "FAIL: stale source MAC after flow replacement"
-+		exit 1
-+	fi
-+	echo "PASS: offloaded TCP flow uses the new $router_dev source MAC"
-+)
-+
-+if [ "$#" -eq 0 ]; then
-+	for mode in bridge vlan; do
-+		test_bridge_source_mac "$mode"
-+		rc=$?
-+		if [ "$rc" -eq "$ksft_skip" ]; then
-+			[ "$ret" -eq 0 ] && ret=$rc
-+		elif [ "$rc" -ne 0 ]; then
-+			ret=$rc
-+		fi
-+	done
-+fi
-+
- setup_ns ns1 ns2 nsr1 nsr2
+ #define NF_FLOW_TIMEOUT (30 * HZ)
+@@ -228,7 +230,8 @@ struct nf_flow_route {
+ 		} in;
+ 		struct {
+ 			u32			ifindex;
+-			u32			hw_ifindex;
++			u32			src_ifindex;
++			u32			src_genid;
+ 			u8			h_source[ETH_ALEN];
+ 			u8			h_dest[ETH_ALEN];
+ 			u8			needs_gso_segment:1;
+diff --git a/include/net/netns/flow_table.h b/include/net/netns/flow_table.h
+index 1c5fc657e267..a6f1ffb554ed 100644
+--- a/include/net/netns/flow_table.h
++++ b/include/net/netns/flow_table.h
+@@ -2,6 +2,10 @@
+ #ifndef __NETNS_FLOW_TABLE_H
+ #define __NETNS_FLOW_TABLE_H
  
- cleanup() {
++#include <linux/array_size.h>
++#include <linux/cache.h>
++#include <linux/types.h>
++
+ struct nf_flow_table_stat {
+ 	unsigned int count_wq_add;
+ 	unsigned int count_wq_del;
+@@ -10,5 +14,15 @@ struct nf_flow_table_stat {
+ 
+ struct netns_ft {
+ 	struct nf_flow_table_stat __percpu *stat;
++
++	/* Collisions only cause an extra source address check. */
++	__cacheline_group_begin_aligned(src);
++	atomic_t src_genid[32];
++	__cacheline_group_end_aligned(src);
+ };
++
++static inline atomic_t *nf_flow_src_genid(struct netns_ft *ft, unsigned int ifindex)
++{
++	return &ft->src_genid[ifindex % ARRAY_SIZE(ft->src_genid)];
++}
+ #endif
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index 6fe49199b2c2..6f1007a92e1c 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -1,4 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-only
++#include <linux/atomic.h>
++#include <linux/etherdevice.h>
+ #include <linux/kernel.h>
+ #include <linux/init.h>
+ #include <linux/module.h>
+@@ -134,6 +136,8 @@ static int flow_offload_fill_route(struct flow_offload *flow,
+ 		} else {
+ 			dst_release(dst);
+ 		}
++		flow->src_ifindex[dir] = route->tuple[dir].out.src_ifindex;
++		flow->src_genid[dir] = route->tuple[dir].out.src_genid;
+ 		memcpy(flow_tuple->out.h_dest, route->tuple[dir].out.h_dest,
+ 		       ETH_ALEN);
+ 		memcpy(flow_tuple->out.h_source, route->tuple[dir].out.h_source,
+@@ -466,9 +470,50 @@ nf_flow_table_iterate(struct nf_flowtable *flow_table,
+ 	return err;
+ }
+ 
++static bool nf_flow_src_mac_changed(struct flow_offload *flow)
++{
++	const struct flow_offload_tuple *tuple;
++	const struct net_device *dev;
++	struct net *net;
++	u32 genid;
++	int dir;
++
++	/* A bridge or VLAN can supply the address of a lower port.
++	 * The rhashtable walk keeps the devices alive under RCU.
++	 */
++	for (dir = 0; dir < FLOW_OFFLOAD_DIR_MAX; dir++) {
++		u32 ifindex = flow->src_ifindex[dir];
++
++		if (!ifindex)
++			continue;
++
++		net = nf_ct_net(flow->ct);
++		genid = atomic_read(nf_flow_src_genid(&net->ft, ifindex));
++		if (genid == flow->src_genid[dir])
++			continue;
++
++		/* Pair with the notifier's release only on a change. */
++		smp_acquire__after_ctrl_dep();
++		tuple = &flow->tuplehash[dir].tuple;
++		dev = dev_get_by_index_rcu(net, ifindex);
++		if (!dev || !ether_addr_equal(tuple->out.h_source, dev->dev_addr))
++			return true;
++
++		/* Leave any event during the check for the next pass. */
++		flow->src_genid[dir] = genid;
++	}
++
++	return false;
++}
++
+ static bool nf_flow_custom_gc(struct nf_flowtable *flow_table,
+-			      const struct flow_offload *flow)
++			      struct flow_offload *flow)
+ {
++	if (flow->type == NF_FLOW_OFFLOAD_ROUTE &&
++	    !test_bit(NF_FLOW_TEARDOWN, &flow->flags) &&
++	    nf_flow_src_mac_changed(flow))
++		return true;
++
+ 	return flow_table->type->gc && flow_table->type->gc(flow);
+ }
+ 
+diff --git a/net/netfilter/nf_flow_table_path.c b/net/netfilter/nf_flow_table_path.c
+index 4ca6e09c7f8e..6b4f764d7f68 100644
+--- a/net/netfilter/nf_flow_table_path.c
++++ b/net/netfilter/nf_flow_table_path.c
+@@ -1,4 +1,5 @@
+ // SPDX-License-Identifier: GPL-2.0-only
++#include <linux/atomic.h>
+ #include <linux/kernel.h>
+ #include <linux/module.h>
+ #include <linux/init.h>
+@@ -84,6 +85,7 @@ static int nft_dev_fill_forward_path(const struct dst_entry *dst_cache,
+ 
+ struct nft_forward_info {
+ 	const struct net_device *dev;
++	const struct net_device *src_dev;
+ 	struct id {
+ 		__u16	id;
+ 		__be16	proto;
+@@ -93,7 +95,6 @@ struct nft_forward_info {
+ 	struct dst_entry *tun_dst;
+ 	u8 num_tuns;
+ 	u8 ingress_vlans;
+-	u8 h_source[ETH_ALEN];
+ 	u8 h_dest[ETH_ALEN];
+ 	bool needs_gso_segment;
+ 	enum flow_offload_xmit_type xmit_type;
+@@ -113,6 +114,12 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
+ 
+ 	for (i = 0; i < stack->num_paths; i++) {
+ 		path = &stack->path[i];
++		/* The first Ethernet device supplies the source MAC. A tunnel
++		 * stores its local IP address in dev_addr instead.
++		 */
++		if (!info->src_dev && path->dev->type == ARPHRD_ETHER)
++			info->src_dev = path->dev;
++
+ 		switch (path->type) {
+ 		case DEV_PATH_ETHERNET:
+ 		case DEV_PATH_IEEE80211:
+@@ -121,13 +128,6 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
+ 		case DEV_PATH_PPPOE:
+ 		case DEV_PATH_TUN:
+ 			info->dev = path->dev;
+-			/* A tunnel device has no Ethernet address: its dev_addr
+-			 * is the tunnel local IP address. Take h_source from the
+-			 * real link-layer device further down the path.
+-			 */
+-			if (path->type != DEV_PATH_TUN &&
+-			    is_zero_ether_addr(info->h_source))
+-				memcpy(info->h_source, path->dev->dev_addr, ETH_ALEN);
+ 
+ 			if (path->type == DEV_PATH_ETHERNET ||
+ 			    path->type == DEV_PATH_IEEE80211 ||
+@@ -162,9 +162,6 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
+ 			}
+ 			break;
+ 		case DEV_PATH_BRIDGE:
+-			if (is_zero_ether_addr(info->h_source))
+-				memcpy(info->h_source, path->dev->dev_addr, ETH_ALEN);
+-
+ 			switch (path->bridge.vlan_mode) {
+ 			case DEV_PATH_BR_VLAN_UNTAG_HW:
+ 				if (info->num_encaps == 0)
+@@ -203,6 +200,12 @@ static int nft_dev_path_info(struct net_device_path_stack *stack,
+ 	if (!nft_flowtable_find_dev(info->dev, ft))
+ 		goto err_out;
+ 
++	/* GC resolves the source ifindex in the flow's namespace. */
++	if (info->xmit_type == FLOW_OFFLOAD_XMIT_DIRECT &&
++	    (!nft_is_valid_ether_device(info->src_dev) ||
++	     !net_eq(dev_net_rcu(info->src_dev), read_pnet(&ft->data.net))))
++		goto err_out;
++
+ 	return 0;
+ err_out:
+ 	dev_fill_forward_path_release(stack);
+@@ -265,7 +268,16 @@ static int nft_dev_forward_path(const struct nft_pktinfo *pkt,
+ 	route->tuple[!dir].in.ingress_vlans = info.ingress_vlans;
+ 
+ 	if (info.xmit_type == FLOW_OFFLOAD_XMIT_DIRECT) {
+-		memcpy(route->tuple[dir].out.h_source, info.h_source, ETH_ALEN);
++		struct net *net = nf_ct_net(ct);
++		int ifindex = info.src_dev->ifindex;
++
++		/* Sample before copying the address so GC sees a concurrent
++		 * change even if the flow is published after the event.
++		 */
++		route->tuple[dir].out.src_ifindex = ifindex;
++		route->tuple[dir].out.src_genid =
++			atomic_read_acquire(nf_flow_src_genid(&net->ft, ifindex));
++		ether_addr_copy(route->tuple[dir].out.h_source, info.src_dev->dev_addr);
+ 		memcpy(route->tuple[dir].out.h_dest, info.h_dest, ETH_ALEN);
+ 		route->tuple[dir].xmit_type = info.xmit_type;
+ 	}
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+index bdf9d494e4e5..c795ba3e14a2 100644
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -13,6 +13,8 @@
+ #include <linux/vmalloc.h>
+ #include <linux/rhashtable.h>
+ #include <linux/audit.h>
++#include <linux/atomic.h>
++#include <linux/if_arp.h>
+ #include <linux/netfilter.h>
+ #include <linux/netfilter_ipv4.h>
+ #include <linux/netfilter/nfnetlink.h>
+@@ -9937,6 +9939,14 @@ static int nf_tables_flowtable_event(struct notifier_block *this,
+ 	int ret = NOTIFY_DONE;
+ 	struct net *net;
+ 
++#if IS_ENABLED(CONFIG_NF_FLOW_TABLE)
++	/* Publish the address change without waiting for GC from a
++	 * potentially reclaim-capable workqueue.
++	 */
++	if ((event == NETDEV_CHANGEADDR || event == NETDEV_UNREGISTER) &&
++	    dev->type == ARPHRD_ETHER)
++		atomic_inc_return_release(nf_flow_src_genid(&dev_net(dev)->ft, dev->ifindex));
++#endif
+ 	if (event != NETDEV_REGISTER &&
+ 	    event != NETDEV_UNREGISTER &&
+ 	    event != NETDEV_CHANGENAME)
 
 -- 
 2.53.0
