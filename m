@@ -1,101 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.28
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798123637;
-	b=FUlyxdPYWcLx5i6sczxCYXXS0oE77Dqy3gCrgv6ltPSU6IbkyCSuoINaV/Z2/20YGg5w
-	 8L7VciSu86SqC0TBlRs/G/w+DUcZmVW9qejdB84k3flI+eYw2L9Nsa5wJm/t0bAY1wGTa
-	 s9y2DorlpeyRZ96FA8Xs6kDEQXdWw6dJfdERGrgg4YAQco4Hom89amjmuPGnSrR1gC+B3
-	 ujacdsOv0gsqijHVRafdL/bRsZ75kLyXZXYgXx7S+tWXTczAZRXoAQA9zoGKo3xPvfaln
-	 ve4aT+OIdW4ELUT/o3RTT5L7u6tlYMI9MkqAgBEe7zV7DFow5E2aou4nD6YHTsFRUcg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798123637;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kyy0n1cv9yAKS9PBmGxvqvM0IOBgs6/sGjb9QuP9tgM=;
-	b=ASidhzXjZrC5nEHX+vniKbcprY6nHxMGDv7YlaBIObTFGwjbhzhZ0XoTOIJ6WfN1ytik
-	 qS557+y5kLelMImobNwpB2DRqmLyg4N+8qfsMfH/p1UXtf6MLBrD9T27gyZr3KfDaMojl
-	 TJxsS4MJ3DUJm5O+4OhR9HH5JHAurZUQ7nvITyf5L1UKg8JDowcGdxOICGMOIut/Sc2At
-	 GH9RsXAmJSKtQGMiEX/eAbZPmUDvpuEvVu56uCRji3U9SuruNwkQPGJLyVZmqxptHmlHi
-	 DvpnjtvuHngtM7FkU/V4LPktyMzkiWv0PePKQQxfh/FIHax4OpF3QidZeKa6oXVBAwQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="nPETi/N7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.28
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010028.outbound.protection.outlook.com [52.101.56.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798123962;
+	b=Bv5JBwzZ7X0K39GcP1zzRb7BteMeuIu1o689qFJPCZcZKaLXyXNAoLtFsc0E7Jhqfj+u
+	 Am+RTqxiAi9LKQrsZcYTrGGV6QJsZZoD6Tr3lEQ+Gg5wXEaCyDVIHP3Pr+6P3sve95g6m
+	 9ys2nGbwH3WSuaPtHRkyBK76JDQSt+ra9EEWG6iKSK9jIqPimt2IsvyN673Y/ZY2hBndt
+	 fuC9nAvpnbdQ+nA50v1AQ2dlAUdTYxvRzSU0FXm4e705L/+nTLeHMUdvniwYVhsE0SIzc
+	 VlCmcXp2sGeY/ztE4TMO+6yHU8QLfBS+/WBfrxBXiaFYg/xwnf045hkosSmhI5C3y/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123962;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=wvOty0MbqvBh27NIdQKJSNbA7YoR/Y/NzyesWxG7V2c=;
+	b=TH5g7sqRv1GXN9cNSuulQqBP5fi7pC+CPmyTix2Mtz5GiCWWjgdxlSp6SJH8+onDg7p+
+	 vcm9jvesjwLVlww30+DmpqQynUdnFh+rVDINSQ2hXXfYPKpVYyG6flecok4EN743RatTW
+	 BQxvJJmyQ9nnQyd2uMsBIFb7Kjv+Cs1wSodc+bNK4NFLTvOyFuqrJos4eUyXy0ekcKxeH
+	 zC5ioIZORf3FlMvc+FthdaGMGtWycgwZyKHV4tbemy8uFkIo2bw6/xPat1xPqSQkY5G3l
+	 ctaHGLPy5XxB/O5wwVIVIiS1SSv1QavdWLvbi1CyvtJQ6ujwVj0wHtU5T03QosyBF7g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=smail.nju.edu.cn;
+	spf=pass smtp.mailfrom=smail.nju.edu.cn;
+	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=hijJgSuL;
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FABC606A31A;
-	Thu, 24 Dec 2026 14:47:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FABC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1B89606A321;
+	Thu, 24 Dec 2026 14:52:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1B89606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nPETi/N7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=wd4jX5coNTbiiVvunj3b9m6JyHnk4sC0vsAxpInmKJRywO5n3FnvVAr+0mfjL7lAndJAcCfETGMtT75b1AiqXVc+rqzlTeJHtLA8UT1sQEYoowy44+URKnLVTSmnRjBuV91C7hxfFhwPbKJcRVsRP7IHW9JcoITQMVh/4OI93QRI+Al2MPgnYueG2666OTo2EMAha986+tUngZxT2cV8abl2HTONBy3O84A2851Hi9bt9kypfqD6BgW7nYLpeJ9iouNMzTdUE8CzMKlw5CPFlu6zJ30ULrSpucs8I6WqCy2tiqXkk0dUvMxso8bopOGX7ukCqpsMRweVhTTn4QPIyQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kyy0n1cv9yAKS9PBmGxvqvM0IOBgs6/sGjb9QuP9tgM=;
- b=rJ1MFHdC3wdZnZi+x0CHdTXPBbP3Mth5lODMfR/3ttZ72wrJaY3E3b3zE57n5QsVuDjl7c7X8e4Rqv9mt7q6DTaDnvZHVxOhppmRdK8u+nRJ7oQjlU1HkWA6LQvBxnNg6RT/04s951v99U7j/vD2eSUnRW9hR0Ad7cozIiAQeEMzuBdyrTXshM7Ljzkud8zY4STGqrXQXfBA0M4ssq2k6iXuA/FQcehp8hzG4wztfAS0IE3Fn9gU12ruoIcZso6PRIpesoWgjtUQc7v6aux6cqo0S1xCk+iqMNZhFjh35eDgzJLjLxt+E+IXHszPYvARHaG7htprxNrWkgD7KrShxQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kyy0n1cv9yAKS9PBmGxvqvM0IOBgs6/sGjb9QuP9tgM=;
- b=nPETi/N7/dofoP+2Jr1qUfWAJd2RVJ/WDCMRPJIj5kMgsD4WTBmGhKADcvVbT5mb7isvcQ6mUFiNxd/8l0AK2WyXr2BCth1dnKfY5Q+gTOgV1zdOR66H0kGESRPjQkR2eS3H9QqxCbBLXEhh8+3BsfqYggLM1sZcs+Im1dymWdcFuiBKAZCEThpowoOBKvcF/MOzmca9MgBYdSFtSYPaUxL/b01VMwooU06HL6owdyDIf2yr/cDUKZMJYp3xLiZwI4H+jvzS/ATjlZ1+oQYiYbaB2oHB+U2Wl70r6XyzOCMtdmU9tKQOjWVyDP2Jwz6YcXWeACZ/l3y1PvN516tGtQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
- by DSVPR12MB449095.namprd12.prod.outlook.com (2603:10b6:8:4fe::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 14:47:12 +0000
-Received: from LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
- ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 14:47:12 +0000
-Date: Thu, 24 Dec 2026 16:47:03 +0200
-From: Ido Schimmel <idosch@nvidia.com>
-To: Karol =?utf-8?Q?=C5=81acina?= <karol@lacina.io>
-Cc: netfilter-devel@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Nikolay Aleksandrov <razor@blackwall.org>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-	netdev@vger.kernel.org, bridge@lists.linux.dev,
-	coreteam@netfilter.org
-Subject: Re: [PATCH net] net: bridge: Run prerouting Netfilter hook on
- link-local frames
-Message-ID: <20261224144703.GA2579119@shredder>
-References: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
-X-ClientProxiedBy: TL2P290CA0020.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::9)
- To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=hijJgSuL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
+	s=iohv2404; t=1798123875;
+	bh=wvOty0MbqvBh27NIdQKJSNbA7YoR/Y/NzyesWxG7V2c=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=hijJgSuL0zrzVHLZTdUpYYsaJIRIiRjBLE91z4FHq/EPCGkjxGDxiJOLqm3uut6aB
+	 l0/KWUiJ/+ENsaiHN5inHYM1Z+5ZLym7EvPyndA/weMuMDq3I5AvyYVbC1uJcHh3ah
+	 gx/alE4LcQJ3mLRN14qRL/XNEc6xUUBWl7YlNWTE=
+X-QQ-mid: esmtpgz14t1798123870t770c8656
+X-QQ-Originating-IP: TAbGxZ8J5Ilmcs1JfxHGcAKM1x8e2t5gneVNbp4PGNY=
+Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 24 Dec 2026 22:51:07 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 12483243697949252016
+EX-QQ-RecipientCnt: 7
+From: Peiyang He <peiyang_he@smail.nju.edu.cn>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	Peiyang He <peiyang_he@smail.nju.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH nf] netfilter: nf_tables: unbind offloaded chains in __nft_release_hook()
+Date: Thu, 24 Dec 2026 22:50:47 +0800
+Message-ID: <C1B67144849223C0+20261224145047.226785-1-peiyang_he@smail.nju.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -105,100 +71,124 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|DSVPR12MB449095:EE_
-X-MS-Office365-Filtering-Correlation-Id: ba611f43-45e3-41bd-f891-08df61cccb52
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|261223233116899003|376014|7416014|366016|1800799024|56012099006|11063799006|3023799007|22082099003|18002099003|261026140227099003|261022075727099003|261026121527099003|261009223027099003|261022105027099003|10067099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	XpsFzCgr29QtRw+9Vo5IvM6Uv0HTyjr6S4DMcB2+WkJJK89I5zvQFc+18PGZt0/o+VytXkur111+WayJEHj+RDurGWozVob3WpS77KbaMC+nVx+0BJvJhtletAti5sJP0sYhUicbQn1JipmERSTLv5U5BEEVOh3cOepdehAvzwKQD3xo6s8++frrPI93MgkLp5RewBE8UWUHK00oacZVtHIbggwy/KnxMecZ/pqyElparHgDsqz1v/7mN91rwNh3PIxL+cQAcZWTrIKtW7ds7u1PFXU+gwdOdBoGX54IIouwl/Vu4TWYxmRPQYv/bKh8pipOBNyTbtQlu4u/MHkwmeZ0i6FFOPQy5ZKy7wjbV+8PEE+5ayAE7hdNrvtKEbhoTrcCWf6E+AX+vfUvcSyMiUYOIjozN0OYqdfYmrUB4Hy7rIoDqCchMRjnIhkndcvZ1OF/UnVH5iqMHv6iGif5ISGY7rFucBdtdZB9cFA/J/eB+Sfsg8S83mTGqIUHv7/+WPzW+MugSi3Fjj8lWq12Oa1D5ZYWjVHpNiHMoEYlGRTbfyuUv2vxDjkIuJUGjnnazu0t5rtwr652Ilssn/gy3wLx7zu20s/2S37kUMdzxzrjtSmyYhIF/PPaVaWbuuradXAjZvjxIeLWruQeMS9YIYGMqmiu2KGBhNjiQp0n5qA=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(261223233116899003)(376014)(7416014)(366016)(1800799024)(56012099006)(11063799006)(3023799007)(22082099003)(18002099003)(261026140227099003)(261022075727099003)(261026121527099003)(261009223027099003)(261022105027099003)(10067099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Zk1NcUw0M2k3d3JqZ0Z5R3JIY2dqWHFXYmdNNDZEVEFnYVBSQmx5Mk5JaXg5?=
- =?utf-8?B?VS9QRmhSUjJHenppbTltbGV3M0NURFFxWFV0TlpSRUVFMkJ0UHdWdGwzTHpl?=
- =?utf-8?B?ZUdaTWNhUW5BUTY4bmFLTW8xdmF3L0FZOURuZ0VvNWh0YktWMGl2L1d2TWps?=
- =?utf-8?B?TEhRVElFNnFSS3FsK3dJY2xWQzV0MjlWM0ZRUW5MSUdQRHJkVjJySUw0d2RT?=
- =?utf-8?B?dW8zRy9yYlNuTitFdXFhSllwMWRrY3BnYWdZcW5IUWJ1OW9LQVhWbGJWME0y?=
- =?utf-8?B?WWUyeGdjSG93RFJVT3BieWJRZmc2NUNaWUhKM1FtTS9UbThwOHFCSlRvUCtQ?=
- =?utf-8?B?SExxT3U0SDkrY1BOdnEzT2NVSkhTR2haeGc4alE5VVVUTWFrcHp1dGlhd3dH?=
- =?utf-8?B?UGVHVmNGbFRhM0hGQlFHOVBoS1U0ejliVjBGQ2tnMTZNWkE3ODhwSjZKckJh?=
- =?utf-8?B?WHNrMnZiUzIxRHVXc0dJeS9RNkUyUk9JcWxCRWdoUXFVYzB3YTU0OXU3S2lY?=
- =?utf-8?B?dTQzVFpEY2ErSGFsVE92TGIxSThheXA1bjZZd1E0UDBLNEorU1pCMFIzRjRy?=
- =?utf-8?B?NWRiZTFES25ya1lYeEtlb1JJZ0U0aEFjMXJLR05MemlTTFNoSTAvbFV3R2hV?=
- =?utf-8?B?UjZzRDF0SDY5TkY3QURyMkM4ZERRS01sUmJpMHNmUFQwQTQ1RWQrdTl6U21y?=
- =?utf-8?B?a0o4VG1DNGRBaXo0d2Q4L0tWaDJ5K0hySWc0UVUxMzhLNStnMGVhZEtNTWY0?=
- =?utf-8?B?bWg5R0o1WWxwazlvVktMdS9yZStWYUFERnEzOUdFVG5DMmJuUU02ZVF2V0xh?=
- =?utf-8?B?bUlGL3liamlGYnRYd1FaSVh3WUJjT1pWcmhiUzZGRzB6SEJSRTY3ZW5VNlo1?=
- =?utf-8?B?ZEpQUnVVUjdrL0ZXMW5lRng2TEIwbnQrV3F4TloyWGVCVlJqSkE1UmRjdTNP?=
- =?utf-8?B?amtHL3FFU20xcTNmeVJZdTlkY0Z1aCtpcDZHM3IwTHdabnhERm96SkU3M1hB?=
- =?utf-8?B?aEpDMUZnL3gyLzQ1Rk1iRmVOdjg5Z3BHOVhxd3I0MU1KZng5SDVadnhBeU15?=
- =?utf-8?B?NEJ1dWNMSzVmS2tZWEJwTHY0ZXd0b0IyTEV3a0NFeTBHcVdTQVNHcG51OVEy?=
- =?utf-8?B?RTZIZTYvSUVaQWJaT21md3JkUUhaa1VPZ3NlQ0JvQ244d2NyZVNRZ0lWV0tB?=
- =?utf-8?B?U1lqQ1ZISmhac1VRc1BYZVdqVFVyeGRBeDFnNVNUSGV4cTlodnBZc0tKWlE0?=
- =?utf-8?B?SnFCcDN5ckF0NHZQWXJ0ME12aXZ4Y2Q5eDhSRXdUeGx2SWxIcDFYTk9ubHAv?=
- =?utf-8?B?US90eHYxR09NZTd5S3ZaMkZNeDRhUlFjYXB0UkZVV3NmM3BacEZ1Vi9YSU1R?=
- =?utf-8?B?dDRVWkpPejcvMytuVlpsekdsKzExREVRMWI5QnFHaDZQQWtzcVM2Skp5c0JK?=
- =?utf-8?B?RVZHeDIyanhlNXcyK2NZV3RvdnVLSkdvYk94TGdzV1lRQkRxcmZGV0UycWQ5?=
- =?utf-8?B?MWNMVFNQZnVCVTZRWWhLeFdWcEpyN0R5bnlMZ09mV0djSzUrdEtLYVprSkdT?=
- =?utf-8?B?K0Jhanp5ZmJPS3hpd1VRMTJpZEJjMG9WWkZvTVdIVytNM0x3WFkvTHQ4SGRs?=
- =?utf-8?B?K0FCeDRWb1p0eXdjdng0SDkwVWJmOU05dkFiZkt4TEVPNHNIRlRDZm00OTk0?=
- =?utf-8?B?NU5zMmJEaXB5N3U0Tkx4bUttVTEzR3hrcTJIcjBrOTNsWUplWFRWV3VUQjNu?=
- =?utf-8?B?dEowY2tISm0yaWV4K0srV20xbkRha3VoeUZzMGF0bUNoTVp0YkhKNGRqR2Fx?=
- =?utf-8?B?OFpCRHhDSzlFNVNGbzZEMWs5T0V4UzNtUVhLU29zNkoxM3J4S1JOUlRNV0hZ?=
- =?utf-8?B?R1pydGgyWWRtQVR4V2p1ZXhFZUg2V3JKSURxd04yWkdiOUtnSVJJeVVTZ3VI?=
- =?utf-8?B?K0lFalMwZkozRjhaYnR4M3Z3dzdsODhvTUZ6TGhWL0JsNzNHOGllaGsvemF3?=
- =?utf-8?B?Vk02VU1BMmhFQnJIbml0b1dMLy80ZTBaN0xncHM1akRpSG4rZG5kZ3I5MFpk?=
- =?utf-8?B?MFU1aXFKckhoQk5WRFl4eG5KcDEza3lsR24zNi8ydGhsZWJQMlEzOGRJK2VQ?=
- =?utf-8?B?eGNkV1NpYzZ2eEZLSkFPWFNTYStyeUtHRlRSLzZYYTFlazAwSVpGREdMZi9U?=
- =?utf-8?B?eWFDZVZNdG9NejAyUlloQ1lCUmd6YVMwSXRtWksydzVrVlUyMEpKMnF5a2V2?=
- =?utf-8?B?WlFtQzNZdURkV1dRdVYvY05KTXdibWhmN21zN0RPUExFTzI5MVhTRjRUMjdm?=
- =?utf-8?B?RXRMdjRHUEdVbDVJekxxOVRscUhHaml1N21jYkNGVmFpcDRkaXhoUT09?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ba611f43-45e3-41bd-f891-08df61cccb52
-X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 14:47:12.3618
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yGDXHA3TkKmBv7WKumAYvYgbKLv/QoTqwnyL0f2zRJpvyteyweklUQwcTDUW/mWrUYpUI5f6PDlhJmjc0Ol92A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB449095
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: Mn6sU2dhbGGPpEJbSdjlhw5yVpUuOlT1TtFnuHk2J26biOIW8i8dTFyE
+	KWUVlBPRw5epmTI8SOMXjL6UOPSE2uk0mIz/wuraRKNXE+EteJRmFI2VaCkq/WmiLTlj6MG
+	tespSWTltScCe5p5SZNlE66uIypdeF2ukIBAE51/ilGudBlnDISZsb6L4FGtMRaLcETDxNv
+	mqvLTm311P1MumUUcMaV2Nq0ikr45SIbTkm8NCadIHsedDkwdjYJgQHIS82dx+Fp+elXNUO
+	eRw7dfjlMsCzGPoEXnP0WotANs8n1upG/D0kCgoLAwckecDKE5FgKaGgTQyyNr/rIL4tAZL
+	FcBT4qsqcB+QsRfNbflMymT6efwcQwYdV9xnix2hfeebWbWJnlwNTexxhm6qArHmZd4nrL0
+	jfk5n1gL9jPDOcN7NLvABvwbqlpKxpMUzE3seVa7Y/fJA2dsc9HfYY4jz5vlOYt5WbHErva
+	MnVPbyovH9SLb6Ws0fbsRTz3Aiy7vOpXBDASDFwS5xwA5HNgMxvMvyut4ouK6Xa5bgWAwRM
+	Gp337tNCJQatKdJekhJ/huwB/qeeeXpsVbNBh0l/nW26iOU/0diw1GntdKNMx6HzD+bf5qA
+	OEvagg5pCDPFO51BhJEVRktXk2vCsJeZuK6bhXVKAPIMksn0p6afS1PVUMicl0XUFKAZm3Q
+	q/PWlQo+0shSVfBLucmo2BzigWGBaxgOHM3XDPrzo2iCLP0RIUFc0L0gnCKvMpWJq1TqDd4
+	zg24IdWSB7HjJ1sJkO1RGVqLiz50bmp0RCM5Xs4D3MEiKJjjsDPU8VKgATUUTvkJlc10b4Z
+	46p9kSdU0qkhD4uK8ai5DpzOaGTwfwS9Idwht4B06rQAKvVyZT7g3Bd5pi+MEazfJL6JH/1
+	mPq3bgoDD71dyenUwt5rA5EUF8VsjLrk/mmN3E1C+YrO+jdN46vYNlsChWf+8rrt1evYsrY
+	TMlSsJXvsa7RYVjWHRm92K2frSULkEByhqRLem/72kW5cPqcjx+jb546MjeHpTY2aD3ira3
+	bOpALescyCwoQGrl2vhC6w6pa6k8m+OJkxZibYSCfqrKdKcp8Y
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-RECHKSPAM: 0
 
-On Thu, Dec 24, 2026 at 02:42:29PM +0100, Karol Łacina wrote:
-> Before this patch, arbitrary frames arriving through bridge ports with
-> a link-local destination address would only be processed by the input hook.
-> That contradicts the user documentation for nftables, which unconditionally
-> says that the prerouting hook is called before any routing decision is
-> made.
-> 
-> This patch fixes the above issue by consistently running both prerouting
-> and input hooks on all non-forwarded link-local frames.
-> 
-> Running the prerouting hook on link-local frames does introduce a bit of
-> complexity though, because when br_netfilter is enabled, the frame may be
-> stolen by br_nf_pre_routing, which will later pass it down to
-> br_handle_frame_finish instead of br_handle_async_local_finish. But that
-> only happens when the frame is an IPv4 or IPv6 packet, and the link-local
-> addresses are reserved and should carry only special link-layer protocols,
-> not IP. We could accept such weird packets but bypassing user-defined
-> firewall rules is worse for security than unconditional dropping.
-> 
-> Signed-off-by: Karol Łacina <karol@lacina.io>
+When a base chain with NFT_CHAIN_HW_OFFLOAD is created in an
+NFPROTO_NETDEV table, nft_flow_rule_offload_commit() binds a flow block
+callback to each attached netdev at transaction commit, regardless of
+NFT_TABLE_F_DORMANT. During normal deletion via NFT_MSG_DELCHAIN,
+nft_flow_rule_offload_commit() invokes nft_flow_offload_chain() with
+FLOW_BLOCK_UNBIND to tear down the offloaded rules and remove the flow
+block callbacks from the driver.
 
-The patch should target net-next given that this isn't a regression fix.
-net-next is currently closed, so please repost once it reopens:
+However, unlike flowtables in the same function, __nft_release_hook()
+only calls __nf_tables_unregister_hook() for each chain and never
+unbinds hardware offload blocks. This path is reached when a
+non-persistent table owned by a netlink socket is released in
+nft_rcv_nl_event() on socket close, or when a network namespace exits
+in nf_tables_pre_exit_net() for tables without an owner. The subsequent
+call to __nft_release_table() frees the base chain while its flow block
+callbacks remain registered in the driver. This leaks the flow block
+callbacks and any offloaded rules, causes subsequent FLOW_BLOCK_BIND
+attempts on the same device to fail with -EBUSY, or -EEXIST in drivers
+that reject duplicate bindings, and leaves dangling basechain pointers
+in indirect flow block callbacks and flow_indir_dev_list entries.
 
-https://netdev.bots.linux.dev/net-next.html
+Make nft_flow_offload_chain() non-static and call it with
+FLOW_BLOCK_UNBIND in __nft_release_hook() for NFT_CHAIN_HW_OFFLOAD
+chains in NFPROTO_NETDEV tables before __nf_tables_unregister_hook()
+releases the chain's hooks.
 
-Please also read:
+This bug was discovered by manual code inspection after observing
+that syscalls expected to succeed kept failing during Syzkaller
+fuzzing. The bug itself does not trigger a crash or warning that
+Syzkaller can detect.
 
-https://docs.kernel.org/next/process/maintainer-netdev.html
+To reproduce:
 
-I will post the regression fix we talked about in a few days.
+  1. Create a netdevsim device via /sys/bus/netdevsim/new_device.
+  2. Open a NETLINK_NETFILTER socket and sendmsg() a batch with
+     NFT_MSG_NEWTABLE using NFPROTO_NETDEV and NFT_TABLE_F_OWNER
+     without NFT_TABLE_F_PERSIST, and NFT_MSG_NEWCHAIN for an ingress
+     base chain with NFT_CHAIN_HW_OFFLOAD on that device.
+  3. close() the socket to release the table via NETLINK_URELEASE.
+  4. Repeat step 2 from a new socket on the same device; the commit
+     fails with -EBUSY, while another netdevsim device succeeds.
 
-pw-bot: defer
+Fixes: c9626a2cbdb2 ("netfilter: nf_tables: add hardware offload support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
+---
+ include/net/netfilter/nf_tables_offload.h | 2 ++
+ net/netfilter/nf_tables_api.c             | 6 +++++-
+ net/netfilter/nf_tables_offload.c         | 4 ++--
+ 3 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/include/net/netfilter/nf_tables_offload.h b/include/net/netfilter/nf_tables_offload.h
+index 14c427891..99547b8e2 100644
+--- a/include/net/netfilter/nf_tables_offload.h
++++ b/include/net/netfilter/nf_tables_offload.h
+@@ -103,6 +103,8 @@ int nft_flow_rule_offload_commit(struct net *net);
+ 	memset(&(__reg)->mask, 0xff, (__reg)->len);
+ 
+ bool nft_chain_offload_support(const struct nft_base_chain *basechain);
++int nft_flow_offload_chain(struct nft_chain *chain, u8 *ppolicy,
++			   enum flow_block_command cmd);
+ 
+ int nft_offload_init(void);
+ void nft_offload_exit(void);
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+index b184c739c..426072616 100644
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -12047,8 +12047,12 @@ static void __nft_release_hook(struct net *net, struct nft_table *table)
+ 	struct nft_flowtable *flowtable;
+ 	struct nft_chain *chain;
+ 
+-	list_for_each_entry(chain, &table->chains, list)
++	list_for_each_entry(chain, &table->chains, list) {
++		if (table->family == NFPROTO_NETDEV &&
++		    chain->flags & NFT_CHAIN_HW_OFFLOAD)
++			nft_flow_offload_chain(chain, NULL, FLOW_BLOCK_UNBIND);
+ 		__nf_tables_unregister_hook(net, table, chain, true);
++	}
+ 	list_for_each_entry(flowtable, &table->flowtables, list)
+ 		__nft_unregister_flowtable_net_hooks(net, flowtable,
+ 						     &flowtable->hook_list,
+diff --git a/net/netfilter/nf_tables_offload.c b/net/netfilter/nf_tables_offload.c
+index 48b9e58e0..38391a9ac 100644
+--- a/net/netfilter/nf_tables_offload.c
++++ b/net/netfilter/nf_tables_offload.c
+@@ -497,8 +497,8 @@ static int nft_flow_block_chain(struct nft_base_chain *basechain,
+ 	return err;
+ }
+ 
+-static int nft_flow_offload_chain(struct nft_chain *chain, u8 *ppolicy,
+-				  enum flow_block_command cmd)
++int nft_flow_offload_chain(struct nft_chain *chain, u8 *ppolicy,
++			   enum flow_block_command cmd)
+ {
+ 	struct nft_base_chain *basechain;
+ 	u8 policy;
+-- 
+2.43.0
