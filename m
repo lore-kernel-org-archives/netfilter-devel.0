@@ -1,92 +1,169 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798118162;
-	b=BBdFC0uQ5GGmHnsYKs94b9YCASqIaaxAmkvarLHp/Hz2xA5MWsXb6hhVPIc3wNGjU2Hr
-	 WItpeTQHWwal2k1WfmwyWt6aw8ujHydKPIUR2KRMmaQaNF8IpWSPb+gRe1ABM98r20ATf
-	 OuTVHKNJoMsVyB8A8zgVEIuBsaMdNrptHakv8ESSEdFAkLQCk21QrBZFtBe4QMSvpgecl
-	 /ffMonUAApJRa5fDQkTFbZD6Y7OTFMEUZUqcw5Acwod1Zz7hD4B3gsOLtgxmOWrbnX1Bk
-	 AyutwvYhdeW5nM2RpuobIT48mRBI8SZcpt8ca2v60mwN6FoZHy4w69dgKm+ygUBG7qw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798118162;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=F2sx8RnBg6txPWKmR0/3rjoBp3jSDQ6mt/gu93l9fUs=;
-	b=47BWSaipRbbpVFMA/9F5P94HKnnRUVK2gAnk4p0H1g6bsx7ZLxbpcB4nDxL+C53ntfTO
-	 DkW77EqEnGE7srDWLf2faz1ePNIW7J2SPJLhNgEZJc+peLXtpvnkz8McMlwy6i7amtevA
-	 kDfeHsHqNcrSa6bqIZPF6DccYZbEYGVyrjugEdkzF7YZBnfeeKxSyiCyyilM0Yyzws1E+
-	 TQfNnVizNgSz+6zHG/yp2kHC25s6hTahvHh+gZ85RqA604G4FZWL9d8Znv6sIN/yU+ULS
-	 9AaRrXMMmJWeCy7bHGqGNEWYvVefvS3sgUx0wh8VOPQQyoT+6NOl2ECCp5cvf0B4cCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=StRiyRrl;
-	arc=none smtp.remote-ip=209.85.216.48
-Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.46.83
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798118948;
+	b=UEN4cFdxxoYQTObNsaCuiEG/pLK9PdYllKNX1n7jdCxQr+7ZOrNLatu2Dy8vWRx4Qiij
+	 Lw5zoMqBVVgkgINOKHCyUXsd0LfnAS0TGMtsQxOcKR8m/haDsYeNm4qLRpy6M/BQwzvx8
+	 /XT0Z8E959IocPQ2tBGw9YnrDfmdU7mb/Qhbff66xLTnrPGFVEPmqgopnVU5lequ5KyWu
+	 qS97q7Hvg+aglXE1Ij7PFgQHdOjh+cVgnVU7JGx2X6UlbyDQ2G0/GAq8ifnWB2DAcCJdO
+	 ZEHGgUy80fwEviEO5KnQvgdbk1MOaucPU7TPq97QHDtsEW2v2d13zF+yt4ytJh3bfVw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798118948;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:
+	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=8e46oAMxjoF3hCtiNHwObiVsUxq2wohvaKp7/d/UCJ4=;
+	b=Ly9FDeY5oJTvV1EU9Vu6pvRV6CbBpDwG38hUdUbTeGwMuAjvoMX/W3TANQCBbpYsWeqN
+	 7CjL+DvcMp4jSx73MmCyBcuyzBssP+k97lmmIynjoUktMYHwERDEm77fPPUx974mlQEnF
+	 PIj+6z9g3ySi4QqjmiDnG4Ihk9XhjJ6llEVFBEPkW36LUGHtUuZX81pP8/M+na3G+16tN
+	 +le8SXEw6LEGMOQEa2JjZTON8+LVLaV7kTu80iVmdDnNFd5M/4FQQn+glAgyy3cCCH6FN
+	 XQYV1ZrD1ua6jqLL+ETHDpnOorRNrmiz+H/vK9dN+4a7sBBqDed1FyPXMBlHNO1oajA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=pmCsuSVI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.46.83
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazolkn19013083.outbound.protection.outlook.com [52.103.46.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB765606A321
-	for <netfilter-devel@vger.kernel.org>; Thu, 24 Dec 2026 13:16:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB765606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12C47606A31A;
+	Thu, 24 Dec 2026 13:29:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12C47606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=StRiyRrl
-Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b931543721so1642107a91.3
-        for <netfilter-devel@vger.kernel.org>; Thu, 24 Dec 2026 05:16:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798118161; x=1798722961; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F2sx8RnBg6txPWKmR0/3rjoBp3jSDQ6mt/gu93l9fUs=;
-        b=StRiyRrl0F5XE6oL21IL1IsvyBOugMKvr4yqgWKL0n6VpxnF6wBRZKbI6OmqptFhqS
-         K3GvAnTz6JlRkmGXE2Y5v4Q2XE8+VBTlZi9N2BG6pSUw/4B9XsLTw96f41XX7NPwXngp
-         jL9vrD6hpb426UMorBXO50Wih7cr8C0dTQs+AydC6GPecHiHmqhpGsKLeUkueFToY4PN
-         1RAj+vrCF6Z1talY4DIHMRJvjZOBEY6tcf3UdOc9+2JaJ1EDX47IbvsQH6gzDv2awDJ0
-         fD5d6wJtKSFo8CRpS8z8i4iN6qOmZNqlZfFbrkIWzujF3x0ro9WB80VJ6mysWfFv5pg5
-         8JoA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798118161; x=1798722961;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F2sx8RnBg6txPWKmR0/3rjoBp3jSDQ6mt/gu93l9fUs=;
-        b=lT3xbxlFSBMQelW7daeqm8TTQEIc9oH8IFJDKlzoeWS/UIgxSt9fRjKHyxZN+ShgfI
-         EH0z7BRDbMCLRfuO73XCUZygAWGnH3zGFhDH4CfqjWi5I21klZ62P4S2ZZvlnwdR4WH5
-         fTFZ5xt1LFs/EJ8DCkOLoK3yfQq/Y3OYrwFnFrWAdhbG8qAtKyjA74aGuxO6GiskFhZ2
-         mYGI4ijiWAxtDxcydK7zKBsfAAVRDMzi1Fkjc+Oa79liohaB1gTyPi1uoWEf8ZmvU7ss
-         Z1gA9lDDuUpo/fmVgOa2+7t9vg9c6B401DdTXY2lOko77X+wPWByCqAEAhJC51add/By
-         Nw0A==
-X-Gm-Message-State: AB4q+uH7KYnmz0N8dYS5toCmg8glZibL0j5huI4hXTyJPLQw+ozc6PLa
-	Fck6y0aZ1h4+7wt17Z5XPl112+mFU2mB4rFQ0raEaOMwyeUa+rWLxLIfXGJc9vCe
-X-Gm-Gg: AZFdTZdkMpNaFmexSOOj0QUWBOxiLuhItiTswQUu3cbd5CSikKazZnsCQlTuFN45r+f
-	5Q1pD1KhCKMK/HhVcorfrFCjKhbE/6cKOADlXDB8k3HzvU4KQwhT/sM2gq6ZVBzq08pE7a9r52k
-	lmz4cajzZzSAkM4fpagzm84kvoR0CKfzz9fGpykRMgvhsex9pehrd584Ehpfg/ilxaEx/XOlEA3
-	SFhO0NAJrLoHA8e2vdO5MWU2TlNGKHCLASkHZlerkFOxb3uQ2LRE0ITtMQ510RevdRbMTvFC4+Q
-	yaDNoacDsGoZYsJjm0vPJ+xocCSOeyzY4yrmvzxPOpdQQ3ejqB9zp7Y85Mma8rhpsHDeSN74gbJ
-	u/3PPNEEKsiux6nQ/QroTsG6Qxd3dR1lMr1xCjsCcabnDKQ5Sn4IpeJQZ17LCx2kZVPosAYGfy1
-	08uc9yUUpl6lXT5rJYQVtl4OsdPtMxHYSkWflR3XW9YjXgCWlS0tzFk1nICbgNd7v18M6PgMOMX
-	Hlc6soSOL6EhO79X/GnXhl4n2u0wPnd2nISi3j9dNbjM5ZxivuTNm450oIMxlbAeHC5qHX/Quzt
-	dVC074wgaSTRaOvfbHlVbap2iuHzssOtvab2nSVI2MqzbX7JmXyVX/lc4tW5
-X-Received: by 2002:a17:90b:1c09:b0:3ba:d4f:77e8 with SMTP id 98e67ed59e1d1-3bbbbbcc91dmr7922747a91.67.1798118160909;
-        Thu, 24 Dec 2026 05:16:00 -0800 (PST)
-Received: from openbsd-7-1.localdomain ([159.196.181.23])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6a30cf5sm29575121a91.2.2026.12.24.05.15.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:16:00 -0800 (PST)
-From: bcoles <bcoles@gmail.com>
-To: netfilter-devel@vger.kernel.org
-Cc: pablo@netfilter.org,
-	fw@strlen.de,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	Brendan Coles <bcoles@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] netfilter: nf_tables: do not leak an address in NFTA_SET_TYPE
-Date: Fri, 25 Dec 2026 00:15:46 +1100
-Message-ID: <20261224131546.80436-1-bcoles@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=pmCsuSVI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cz9L69Qvujind7EUz0k3E304vDh1viSN2+4iEVToeUOjiXOg//MXGet2dG3hxDvnGy4anC3jgtU+n0iFmOJ3jJZEhPuTJYVSxaMviFACZLy4M4wliyAisS/4HhALJSQ5ENfXSw+cujo3TDxBv/8NUkYycMFL6+zfuZ+1J9zHYjcxji2QbMWRgYLuGe43H2wKeDcWNTqlf5yK6ROvv6wWFi29FyM9cULPvCZZXu9rERImflKx0sEKtBuqU3NPBiKrWLHywydk2oq2YJ4QDHJH6C95MMIaNwuOaYfrTvaclXHmRK0oPlyfAoMrGahafkfTYUeoLrNkSXs4RnKNB6N8qw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8e46oAMxjoF3hCtiNHwObiVsUxq2wohvaKp7/d/UCJ4=;
+ b=Fvjpk57nigiUnUMJXKGwoKLLhws7ZSyzvthWVIf76iTXUXl8SZow8T/aZ5C0+3uVpnz8qUVRisYrwDTsr6kTFb4s+6fByTPuc8ggdXu9EoIW/LWx8D6LaPQl76k8rjW2CrCLezFigf3mLuSDMVRSzWrAXfgAOwYHNmUEX1rxhkTBPnKWOZgtpDX1BcNrZVhV2wR+SLooBXM+8DyFe+F4gYCM5O+EtFtsZhttp7UgoUarhxysZwLfAXEnJqXZ5mFYyEffvXzs4CPuyh/PsILuwt29o2vZ7zhXyw1J2BCuXf7K0GBW4AMpp8ijqRNBU0GofYlkgaOMBmNK2rMQp/5LeA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8e46oAMxjoF3hCtiNHwObiVsUxq2wohvaKp7/d/UCJ4=;
+ b=pmCsuSVIXEmsaLtCwBqwPiSzqGyPh9ehu5x0Jrotf9GQBVN6QFMXVOHpgTnOvWgJLx7JW0e3mWu2AuH8sxJ/VHteFVZzdyMhmcGtVPwgb8kfy89zrAkvejUZQ7z/XCTqONbZAVwPsMYClEdmIHmvj+hDP90J87ZVAmKhXcbLQfqGXIOPZx9PC4z82rRzfA9GGOmSF+8jKDonUVJsxtZeOphW0pRj6Mboepu2fvwLOPhxJGnhh2vbW8lkdzzW9WOfQlEnrXViWH55t/AYAv232O43WyIrOTFq4cw2tuHHJ/OxFPJCDXnatw+SyNnnXamhIc8E2hHlmjTPNU5om62h9A==
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM (2603:10a6:10:641::19)
+ by AM9P194MB1489.EURP194.PROD.OUTLOOK.COM with HTTP via P2P; Thu, 24 Dec 2026
+ 13:29:05 +0000
+Received: from DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554]) by DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+ ([fe80::e38e:ed60:52c6:4554%7]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 13:29:05 +0000
+From: James Sawyer <jamessawyer@outlook.com>
+To: Vladimir Vdovin <deliran@verdict.gg>
+CC: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>, Fernando Fernandez Mancera <fmancera@suse.de>,
+	"netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
+	"coreteam@netfilter.org" <coreteam@netfilter.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH nf-next v1 1/5] netfilter: nf_conncount: bound the gc walk
+ by examined entries
+Thread-Topic: [PATCH nf-next v1 1/5] netfilter: nf_conncount: bound the gc
+ walk by examined entries
+Thread-Index: AQHdk6q/iUhmNGuj50uxZs12tVbAdQ==
+Date: Thu, 24 Dec 2026 13:29:05 +0000
+Message-ID:
+ <DU4P194MB2971BF001962DD268C485FB7A726A@DU4P194MB2971.EURP194.PROD.OUTLOOK.COM>
+References: <20261117115308.95134-1-deliran@verdict.gg>
+ <20261117115308.95134-2-deliran@verdict.gg>
+In-Reply-To: <20261117115308.95134-2-deliran@verdict.gg>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-ms-traffictypediagnostic: DU4P194MB2971:EE_|AM9P194MB1489:EE_
+x-ms-publictraffictype: Email
+client-request-id: f55b7761-8cc5-4e54-a212-4b046d06c230
+request-id: 1a828794-6855-49df-f8e4-08df61c1e20d
+x-ms-office365-filtering-correlation-id: 1a828794-6855-49df-f8e4-08df61c1e20d
+x-microsoft-antispam:
+ BCL:0;ARA:14566002|25031999004|19110799012|12121999013|8062599012|261223233016899003|2604032031799003|31061999003|8060799015|51005399006|55001999006|25010399006|15080799012|22091999003|24021099003|37011999003|24121999003|38102599003|4140399003|440099028|3412199025|102099032|40105399003;
+x-microsoft-antispam-message-info:
+ =?utf-8?B?VEFicTBNWFE5ZVdhWndDeE1ORGZGQm5CZ0UxWW82VloxRmh4Tmk4NlVlUWN3?=
+ =?utf-8?B?TlFnWXBtZ2VvTTR2RExxbGUrb2VFU1V1SUFhdmpaNmtaTFNBemRuUXZDR3Fp?=
+ =?utf-8?B?WVZtRG1wbGtzUUdBdlBNazJ2eGtiYi84SUtHTUhvTzNvcnI0a0N1aVBvd29h?=
+ =?utf-8?B?aUF4QWt1U1lIVHFMWkQ1dTIyM1UvaTN2cDE1K0FGNUpVRE9uYXdWWUh2SXYr?=
+ =?utf-8?B?U212RzFuRW8rQ1E3R1JFWklkTkRGU2NDaGkrQUJSTWZVMkRkV0xyTUlqMVBS?=
+ =?utf-8?B?VXBLaWRNc2dFRGtraXR2YVNqWi9Xbm8wbG03VVRITU5BRDcyaEhrdHVva214?=
+ =?utf-8?B?WnFCL0dLSGRNY1dwMGE2Q0Z1bm5uaUpqdURwT213amQvMUtlT29ZZTh2ckdK?=
+ =?utf-8?B?Q0VvME5BT2pyTWNIYS9yVk1uQTBxT3kzK2JkeExjN2FzVEY3NmVaejk0MWlO?=
+ =?utf-8?B?TnB5N20rbDRmRlF5elFrZXRQV1ZKeWVkbFNsYXFPWjFRVXVvWEgwQTZnQ25E?=
+ =?utf-8?B?THlQNlN4S0FtcVFLSll0ZHMrTXltQ0x4K2paMHRObG9xUnAzSU5EeG8ySE5P?=
+ =?utf-8?B?Q0R0QTlCYlNIU2dxVURJSDFEWUk4VDRiMTJvM2lXZVNRZGRlbzM0V080ME1M?=
+ =?utf-8?B?c2YvTllVYjVNVlRMYUNPK0JaV2M4MDZxdWVrOHpFbjZyMzNUUHErY0s0T1Uv?=
+ =?utf-8?B?MUI0ZG1NZ3JEYXBBVm5oZGxScHJzM0JmNU95VStrU291ckg2ekxZZTI0MnBh?=
+ =?utf-8?B?VnRLM2lCZVN2c2xZMHJWL3NwbllTOEp2cXJ6MXFYcWVTM3FFL2p2TlJaQUNl?=
+ =?utf-8?B?Zi9VNzFUcUlwd2k5YzFoYU9FTCtoN1VtWVJiekZzTnpmK0tZK21CY05nYnA2?=
+ =?utf-8?B?WXIwbmtJZzZiY0tPd3d5TnBUdU5oM09jTGtwdXJXdC9DeFM5TUNzdHQ1ekNo?=
+ =?utf-8?B?akRheWxDQnZNTHYyTVVEM3U3d3VLOUVuc1B6WFlIcWtLbVBOaGdyWEsxREI2?=
+ =?utf-8?B?aTRDdFV4aElZcjUzd0M3VUhhbGMrYUZ6WUM0TjVZNUtBQUh0YXhvZTVnRHR3?=
+ =?utf-8?B?b1JzdTU0d1c3eVdpVVRYM1Roc08yTHR5TG9xKzFmekVud1JTZ002VjhMRWN1?=
+ =?utf-8?B?citRbjZWVTFRVTB4TW5uOFI2RGhwSGRublc4SUcxbm5VMmRvM2NOTlVGMk55?=
+ =?utf-8?B?QnRFU0FDV1licGlWRVpmdEJuRkh2YjBieFdBN3BzQnBXMm1Pdkk0OHFhQlA4?=
+ =?utf-8?B?aHBwc0Zmd3dWZ0FmZ0NVVXltYUdqazgvMWpCaElhbDZlL2FZWUZhczYvQUZa?=
+ =?utf-8?B?TmNvb00rV3h3Y3dDSGtqczJQZVBZVHpSQWhkN0hNZVZyamhETmswdEN6TG0v?=
+ =?utf-8?B?QWV4OW1rRmVuR0hPM3ZWR1NSUEwvWmdLZUxSQkZleUREVTZ6MTZQMllZTnZS?=
+ =?utf-8?B?ckZCNUJXNVRxSkhDdW4xZUpJeXNJbGI0am1OQ1FRcFYrQ0FaNGRkNE56T2g5?=
+ =?utf-8?B?dUNnOElzclI5YURVOWVCY3V1TGFRRUZCbE9uVVZZUzNsVnltRFliM0wwNXBm?=
+ =?utf-8?B?SnFWWUc4UnNoMmV3N2M2akl6eC9ta1hNbU5ITVlpY0d3ZklCcGI3cEV6SFdm?=
+ =?utf-8?B?UVNXeUh3dElsaDBjaVROT2dCL20va1E9PQ==?=
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?TTlBdkNXZkg5bHFlZkQ3RVY4YkgxSVR4emZBUUZpU2lsQ2xCYmM1U29INzZm?=
+ =?utf-8?B?RHIyNm5HQktSQUw5ZkJPSTd1UFdCbmdOVEwrQTE1Ui9tWEZubldhWFZGMzhJ?=
+ =?utf-8?B?cEtqN3NjeW5TL3lUWkZHc2k1VmhHdmdQZDg0OFJVNnlEQWFYUkhTdnN5VEhN?=
+ =?utf-8?B?akZDU2hTb041WW4vdklITXJCYTMvMUZGQk5CWEx2MFpGL0xoTzdjTTQrcnhH?=
+ =?utf-8?B?R01XTEtYaDFSQ21IZy9DVk5sa09zdUFtVzJNSk1OcG5zeUZwV2ZSQlBjaGxE?=
+ =?utf-8?B?eE5XckFib0o0SXB5MFVQV0xoa053UkVpVEkzVFdBdlE3clVrVGhDSEFZSkZ0?=
+ =?utf-8?B?R3ZscTFLaGJUVXJKeHRFb2tRcXMzZCtzRE9OaEhaRmJ4RHZUV2NhQXBtaHNs?=
+ =?utf-8?B?QldtLzhDZVlPVWxNTG9sT2dEdzhKckdxemk1NStLMk04MHJwNFNuTnNPdmdQ?=
+ =?utf-8?B?RmYwL0VKYUlrQ3FoMi91ZXhjYUlraDRISEU2SGpCL0oxeGFibENzTHRTNG51?=
+ =?utf-8?B?NGhzVmRkT0d0NzNtRm5DMk1tbDk1QklnT3RQS05lSzhGQ3NRNHRSb2tvdnha?=
+ =?utf-8?B?Y0cxT0IybmR1a2VVZUs3ZFM5eWlYSFYrSlkrcDVxODViSWtpSDRwZVhuMG5m?=
+ =?utf-8?B?aTZhdXg1dUhwa2tZaGRGVkdZYXNWT2N3MktyY1VhS1UwbGFIczkwaEZmVTlE?=
+ =?utf-8?B?RnVQTVJ4QWxPMnRUM2hWU2dmUytCblNteXlVZ2xLaFpEcXNna2dhd04zRmhR?=
+ =?utf-8?B?ZnV0TDBxODQ5dTdaTWE0MTBHTWRRWUNwSmlZUStIUk1IamFXdW85YWRNd2w4?=
+ =?utf-8?B?SHNkdVUrTWpEVjNGOGFNblJHOGViR0oxM3pJcUNybVZxenVYZzBKaERZL0NO?=
+ =?utf-8?B?QUtGdXJjZkxycmxVUXpPSzdpZ1N5bzFxTmlqclNhR29LbXJlQnZEMXJEWUhT?=
+ =?utf-8?B?bFNJZUdxbDBBaVZMWUl2QmtWVVA1ZVc3VGp2azg4VTBVSXZ5SlllaS9jUThK?=
+ =?utf-8?B?QlVEaDlaQ0hFUVVoQk5Xc3dFUkZCT0FwalhiVTdWTmRta2o0d0ZYMjllanlw?=
+ =?utf-8?B?NllZQVFJVmZVMU1KVzBLZkRkcktBWDZKK1RFUEVBSFJ2L29WdFJmYVRYYjZo?=
+ =?utf-8?B?WWQ0dlZwVlFBYzc3YSszS3c3Tnp4Y290dDF3Z0FFM3VJeDFIVTRUMVRrTE01?=
+ =?utf-8?B?OStvMlE2dmVrRzFkZG0wbGRETElIMVlIUkxjYldMemxlcmFsRW5renRYeEx5?=
+ =?utf-8?B?aGZPZ2RFeGpUcUtiTFV6NGdVLytKWGw3d2lQNmVaMERpWm9VT1NsR21VMXVG?=
+ =?utf-8?B?aVQwVDA5TE5CekxKaWhlQkJmRWxYL2l5VFVyKzNHaUQyY1RERWZCSWo1VTFI?=
+ =?utf-8?B?ZGRCbTFHbmJkM0Z1Q2RPcnNaZjM2NEw3bm01QmhNTzNrUnNnWUdaRVE2Nzdi?=
+ =?utf-8?B?UVhyL2JQcTQ4NjJNdUdBV1NJWUdSQWdHdzNjcUVWTjFsTkF0NW5MK2hnN0Rh?=
+ =?utf-8?B?aWNJVTlHMlE3UitmWE1GcDQ1akJiMFRkWlB5ZDFPalQvTzROYnhOMkY3c0Fm?=
+ =?utf-8?B?RHZ3WFdsU0ZxOXhyRGRtNlZWaVNDSWtZRXp5TWFHTFpaK3hhaTl3ak9jUHB5?=
+ =?utf-8?B?WXJLZUFQUk8wT0J6M1hZd2NnWHNSd0F5RmczSHlQRWx2cGlqZzFDbHZGK3lU?=
+ =?utf-8?B?eGdteHVJS0prU3VIeUU0QjVOckFoWTJWN2x1ZHZFUWMwLzM4bENkVEdDMVNG?=
+ =?utf-8?B?MFllQkZ1dGhPNnR2NDFBd3Z2OEpwVFEvVDhuR1Zja1dXa294ZWZqYzJZSmFE?=
+ =?utf-8?B?Mkc2RGo4UmUrQXp3a1hBcHhNaE9KWVdwMTZoQkdZejhJckttbDQ4VjU2ZkpN?=
+ =?utf-8?Q?awhijauKiZeD7?=
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <BD46F5EFA738E14EB45C2D8F58A61326@EURP194.PROD.OUTLOOK.COM>
+Content-Transfer-Encoding: base64
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -96,140 +173,46 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DU4P194MB2971.EURP194.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1a828794-6855-49df-f8e4-08df61c1e20d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 13:29:05.9031
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9P194MB1489
 
-From: Brendan Coles <bcoles@gmail.com>
-
-nf_tables_fill_set_info() reports a set's backend by formatting the
-backend's ops pointer with %ps. That pointer addresses a const global in
-.rodata, and kallsyms holds no non-text symbols unless
-CONFIG_KALLSYMS_ALL is set, so the lookup fails and %ps falls back to
-printing the raw address. NFTA_SET_TYPE then carries a kernel virtual
-address instead of a backend name. With CONFIG_KALLSYMS unset the
-fallback applies to every %ps and the attribute always carries an
-address.
-
-The address is not an arbitrary pointer. ops is the first member of
-struct nft_set_type, so it is the address of the backend's own global,
-and a set created without NFTA_SET_DESC leaves desc.size at zero, which
-both hash backends decline in their estimate() so that
-nft_select_set_ops() settles on nft_set_rhash_type. Subtracting a
-per-build offset therefore yields the kernel image base.
-
-The dump is reachable without privilege. nfnetlink_rcv() gates on
-netlink_net_capable(CAP_NET_ADMIN), which resolves to ns_capable()
-against the socket's network namespace, so an unprivileged user
-namespace satisfies it. kptr_restrict governs %pK and does not apply.
-
-Only emit the attribute when the pointer resolved to a name, as
-net/can/proc.c does for the same idiom since commit b98179a6e194
-("can: proc: remove pointers from CAN specific proc output").
-Userspace must already tolerate the attribute's absence, since every
-kernel before the Fixes: commit below omits it. NFTA_SET_COUNT is
-unaffected.
-
-Fixes: 0014af802193 ("netfilter: nf_tables: export set count and backend name to userspace")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Brendan Coles <bcoles@gmail.com>
----
-
-Found with assistance from Claude Opus 5 (Anthropic), which read the
-nf_tables source and spotted the %ps fallback. The claims above and
-below were then checked against the tree and confirmed by booting the
-kernels named, rather than taken on the model's word.
-
-Affected configurations:
-
-  NF_TABLES=y,  KALLSYMS_ALL unset  -> kernel image base, byte exact
-  NF_TABLES=m,  KALLSYMS_ALL unset  -> module RODATA allocation
-  KALLSYMS unset                    -> unconditional, every %ps
-  KALLSYMS_ALL=y                    -> symbol name, nothing disclosed
-
-CONFIG_KALLSYMS_ALL has no Kconfig default and depends on DEBUG_KERNEL.
-The in-tree defconfigs for x86_64, i386, arm64 and ppc64 set it, so
-those are unaffected; riscv and s390 defconfigs leave it unset. Note
-NF_TABLES is tristate, so CONFIG_MODULES=n forces it to y for any
-kernel that wants nftables, and the goals that remove module support
-also tend to remove kallsyms data; the two conditions are correlated
-rather than independent.
-
-On how common this is: general-purpose distributions build nf_tables as
-a module and set KALLSYMS_ALL, so the combination is unusual there, and
-the module case discloses only the module's own allocation. The builds
-most likely to leave kallsyms data out are embedded, appliance and
-single-purpose images, which are correspondingly hard to survey, so I
-cannot say how large the affected population is. One confirmed case
-follows; I make no claim beyond it.
-
-Talos Linux v1.15.0 (released 2026-12-23, kernel 7.3.10) ships
-CONFIG_KALLSYMS=y, CONFIG_KALLSYMS_ALL unset, CONFIG_NF_TABLES=y,
-CONFIG_NF_TABLES_INET=y, CONFIG_USER_NS=y, CONFIG_NET_NS=y and
-CONFIG_RANDOMIZE_BASE=y, read from the config embedded in their
-released vmlinuz-amd64. Booting that kernel unmodified and reading the
-attribute as an unprivileged user gives, over five boots:
-
-  _text                 NFTA_SET_TYPE         delta
-  0xffffffff98000000    0xffffffff9a50e188    0x250e188
-  0xffffffff95400000    0xffffffff9790e188    0x250e188
-  0xffffffffa5800000    0xffffffffa7d0e188    0x250e188
-  0xffffffff83400000    0xffffffff8590e188    0x250e188
-  0xffffffffa8a00000    0xffffffffaaf0e188    0x250e188
-
-The delta is constant while the base moves, so the attribute discloses
-the running image base exactly.
-
-0014af802193 is an ancestor of v7.3, so this is in the 7.3 longterm
-series. That matters if the affected builds are, as the configuration
-shape suggests, mostly embedded and appliance kernels, since those
-track longterm releases rather than mainline.
-
-The same construct was fixed in CAN by commit b98179a6e194 ("can: proc:
-remove pointers from CAN specific proc output"), v7.4-rc2:
-
-	/* %ps falls back to the raw text address when the symbol
-	 * can not be resolved (KALLSYMS=n, stripped module symbols)
-	 */
-	snprintf(symcheck, sizeof(symcheck), "%ps", r->func);
-	if (strncmp(symcheck, "0x", 2))
-		seq_printf(m, "  %ps\n", r->func);
-	else
-		seq_puts(m, "  (unknown)\n");
-
-That changelog gives the reasoning directly: "exposing kernel addresses
-was acceptable when this code was written the times have changed".
-nf_tables_fill_set_info() has the identical construct, and this patch is
-the same change applied there.
-
-A #ifdef CONFIG_KALLSYMS guard, as used in
-net/netfilter/nfnetlink_hook.c, would not be sufficient here: the
-leaking case is CONFIG_KALLSYMS=y with CONFIG_KALLSYMS_ALL unset.
-
-A more thorough fix would give the backend a name rather than deriving
-one from a pointer. struct nft_set_type carries no name field today,
-which is presumably why %ps was used; adding one would take the pointer
-out of the path and make the reported name independent of the kallsyms
-configuration. Happy to do that instead if preferred.
-
-A reproducer is available if it would be useful.
-
- net/netfilter/nf_tables_api.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
-
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -5051,7 +5051,13 @@ nf_tables_fill_set_info(struct sk_buff *skb, const struct nft_set *set)
- 	 */
- 	DEBUG_NET_WARN_ON_ONCE(ret >= sizeof(str));
- 
--	if (nla_put_string(skb, NFTA_SET_TYPE, str))
-+	/* %ps prints the raw address when the symbol cannot be resolved,
-+	 * which is the case for a .rodata symbol unless CONFIG_KALLSYMS_ALL
-+	 * is set, and for every symbol if CONFIG_KALLSYMS is unset. Omit the
-+	 * attribute rather than disclose a kernel address.
-+	 */
-+	if (strncmp(str, "0x", 2) &&
-+	    nla_put_string(skb, NFTA_SET_TYPE, str))
- 		return -EMSGSIZE;
- 
- 	nelems = nft_set_userspace_size(set->ops, atomic_read(&set->nelems));
+T24gVHVlLCAxNyBOb3YgMjAyNiAxNDo1MzowNCArMDMwMCwgVmxhZGltaXIgVmRvdmluIHdyb3Rl
+Og0KPiBUaGUgd2FsayBkb25lIGZvciBhbiBhbHJlYWR5IGNvbmZpcm1lZCBjb25udHJhY2sgbG9v
+a3MgZm9yIGENCj4gZHVwbGljYXRlLCB3aGljaCBjYW4gYmUgYW55d2hlcmUgaW4gdGhlIGxpc3Qs
+IHNvIGl0IHN0YXlzIHVuYm91bmRlZC4NCg0KSSBtZWFzdXJlZCB0aGF0IHdhbGsuIEEgVURQIGZs
+b3cgdGhhdCBnZXRzIG5vIHJlcGx5IHN0YXlzIGNvbmZpcm1lZCBidXQgbm90DQphc3N1cmVkLCBz
+byBldmVyeSByZXBlYXRlZCBwYWNrZXQgb2YgdGhhdCBmbG93IHRha2VzIGl0Lg0KDQpNZWFuIHRp
+bWUgaW4gbmZfY29ubmNvdW50X2FkZF9za2IoKSBpbiB1cywgb25lIGtleSwgMjAwIHBhY2tldHMg
+cGVyDQptZWFzdXJlbWVudCwgbG93ZXN0IGFuZCBoaWdoZXN0IG9mIHRoZSBydW5zOg0KDQogIHJl
+cGVhdCBvZiB0aGUgbmV3ZXN0IGZsb3cNCg0KICBlbnRyaWVzICAgbWFpbmxpbmUgICAgICAgY29u
+ZGl0aW9uIHJldmVydGVkICAgcGF0Y2hlcyAxLTMNCiAgICAgIDEwMCAgICAgMjQgLSAgIDQ2ICAg
+ICAgICAyLjMgLSA0LjggICAgICAgICAgIDM4IC0gICA0NQ0KICAgIDEsMDAwICAgIDE2NiAtICAz
+MTYgICAgICAgIDIuMyAtIDQuNSAgICAgICAgICAyODIgLSAgMzY3DQogICAgNCwwMDAgICAgNjUw
+IC0gMTIwMiAgICAgICAgMi42IC0gNS4yICAgICAgICAgMTI1OSAtIDEzMDgNCg0KICByZXBlYXQg
+b2YgdGhlIG9sZGVzdCBmbG93DQoNCiAgICAgIDEwMCAgICAyLjkgLSAgNS4wICAgICAgICAyLjUg
+LSA0LjggICAgICAgICAgNC40IC0gIDQuNg0KICAgIDEsMDAwICAgIDIuOSAtICA0LjYgICAgICAg
+IDIuNyAtIDQuOSAgICAgICAgICAyMjQgLSAgMjUwDQogICAgNCwwMDAgICAgMi41IC0gIDcuMyAg
+ICAgICAgMi42IC0gMy45ICAgICAgICAgIDE4OCAtICA4MDMNCg0KIkNvbmRpdGlvbiByZXZlcnRl
+ZCIgaXMgbWFpbmxpbmUgd2l0aCB0aGUgY2hlY2sgZnJvbSBiZWZvcmUgYzhiNmYzNmY3NjY5DQoo
+Im5ldGZpbHRlcjogbmZfY29ubmNvdW50OiBwcmV2ZW50IGNvbm5saW1pdCBkcm9wcyBmb3IgZWFy
+bHkgY29uZmlybWVkIGN0IikNCnB1dCBiYWNrLg0KDQpXaXRoIHBhdGNoZXMgMS0zIHRoZSBuZXdl
+c3QgZmxvdyBjb3N0cyBhYm91dCB0aGUgc2FtZSBhcyBiZWZvcmUuIFRoZSBvbGRlc3QNCmZsb3cg
+YmVjb21lcyBzbG93IGFzIHdlbGwuIEkgdGhpbmsgdGhhdCBpcyBiZWNhdXNlIHRoZSBsaXN0IGlz
+IHJvdGF0ZWQsIHNvDQppdHMgZW50cnkgaXMgbm8gbG9uZ2VyIGF0IHRoZSBmcm9udC4NCg0KVGhl
+IHJ1bGUgd2FzICJjdCBzdGF0ZSBuZXcgdWRwIGRwb3J0IDUwNjAgY3QgY291bnQgb3ZlciA2MDAw
+MCBkcm9wIi4gVGhlDQptb2R1bGVzIHdlcmUgYnVpbHQgZnJvbSBtYWlubGluZSA4MmIyYTJlZWJj
+IGFuZCBsb2FkZWQgb24gVWJ1bnR1IDcuMC4wLTU2IGluDQpWTXMuIFRoZXJlIHdlcmUgdGhyZWUg
+cnVucywgdHdvIG9mIHRoZW0gd2l0aCB5b3VyIHBhdGNoZXMuIFRpbWVkIHdpdGggYQ0KYnBmdHJh
+Y2Uga3Byb2JlL2tyZXRwcm9iZSBwYWlyLCBzbyBwcm9iZSBvdmVyaGVhZCBpcyBpbmNsdWRlZC4N
+Cg0KRG8geW91IHBsYW4gdG8gaGFuZGxlIHRoaXMgY2FzZSBpbiB0aGlzIHNlcmllcyBvciBzZXBh
+cmF0ZWx5Pw0KDQpUaGUgbWVhc3VyZW1lbnQgYW5kIHRoaXMgbWFpbCB3ZXJlIHByZXBhcmVkIHdp
+dGggQUkgYXNzaXN0YW5jZSAoQ2xhdWRlKS4NCg0KSmFtZXMNCg==
