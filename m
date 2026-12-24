@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798121426;
-	b=HuWauhqnV485depQ7rDJGtqWmVhthuhn0d4xAaoUVB3b8m+zQwGqHhPgdm9A7zfpzSvL
-	 kOlnpA5uBleyktPom3/dVGqpXIagkiz85X91GvSYbwT1VaylNCznUrSBdjwLgYRjWXYMz
-	 54sK0UNodYbXz9iUQXk0vEnW8siTwp/l5++DRFo1TJP73LEZoTG6EadUUe1bZuSWJKTzp
-	 pne/sYL9XhwgCTV2hNdVK73n80VqW4cMV7pOpMaz/wnd9iK0L+EDASporDyay2GL/HhNX
-	 9oQR5b+Z/fG6CekzCqU3kBhZg6OH70esBCV/186iMWBK+7cWwVk2dGgN+4+9Lw8H0WQ==
+	t=1798123637;
+	b=FUlyxdPYWcLx5i6sczxCYXXS0oE77Dqy3gCrgv6ltPSU6IbkyCSuoINaV/Z2/20YGg5w
+	 8L7VciSu86SqC0TBlRs/G/w+DUcZmVW9qejdB84k3flI+eYw2L9Nsa5wJm/t0bAY1wGTa
+	 s9y2DorlpeyRZ96FA8Xs6kDEQXdWw6dJfdERGrgg4YAQco4Hom89amjmuPGnSrR1gC+B3
+	 ujacdsOv0gsqijHVRafdL/bRsZ75kLyXZXYgXx7S+tWXTczAZRXoAQA9zoGKo3xPvfaln
+	 ve4aT+OIdW4ELUT/o3RTT5L7u6tlYMI9MkqAgBEe7zV7DFow5E2aou4nD6YHTsFRUcg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798121426;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7BOc9st6/t4kzQmlrUn3M1yFgBk2aWm05WAXl4AisEw=;
-	b=4PcZ10ymdXhc5yTTXf6dyaik1sq6rLprkVibJZH9bR3r8Mx8VTFQHFV6wLVOUGxqAugp
-	 qBl3lnGzodWRcNAxRAXDGNXatnTvRHVbDdS4ZgjrFZLm0fwQjzncqszhnNzfSprdgzBFf
-	 LTTOxLYtURwOduCKEBUc8/4Y8I+3yfH8igk6GnUa8k1KSQZKjH7YXJpgjeIn0utu9qsdp
-	 t2B4Pav3z0F8w4V5XH9Ml2J2+T74O72G31uyvBXIZEtsl5/4AlIX+8FDeYcvQmZKqYJFi
-	 vA7DwgFH5Y9s6QxhKHBdv9mV4f65HcclpAGJx+l4U5jGVZqp5YGflFk8QKeY6THOFqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798123637;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kyy0n1cv9yAKS9PBmGxvqvM0IOBgs6/sGjb9QuP9tgM=;
+	b=ASidhzXjZrC5nEHX+vniKbcprY6nHxMGDv7YlaBIObTFGwjbhzhZ0XoTOIJ6WfN1ytik
+	 qS557+y5kLelMImobNwpB2DRqmLyg4N+8qfsMfH/p1UXtf6MLBrD9T27gyZr3KfDaMojl
+	 TJxsS4MJ3DUJm5O+4OhR9HH5JHAurZUQ7nvITyf5L1UKg8JDowcGdxOICGMOIut/Sc2At
+	 GH9RsXAmJSKtQGMiEX/eAbZPmUDvpuEvVu56uCRji3U9SuruNwkQPGJLyVZmqxptHmlHi
+	 DvpnjtvuHngtM7FkU/V4LPktyMzkiWv0PePKQQxfh/FIHax4OpF3QidZeKa6oXVBAwQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXtpWIPE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="nPETi/N7";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.28
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010028.outbound.protection.outlook.com [52.101.56.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ECF0606A31A;
-	Thu, 24 Dec 2026 14:10:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FABC606A31A;
+	Thu, 24 Dec 2026 14:47:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FABC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXtpWIPE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798121425;
-	b=A2aWDZFc+kLKN3BYmpao2m/wXg/JI8ck1v9aUXNuAuhTPY3nHCJJg+arjAEWo5nrMj8E
-	 gKnsh+obCl86D4oYhmXw+41Nzgpd1aw9y1Jgy9yEdt4IJk0u+zdx4/1S4mz6GzCjEuw9+
-	 7DCv+VbNX/KaOHSOjgbYPaZZokdAhWSD+KqdNR/hTw/5cGAMublDDVzCGcOTYJ7qNBIf1
-	 0x/SXW6knuQC3FF3e69uN0hfDjtvb5PyOqDXyfVeY3ms5YGyCFgNAV5CUcY8FSbdtmnT3
-	 Uka2ywkCnZiLC6yKmGBM45K+ME4ZCjIB/5tFkXd2zjYWNoh6ozCfuZflH2fDef70zpg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798121425;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7BOc9st6/t4kzQmlrUn3M1yFgBk2aWm05WAXl4AisEw=;
-	b=UoqTH8DdAm93d8DEZKyG2ceR7PSbe0Bgn0ldU7MpQY2QBfQKXiyGFCYRWEyv6wnNGQJ2
-	 htEFLI4gpcYWLFc04LaHTiky3jPpL/QHaLs9A0eeHMVXZMq5IlHCC3NjyW2TvCV04XTnd
-	 t0pPNjiUi1XGnLCOiG7VW/eIsoT+w8rP+TIFJ9LTeoOvZQxsx3EIGn9pw8oGQlTXiWi4R
-	 T3m0KeYlF1EbqrA4GsvdaZMxX8Asma5z3i70qAtdImiHO5UVB6L6CoG4UReLea44MgVvL
-	 LUDWPgaPR3H7VmRuUOhOFop1nvWEeblrlkUNeCy+EtEAlkl1R9gdr2BcWxaDWlisxyQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9A0F01F000D9;
-	Thu, 24 Dec 2026 14:10:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798121425;
-	bh=7BOc9st6/t4kzQmlrUn3M1yFgBk2aWm05WAXl4AisEw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OXtpWIPEfzgKBg+g/9BaJE7/eY+OU29LBMwL0mqZFpqd+RfAQf7Usbf1TeVOtgIP3
-	 iPkLV3jSnUhOrIz7KkXlUIE6qlhiqCOe4yqzCmU6FprI7VjC8Ehfm9eSfcg1UdISl9
-	 sBoUxEM/BAR6GXaC+6EN4U8lSS7x9roogS+HyWuuyq5+E+nADYQ2OMo+hXCr3jMwFk
-	 uH3Y6Y/xvkU3IxIzLev1lj4rsXEGMWbsmb1Cad3U2ozpvqAwhrfyvuClJAO/EdCVvW
-	 LBYHijFIOtZyHmxc+rgJ1meRXZyqfx2U0oF/Khlu3bbIQhk2Ek2YBzWImplBHzoM38
-	 UNChEq/Q8Frkg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 28E5E575A9;
-	Thu, 24 Dec 2026 14:10:24 +0000 (UTC)
-From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Date: Thu, 24 Dec 2026 14:10:16 +0000
-Subject: [PATCH nf v2] ipvs: use a keyed hash for the LBLC and LBLCR caches
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=nPETi/N7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wd4jX5coNTbiiVvunj3b9m6JyHnk4sC0vsAxpInmKJRywO5n3FnvVAr+0mfjL7lAndJAcCfETGMtT75b1AiqXVc+rqzlTeJHtLA8UT1sQEYoowy44+URKnLVTSmnRjBuV91C7hxfFhwPbKJcRVsRP7IHW9JcoITQMVh/4OI93QRI+Al2MPgnYueG2666OTo2EMAha986+tUngZxT2cV8abl2HTONBy3O84A2851Hi9bt9kypfqD6BgW7nYLpeJ9iouNMzTdUE8CzMKlw5CPFlu6zJ30ULrSpucs8I6WqCy2tiqXkk0dUvMxso8bopOGX7ukCqpsMRweVhTTn4QPIyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kyy0n1cv9yAKS9PBmGxvqvM0IOBgs6/sGjb9QuP9tgM=;
+ b=rJ1MFHdC3wdZnZi+x0CHdTXPBbP3Mth5lODMfR/3ttZ72wrJaY3E3b3zE57n5QsVuDjl7c7X8e4Rqv9mt7q6DTaDnvZHVxOhppmRdK8u+nRJ7oQjlU1HkWA6LQvBxnNg6RT/04s951v99U7j/vD2eSUnRW9hR0Ad7cozIiAQeEMzuBdyrTXshM7Ljzkud8zY4STGqrXQXfBA0M4ssq2k6iXuA/FQcehp8hzG4wztfAS0IE3Fn9gU12ruoIcZso6PRIpesoWgjtUQc7v6aux6cqo0S1xCk+iqMNZhFjh35eDgzJLjLxt+E+IXHszPYvARHaG7htprxNrWkgD7KrShxQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kyy0n1cv9yAKS9PBmGxvqvM0IOBgs6/sGjb9QuP9tgM=;
+ b=nPETi/N7/dofoP+2Jr1qUfWAJd2RVJ/WDCMRPJIj5kMgsD4WTBmGhKADcvVbT5mb7isvcQ6mUFiNxd/8l0AK2WyXr2BCth1dnKfY5Q+gTOgV1zdOR66H0kGESRPjQkR2eS3H9QqxCbBLXEhh8+3BsfqYggLM1sZcs+Im1dymWdcFuiBKAZCEThpowoOBKvcF/MOzmca9MgBYdSFtSYPaUxL/b01VMwooU06HL6owdyDIf2yr/cDUKZMJYp3xLiZwI4H+jvzS/ATjlZ1+oQYiYbaB2oHB+U2Wl70r6XyzOCMtdmU9tKQOjWVyDP2Jwz6YcXWeACZ/l3y1PvN516tGtQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
+ by DSVPR12MB449095.namprd12.prod.outlook.com (2603:10b6:8:4fe::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
+ 2026 14:47:12 +0000
+Received: from LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96]) by LV8PR12MB9407.namprd12.prod.outlook.com
+ ([fe80::208b:424e:47e9:8a96%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 14:47:12 +0000
+Date: Thu, 24 Dec 2026 16:47:03 +0200
+From: Ido Schimmel <idosch@nvidia.com>
+To: Karol =?utf-8?Q?=C5=81acina?= <karol@lacina.io>
+Cc: netfilter-devel@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Nikolay Aleksandrov <razor@blackwall.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+	netdev@vger.kernel.org, bridge@lists.linux.dev,
+	coreteam@netfilter.org
+Subject: Re: [PATCH net] net: bridge: Run prerouting Netfilter hook on
+ link-local frames
+Message-ID: <20261224144703.GA2579119@shredder>
+References: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
+X-ClientProxiedBy: TL2P290CA0020.ISRP290.PROD.OUTLOOK.COM (2603:1096:950:3::9)
+ To LV8PR12MB9407.namprd12.prod.outlook.com (2603:10b6:408:1f9::13)
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -82,365 +105,100 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-ipvs-lblc-siphash-v2-1-07248c81f2cd@jamessawyer.co.uk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6CMBREr0L+2pK2IKgr72FYtPVjiwikH6qEc
- HcL7s2sZvJmZgFC75DgkizgMThyfReNPCRgrOoeyNw9epBcFkLKjLkhEGt1axi5wSqyjB/PvOT
- KZFIixN7gsXafffMGXQ3VL6NJN2jGbWyjrKOx9/N+HMTO/vkIgkXlpzKXWvBC6WujXkik3jP61
- PTp9IRqXdcvAN4bidAAAAA=
-X-Change-ID: 20261223-ipvs-lblc-siphash-059070ac322e
-To: Simon Horman <horms@verge.net.au>, Julian Anastasov <ja@ssi.bg>, 
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
- Phil Sutter <phil@nwl.cc>, "David S. Miller" <davem@davemloft.net>, 
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
- Paolo Abeni <pabeni@redhat.com>
-Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
- lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org, 
- coreteam@netfilter.org, linux-kernel@vger.kernel.org, 
- Eric Biggers <ebiggers@kernel.org>, James Sawyer <james@jamessawyer.co.uk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798121423; l=12589;
- i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=8Ux3djctjOazQE0JjAmW4N1mPnQWgg1ATm9mxXzWglk=;
- b=b9yzwbv9a/B+TBbtCVQc3SMrrfwBgex/f6VYwh9OOinrDF1kFeK5d8BZMNZxgiPSbXb4tbdFU
- c5qB7TRwUVeCKhb/3QOwazlQiL+zWR3MHDU7Ghkx5WWnR/SQZgDtXMX
-X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
- pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
-X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
- auth_id=1733
-X-Original-From: James Sawyer <james@jamessawyer.co.uk>
-Reply-To: james@jamessawyer.co.uk
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PR12MB9407:EE_|DSVPR12MB449095:EE_
+X-MS-Office365-Filtering-Correlation-Id: ba611f43-45e3-41bd-f891-08df61cccb52
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|261223233116899003|376014|7416014|366016|1800799024|56012099006|11063799006|3023799007|22082099003|18002099003|261026140227099003|261022075727099003|261026121527099003|261009223027099003|261022105027099003|10067099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	XpsFzCgr29QtRw+9Vo5IvM6Uv0HTyjr6S4DMcB2+WkJJK89I5zvQFc+18PGZt0/o+VytXkur111+WayJEHj+RDurGWozVob3WpS77KbaMC+nVx+0BJvJhtletAti5sJP0sYhUicbQn1JipmERSTLv5U5BEEVOh3cOepdehAvzwKQD3xo6s8++frrPI93MgkLp5RewBE8UWUHK00oacZVtHIbggwy/KnxMecZ/pqyElparHgDsqz1v/7mN91rwNh3PIxL+cQAcZWTrIKtW7ds7u1PFXU+gwdOdBoGX54IIouwl/Vu4TWYxmRPQYv/bKh8pipOBNyTbtQlu4u/MHkwmeZ0i6FFOPQy5ZKy7wjbV+8PEE+5ayAE7hdNrvtKEbhoTrcCWf6E+AX+vfUvcSyMiUYOIjozN0OYqdfYmrUB4Hy7rIoDqCchMRjnIhkndcvZ1OF/UnVH5iqMHv6iGif5ISGY7rFucBdtdZB9cFA/J/eB+Sfsg8S83mTGqIUHv7/+WPzW+MugSi3Fjj8lWq12Oa1D5ZYWjVHpNiHMoEYlGRTbfyuUv2vxDjkIuJUGjnnazu0t5rtwr652Ilssn/gy3wLx7zu20s/2S37kUMdzxzrjtSmyYhIF/PPaVaWbuuradXAjZvjxIeLWruQeMS9YIYGMqmiu2KGBhNjiQp0n5qA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LV8PR12MB9407.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(261223233116899003)(376014)(7416014)(366016)(1800799024)(56012099006)(11063799006)(3023799007)(22082099003)(18002099003)(261026140227099003)(261022075727099003)(261026121527099003)(261009223027099003)(261022105027099003)(10067099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Zk1NcUw0M2k3d3JqZ0Z5R3JIY2dqWHFXYmdNNDZEVEFnYVBSQmx5Mk5JaXg5?=
+ =?utf-8?B?VS9QRmhSUjJHenppbTltbGV3M0NURFFxWFV0TlpSRUVFMkJ0UHdWdGwzTHpl?=
+ =?utf-8?B?ZUdaTWNhUW5BUTY4bmFLTW8xdmF3L0FZOURuZ0VvNWh0YktWMGl2L1d2TWps?=
+ =?utf-8?B?TEhRVElFNnFSS3FsK3dJY2xWQzV0MjlWM0ZRUW5MSUdQRHJkVjJySUw0d2RT?=
+ =?utf-8?B?dW8zRy9yYlNuTitFdXFhSllwMWRrY3BnYWdZcW5IUWJ1OW9LQVhWbGJWME0y?=
+ =?utf-8?B?WWUyeGdjSG93RFJVT3BieWJRZmc2NUNaWUhKM1FtTS9UbThwOHFCSlRvUCtQ?=
+ =?utf-8?B?SExxT3U0SDkrY1BOdnEzT2NVSkhTR2haeGc4alE5VVVUTWFrcHp1dGlhd3dH?=
+ =?utf-8?B?UGVHVmNGbFRhM0hGQlFHOVBoS1U0ejliVjBGQ2tnMTZNWkE3ODhwSjZKckJh?=
+ =?utf-8?B?WHNrMnZiUzIxRHVXc0dJeS9RNkUyUk9JcWxCRWdoUXFVYzB3YTU0OXU3S2lY?=
+ =?utf-8?B?dTQzVFpEY2ErSGFsVE92TGIxSThheXA1bjZZd1E0UDBLNEorU1pCMFIzRjRy?=
+ =?utf-8?B?NWRiZTFES25ya1lYeEtlb1JJZ0U0aEFjMXJLR05MemlTTFNoSTAvbFV3R2hV?=
+ =?utf-8?B?UjZzRDF0SDY5TkY3QURyMkM4ZERRS01sUmJpMHNmUFQwQTQ1RWQrdTl6U21y?=
+ =?utf-8?B?a0o4VG1DNGRBaXo0d2Q4L0tWaDJ5K0hySWc0UVUxMzhLNStnMGVhZEtNTWY0?=
+ =?utf-8?B?bWg5R0o1WWxwazlvVktMdS9yZStWYUFERnEzOUdFVG5DMmJuUU02ZVF2V0xh?=
+ =?utf-8?B?bUlGL3liamlGYnRYd1FaSVh3WUJjT1pWcmhiUzZGRzB6SEJSRTY3ZW5VNlo1?=
+ =?utf-8?B?ZEpQUnVVUjdrL0ZXMW5lRng2TEIwbnQrV3F4TloyWGVCVlJqSkE1UmRjdTNP?=
+ =?utf-8?B?amtHL3FFU20xcTNmeVJZdTlkY0Z1aCtpcDZHM3IwTHdabnhERm96SkU3M1hB?=
+ =?utf-8?B?aEpDMUZnL3gyLzQ1Rk1iRmVOdjg5Z3BHOVhxd3I0MU1KZng5SDVadnhBeU15?=
+ =?utf-8?B?NEJ1dWNMSzVmS2tZWEJwTHY0ZXd0b0IyTEV3a0NFeTBHcVdTQVNHcG51OVEy?=
+ =?utf-8?B?RTZIZTYvSUVaQWJaT21md3JkUUhaa1VPZ3NlQ0JvQ244d2NyZVNRZ0lWV0tB?=
+ =?utf-8?B?U1lqQ1ZISmhac1VRc1BYZVdqVFVyeGRBeDFnNVNUSGV4cTlodnBZc0tKWlE0?=
+ =?utf-8?B?SnFCcDN5ckF0NHZQWXJ0ME12aXZ4Y2Q5eDhSRXdUeGx2SWxIcDFYTk9ubHAv?=
+ =?utf-8?B?US90eHYxR09NZTd5S3ZaMkZNeDRhUlFjYXB0UkZVV3NmM3BacEZ1Vi9YSU1R?=
+ =?utf-8?B?dDRVWkpPejcvMytuVlpsekdsKzExREVRMWI5QnFHaDZQQWtzcVM2Skp5c0JK?=
+ =?utf-8?B?RVZHeDIyanhlNXcyK2NZV3RvdnVLSkdvYk94TGdzV1lRQkRxcmZGV0UycWQ5?=
+ =?utf-8?B?MWNMVFNQZnVCVTZRWWhLeFdWcEpyN0R5bnlMZ09mV0djSzUrdEtLYVprSkdT?=
+ =?utf-8?B?K0Jhanp5ZmJPS3hpd1VRMTJpZEJjMG9WWkZvTVdIVytNM0x3WFkvTHQ4SGRs?=
+ =?utf-8?B?K0FCeDRWb1p0eXdjdng0SDkwVWJmOU05dkFiZkt4TEVPNHNIRlRDZm00OTk0?=
+ =?utf-8?B?NU5zMmJEaXB5N3U0Tkx4bUttVTEzR3hrcTJIcjBrOTNsWUplWFRWV3VUQjNu?=
+ =?utf-8?B?dEowY2tISm0yaWV4K0srV20xbkRha3VoeUZzMGF0bUNoTVp0YkhKNGRqR2Fx?=
+ =?utf-8?B?OFpCRHhDSzlFNVNGbzZEMWs5T0V4UzNtUVhLU29zNkoxM3J4S1JOUlRNV0hZ?=
+ =?utf-8?B?R1pydGgyWWRtQVR4V2p1ZXhFZUg2V3JKSURxd04yWkdiOUtnSVJJeVVTZ3VI?=
+ =?utf-8?B?K0lFalMwZkozRjhaYnR4M3Z3dzdsODhvTUZ6TGhWL0JsNzNHOGllaGsvemF3?=
+ =?utf-8?B?Vk02VU1BMmhFQnJIbml0b1dMLy80ZTBaN0xncHM1akRpSG4rZG5kZ3I5MFpk?=
+ =?utf-8?B?MFU1aXFKckhoQk5WRFl4eG5KcDEza3lsR24zNi8ydGhsZWJQMlEzOGRJK2VQ?=
+ =?utf-8?B?eGNkV1NpYzZ2eEZLSkFPWFNTYStyeUtHRlRSLzZYYTFlazAwSVpGREdMZi9U?=
+ =?utf-8?B?eWFDZVZNdG9NejAyUlloQ1lCUmd6YVMwSXRtWksydzVrVlUyMEpKMnF5a2V2?=
+ =?utf-8?B?WlFtQzNZdURkV1dRdVYvY05KTXdibWhmN21zN0RPUExFTzI5MVhTRjRUMjdm?=
+ =?utf-8?B?RXRMdjRHUEdVbDVJekxxOVRscUhHaml1N21jYkNGVmFpcDRkaXhoUT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ba611f43-45e3-41bd-f891-08df61cccb52
+X-MS-Exchange-CrossTenant-AuthSource: LV8PR12MB9407.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 14:47:12.3618
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: yGDXHA3TkKmBv7WKumAYvYgbKLv/QoTqwnyL0f2zRJpvyteyweklUQwcTDUW/mWrUYpUI5f6PDlhJmjc0Ol92A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB449095
 
-From: James Sawyer <james@jamessawyer.co.uk>
+On Thu, Dec 24, 2026 at 02:42:29PM +0100, Karol Łacina wrote:
+> Before this patch, arbitrary frames arriving through bridge ports with
+> a link-local destination address would only be processed by the input hook.
+> That contradicts the user documentation for nftables, which unconditionally
+> says that the prerouting hook is called before any routing decision is
+> made.
+> 
+> This patch fixes the above issue by consistently running both prerouting
+> and input hooks on all non-forwarded link-local frames.
+> 
+> Running the prerouting hook on link-local frames does introduce a bit of
+> complexity though, because when br_netfilter is enabled, the frame may be
+> stolen by br_nf_pre_routing, which will later pass it down to
+> br_handle_frame_finish instead of br_handle_async_local_finish. But that
+> only happens when the frame is an IPv4 or IPv6 packet, and the link-local
+> addresses are reserved and should carry only special link-layer protocols,
+> not IP. We could accept such weird packets but bypassing user-defined
+> firewall rules is worse for security than unconditional dropping.
+> 
+> Signed-off-by: Karol Łacina <karol@lacina.io>
 
-ip_vs_lblc_hashkey() and ip_vs_lblcr_hashkey() pick the cache bucket
-with hash_32() of the packet's destination address. hash_32() has no
-key, and an IPv6 address is first folded by XOR-ing its four words, so
-anyone who can send traffic through a fwmark LBLC/LBLCR service can
-choose destinations that all land in one of the 1024 buckets. Commit
-2a3c3de660f9 ("ipvs: bound LBLCR and LBLC cache growth") caps the cache
-at max_size * 3 / 2 = 24576 entries, but one bucket can hold all of
-them.
+The patch should target net-next given that this isn't a regression fix.
+net-next is currently closed, so please repost once it reopens:
 
-A packet for an uncached destination walks its bucket twice: in
-ip_vs_lblc_get() under RCU and again in ip_vs_lblc_new() under
-svc->sched_lock. Once the cache is full no entry is added, so the same
-uncached destinations can be sent again and again.
+https://netdev.bots.linux.dev/net-next.html
 
-Measured on a 2 vCPU x86_64 VM running a 7.0 stable kernel that has the
-cap, with the modules rebuilt from v7.0 sources plus the cap (and plus
-this patch for the "patched" rows). The service is fwmark-based with the
-usual "local 0/0" policy route, the cache is pre-filled with 24576
-entries, and each figure is the mean ip_vs_*_schedule() time over 2000
-new destinations:
+Please also read:
 
-                   spread over buckets   all in one bucket
-  LBLC                     4.2 us              970 us
-  LBLC, patched            5.2 us              5.4 us
-  LBLCR                    6.1 us             1028 us
-  LBLCR, patched           6.3 us              6.6 us
+https://docs.kernel.org/next/process/maintainer-netdev.html
 
-Unpatched, about 1000 one-byte UDP datagrams per second keep a CPU busy
-in softirq.
+I will post the regression fix we talked about in a few days.
 
-Hash the whole address with siphash and a random per-table key, as the
-connection table already does. Compute the bucket once in the schedule
-function and pass it to the get, new and hash helpers.
-
-The problem was found with an AI coding assistant (Claude, Anthropic)
-while auditing unkeyed hash tables in the kernel. The assistant also
-wrote the patch and this changelog and ran the measurements above. I
-have reviewed all of it.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
----
-Changes in v2:
-- Compute the bucket once in the schedule function and pass it to the
-  get, new and hash helpers (Julian Anastasov).
-- Hash IPv6 addresses with siphash_4u32() over the four address words
-  (Eric Biggers).
-- Disclose AI assistance in the changelog.
-- The timings in the changelog were measured with v1. v2 changes no
-  lookup logic and was build-tested only.
-- Link to v1: https://patch.msgid.link/20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk
----
- net/netfilter/ipvs/ip_vs_lblc.c  | 44 ++++++++++++++++++++++++----------------
- net/netfilter/ipvs/ip_vs_lblcr.c | 44 ++++++++++++++++++++++++----------------
- 2 files changed, 52 insertions(+), 36 deletions(-)
-
-diff --git a/net/netfilter/ipvs/ip_vs_lblc.c b/net/netfilter/ipvs/ip_vs_lblc.c
-index e1111c3b2721..4506f927e7de 100644
---- a/net/netfilter/ipvs/ip_vs_lblc.c
-+++ b/net/netfilter/ipvs/ip_vs_lblc.c
-@@ -42,7 +42,8 @@
- #include <linux/kernel.h>
- #include <linux/skbuff.h>
- #include <linux/jiffies.h>
--#include <linux/hash.h>
-+#include <linux/random.h>
-+#include <linux/siphash.h>
- 
- /* for sysctl */
- #include <linux/fs.h>
-@@ -99,6 +100,7 @@ struct ip_vs_lblc_entry {
-  */
- struct ip_vs_lblc_table {
- 	struct rcu_head		rcu_head;
-+	siphash_key_t		hash_key;	/* hash key for bucket */
- 	struct hlist_head	bucket[IP_VS_LBLC_TAB_SIZE];  /* hash bucket */
- 	struct timer_list       periodic_timer; /* collect stale entries */
- 	struct ip_vs_service	*svc;		/* pointer back to service */
-@@ -145,16 +147,19 @@ static inline void ip_vs_lblc_del(struct ip_vs_lblc_entry *en)
-  *	Returns hash value for IPVS LBLC entry
-  */
- static inline unsigned int
--ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
-+ip_vs_lblc_hashkey(const struct ip_vs_lblc_table *tbl, int af,
-+		   const union nf_inet_addr *addr)
- {
--	__be32 addr_fold = addr->ip;
--
- #ifdef CONFIG_IP_VS_IPV6
- 	if (af == AF_INET6)
--		addr_fold = addr->ip6[0]^addr->ip6[1]^
--			    addr->ip6[2]^addr->ip6[3];
-+		return siphash_4u32((__force u32)addr->all[0],
-+				     (__force u32)addr->all[1],
-+				     (__force u32)addr->all[2],
-+				     (__force u32)addr->all[3],
-+				     &tbl->hash_key) & IP_VS_LBLC_TAB_MASK;
- #endif
--	return hash_32(ntohl(addr_fold), IP_VS_LBLC_TAB_BITS);
-+	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
-+	       IP_VS_LBLC_TAB_MASK;
- }
- 
- 
-@@ -163,10 +168,9 @@ ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
-  *	returns bool success.
-  */
- static void
--ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
-+ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en,
-+		unsigned int hash)
- {
--	unsigned int hash = ip_vs_lblc_hashkey(en->af, &en->addr);
--
- 	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
- 	atomic_inc(&tbl->entries);
- }
-@@ -174,10 +178,9 @@ ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
- 
- /* Get ip_vs_lblc_entry associated with supplied parameters. */
- static inline struct ip_vs_lblc_entry *
--ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
-+ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl, unsigned int hash,
- 	       const union nf_inet_addr *addr)
- {
--	unsigned int hash = ip_vs_lblc_hashkey(af, addr);
- 	struct ip_vs_lblc_entry *en;
- 
- 	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
-@@ -193,12 +196,13 @@ ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
-  * address to a server. Called under spin lock.
-  */
- static inline struct ip_vs_lblc_entry *
--ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, const union nf_inet_addr *daddr,
--	       u16 af, struct ip_vs_dest *dest)
-+ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, unsigned int hash,
-+	       const union nf_inet_addr *daddr, u16 af,
-+	       struct ip_vs_dest *dest)
- {
- 	struct ip_vs_lblc_entry *en;
- 
--	en = ip_vs_lblc_get(af, tbl, daddr);
-+	en = ip_vs_lblc_get(af, tbl, hash, daddr);
- 	if (en) {
- 		if (en->dest == dest)
- 			return en;
-@@ -219,7 +223,7 @@ ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, const union nf_inet_addr *daddr,
- 	ip_vs_dest_hold(dest);
- 	en->dest = dest;
- 
--	ip_vs_lblc_hash(tbl, en);
-+	ip_vs_lblc_hash(tbl, en, hash);
- 
- 	return en;
- }
-@@ -356,6 +360,7 @@ static int ip_vs_lblc_init_svc(struct ip_vs_service *svc)
- 		return -ENOMEM;
- 
- 	svc->sched_data = tbl;
-+	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
- 	IP_VS_DBG(6, "LBLC hash table (memory=%zdbytes) allocated for "
- 		  "current service\n", sizeof(*tbl));
- 
-@@ -487,11 +492,14 @@ ip_vs_lblc_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
- 	struct ip_vs_lblc_table *tbl = svc->sched_data;
- 	struct ip_vs_dest *dest = NULL;
- 	struct ip_vs_lblc_entry *en;
-+	unsigned int hash;
- 
- 	IP_VS_DBG(6, "%s(): Scheduling...\n", __func__);
- 
-+	hash = ip_vs_lblc_hashkey(tbl, svc->af, &iph->daddr);
-+
- 	/* First look in our cache */
--	en = ip_vs_lblc_get(svc->af, tbl, &iph->daddr);
-+	en = ip_vs_lblc_get(svc->af, tbl, hash, &iph->daddr);
- 	if (en) {
- 		/* We only hold a read lock, but this is atomic */
- 		en->lastuse = jiffies;
-@@ -521,7 +529,7 @@ ip_vs_lblc_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
- 	/* If we fail to create a cache entry, we'll just use the valid dest */
- 	spin_lock_bh(&svc->sched_lock);
- 	if (!tbl->dead)
--		ip_vs_lblc_new(tbl, &iph->daddr, svc->af, dest);
-+		ip_vs_lblc_new(tbl, hash, &iph->daddr, svc->af, dest);
- 	spin_unlock_bh(&svc->sched_lock);
- 
- out:
-diff --git a/net/netfilter/ipvs/ip_vs_lblcr.c b/net/netfilter/ipvs/ip_vs_lblcr.c
-index dfb5bf83750d..3cdf372c8f21 100644
---- a/net/netfilter/ipvs/ip_vs_lblcr.c
-+++ b/net/netfilter/ipvs/ip_vs_lblcr.c
-@@ -41,7 +41,8 @@
- #include <linux/jiffies.h>
- #include <linux/list.h>
- #include <linux/slab.h>
--#include <linux/hash.h>
-+#include <linux/random.h>
-+#include <linux/siphash.h>
- 
- /* for sysctl */
- #include <linux/fs.h>
-@@ -269,6 +270,7 @@ struct ip_vs_lblcr_entry {
-  */
- struct ip_vs_lblcr_table {
- 	struct rcu_head		rcu_head;
-+	siphash_key_t		hash_key;	/* hash key for bucket */
- 	struct hlist_head	bucket[IP_VS_LBLCR_TAB_SIZE];  /* hash bucket */
- 	atomic_t                entries;        /* number of entries */
- 	int                     max_size;       /* maximum size of entries */
-@@ -308,16 +310,19 @@ static inline void ip_vs_lblcr_free(struct ip_vs_lblcr_entry *en)
-  *	Returns hash value for IPVS LBLCR entry
-  */
- static inline unsigned int
--ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
-+ip_vs_lblcr_hashkey(const struct ip_vs_lblcr_table *tbl, int af,
-+		    const union nf_inet_addr *addr)
- {
--	__be32 addr_fold = addr->ip;
--
- #ifdef CONFIG_IP_VS_IPV6
- 	if (af == AF_INET6)
--		addr_fold = addr->ip6[0]^addr->ip6[1]^
--			    addr->ip6[2]^addr->ip6[3];
-+		return siphash_4u32((__force u32)addr->all[0],
-+				     (__force u32)addr->all[1],
-+				     (__force u32)addr->all[2],
-+				     (__force u32)addr->all[3],
-+				     &tbl->hash_key) & IP_VS_LBLCR_TAB_MASK;
- #endif
--	return hash_32(ntohl(addr_fold), IP_VS_LBLCR_TAB_BITS);
-+	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
-+	       IP_VS_LBLCR_TAB_MASK;
- }
- 
- 
-@@ -326,10 +331,9 @@ ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
-  *	returns bool success.
-  */
- static void
--ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
-+ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en,
-+		 unsigned int hash)
- {
--	unsigned int hash = ip_vs_lblcr_hashkey(en->af, &en->addr);
--
- 	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
- 	atomic_inc(&tbl->entries);
- }
-@@ -337,10 +341,9 @@ ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
- 
- /* Get ip_vs_lblcr_entry associated with supplied parameters. */
- static inline struct ip_vs_lblcr_entry *
--ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
-+ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl, unsigned int hash,
- 		const union nf_inet_addr *addr)
- {
--	unsigned int hash = ip_vs_lblcr_hashkey(af, addr);
- 	struct ip_vs_lblcr_entry *en;
- 
- 	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
-@@ -356,12 +359,13 @@ ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
-  * IP address to a server. Called under spin lock.
-  */
- static inline struct ip_vs_lblcr_entry *
--ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, const union nf_inet_addr *daddr,
--		u16 af, struct ip_vs_dest *dest)
-+ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, unsigned int hash,
-+		const union nf_inet_addr *daddr, u16 af,
-+		struct ip_vs_dest *dest)
- {
- 	struct ip_vs_lblcr_entry *en;
- 
--	en = ip_vs_lblcr_get(af, tbl, daddr);
-+	en = ip_vs_lblcr_get(af, tbl, hash, daddr);
- 	if (!en) {
- 		if (atomic_read(&tbl->entries) >= tbl->max_size * 3 / 2)
- 			return NULL;
-@@ -380,7 +384,7 @@ ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, const union nf_inet_addr *daddr,
- 
- 		ip_vs_dest_set_insert(&en->set, dest, false);
- 
--		ip_vs_lblcr_hash(tbl, en);
-+		ip_vs_lblcr_hash(tbl, en, hash);
- 		return en;
- 	}
- 
-@@ -518,6 +522,7 @@ static int ip_vs_lblcr_init_svc(struct ip_vs_service *svc)
- 		return -ENOMEM;
- 
- 	svc->sched_data = tbl;
-+	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
- 	IP_VS_DBG(6, "LBLCR hash table (memory=%zdbytes) allocated for "
- 		  "current service\n", sizeof(*tbl));
- 
-@@ -650,11 +655,14 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
- 	struct ip_vs_lblcr_table *tbl = svc->sched_data;
- 	struct ip_vs_dest *dest;
- 	struct ip_vs_lblcr_entry *en;
-+	unsigned int hash;
- 
- 	IP_VS_DBG(6, "%s(): Scheduling...\n", __func__);
- 
-+	hash = ip_vs_lblcr_hashkey(tbl, svc->af, &iph->daddr);
-+
- 	/* First look in our cache */
--	en = ip_vs_lblcr_get(svc->af, tbl, &iph->daddr);
-+	en = ip_vs_lblcr_get(svc->af, tbl, hash, &iph->daddr);
- 	if (en) {
- 		en->lastuse = jiffies;
- 
-@@ -705,7 +713,7 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
- 	/* If we fail to create a cache entry, we'll just use the valid dest */
- 	spin_lock_bh(&svc->sched_lock);
- 	if (!tbl->dead)
--		ip_vs_lblcr_new(tbl, &iph->daddr, svc->af, dest);
-+		ip_vs_lblcr_new(tbl, hash, &iph->daddr, svc->af, dest);
- 	spin_unlock_bh(&svc->sched_lock);
- 
- out:
-
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261223-ipvs-lblc-siphash-059070ac322e
-
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
-
-
+pw-bot: defer
