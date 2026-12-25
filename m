@@ -1,46 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=132.226.202.154
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798195810;
-	b=z8sZ+e8rVtPWPgiYpGNGpYqPuh6CPZMKxCMZbKAsSVZy3ItPV1T5U9ATJYZnVJ/TOhJ2
-	 K9vGEXEomdTj6qBbwJE1vbjEqE+X/oPUnEwYfuK19Y3SdEj5ipCRpKPkgbv87w9Bp8XQM
-	 TRgnIu0SnffFvoIg+HjzjKoWTZaVjJ7x7Ko02exC/Qhartj/T86rkYb/CnFXua51ttdHV
-	 RGztBVpDIw5Fhl1vw3thRo2ad6WrAfHHHpC7AKiNDAkWQIFlFRP8V+MUpYQu1s15zkgsO
-	 rVxt572cvzvltB8kXYlBxrjvov8QOorPK6iBS9C3t56aFocPhrSuCVlQOe9cmYvvYZQ==
+	t=1798196011;
+	b=Vwn3E0czKA4vBSQ2qZejicS3IoBlWm2pKWnlTbpBXiR/EK11fK97ebmARzHveJVJSBoJ
+	 Zm6vuz0oxMUOaGwMGqsOuXgt7OQITwTuXT0JqHEvwNU27AYcCqMhXEidS0RBvedfXt6/Z
+	 34/RDd4sXUKzuKFlOAPw38q+17yGqRh2k9njxxp0KCvrspD6jc6DugYYC9LdVFnxjUa8i
+	 RpfvJkiIYPAW5afrcKR/qU9L4NuCDapBLuTiBvOYxF7iDy5z7ORLJNFxR7itZT0lrjU0e
+	 EK5lPHvnI60L1VPPnOw9tqcc5A5V5ukq1spwCEkR+r9/q+9NJGEijXrJwJ1hSm4XKXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798195810;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798196011;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=gRpfasDe+JHfYmZLAJ9TrEjUsjGdQC2UGgaeF7sSU/o=;
-	b=uE6+T61De8hCBrjMIk2aE9yxzq/Mc2V5NJC29eL75myO2Z4wGN99UYdlpWcbijRC/RWc
-	 BgjHKGs33dufndTty3SIjcfFlBevFxxALhm2NEV8hxHnReb8/iAqGEEg56LaZlDZTWwrs
-	 90m+Bo4ZavC4kqUgicScI8gyptwqMw+2Jy/BzUutJS2TrFl8GuXVwQnNZDFXVTr8Muy7c
-	 riS1O4fRc1OIqWdyAFETjx445cgMvAMIfob2YRylnlN/ilv3sdVVbf1XwHs22nmMuoadY
-	 y2/UrWygk2o9QbIlA07QOfPRuDnTOeoWQJfFHhYvTw5fEWiFzrMJCMJXZ0TGISjc7DQ==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=PO/c/I372k4+zKsccsdLbDFoaEsy3G7QllSlZPpHrmY=;
+	b=qkq5pT8CglnYmJCech727Qgj1RbSDP61Mzgh1PrRpy9gFu0sUZ3DGJCM8KUPVh2Ov950
+	 3c3LxHkkKMcggyDQVvY+PbkrP/8BB/89pTvmW2vXi7HFWHSFyEbnNLAfh2TsrXNpG2rkq
+	 X5MRcNWgSpLn8/7vOBi1c3Zg4UQgMWttCUw1Wm7mSBKy+sKMJ4UpXZZHbwCP2fb8UWtGa
+	 v7hrN0Vvsv3D23u8c+xtvtqhPQ870LFql5rTc2HyvTwIj5P4ZRB72PlLKepcMuLVPTwmu
+	 F+850qNwdUUyqqzb3e5zv5ArOdhcpx/12Hry4p5NkpnLvU7ofwTB0AvY8VCI2zy0UbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=e9u95e+k;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 917DB606A329;
-	Fri, 25 Dec 2026 10:50:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 917DB606A329
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dnMW3Ab1;
+	arc=none smtp.remote-ip=132.226.202.154
+Received: from fraori-sdnproxy-3.icoremail.net (fraori-sdnproxy-3.icoremail.net [132.226.202.154])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B5958606A31F;
+	Fri, 25 Dec 2026 10:53:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5958606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=e9u95e+k
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=dnMW3Ab1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=gRpfasDe+JHfYmZLAJ9TrEjUsjGdQC2UGg
-	aeF7sSU/o=; b=e9u95e+kAwhoW4cZUwfjXVm4KSEplaZdwDIje28wKYaibSRV+u
-	ckeMhWlpv7wd70JyIjQjc87dXBBAa4EieTozGy+Fh76Rp4vViub2Wv/cDkFoA3XQ
-	2DYnlEqqja3K1H3q/1nHUwv8qi1JaQXn7Eihz1dExKL6wOQMoXFrdk5lw=
+	Date:Message-Id:MIME-Version:Content-Transfer-Encoding; bh=PO/c/
+	I372k4+zKsccsdLbDFoaEsy3G7QllSlZPpHrmY=; b=dnMW3Ab1tRbTFiGLToVrm
+	wVW9aVIGxMHdx+oeP92bQGBDGnz+JNywwU7vgmxj4UIq5oX+OybwyH/8WXFzhP5T
+	WtjJYIFXx6OY+EzlD/gZtPbPOfZZ9rjC5KDNjw/Y+s4M6lg1rA26v+lVYwPtPJBo
+	R64aJLRN5v7JllEGw0D9eI=
 Received: from localhost.localdomain (unknown [101.52.241.91])
-	by web4 (Coremail) with UTF8SMTPA id ywQGZQA3CDxJSi5r7iA4AA--.15190S3;
-	Fri, 25 Dec 2026 18:49:49 +0800 (CST)
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQDXXroXSy5rnbxFAA--.18056S2;
+	Fri, 25 Dec 2026 18:53:17 +0800 (CST)
 From: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
 To: netfilter-devel@vger.kernel.org
 Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
@@ -49,12 +48,10 @@ Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	coreteam@netfilter.org,
 	netdev@vger.kernel.org,
 	Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
-Subject: [PATCH nf 1/2] netfilter: conntrack: tcp: tighten unassured RST bypass exceptions
-Date: Fri, 25 Dec 2026 18:49:38 +0800
-Message-Id: <20261225104939.1986306-2-yangyx22@mails.tsinghua.edu.cn>
+Subject: [PATCH nf] netfilter: conntrack: tcp: do not enter FIN_WAIT on already-ACKed FIN
+Date: Fri, 25 Dec 2026 18:53:10 +0800
+Message-Id: <20261225105310.1995168-1-yangyx22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261225104939.1986306-1-yangyx22@mails.tsinghua.edu.cn>
-References: <20261225104939.1986306-1-yangyx22@mails.tsinghua.edu.cn>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -65,107 +62,84 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQA3CDxJSi5r7iA4AA--.15190S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxGr1UXFWkCrykAFyfZFyUtrb_yoWrAr4xpa
-	1Fka1fKrn7tFWSk3Z2yw1UAF1Fkws3Cr4rJF95JasayFnYkrs09Fs3KrZFqFWUCFsavry7
-	Z3yaqw42vFn5AaUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmm14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
-	x26xkF7I0E14v26r1I6r4UM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
-	8EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I0E14v26rxl6s0DM2vY
-	z4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
-	02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWUJVW8JwAm72CE
-	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7Mx
-	kF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8twCF04k20xvY0x0EwIxGrwCFx2IqxVCF
-	s4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r
-	1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWU
-	JVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r
-	1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1U
-	YxBIdaVFxhVjvjDU0xZFpf9x0JU6xRgUUUUU=
+X-CM-TRANSID:yAQGZQDXXroXSy5rnbxFAA--.18056S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGw15ZF1kAr1xGw47XF45trb_yoW5AF43pa
+	yrKw1fK3ZrJrWFyw4xX3s7AFW5Kws3Ca15ZrWDCryFkanxJwn8trsxKFsFgFWkAFs3Jry2
+	ya4Yv3ZrAF1rZ3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26F1j6w1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwVC2z280aVCY1x0267AKxVW0oV
+	Cq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IE
+	rcIFxwCY1x0262kKe7AKxVWUAVWUtwCY02Avz4vE14v_Gw1l42xK82IYc2Ij64vIr41l4I
+	8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AK
+	xVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcV
+	AFwI0_JFI_Gr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8I
+	cIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r
+	4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUOjg4DUUUU
 X-CM-SenderInfo: 51dqw5r0ssqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-Commit bed6e04be8e6 ("netfilter: conntrack: tcp: do not force CLOSE on
-invalid-seq RST without direction check") added a last_dir != dir check
-to the TCP_SYN_SET arm of the invalid-SYN/ACK reset exception,
-preventing a same-direction SYN followed by an invalid-sequence RST from
-bypassing tcp_in_window().
+Unlike TCP_CONNTRACK_CLOSE (which checks RST sequence numbers against
+seen[!dir].td_maxack), the ESTABLISHED -> FIN_WAIT transition performs
+no sequence check beyond tcp_in_window().
 
-However, three gaps remain in the two adjacent packet-correlated reset
-exceptions in nf_conntrack_tcp_packet():
+Consequently, a stale FIN whose ending sequence number has already been
+cumulatively acknowledged by the peer (end <= seen[!dir].td_maxack,
+such as seq == rcv_nxt - 1 with no payload) passes tcp_in_window()'s
+receive-window lower bound and advances conntrack from
+TCP_CONNTRACK_ESTABLISHED to TCP_CONNTRACK_FIN_WAIT (120s, eligible for
+tcp_can_early_drop()).  The receiving endpoint drops the old segment in
+TCP_ESTABLISHED and emits a duplicate ACK, which advances conntrack to
+60-second TCP_CONNTRACK_CLOSE_WAIT from which normal traffic cannot
+restore TCP_CONNTRACK_ESTABLISHED.  If the connection then remains idle
+past the shortened timeout with nf_conntrack_tcp_loose=0 and a strict
+"ct state invalid drop" rule, subsequent legitimate packets are dropped.
 
-1. The !IPS_ASSURED_BIT && TCP_ACK_SET arm does not check
-   last_dir != dir, and neither arm of this ack_seq == last_end
-   exception verifies that th->ack is actually set.
-2. The IPS_SEEN_REPLY_BIT && TCP_SYN_SET arm is meant for an ignored SYN
-   recorded in TCP_CONNTRACK_IGNORE, but in TCP_CONNTRACK_SYN_SENT and
-   TCP_CONNTRACK_SYN_SENT2 SYNs are accepted rather than ignored and
-   never update last_end.  An accepted SYN retransmission after an
-   ignored reply ACK (or a simultaneous-open SYN with last_end == 0)
-   therefore sets last_index = TCP_SYN_SET while leaving last_end stale,
-   allowing an opposite-direction RST+ACK matching that stale value to
-   skip tcp_in_window().
-3. The SYN_SENT challenge-ACK reset exception checks
-   last_dir == IP_CT_DIR_REPLY and ntohl(th->seq) == last_ack, but does
-   not verify dir == IP_CT_DIR_ORIGINAL.
-
-On unassured entries (such as SYN_SENT, SYN_SENT2, SYN_RECV, or
-unassured midstream entries), an unauthenticated RST can therefore skip
-tcp_in_window() and transition the entry directly to TCP_CONNTRACK_CLOSE
-while the peer remains half-open.
-
-Factor last_dir != dir across both arms of the first exception, require
-th->ack when matching ntohl(th->ack_seq) == last_end, exclude
-TCP_CONNTRACK_SYN_SENT and TCP_CONNTRACK_SYN_SENT2 from the ignored-SYN
-arm, and require dir == IP_CT_DIR_ORIGINAL for the reply challenge-ACK
-reset exception (preserving bare ORIGINAL resets during connection
-reuse).  Closing states handled earlier via tcp_can_early_drop() keep
-their existing shortcut; resets excluded by these guards fall through to
-normal tcp_in_window() validation (tightened for SYN_SENT reply resets
-in the following patch).
+Keep TCP_CONNTRACK_ESTABLISHED in nf_conntrack_tcp_packet() when
+seen[!dir].td_maxack is set and an incoming FIN ends at or before that
+normalized cumulative ACK boundary.  For normally tracked, first-time
+FINs (including legitimately reordered or pipelined FINs), the FIN
+always consumes sequence space past everything previously acknowledged
+by the peer, so this check does not suppress normal closes.  As a known
+limitation under tracking-history loss (for example, a restored
+ESTABLISHED entry without MAXACK_SET that learns a peer ACK for a missed
+FIN before a FIN retransmission arrives), suppressing FIN_WAIT can keep
+the entry in ESTABLISHED until another closing signal or timeout
+applies.
 
 Fixes: 9fb9cbb1082d ("[NETFILTER]: Add nf_conntrack subsystem.")
-Fixes: 73f306024c15 ("[NETFILTER]: Ignore ACKs ACKs on half open connections in TCP conntrack")
-Fixes: c410cb974f2b ("netfilter: conntrack: handle tcp challenge acks during connection reuse")
 Signed-off-by: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
 ---
- net/netfilter/nf_conntrack_proto_tcp.c | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ net/netfilter/nf_conntrack_proto_tcp.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/net/netfilter/nf_conntrack_proto_tcp.c b/net/netfilter/nf_conntrack_proto_tcp.c
-index 0c61a16fc..86f184351 100644
+index 0c61a16fc..a47f35519 100644
 --- a/net/netfilter/nf_conntrack_proto_tcp.c
 +++ b/net/netfilter/nf_conntrack_proto_tcp.c
-@@ -1261,12 +1261,15 @@ int nf_conntrack_tcp_packet(struct nf_conn *ct,
- 			 */
- 			new_state = old_state;
- 		}
--		if (((test_bit(IPS_SEEN_REPLY_BIT, &ct->status)
--			 && ct->proto.tcp.last_index == TCP_SYN_SET
--			 && ct->proto.tcp.last_dir != dir)
--			|| (!test_bit(IPS_ASSURED_BIT, &ct->status)
--			    && ct->proto.tcp.last_index == TCP_ACK_SET))
--		    && ntohl(th->ack_seq) == ct->proto.tcp.last_end) {
-+		if (th->ack &&
-+		    ct->proto.tcp.last_dir != dir &&
-+		    ((test_bit(IPS_SEEN_REPLY_BIT, &ct->status) &&
-+		      old_state != TCP_CONNTRACK_SYN_SENT &&
-+		      old_state != TCP_CONNTRACK_SYN_SENT2 &&
-+		      ct->proto.tcp.last_index == TCP_SYN_SET) ||
-+		     (!test_bit(IPS_ASSURED_BIT, &ct->status) &&
-+		      ct->proto.tcp.last_index == TCP_ACK_SET)) &&
-+		    ntohl(th->ack_seq) == ct->proto.tcp.last_end) {
- 			/* RST sent to invalid SYN or ACK we had let through
- 			 * at a) and c) above:
- 			 *
-@@ -1281,6 +1284,7 @@ int nf_conntrack_tcp_packet(struct nf_conn *ct,
- 
- 		/* Reset in response to a challenge-ack we let through earlier */
- 		if (old_state == TCP_CONNTRACK_SYN_SENT &&
-+		    dir == IP_CT_DIR_ORIGINAL &&
- 		    ct->proto.tcp.last_index == TCP_ACK_SET &&
- 		    ct->proto.tcp.last_dir == IP_CT_DIR_REPLY &&
- 		    ntohl(th->seq) == ct->proto.tcp.last_ack)
+@@ -1209,6 +1209,20 @@ int nf_conntrack_tcp_packet(struct nf_conn *ct,
+ 		    ct->proto.tcp.last_flags & IP_CT_TCP_SIMULTANEOUS_OPEN)
+ 			new_state = TCP_CONNTRACK_ESTABLISHED;
+ 		break;
++	case TCP_CONNTRACK_FIN_WAIT:
++		if (old_state == TCP_CONNTRACK_ESTABLISHED &&
++		    index == TCP_FIN_SET &&
++		    (ct->proto.tcp.seen[!dir].flags & IP_CT_TCP_FLAG_MAXACK_SET)) {
++			u32 seq = ntohl(th->seq);
++			u32 end = segment_seq_plus_len(seq, skb->len, dataoff, th);
++
++			/* Do not enter FIN_WAIT on a stale FIN whose end has
++			 * already been cumulatively acknowledged by the peer.
++			 */
++			if (!after(end, ct->proto.tcp.seen[!dir].td_maxack))
++				new_state = old_state;
++		}
++		break;
+ 	case TCP_CONNTRACK_CLOSE:
+ 		if (index != TCP_RST_SET)
+ 			break;
 -- 
 2.25.1
 
