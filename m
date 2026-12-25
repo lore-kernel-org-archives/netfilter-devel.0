@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.223
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.117.36.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798152147;
-	b=tiWH1v2Gi2W/duk0SG0ZGf3jqWVeccKiBF0Vvwfw6TrC8JDgM2EKuG0eCcAXtmf6YKGq
-	 DX3i9OraIJKLhSxLp5eUh4ZG/RSsUxp8FVffhhENo+qzXyg3jLESV99y7bypcxGX+RCgi
-	 MR4LOZmNM2+7v2rtK7aKyAClR3hrwFa0Z4JGIw4P5ANx0lpsXVcgbro2xywcSJveXt6cy
-	 5aHkoZXjSi7lsLfjTlsi0z/zcnfgE5Taw40I8fl9NFrWuMFsdHpbCnS7xuiJGwJvPPy2l
-	 i5eDMaHjAE3BHqGKId1325/NN4ymloCsdPyQuzcDJWs5WLgO5YFIZ4uCTjDvUp4hg2Q==
+	t=1798161522;
+	b=L+1g6rjD3mU2N1Jx6GKvzM2x7xEKQbijKbxQ2+OtF5ASYjhWb3Xw5gSadRipQBT9G9l1
+	 YfatIpSqKdqFpTqeRTasCsnY0GaqlPJZtWxbcOJT3I1qnbSaK+/dv8Ry5yoPB+2j5ec02
+	 3HR/tTJjCYChFfbxdZr3oJafjxxyOrwXOz+4NitjlHYpQ8Q2xbSN6KIujZMSbNyQOnulQ
+	 LVW3E7uYymxNcpqy+grgesOl4BDs4f4scvwBA2W3gd56XZaXgoIQkOdspP8OsU/bjU0sE
+	 sQPjBpNoQeqwUEZ28Npe1NOBoQmTQ1n4Oe2Sb71P/NCm19j1bhH7s/ALDjy72KFUMMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798152147;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Subject:From:To:Cc:Date:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:
-	 References:X-Mailer:Thread-Index:Thread-Topic:X-Original-Mailer:
-	 X-Wm-Sent-Timestamp:Message-ID:Feedback-ID:X-SES-Outgoing;
-	bh=/ApmMn8pBw13Qhit7cjRI1JgJQ49ECabpmsZ6cBaFDA=;
-	b=WEqjSq8DnG72tN5O9cIOkYsAoCBmEuM1SN48EGYG0DjyTUJy8SRk3FJRxc4FC8u1a7m0
-	 JKHDLS7ZBKDwYnmEcLW0ofoy0eD1fLGh/MCwbwOaHcQKtEtgaOsO9Y4g+ngI/qTiHHx7C
-	 rBLnNXg40SB/lXnuSCn9RWXE5U/iUtMX4BesN5P/89rmteFPZHxRflIAkPbSdECvFVp9k
-	 YuPg55Mlz1bCi4VEaOnORAB4Q+HaapekNoVn3fdSb5pkpu7dSlPg8s18JHkiFZBX0iTH/
-	 GMhbpHHgj6Glgog4GvILOnAncMPGBQPjE2mKWTJWLbXbgInFkkZ4PAMCwtBmoQxNVTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798161522;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:Subject:To:
+	 References:From:Content-Language:Cc:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cmfvfQyeFsserCibFQtWlPcz/kxAFcjtVttF3SHvu1M=;
+	b=EPEq1ho8on5j5MvuhQ5TLHQEq8I7OW9e0RDG08PQ+WbYHQMXkjmajMgKBsALC/V1c3z0
+	 IWCECSlRzQ+znv58R/fTX3TmdzbXzC0McDPBO1IlWFxdizMeifxoK+BbRR5J5DMYszxDW
+	 A3o0p0Wkj8g+ijvfdRPW8CTrRV4BHszxLn95LEg1nuWL/SUcn8ncLIndbFFbdws0fGKH/
+	 yNgguSrY0yFFbt16A+S/Y0j0uFCPSZFqUSXv9EKLA4mTO0bEveZurWebjWf/xLmWvG260
+	 84fu447yoEd3oFeQdcFpdnwuo32bL8UDTir1FZs3vCM76vhN2Iv1P08a2hXF2sEaIAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morkel.me;
-	spf=pass smtp.mailfrom=mail.morkel.me;
-	dkim=pass header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=TYpzzvDP;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=P+oYskIR;
-	arc=none smtp.remote-ip=54.240.27.223
-Received: from a27-223.smtp-out.us-west-2.amazonses.com (a27-223.smtp-out.us-west-2.amazonses.com [54.240.27.223])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=lacina.io;
+	spf=pass smtp.mailfrom=lacina.io;
+	dkim=pass header.d=lacina.io header.i=@lacina.io header.a=rsa-sha256 header.s=mail header.b=bw1HtHF1;
+	arc=none smtp.remote-ip=195.117.36.56
+Received: from lacina.io (lacina.io [195.117.36.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C47606A31A
-	for <netfilter-devel@vger.kernel.org>; Thu, 24 Dec 2026 22:42:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24C47606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=morkel.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.morkel.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC9B606A31A;
+	Fri, 25 Dec 2026 01:18:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC9B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=lacina.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lacina.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=TYpzzvDP;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=P+oYskIR
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=7oifpgmfn7jta425joldfbiugvoaoocy; d=morkel.me; t=1798152146;
-	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id;
-	bh=4hhqtk4o8pa0rVtYaud5+2i+pff7S7vJtOOiEXxQL/0=;
-	b=TYpzzvDP4pleV8MO1PCXN5dQlcrHMOebzBPghgx1zk61SWsMyBMhMc8wVuMOLyp3
-	XKdqzDwKuUAG7tIRt+A3LLwKUI9CRvVw3MFactWTy3FtmljOz62UpxGmowQqDVRIyKR
-	9wMqXhchR/AmCYhlegpyIdVhB03kAbt7LkpCtVGM=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798152146;
-	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id:Feedback-ID;
-	bh=4hhqtk4o8pa0rVtYaud5+2i+pff7S7vJtOOiEXxQL/0=;
-	b=P+oYskIR79mQrCDuti7RhZ0psdab0uVBs8TX5McBcTOlyXLbOzhk7ts6X+PIq8Uy
-	PDcOiHEd+kLA63ETGm+p/YlLdvLOKOiSJyXJvDW8MHRSfvbjnx+Mg/4MRCsH0zhbAOO
-	QMcnjy9Suwa7x0zJMz6IAvwymi/8+DbSu/HM7Sqk=
-Subject: Re: [PATCH nf,v2] netfilter: flowtable: force a cleanup before
- unbinding flow_block
-From: =?UTF-8?Q?John_Morkel?= <john@morkel.me>
-To: =?UTF-8?Q?Pablo_Neira_Ayuso?= <pablo@netfilter.org>
-Cc: =?UTF-8?Q?Florian_Westphal?= <fw@strlen.de>, 
-	=?UTF-8?Q?netfilter-devel?= =?UTF-8?Q?=40vger=2Ekernel=2Eorg?= <netfilter-devel@vger.kernel.org>
-Date: Thu, 24 Dec 2026 22:42:26 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=lacina.io header.i=@lacina.io header.a=rsa-sha256 header.s=mail header.b=bw1HtHF1
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=lacina.io; s=mail;
+	t=1798161513; bh=cmfvfQyeFsserCibFQtWlPcz/kxAFcjtVttF3SHvu1M=;
+	h=Date:Subject:To:References:From:Cc:In-Reply-To;
+	b=bw1HtHF1EnWfJtpSGvLPAJik80M3fHG9CcG0KyZVUoPdOOAMGRyzKNGWHITZ2Q5jO
+	 IBx0ZJU60psM3Ggia8ScwvVfLyCVfsHcscx2gaS+OViVqSWoBuepByGejMX2kkLsUt
+	 JoN1+GGO5UcNbEHtV2+APfPJOY2WbaYgFRRMe5YU7uMyL6/0xjGsjjfKa43NklCmeq
+	 TCynkqU6lw6Kbpdi7yJPRCfYMyJh20cHdDpMROcAoKkYaLqP5QjFvl4bNKimH+doUV
+	 B6q1Mad7Ivs0rjtzRrNPfRyhI2jAJAzbr6TDC7Rhfg7jz5rOrwKbJM6/Hm7xwdHXPG
+	 wrZKr9X7Jukpg==
+Message-ID: <aa61a49e-0204-4211-a720-d4b7cb5aa25b@lacina.io>
+Date: Fri, 25 Dec 2026 02:18:32 +0100
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -65,90 +52,80 @@ List-Subscribe: <mailto:netfilter-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Subject: Re: [PATCH net] net: bridge: Run prerouting Netfilter hook on
+ link-local frames
+To: Andrew Lunn <andrew@lunn.ch>
+References: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
+ <a1694369-b67b-4e30-8895-69d172de50df@lunn.ch>
+From: =?UTF-8?Q?Karol_=C5=81acina?= <karol@lacina.io>
+Content-Language: en-US
+Cc: netfilter-devel@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Nikolay Aleksandrov <razor@blackwall.org>,
+ Ido Schimmel <idosch@nvidia.com>, Pablo Neira Ayuso <pablo@netfilter.org>,
+ Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+ netdev@vger.kernel.org, bridge@lists.linux.dev, coreteam@netfilter.org
+In-Reply-To: <a1694369-b67b-4e30-8895-69d172de50df@lunn.ch>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-In-Reply-To: <20261224170845.440649-1-pablo@netfilter.org>
-References: <20261224170845.440649-1-pablo@netfilter.org> 
- <20261224224211.9118-1-john@morkel.me>
-X-Mailer: Amazon WorkMail
-Thread-Index: AQHdk/gLP6VbYQ4+SYmYRe3FbbsSSA==
-Thread-Topic: [PATCH nf,v2] netfilter: flowtable: force a cleanup before
- unbinding flow_block
-X-Original-Mailer: git-send-email 2.54.0
-X-Wm-Sent-Timestamp: 1798152145
-Message-ID: <010101a2aa384ef0-3e49480e-af6b-47dc-9f0a-82e98c120ddd-000000@us-west-2.amazonses.com>
-Feedback-ID: ::1.us-west-2.An468LAV0jCjQDrDLvlZjeAthld7qrhZr+vow8irkvU=:AmazonSES
-X-SES-Outgoing: 2026.12.24-54.240.27.223
 
-Hi Pablo,
+On 24/12/2026 16:33, Andrew Lunn wrote:
+> Please could you think about it from the other direction. Is the bug
+> in the documentation?
 
-Thanks for this patch. I'm working on flowtable offload for the Airoha
-AN7581, which needs this fix.
+Yes, that's one of two possible solutions. The code and the
+documentation don't agree with each other, so you can either fix the
+code or fix the documentation.
 
-I tested v2 on nf 4fce10a18a46 in a generic arm64 QEMU VM, with and
-without KASAN and lockdep. There is no offload hardware in it: a stub
-driver binds through the indirect block API and counts the rules it
-still holds at unbind. With up to 200 flows between two devices, every
-rule is now destroyed before the unbind, and there was no splat. Without
-the patch, none are. I haven't tested the ndo_setup_tc path or the
-AN7581 itself.
+If you fix the code, then some user configurations that depended on
+link-local Ethernet frames (such as STP or LLDP) being excluded from
+bridge-family prerouting hooks might break. Conversely, fixing the code
+will unbreak the configurations of those who believed the documentation
+when it said that "all packets entering the system are processed by the
+prerouting hook".
 
-I found two cases where one of the flowtable's devices is still unbound
-before all of its rules are destroyed.
+If you fix the documentation, then you leave one additional edge case,
+which people could miss, making security that tad bit trickier. In
+particular, now, if you want to filter all frames entering the system
+through a bridge port, you have to duplicate the same nft rules in both
+prerouting and input. It would be handy to have just one place where you
+could specify rules for all incoming traffic, no exceptions, just as the
+documentation promises us.
 
-1) A flow whose add is still pending can be installed on the next device
-   after the first one is flushed.
+> Logically, link-local is never routed, it is link local. So why should
+> it be processed by the preroute hook?
 
-> In-flight FLOW_CLS_RESTORE commands losing race will be ignored because
-> the flow_block has been already dismantled after the forced flush +
-> flow_block unbind command.
+That is a good point. The documentation doesn't agree but the name
+"prerouting" does suggest something that will be routed.
 
-This isn't the case while another device of the flowtable is still
-bound. The add work waits for flow_block_lock during the first device's
-flush, then installs the rule on the second device. The second flush
-skips the flow because NF_FLOW_HW_DEAD is already set. Nothing sends a
-FLOW_CLS_DESTROY for that rule afterwards, so hardware could keep
-forwarding the flow after the table is deleted.
+And it is true that no "routing" for link-local Ethernet addresses
+normally occurs because their "route" is already predetermined - it's
+always "input". (Through, they may be later routed by the IP stack
+because IP packets with link-local destination Ethernet addresses can
+have any destination IP address.) But on the other hand, the stp_state
+and group_fwd_mask settings on the bridge interface can force the frame
+to be forwarded. Can that conditional forwarding be called "routing" or not?
 
-I hit this by making the stub take 500 ms per rule and deleting the
-table while flows were being added: every flow left one rule behind.
-Checking the bit in nf_flow_offload_tuple(), with the lock held, fixes
-it:
+For comparison, I looked at how link-local IPv4 addresses are handled
+and, surprisingly, it seems there is no exception for them in the IP
+code. They are passed through the prerouting Netfilter hook and
+forwarded just like any other packet, which directly violates RFC 3927
+[1]. There was even discussion about this on the mailing list a few
+years back [2] [3] but ultimately last year there was a patch cementing
+this behavior as intentional [4]. Link-local doesn't always mean no
+routing, in the kernel at least.
 
-	int ret = 0;
+So... I don't know. This is a bigger mess than I initially thought.
 
-	down_read(&flowtable->flow_block_lock);
-	if (cmd != FLOW_CLS_REPLACE ||
-	    !test_bit(NF_FLOW_HW_DEAD, &flow->flags))
-		ret = __nf_flow_offload_tuple(...);
-	up_read(&flowtable->flow_block_lock);
+The only thing I'm sure of now is that my patch will make firewall
+configuration less tricky.
 
-2) A device that no flow uses keeps the rules of the other devices.
-
-> +	if (dev &&
-> +	    flow->tuplehash[0].tuple.iifidx != dev->ifindex &&
-> +	    flow->tuplehash[1].tuple.iifidx != dev->ifindex)
-> +		return;
-
-Each rule goes to every block_cb, so a device also gets the rules of
-flows that don't pass through it. With flows between r0 and r1, a third
-device r2 kept all of its rules when I removed it from the flowtable.
-Drivers that keep their rules per device would leak those entries.
-
-Passing NULL as dev in both callers fixes it, but then removing one
-device tears down every flow in the table. Would that be acceptable?
-
-With both changes, no rule was left in any of my tests. I can send them
-as patches if you prefer.
-
-Holding flow_block_lock across the unbind also fixes a crash: without
-your patch, the add work oopsed in nf_flow_offload_tuple() in two of
-three runs of the pending add test. As far as I can tell, the indirect
-unbind moves the block_cb to another list while the work walks it. It
-may be worth a line in the changelog.
-
-Disclaimer: An AI coding assistant found these cases, wrote and ran the
-tests and helped with drafting this mail, but I reviewed all the output.
-
-John
+[1]: https://www.rfc-editor.org/info/rfc3927/#section-2.7
+[2]:
+https://lore.kernel.org/netdev/1277227295.3057.697.camel@edumazet-laptop/
+[3]:
+https://lore.kernel.org/netdev/20151203.143531.282555789343463670.davem@davemloft.net/
+[4]: 5e0b2177bdba ("selftest: forwarding: router: Add a test case for
+IPv4 link-local source IP")
