@@ -1,74 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798217683;
-	b=uQU/3jo0WnWOG+QXiCtQOKuW8myDMmKC3eHX5aGpfJaz9QngcPfygR8qW5RfgCL082JH
-	 EsbVitZdgjs0zSGUz3ONiEjDpmED578HYu0L4W8ZzzRMi8u44H8j97pGEQv6/W786cFf/
-	 ygyj859VcQ+TqG9D2mnaAYn8pdkROOGixqClQeqj4JXRGD64MMvn0z8LALD5yQOzCixdN
-	 j7YqL8p/B9VuNFozkb+z6Dn3+UazCdXzRyaE9rZHGy3gRnnimg/FYpqXQxoYCxy6AUshy
-	 zyvljrSicvxd32KFJwYGDm5u5vk/zGGg3xT08c4qzmVRfUjK75ieOdv1OBEYs1H9QAg==
+	t=1798217998;
+	b=CI9Ib5Q9mShk/ZH3EFC7o2VNzclemXfeYEbKCClzLQ5f3CPDjJnNT6Qje5UAm68xVrei
+	 HSLA+UtZgYVIsApCawTTUgg4OkgJFjYqQTGUI14LprpNQ9TckCKG3ZjEWPYt77x+o4q43
+	 NY2QB/NyVFNUYnwRhB0BKOvLymCzYS1FbCaXZQp9hsbHiS1JG3yIeetXBPWFP0DAyX6MH
+	 MM/f4LTM4vBG8yewEIkHlfNCAkyXyg5uccEelCHqefXDHdwVOfmvXTL7Etztr92u5y1db
+	 vSvAaT1xkV96Pxd8cxQAWNz2EIo++bQNi+WmhZum1j/swlzWS9h5HS9kdqjQtueyZ+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798217683;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=4TVoTd+qgVisbzSwhlFw92//L9G0BcyhSpk7zdz40hc=;
-	b=UJ/8iRQM9pxkyRZib1G4DBYHtB/cZsNCBI5Dq82n6UfkDEnHlpKsG1IU1rfIwCgv38uR
-	 16XeWdVfnZBvm2zUJnAmzyUGf4aRerxUDQ89rVqQRBVzoUNQmpAjhEmU1TFTpTFG9eDw6
-	 HrZp6hfTN7dZ5yttQJaWQkhAk77XaYYSK3VQhasJWFqsmcjszqWAFq9/bz4pPPCcvRslJ
-	 j1fDxhreIn48QX1MGrXzEe/wR/gM28qWsDVTq4KVy6MwF24BwPdF1zkbeOK3LC8V4mxFV
-	 L2mhdPEQ97OoA8mzwGw+kgFz9BnbE89/DZSufLz5XLXC/dHA8J7f2cqmQLA3CgPosdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798217998;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=l8hIickg/tEXJePEMtOgSjbez7eToFPzPW3dsrEHBhc=;
+	b=uxB1avIipjpzD0Q4+j2PHMf3SJ489zN1lekhASpWQ33l/j1IW4jF0wMlHxYqHrKjFF/O
+	 6KmS4B1JbWKUyXf5NUsB8/kCdzvnHSUyGfGT3znI0P3q2mZA8HJcXFXi3bIFUBXV/7b3s
+	 U4rHF8dz1cssPrSa8jeRWaAhc4XlrIdQeUhY2Xyq/c+tOIIVw1yCf3Oh7Kns7AeUjPP+d
+	 ffaeGWfa19osWCgMZMi4O8/MBIxoqx4InuOeWDP3rZSX5UCFmqtJ6CP+V2Mg8Qc71LhLC
+	 mXpQgxiSQGOvahokmRMXZhB49DlTj5HFxKFiTlWJgJlpWMCkEZPyE/KfDdoiRJdk+xQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WNThsC1i;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40737606A31F
-	for <netfilter-devel@vger.kernel.org>; Fri, 25 Dec 2026 16:54:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40737606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=en47rjkD;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9A01A606A31A;
+	Fri, 25 Dec 2026 16:59:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A01A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WNThsC1i
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-9531f865af0so685149885a.2
-        for <netfilter-devel@vger.kernel.org>; Fri, 25 Dec 2026 08:54:41 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=en47rjkD
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798217681; x=1798822481; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4TVoTd+qgVisbzSwhlFw92//L9G0BcyhSpk7zdz40hc=;
-        b=WNThsC1i3g8gQxxYlwsxFltIkWOuaBRV55GnTq9MH7mQEIxuSPkWwFuD3Summw6y49
-         Hofdn3+lNCCjrkZsgsN5Xy0hPBgf6b9J/NVVok2fMnLnQh8dbZMgR11R6/bYVe1nBiQH
-         J8xQ/uc6XG4+4OZJ+F6Vsz+95oiAEBniSqbO2lqWCtYfQngpbXH9MVRO20unfdAVoln0
-         QYfV0KtR7IYeAzHABn/FrjH1WBG+t9vgCHkI8kx+OBsszl1pN8aL9jXOnuaI+CQJsF+9
-         1RU9PZYX0hxpzbJHo0EoTbQUG+MudKXMmfREJaOh7iJ29buCVrAuzPpw/u72hhqKVYj3
-         N5Mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798217681; x=1798822481;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4TVoTd+qgVisbzSwhlFw92//L9G0BcyhSpk7zdz40hc=;
-        b=dmNmCskjknHI+9CSmMe4tVwqj0JmZZZ5qaz5OLEjs0ivM0uFkcWmAUDf7FrMG6YXhk
-         zelpuXFgZGmBVotaR1ujrxfinifmGSIcVepkHtqru57bS1HoGfkAqgbupnm43q4pm27F
-         UkUER8grhyuvP49kPdYtZ1j523fWjP1HGteEo+g4Zad0UEiX08gpbC3dbQwGTJbLoFEk
-         Isjpm7R+CJmBZYuVHN8AUGOh0oBhzcYrqj744xi7guwn/f1gLYe/faYoiOWScglg91nY
-         +Dqh+P5LJ6IAC+y6kpmglRWPho/OX7141H1oojQSdFc6ReAaUdBi3JxwoiBq5JQnZVrp
-         UwqQ==
-X-Forwarded-Encrypted: i=1; AL+hErFkObnPjfpcUtF3kx3+DNo/ojuxK/Zg9BFA1gUvFgNshyVXXdYXSw39TRoY7UEt3Zd+pLnhUPHZISYCnA8vefQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3Ws2wLPxZNDSfxPQh5NuOuHzzV0TWKsL9g40h2r763JkiRqa9
-	dwfmxsJX0eE44hlKW2PgXuT8zZrUv28CPmW4CpzEv9RLF2ThxjJKacEQokKisEY11Jz6MFli6mY
-	utx8A/k+MKQ==
-X-Received: from qknrb10.prod.google.com ([2002:a05:620a:8d0a:b0:94b:302:f222])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:31a2:b0:955:7112:6f6
- with SMTP id af79cd13be357-9562c0009e5mr2190473385a.81.1798217680840; Fri, 25
- Dec 2026 08:54:40 -0800 (PST)
-Date: Fri, 25 Dec 2026 11:54:39 -0500
-In-Reply-To: <20261223212209.39051-1-juanagusnicco@gmail.com>
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-Id:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=l8hIickg/tEXJePEMtOgSjbez7eToFPzPW
+	3dsrEHBhc=; b=en47rjkDWGctoda0HaA9gmqIS2++5EdWlbXdDOkg7w9mBlNYoz
+	7qtc+GgrA7LQPZwNyn0q1H9qR6xH/cdEJaQBSk9/tsTPn3YFqqak4Cg4EgT+D2un
+	as9WUcSNUKClQ0ulGx7h+723mZ59vJ1YR317u9UDocjO+P873WwYkw5wc=
+Received: from localhost.localdomain (unknown [101.52.241.91])
+	by web3 (Coremail) with UTF8SMTPA id ygQGZQAnDPj9oC5roE0OAA--.39635S2;
+	Sat, 26 Dec 2026 00:59:41 +0800 (CST)
+From: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
+To: netdev-bot+sinfo@kernel.org
+Cc: netfilter-devel@vger.kernel.org,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
+Subject: Re: [PATCH nf 0/2] netfilter: conntrack: tcp: tighten pre-established RST validation
+Date: Sat, 26 Dec 2026 00:59:42 +0800
+Message-Id: <20261225165942.2711685-1-yangyx22@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <179819616571.3287.15877434911210550610@kernel.org>
+References: <20261225104939.1986306-1-yangyx22@mails.tsinghua.edu.cn> <179819616571.3287.15877434911210550610@kernel.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -77,75 +64,59 @@ List-Subscribe: <mailto:netfilter-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261223212209.39051-1-juanagusnicco@gmail.com>
-Message-ID: <willemb.3230431235903@google.com>
-Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
- confusions in 14 subsystems
-From: Willem de Bruijn <willemb@google.com>
-To: Juan Agustin Niccolini <juanagusnicco@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Pablo Neira Ayuso <pablo@netfilter.org>, 
-	Florian Westphal <fw@strlen.de>, Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
-	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>
-Cc: Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
-	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ygQGZQAnDPj9oC5roE0OAA--.39635S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Ww13Ary3Xw1DGw13Cw4DArb_yoW8Wry7p3
+	9Yg3srGr4UGF1Ivwn2y3y8AFnxKrs3uw45WF1DJryxZanxKFs0krWftr9I9ry5Jwn3Aw1I
+	9ryjg340vF1DCa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9l14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
+	6F4UM28EF7xvwVC2z280aVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr
+	0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI2
+	0VAGYxC7MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVWUMxAIw28IcxkI7VAKI48JMx
+	C20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAF
+	wI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20x
+	vE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v2
+	0xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxV
+	WUJVW8JbIYCTnIWIevJa73UjIFyTuYvjfUUOzVUUUUU
+X-CM-SenderInfo: 51dqw5r0ssqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-Juan Agustin Niccolini wrote:
-> A packet can carry a route of the other IP family, because code that sets
-> the packet's type does not drop the route it already has.
-> 
-> 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
-> HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
-> and ovpn.
-> 
-> I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
-> kernel BUG [1]. An unprivileged user can reach 36 of them through a
-> user namespace. There are both reads and writes.
-> 
-> Fix this by dropping a route whose family does not match the packet's
-> type. Do it once for every received packet, in __netif_receive_skb_core(),
-> and wherever the type changes on a path that can send the packet without
-> going through there.
-> 
-> Link: https://github.com/agusnicco/very-confused [1]
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Hi,
 
-This combines a lot of code in a single fix.
+Here is the requested context for this series:
 
-Can it be split up, a patch per root cause.
+- Discovery: Found via manual code inspection of
+  net/netfilter/nf_conntrack_proto_tcp.c and local netns testing.
 
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+- Runtime reproduction: Triggered at runtime in a 3-netns forwarding
+  setup (client -> middlebox with nf_conntrack_tcp_loose=0,
+  nf_conntrack_tcp_be_liberal=0, and an nftables "ct state invalid drop"
+  rule -> server) using standard Linux TCP client sockets in TCP_SYN_SENT
+  and raw reply packets:
+  * Patch 1/2: Sending a reply ACK followed by a same-direction reply
+    RST+ACK with ack_seq == last_end (as well as sending a reply ACK, an
+    original SYN retransmission, and a reply RST+ACK matching the stale
+    last_end) skipped tcp_in_window() and moved conntrack from SYN_SENT
+    to CLOSE (10s timeout) in `conntrack -E`/`conntrack -L`, while the
+    client socket stayed in TCP_SYN_SENT (TCP_INFO state 2).  The
+    adjacent SYN_SENT challenge-ACK reset direction check from commit
+    c410cb974f2b was confirmed by code inspection on current nf.git.
+  * Patch 2/2: Sending a reply bare RST, RST+ACK with ack == 0,
+    RST+ACK with ack == ISN, or RST+ACK with ack == syn_end + 1 caused an
+    immediate `[DESTROY]` event on the unreplied SYN_SENT conntrack entry
+    via nf_ct_kill_acct(), while the client socket remained in
+    TCP_SYN_SENT (state 2, SO_ERROR == 0).  A genuine closed-port reply
+    RST+ACK still closed both conntrack and the client socket
+    (ECONNREFUSED).
 
-> @@ -6299,6 +6300,9 @@ another_round:
->  
->  	__this_cpu_inc(softnet_data.processed);
->  
-> +	/* A device may have changed the type of a packet that has a route */
-> +	skb_dst_drop_wrong_family(skb);
-> +
->  	if (static_branch_unlikely(&generic_xdp_needed_key)) {
->  		int ret2;
->  
+I will include this information in the cover letter and commit messages
+if a v2 is posted, and can share the standalone netns reproducers if
+helpful.
 
-This patch introduces checks in the hot path. It is preferable to detect
-and address issues at the root. I think the patch includes a few of those
-already, such as in OVS.
-
-Additionally, the current checks only detect type confusion when the L3
-protocol switches between IPv4 and IPv6, which is a subset of the class
-of bugs of stale routes.
+Thanks,
+Yuxiang
 
