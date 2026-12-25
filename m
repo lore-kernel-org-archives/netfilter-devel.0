@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798196167;
-	b=Ix9q0N411lS25il1dyzo9b7YquDCC2bxkCuaULc9czy504v13IR5V61yDDZy+5v5cI/M
-	 eFcl6Rm4sqhCZL1xHMnYODWm4c53ELhaIpD6W/S6iKi6JnZw18Kes3pF2SkB8tk/8WkW6
-	 Abvk7ca5o/SrGTtMJ0la24/mwXOZcZKag8/3jXN2FWhfl2g9pEA1nR7T5w4KxOB4Fhvgd
-	 gWbm6Dur/T1LsOwEZMnoPBOiO/TfLRp5dalxaN9u4vRzpVQUzzHSu5cn1Pd80PeCFDAqv
-	 TdIjZTL45vNroztEQ8W37FZbDDm+t7ZlImMGvBDPeP9u/t/XUiNNIQfwfF67TEclS6w==
+	t=1798196174;
+	b=WdnXCaAoHASZrSaTHwTWfPrPpeRnDF0h2jGHwIlxZMpDdFkBXB38H922DcdfW2KZr3TX
+	 IzPPOPRc0mxTVRPDGGVAUZN3kBA4/eE1ouzmTLTJd3mHvqBqMFBK9mldoGQ6hsYWs5Hy3
+	 O1ICSTJT/0ghcfOKqJM3VMHdKqrHwSuoIftDIQkqEO0lHm3KWNuMqqpAqZ4HsmghI8Eyf
+	 bc6u6x06FTpJ9VGLN0S+QpsOfc8v0EG7+wi6tpKjDtupz12afDJ0n/jAd3sZgqWouPSqw
+	 UZlQYBn0Rt9q6QiSQ0bqmtb4fP1rJmmLuOqDw1Vi5C8xlijf7yG2V0sKFKXBKnGcC1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798196167;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798196174;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 In-Reply-To:References:Auto-Submitted:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
 	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
-	b=J8K+fM3YRKIsYLinCONy44+20xW5tCuvc8nrGLK9PULaSDQOstVsQbQTk7Hgx53NAr9d
-	 Vcj/BJ5ij5QKOKiC4sEJYgvSWsIZDHP/nUZ69IKl3ycYYNOW9voNoPITIW2tSbRGY+UQH
-	 YSALwCHgu8upO1yhJ94/jiNGwY7J6zAQQxS8oCV81XkggrDh0Y0P+fUdsPcGFzjaZeoYB
-	 ziV2E6QtGti/t8KnMptY7phHq4oZ/iWGwazpPatK50sambz4LOHQjNzDlSFg1ROck6iw7
-	 iYnOSq7soHBSCq4ylfWqhJ+x4ZNMy16xvOYn9tvkFtabMRjvjx8KKRkNdE6kKgn0Pug==
+	b=lpfsPHrYNZNN/p29jSFiEeBr1ZORiFM/RlW3lxLFPBHDNpB2KXR+1PjI/4C8aG9mYwbC
+	 KTtBVJxbtNn054GYFL7Zv1ql16bWpwH5pQh/Ug/DR6EtN0DPj6C/FD8cTVh5+f87q8+xU
+	 fLixrQN6tlyYS5wtQ6dADVvNUFfWmBkwK+z5wsh6TmeI9Vpomdoi+iVBnlNcsl+B4+Z1k
+	 XC3fAkRprS4/kfIa24TKTZaxmybYuOxl0fRwqYf9k5Y2gyXvTYPZVrNE62+ASIzgRmmYH
+	 +h4IUnuhAoJOIHe4mDASp4EB3ZNW7I2F7lH3kgp0Mjh+o+lQ7tqaQAgY9/Z3uXTLuUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tl1s69aO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="CQeHP/HT";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0383606A31A;
-	Fri, 25 Dec 2026 10:56:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47E8F606A31A;
+	Fri, 25 Dec 2026 10:56:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tl1s69aO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 345431F000D9;
-	Fri, 25 Dec 2026 10:56:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CQeHP/HT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BCAD11F000D9;
+	Fri, 25 Dec 2026 10:56:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798196166;
+	s=k20260515; t=1798196174;
 	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Tl1s69aO0YvQrgcH6nWmPsRBfmC1t92Mh+hrYjL/SplQqroRiHSTj3v/n8iXjPLW4
-	 mo4qpZYx/T2/gzg0MnoNUQN7cyUAYciURaeEciwFe+8Lcgb5R4TuuTikoDWhZupuz6
-	 zKb2gwqjdTolPkFG63U11993wEd0btaIq1vqY+KzdPp4KbhTPhOMGQsm6NlNXah87x
-	 LRAvHJ23LcaS9/OzS3a3eubf9qmbDOzMfp2QtcVHaT7kubsN6ROhM/jfdiDeZVbLy0
-	 K60eq32ZReVEupeQF0LSGxRPZy0dpN1TtQ7ok/FlkNCb8vF/YIekKc6fqkDO5k0rrr
-	 yLdU6KBgZ1K1A==
+	b=CQeHP/HTlmgs92I5aUSdlDJySxA9uDpgnm3P5vRJqiIwMufeiLuRorzhR9aLzSgjK
+	 wiIffTDf5HJHT5+tAmEfJfi8CAOHMBugaiYgYR0QKJky3oa3S+Y4WAeqvm4PguNeXD
+	 Loiw3kSi5VUHf3/AW8i3t45VN3boAJBjlJrDGNxh6M62uQm1UM4MKqbpMA4YE2DMir
+	 vwCtl7C1yC3Cspf/7j0NBoC8+wmR3sQ2oU1mgq/yKE8UXIcy+165jYH6mhoT63IMD8
+	 PIFKQf8KBDa3cwmf0pT138+mumzCgWpRUkR44NF8/kcZdbRd/fBDsduW4xqnlKiiSa
+	 2X1B6O/meKyqw==
 From: netdev-bot+sinfo@kernel.org
 To: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
 Cc: netfilter-devel@vger.kernel.org, Pablo Neira Ayuso <pablo@netfilter.org>,
  Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
  coreteam@netfilter.org, netdev@vger.kernel.org
-Subject: Re: [PATCH nf 0/2] netfilter: conntrack: tcp: tighten pre-established
- RST validation
-Date: Fri, 25 Dec 2026 10:56:05 +0000
-Message-ID: <179819616571.3287.15877434911210550610@kernel.org>
-In-Reply-To: <20261225104939.1986306-1-yangyx22@mails.tsinghua.edu.cn>
-References: <20261225104939.1986306-1-yangyx22@mails.tsinghua.edu.cn>
+Subject: Re: [PATCH nf] netfilter: conntrack: tcp: do not enter FIN_WAIT on
+ already-ACKed FIN
+Date: Fri, 25 Dec 2026 10:56:13 +0000
+Message-ID: <179819617331.3287.4870792051569218905@kernel.org>
+In-Reply-To: <20261225105310.1995168-1-yangyx22@mails.tsinghua.edu.cn>
+References: <20261225105310.1995168-1-yangyx22@mails.tsinghua.edu.cn>
 Auto-Submitted: auto-generated
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
