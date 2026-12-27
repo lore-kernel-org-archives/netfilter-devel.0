@@ -1,94 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798368546;
-	b=kRwzoCMMQUDQveGM/TM4z9ks5jtZLLTFY1XvoOYABE2PvobcUOTf35D8wrD9n8IBCBe1
-	 +0p9YWanf6DM/p8wBcJnmkGGVIeVj43cGlZ05MIg39QD9ArQVeBm8RhtN8lo4qtO/bcoY
-	 MTrYZhQD2SKJlF4FhocXIYHe/frtRBEjt1N3HldDFJimMdbnMuacX3JIWpUvvFThdd0OR
-	 JMnk8NuFAZxX9k5mBjV8NXlDO7yJtaEn40Yq/t4Nb2ORg5+JyOYTRZOV92X91XYleiHfs
-	 ZI5ul8tY5cgmD3FXxYrS36Cox1PMHVIuv5du3E5vv52xIGN/h3TWgSkplRQEfrl7+gA==
+	t=1798377094;
+	b=21O76FEHBkamNivw1IsAltxdGN883DXuxF0pLkqB5qlnv1JyBSiRAKPabWdDBmZOntGz
+	 CU0wMAaHIbeIxJ/9MSxaHdyvH4vQ35k+Mq+8YrNAQayZz1wdK3q8r6BsNOYZdxTcxB0I0
+	 HXzTGTQ5Taszc3xAlGCt2yxrMLcomGz+Whmp67rqMoz199gp2TakaQzhMcWUuPs6O14Lb
+	 4PWDoLGRO2JBTR51EFGrfvzwJmJAjrzzyOqmtOcJ8kZxoFPIOjTPdu6O/P7yh1mLCw3vv
+	 nURij6+pNGRGOqx+uQtnhDihuQ64v4oYAVEzuu2gpcHHOme4wqq8vFRr7J15tztCDBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798368546;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=4kBkqfVt+KnnW5uTYt6bZK1hQ1d4gOLRr7aM3JUeH1U=;
-	b=YuklXeocFkA+wG4QIPB9HlYjI7wLK/K0JPh3KsA482UdFksZjLXlE9Ya2DyZEHgi6Qfp
-	 vhuIRxlTc3TEEteo9Sy/GMiGbLa8QuVNonKeCOqq9MJ/lcWv9IxLPuWKp5ERgkTge/VO9
-	 UvIGLYDcLWhu7r/r3jF6cCRYO7qENO156UJ0qorSKexREMo6naIxwpHNwOPB1+meacZTw
-	 C0rDYJG5sbwux1sf9usC3Z5u59W2JDzIEPsUBFC9b8iaxnBqnUn7PHY2yXAQjZr1N3pbI
-	 /pSdGlh/v0GEzJNBwvwKP5EJBQwsuc3kPOp2Sv0JLfxw/8w/aE79paOE8qT7oiCAWxQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798377094;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=yrvET3G/ulDQLMnuKtrWDV2t2GiFyFsygIL7QG7Cmyw=;
+	b=hSO2lhDr3i+JVSO4468I6KEWCxIO//FvQPRUoKKZBOzOMX9D8Bi3iGgm6Y3TVSN//YsB
+	 sUUOokibnZ8QtbXWrBAbV7dzJ6UngOakxHKUQufIwrKLdQ26rr4hFII18YmvqexNXPW/v
+	 uow0MjzzUWgs0W1mKwXr/uCRbyQEyoK0hW9n4m8yNN/Rbn2SZzsJ6xbKD69PA+mBSKOgn
+	 WTEODOHwOfa9OLwK2DvQxmJ0Eco40Z6GK3EprDVqvgevr3YAqg9nCvhMqursHWu8wTOnw
+	 N45o0gwKSNJVqNHJEEHybuXXzQ1fVJRqYgLIPhe9EjxbXcaNA0Shh+04vQhYLzwSQFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sBPwarvL;
-	arc=none smtp.remote-ip=209.85.218.45
-Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=gawnpVKJ;
+	arc=none smtp.remote-ip=195.10.208.46
+Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A3C3606A31A
-	for <netfilter-devel@vger.kernel.org>; Sun, 27 Dec 2026 10:49:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A3C3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41F23606A31A;
+	Sun, 27 Dec 2026 13:11:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41F23606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sBPwarvL
-Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c521de65d01so626880966b.1
-        for <netfilter-devel@vger.kernel.org>; Sun, 27 Dec 2026 02:49:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798368545; x=1798973345; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4kBkqfVt+KnnW5uTYt6bZK1hQ1d4gOLRr7aM3JUeH1U=;
-        b=sBPwarvLlsFmnOcWGEm2iJ/V1vv4v4tGBorvfy6b0TmYoz5PQr57BzMC+noGTSXGEF
-         KFiazNm1xeQGb7U0EXTRP7g1taNOMbsUzqbsAX+6ERnNUkB9pXsZxGFMJ7Ko9YQmpQAz
-         PDRyyfBru6jMytT6SOUwR6trPofG/1GC2nuGj3/5xGDP7jc3KfA+wQhSj+E1brsMI5MX
-         9QHas/pxEddsrnAQDp4hRABLGLDAbTxRh3tJDJFhUMFesVFNT6tzH3vCS+i4fdgoin7J
-         jfDPP7LAqKkhujhxG9lMDltuHBXhuuVZNnMaIfaJKZ8UCzWLAUvX03P14m2VRwjyk4UC
-         MXdQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798368545; x=1798973345;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4kBkqfVt+KnnW5uTYt6bZK1hQ1d4gOLRr7aM3JUeH1U=;
-        b=oQdEHoy4PGKZKyc8nwMcjVR/OWObtQQ87xZ3XsZQK/483ME0hEqD4YZEka4lahyYb0
-         caRdueEuOukXPbszLlcQo9dk9Q+Xrg89tDotXzcxMijOExtnXfdWlq9m2BzqrqULd3HY
-         VwvIHyrNx4R2pGnZQb2hmmoGul3XDWsm57yylj8hwWi3u1dRWb8jX3gIpfNsE1YCPcu/
-         /yTR9HHcKq/hXEtl2+JHhBH/kXBFjro6utHazsNmFoesKSXYXIWn9r5Jyrm/xZM54Oz8
-         5kKtQfTjhpv2vNEkR8hV8hBImAcWXUOgvCuPKhYarNEWYPV6bdmeZpJiOIg1DZpRkBd4
-         EjeA==
-X-Gm-Message-State: AB4q+uF5MqU4Qjc9i51OKXbmhM57biL5riLwR0qch8DQMaOPxy35h+K8
-	bYN7uncdWG/lfFk14H6+dReF9+ibycnFsarexooxgiUjdlQwj9ELFjvQmr+4AoUrMu7Bew==
-X-Gm-Gg: AZFdTZetLOdEPytpOZ4akNMEMhxr1gAdh8GubRN8iaU5q/kGQBq2hCREK2ddvZUY6X5
-	taOfVTGfT5/cOoiygsE7RIwMHX50q0lE7pVklVSJmBxe+SXNq29I3swB0NasTYx3zGYYnHGkNAI
-	+1fGIztKiuf0e8Yn0bhVDCsYU0EnmTYBHY3fYbQvn+BSVC49NDj91FM4RcLB3uY/EpBE9moRnpt
-	mIlh5KwnLDzPqXOcaAYEhImo4VpCbbOQntJ7JQHyysHeUK8DHuT3bubqkKl6z3+8KWgDJl/PKf6
-	Y9FALyJGG0hnBqWH6so0vm6oK3Mv2KthhoUhD29O90C+KFYmPwPvGdp4BBrMj6Bn15bL2EdO/ZQ
-	001O6OiBUo8wNe6V5ksDIaWUSefpgaT3+7qjWBxLNNnjgHEgLFbRElTXiB6y4c3zs8/Cfe8RhWa
-	xh4EdQnvmsqZrd0f8bIHxlEBpqGMZKs3OYsbtxFJAt1wDuWkeDl+Zheu6/FvtwyvpHebP16+zMR
-	Pu2c2B7h7+pWMWX5fvTuIhArD95HrmrgizUTEtGQmzMa5PrGWnRtlMGxtOjSOp1qSJyu3SSzmYu
-	9pell+0svp/D2Vj8+qM10OsZvvNWSxub+gs273PntJANhz1Gwp7bOQIsEpjJEIYMqR2VA2xQd0z
-	Ho/0jEn0VhtOmbVVD28luSMGIEmH9zhHk9EXLPyDseoGmmaE=
-X-Received: by 2002:a17:906:478c:b0:c4d:4e5f:b138 with SMTP id a640c23a62f3a-c59ea818facmr1032356166b.20.1798368544500;
-        Sun, 27 Dec 2026 02:49:04 -0800 (PST)
-Received: from Csonic (ip-077-022-224-136.vkd68.pools.vodafone-ip.de. [77.22.224.136])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5a531e87e5sm38747966b.4.2026.12.27.02.49.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 27 Dec 2026 02:49:03 -0800 (PST)
-From: Manuel Garcia <1904cruz@gmail.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: netfilter-devel@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=gawnpVKJ
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jy0Gg1dPJzNnW2;
+	Sun, 27 Dec 2026 14:11:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1798377083;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=yrvET3G/ulDQLMnuKtrWDV2t2GiFyFsygIL7QG7Cmyw=;
+	b=gawnpVKJq7547xnfEK9fQKufGyuOfENz63VDaupFROFhP+o/bojMvEjU0/pkrstgEvsNzX
+	x5DbEbT0hoymFLVX540ahmTOUoFbad7LhzHwHAXfn3FK19uvEVDE39Rf6Ag+hZuf5YECO2
+	vUbde97omaLNmS5GUW8i5Jg42zRf0ZgqdbLHj9HK4uqMhLh6GzZ2smhPgtg3tnC8wipus8
+	ie8+lc8d44hIyxNAe1Ov07iPCESFQjQnvHRz0ppW6NOiKjPChffxoty7zvu+XIO7ykXqKl
+	Axiv8F3w/1YkEKCfhqDJM6lrs58GHTrp0trlXbLCDYNXnt/DvczjxHfSGRno/w==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+From: Ralf Lici <ralf@mandelbit.com>
+To: Goetz Goerisch <goetz@goerisch.eu>
+Cc: netdev@vger.kernel.org,
+	netfilter-devel@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
 	Florian Westphal <fw@strlen.de>,
-	John Morkel <john@morkel.me>
-Subject: Re: [PATCH nf,v2] netfilter: flowtable: force a cleanup before unbinding flow_block
-Date: Sun, 27 Dec 2026 11:48:37 +0100
-Message-ID: <20261227104839.90717-1-1904cruz@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <010101a2aa384ef0-3e49480e-af6b-47dc-9f0a-82e98c120ddd-000000@us-west-2.amazonses.com>
-References: <20261224170845.440649-1-pablo@netfilter.org> <010101a2aa384ef0-3e49480e-af6b-47dc-9f0a-82e98c120ddd-000000@us-west-2.amazonses.com>
+	Phil Sutter <phil@nwl.cc>,
+	coreteam@netfilter.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
+	Beniamino Galvani <bgalvani@redhat.com>,
+	=?UTF-8?q?Daniel=20Gr=C3=B6ber?= <dxld@darkboxed.org>,
+	Antonio Quartulli <antonio@mandelbit.com>,
+	Xavier Hsinyuan <XavierHsinyuan@outlook.com>,
+	=?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>,
+	Alberto Leiva Popper <ydahhrk@gmail.com>,
+	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
+	ipv6@lists.monostack.org
+Subject: Re: [RFC net-next v3 15/15] docs: networking: add ipxlat guide
+Date: Sun, 27 Dec 2026 14:11:12 +0100
+Message-ID: <20261227131114.296414-1-ralf@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <31c3a87e-d061-4ea6-bf7e-f2b510dc0d11@goerisch.eu>
+References: <cover.1796635693.git.ralf@mandelbit.com> <023c678a7edc75fc3fbea2fb253f193e1b99e11f.1796635693.git.ralf@mandelbit.com> <31c3a87e-d061-4ea6-bf7e-f2b510dc0d11@goerisch.eu>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -98,76 +95,223 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jy0Gg1dPJzNnW2
 
-Hi Pablo, hi John,
+Hi Goetz,
 
-I tested v2 on real hardware through the ndo_setup_tc path, which
-complements John's test of the indirect block path: a BPI-R4 Pro
-(MediaTek MT7988A, mtk_eth_soc PPE, flows to Wi-Fi through WED).
+On Tue, 22 Dec 2026 20:48:09 +0100, Goetz Goerisch <goetz@goerisch.eu> wrote:
+> Hi Ralf, Antonio, and Daniel,
+>
+> Thanks for the thorough documentation.
+>
+> I reviewed the guide against two active IETF v6ops 
+> drafts—draft-ietf-v6ops-claton-16 [1] and 
+> draft-ietf-v6ops-nat64-wkp-1918-14 [2]
+> and have a few inline suggestions regarding WKP behavior, checksum 
+> neutrality, and host-side CLAT usage.
+> Both drafts are already in the RFC editor queue.
 
-John's second point also affects mtk_eth_soc, even though it shares one
-hardware flow table across all devices. With "nft delete table", the
-chain with the "flow add" rule is deleted in the same batch, so no new
-rule blob is built for it and the old rules keep running until
-NFT_MSG_DELCHAIN unregisters the hook. nft_flush_table() queues
-NFT_MSG_DELFLOWTABLE before that, so the rules are still live while the
-devices are unbound one by one. A flushed flow is offloaded again right
-away through a device that is still bound. If none of the remaining
-devices is used by the flow, nothing flushes that entry again.
+Thanks for the heads up and the review.
 
-Test: "nft delete table" under load, a flowtable with wlan0, wlan1,
-wlan2 and eth1, 12 fresh UDP flows from eth1 to wlan2 per round (about
-23900 packets/s of 100 bytes), 20 rounds per row. PPE entries left after
-table deletion:
+> ...
+>
+> > +RFC 6052 prefix
+> > +---------------
+> > +
+> > +``pref64`` embeds the 32 bits of an IPv4 address into an IPv6 prefix, the
+> > +prefix NAT64 deployments advertise as Pref64. With a /96 prefix the IPv4
+> > +address forms the last 32 bits::
+> > +
+> > +    pref64 2001:db8:64::/96
+> > +    192.0.2.33 <-> 2001:db8:64::c000:221
+> > +
+> > +The prefix must have length /32, /40, /48, /56, /64 or /96 and no host bits
+> > +set. Shorter prefixes place the IPv4 address around bits 64 to 71, the
+> > +reserved "u" octet, which a /96 prefix must leave zero.
+> > +
+> > +RFC 6052 restricts the Well-Known Prefix ``64:ff9b::/96`` to global IPv4
+> > +addresses. ipxlat drops a packet whose translation would use the Well-Known
+> > +Prefix for a non-global IPv4 address, such as a private or a documentation
+> > +address, and reports it with an administratively prohibited ICMP error.
+> > +Local-use deployments can use ``64:ff9b:1::/48`` or a more-specific prefix as
+> > +described by RFC 8215, or a network-specific prefix. The examples below use a
+> > +network-specific prefix since their documentation addresses are not global.
+> > +
+>
+> draft-ietf-v6ops-nat64-wkp-1918-14 updates RFC 6052 Section 3.1 to lift 
+> this restriction so non-globally reachable IPv4 addresses are reachable 
+> using 64:ff9b::/96 (and public DNS64).
+> Specifically, the draft mandates that CLATs translate non-globally 
+> reachable IPv4 addresses under the WKP by default, while PLATs must 
+> provide a configuration toggle to allow or drop them.
+>
+> Before freezing the netlink UAPI, consider making this behavior 
+> configurable on the ipxlat object (e.g., via an optional flag to allow 
+> non-global IPv4 addresses under 64:ff9b::/96) rather than hardcoding the 
+> drop in the kernel.
 
-                      devices of the   rounds with   entries
-                      flows unbound    leftovers     left
-  v2                  first            11 of 20      60
-  v2                  last              0 of 20       0
-  v2 + both changes   first             0 of 20       0
-  v2 + both changes   last              0 of 20       0
+Good to know that this limitation is being lifted as it makes ipxlat
+carry less arbitrary-looking policy, so I'm happy to get rid of this
+filter in the next revision. What I'm less convinced about, at least for
+now, is making this configurable through an ipxlat-specific UAPI option.
 
-"Both changes" are John's two proposals: no FLOW_CLS_REPLACE for a flow
-with NF_FLOW_HW_DEAD, checked under flow_block_lock, and dev == NULL in
-both callers of nf_flow_table_gc_offload_flush(). On the router I only
-tested both together. 55 of the 60 entries had been destroyed and were
-then installed again, the other 5 had not been bound before the
-deletion. Only the direction towards Wi-Fi was affected, with no
-warnings in the kernel log.
+I see [2] mandates it for PLAT, but the knob can also be synthesized
+through facilities Linux already exposes, namely nftables rules that
+reproduce the drop. That is clunkier than a flag, since it needs a set
+of about 15 non-global IPv4 prefixes but a PLAT is likely filtering
+bogons already, and RFC 6052 section 5.3 asks that packets to or from
+IPv4-embedded addresses get the same filtering as those to or from the
+embedded IPv4 addresses, so the drop becomes part of a filter the PLAT
+should have anyway. It also keeps ipxlat agnostic of (unsettled) policy
+and its UAPI smaller, without ruling out such an option later if needed.
 
-nft 1.1.3 unbinds the devices in the reverse of the order in which they
-are written in the flowtable, and "nft list" shows them sorted, so the
-failing order is easy to miss.
+This would of course come with documentation, maybe a "Filtering"
+section showing where translated packets meet the IPv4 filters. With the
+placement of the PLAT example (6->4 at postrouting, 4->6 at prerouting),
+6->4 packets enter IPv4 at LOCAL_OUT rather than FORWARD, so the filter
+belongs in an IPv4 output or postrouting chain, while 4->6 replies leave
+IPv4 at prerouting before routing, so they need an IPv4 prerouting
+filter with a priority before the translation rule's.
 
-In a QEMU VM (netdevsim with a stub table mimicking mtk_eth_soc's shared
-table, lockdep on, no splat), v2 left entries in 11 of 26 deletions when
-the devices of the flows were unbound first and in 0 of 32 otherwise.
-With both changes it was 0 of 26. Each change alone still left entries
-(4 of 6 deletions with only the NF_FLOW_HW_DEAD check, 2 of 6 with only
-dev == NULL).
+Would this work for you?
 
-Limits: the kernel is 7.3.10 with out-of-tree patches, not nf.git, with
-0abb54363974, 2785eca574b0, 1ba460c8e20b, d3414260db0a and ec8a7174f26f
-backported below v2. One local patch pauses the PPE while deleting bound
-entries, which adds about 100 us to each FLOW_CLS_DESTROY. The VM
-imitates that delay; without it, v2 left nothing behind in 28 VM runs. So
-the window depends on how long a destroy takes, and it is probably
-narrower with the mainline driver, which I have not measured.
+> > +CLAT
+> > +----
+> > +
+> > +An RFC 6877 CLAT gives IPv4 clients on ``lan0`` connectivity over the
+> > +IPv6-only uplink ``wan0``. The LAN is NATed to the CLAT address ``192.0.0.2``,
+> > +which an EAM maps to a dedicated IPv6 address, and every remote IPv4 address
+> > +is embedded in the PLAT's prefix ``2001:db8:64::/96``::
+> > +
+> > +    # dedicated, for example one more SLAAC address
+> > +    ip -6 addr add 2001:db8:1::c1a7/128 dev wan0 preferred_lft 0
+> > +    ip route add default dev wan0
+> > +    sysctl -w net.ipv4.ip_forward=1
+> > +
+> > +    nft -f - <<'EOF'
+> > +    table inet clat {
+> > +        ipxlat clat0 {
+> > +            pref64 2001:db8:64::/96
+> > +            eam 192.0.0.2/32 : 2001:db8:1::c1a7/128
+> > +        }
+>
+> Per Section 6.2.1 of draft-ietf-v6ops-claton-16, when acquiring a 
+> dedicated CLAT IPv6 address via SLAAC, the node SHOULD choose an 
+> Interface ID that is checksum-neutral with the local CLAT IPv4 address 
+> (per RFC 6052 Section 4.1).
+> Mentioning this here , or under "Control plane", would help userspace 
+> implementers avoid checksum recalculation overhead and allow 
+> checksum-agnostic protocols to work out of the box.
 
-I also have two related changes, tested in the VM only. One keeps
-IPS_HW_OFFLOAD from staying set on the conntrack entry when a flow is
-flushed while it is being added. The other offloads a flow only if both
-of its devices are bound to the flowtable, checked under
-flow_block_lock. For drivers with a shared table (mtk_eth_soc, airoha)
-or an ingress device check (mlx5) this makes dev == NULL unnecessary. It
-also closes a race that v2 with both changes still has: removing or
-renaming a single device under load leaves its flows in hardware. I can
-send both as patches if you are interested, and I am happy to test a v3
-on this board.
+Sure, I'll both mention it in the control plane section and add a
+comment here clarifying that this example's address is not
+checksum-neutral (or compute and use an idiomatic one).
 
-The tests were run and this mail was drafted with an AI assistant
-(Claude).
+> > +
+> > +        chain nat44 {
+> > +            type nat hook postrouting priority srcnat; policy accept;
+> > +            oifname "wan0" ip saddr 192.168.1.0/24 snat ip to 192.0.0.2
+> > +        }
+>
+> Since draft-ietf-v6ops-claton-16 heavily targets end-hosts 
+> (desktops/laptops) running CLAT without downstream LAN clients, and 
+> given existing eBPF host CLAT implementations for NetworkManager and 
+> Android, that ipxlat can eventually replace,
+> it might be worth adding a brief note that single-host setups can assign 
+> 192.0.0.2/32 (with a 255.255.255.255 netmask per Section 6.1 of the 
+> draft) directly to a local interface and omit the nat44 chain altogether.
 
-Thanks,
-Manu
+Yes, will document and add a test for this setup.
+
+Host CLATs may eventually be better served by a different harness of the
+same engine, e.g. a device, but that's outside this series.
+
+> > +        chain xlat46 {
+> > +            type filter hook postrouting priority srcnat + 10; policy accept;
+> > +            oifname "wan0" meta nfproto ipv4 ipxlat name "clat0" drop
+> > +        }
+> > +
+> > +        chain xlat64 {
+> > +            type filter hook prerouting priority dstnat + 10; policy accept;
+> > +            ip6 daddr 2001:db8:1::c1a7 ipxlat name "clat0"
+> > +        }
+> > +    }
+> > +    EOF
+> ...
+> > +Overhead and MTU
+> > +----------------
+> > +
+> > +The IPv6 header is 20 bytes larger than an IPv4 header without options, and
+> > +28 bytes larger when the translated packet needs a Fragment Header, so an IPv4
+> > +packet that fits its path may not fit after translation. A packet with DF set
+> > +then gets Packet Too Big feedback, which ipxlat translates into Fragmentation
+> > +Needed with the MTU reduced accordingly, while a packet with DF clear is
+> > +fragmented by IPv6 output at the translated route's MTU. RFC 7915 suggests
+> > +fragmenting such packets to a configurable size, 1280 bytes by default, since
+> > +their sender expects no feedback. ipxlat does not implement that size; an MTU
+> > +metric on the route, described below, is a coarser workaround, since it also
+> > +applies to packets with DF set and to native IPv6 traffic using the route.
+> > +
+> > +If Packet Too Big feedback is lost on a known path, configure an MTU metric on
+> > +the translated-family route. It acts as an administrative ceiling while still
+> > +allowing Path MTU Discovery to learn a smaller value::
+> > +
+> > +    ip -6 route replace 2001:db8:64::/96 via 2001:db8:1::1 dev wan0 mtu 1280
+> > +
+> > +A CLAT can also advertise a smaller IPv4 MTU to its clients, for example with
+> > +the DHCP interface-MTU option, and TCP MSS clamping is another workaround.
+>
+> Section 8 of draft-ietf-v6ops-claton-16 recommends presenting IPv4 
+> applications with an MTU 28 bytes smaller than the IPv6 uplink MTU.
+> Mentioning MTU directly on the local IPv4 default route here would cover 
+> the end-host CLAT case alongside DHCP for downstream clients.
+
+Good idea, will do.
+
+> > +UDP without checksum
+> > +--------------------
+> > +
+> > +IPv4 permits a UDP checksum of zero while IPv6 does not. ipxlat computes the
+> > +missing checksum of an unfragmented datagram. A fragmented one cannot be
+> > +completed: its first fragment is dropped with an administratively prohibited
+> > +error, and the remaining fragments never reassemble. To drop all checksum-less
+> > +UDP instead, as RFC 7915 allows, add a rule ahead of the translation rule::
+> > +
+> > +    meta nfproto ipv4 udp checksum 0 drop
+>
+> RFC 7915 Section 4.5 specifies computing the checksum for unfragmented 
+> packets as the default behavior while allowing translators to offer a 
+> configuration option to drop them instead.
+> Clarifying that ipxlat's default matches the RFC 7915 default, and that 
+> the nftables rule serves as that optional drop policy, makes the 
+> compliance framing even clearer.
+>   It is also worth noting that recalculating rather than dropping 
+> zero-checksum UDP packets is important in practice, as dropping them can 
+> break services like Wi-Fi Calling ([3] draft-ietf-v6ops-6mops-16, 
+> Section 7.4.6).
+
+Agreed, I'll note that computing the checksum is the default RFC 7915
+describes and that the rule is how to get its optional drop (I'd still
+present it in the doc as a consequence of keeping policy out of the
+translator rather than as RFC compliance, for the same reason as the WKP
+point above). The Wi-Fi Calling case is a good concrete example and I'll
+mention it.
+
+> Thanks again for the great work on this series!
+>
+> Goetz
+>
+>
+> [1] https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/
+> [2] https://datatracker.ietf.org/doc/draft-ietf-v6ops-nat64-wkp-1918/
+> [3] https://datatracker.ietf.org/doc/draft-ietf-v6ops-6mops/
+>
+>
+
+Thank you for your interest in ipxlat!
+
+-- 
+Ralf Lici
+Mandelbit Srl
