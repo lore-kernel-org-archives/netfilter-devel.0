@@ -1,90 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798378000;
-	b=ozismk73Xz6UTvZ1o+AHEDzKCuuxPICnhw0t+SNOA1Nl7NLCdCp1QIXMbXQZ5KqMEhnB
-	 EQBmbZCcEdKNiPBHPeB1IvDgbRfymP4/GIucmFEapVT4uSn5RTPLArK6UqKemgjmNhqEO
-	 oANrKK0iwTgmXiiHQbsu6M56cLpzs5cwVtM4ldV79gHWknenajjKzm5HD/C30hR96uLuK
-	 7rwZITEv6Yo6MhGIxHuuEn9W7gcOgJzWUKNm/49r5r0zc2DOVlQbEYKNVf6AoLdgqHvgo
-	 MXkGsjXz1wp47pCszWSUMd+zMLtDQFjWadEh2Jiick5zfQRdp+LxrX+SON/yMzFK1UA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798378000;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=BfqN/9Bs3omlItU4gPYH9vaP12piT8TcGFdgWURNBZI=;
-	b=NNTfe+DVPmzZjdXHBNcIqq3timDGrZJDL5bLOR5sdjFWefcEgsDZMABEpUrlLtt80eiI
-	 3lhVQMKRwWsAu3/uLGUNoR7d1dBp2f1gPQNRIOwYRpQAODugzfzHrutUqeIM7nWXs0Epl
-	 Jv/j3SFyJhiMBKEpoB0deexqYu8j0wGp22cAN78FNMPzSZND8sgZy0CBR6cNpYzGTQBqs
-	 ZNYnTmP3dhtgi5Kn9ns/QaTw3ZHNjASpEfVXpNDAOn4Qgd+OhEV6OQa9qEDOy90PZfiOa
-	 uGHKKUpkd+NoszfSTaVYH1NjHZGimg5G5OcZGWUBEaNuzseQS7O68+zmjYQ3J1yjjvQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=GIxmEbNo;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798402370;
+	b=q/bSAIRXgr5IdN1ytTy6ZvrYbUeyZgaskHH8dQ97eJ8U7WP2HVs60MLMzjXDjFwyeffm
+	 xeJQTzI0Npi1FSvYy4jJoJ/0lUTr9ZHm4ufhwjbk5a0Pqbtye8UDA8Rj5PzMwxfHQfg5b
+	 6S/v6U33Rvr38UIvrQcjPB5SMG2mh6xsxgI09vtbnzgq2NZvJdwB+DMr/SmzBs4uFUoFr
+	 8Ii5W6C/5hLYVJFQuLMFJD4NSayxa4CmaDEw3c0QQNPktt8tuQONm6Sg6Y3X2nYymntVH
+	 OQlUpDlMNd1p6ZXZP2ZBG6m7cHJcD/B5vPODoCR7CRbevPZb3dQmwvyx+I/YwJoSFeQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798402370;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
+	b=acsDH/SJapdzKTA9FnSblNO1hBmfDVksFAYDe73LMHr5ktZy/2odYMk16z2Ezu+DeNHC
+	 AodcXI1IDFYG7XQqU88BfNFRAx4xck7+i/hmGcAdfESw6qs1YKqGGaSxZjuzCiObqbQeA
+	 OMBHG9MiIEGxqxTaJ/FwnWVvQE8kCSoq/bg7SBQ/itBBEUZxSlr3rt/ctr/bV2REdx7+i
+	 AmMGUnIJ5SvYuu/6Ra13UKckP31wKG2xmKjHmdGe24+aAX3bWhjJrRzVNVhbqkeRrLDyo
+	 l9TAdIf/pL9k1pcBlJWPhQ8CM9fF9qq95TDpx2A3z4MFsfu9gQ9F+BbD2FQTEv6RDzg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3jCMiSn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
+Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914C0606A31A;
-	Sun, 27 Dec 2026 13:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 914C0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64435606A320
+	for <netfilter-devel@vger.kernel.org>; Sun, 27 Dec 2026 20:12:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64435606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=GIxmEbNo
-Received: from smtp102.mailbox.org (smtp102.mailbox.org [IPv6:2001:67c:2050:b231:465::102])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jy0c52m73z9wFT;
-	Sun, 27 Dec 2026 14:26:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798377989;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BfqN/9Bs3omlItU4gPYH9vaP12piT8TcGFdgWURNBZI=;
-	b=GIxmEbNojcfCevS6us2LqEaa8nr2mAtuy9AS8rSROvmj9FoV52EHdF3vSJPeCmFzDILN+T
-	jSwL40Q6mHdzyh2M4a2vHJnvAra1MWtspdEUu7J0ByaDEcf58qlYw0asVDODd29+J09epc
-	O8uTCNaspu3gkRlsZwJmXl3Anx1d+fOP6KV7DEUQKFc34jGXNJ/jlFsOzFTax2Qvm1u4HW
-	BTAYVOTZ4O1wkXSVa+f/T8WVfEBg82P1hcdkB+NhxDNjPGD/PNHeyBZOazgKlE4mtuFll3
-	2s5Hm3UQy5V/ZyjnSf2hYijwOoKvuKf4YMe9Sl/kImsJrJnSKyMUzPctOFqafg==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::102 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Xavier HSINYUAN <XavierHsinyuan@outlook.com>
-Cc: netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	David Ahern <dsahern@kernel.org>,
-	Ido Schimmel <idosch@nvidia.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	coreteam@netfilter.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Toke=20H=C3=B8iland-J=C3=B8rgensen?= <toke@kernel.org>,
-	Beniamino Galvani <bgalvani@redhat.com>,
-	=?UTF-8?q?Daniel=20Gr=C3=B6ber?= <dxld@darkboxed.org>,
-	Antonio Quartulli <antonio@mandelbit.com>,
-	=?UTF-8?q?David=20H=C3=A4rdeman?= <david@hardeman.nu>,
-	Alberto Leiva Popper <ydahhrk@gmail.com>,
-	=?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>,
-	ipv6@lists.monostack.org
-Subject: Re: [RFC net-next v3 08/15] net: ipxlat: add IPv4/IPv6 header and transport translation
-Date: Sun, 27 Dec 2026 14:26:18 +0100
-Message-ID: <20261227132618.330306-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <TYTPR01MB110001AC298F26BC119CBA274CA24A@TYTPR01MB11000.jpnprd01.prod.outlook.com>
-References: <cover.1796635693.git.ralf@mandelbit.com> <646773470bc0fd32535e2f19df038daf8abb0d16.1796635693.git.ralf@mandelbit.com> <TYTPR01MB110001AC298F26BC119CBA274CA24A@TYTPR01MB11000.jpnprd01.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3jCMiSn
+Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6da6da36764so1436705a12.0
+        for <netfilter-devel@vger.kernel.org>; Sun, 27 Dec 2026 12:12:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798402368; cv=none;
+        d=google.com; s=arc-20260327;
+        b=o+S/BI5a5PfOiHUAg8Stsap9p5W16mlR6zuoWm9I9O0VZx5+6mh7mBnVTtxxtikKA3
+         Ht9KzFy16yEV1l/ifrP/7qwX3Uiue72TDg/ClCTowMGjc4dxHwOvy+bqFtiMhmat8zJ1
+         hvvAaWouVIloGcy9Dj8k+XTzwBjBETGONu3R79G5PI+T8f2WMj9Xp9F0yupepe9wiHCm
+         GfF6G7YyWN4FBLEfOHocPjhwlqdGtMWd6h4DiYoEEf62KWrpD4RrFWpMB/gAFCAxOm7g
+         8q0EEVdjOdTsTZBkGCMZkE+/FOwJIAKYywZAos0exKxC/p2KBn1SKRgL4NfSYGzXFx10
+         VTyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
+        fh=GAqUsmOClnBNTaZNLIquOpdH65deEC26SsXqyOu9Dgs=;
+        b=T+aQXNHVc/qbrvE+uy0lQc3R/LG6yO3HJxXYjSm5AfDjyMeQdrTdr2sj96DBAZSxEz
+         LtxE/sMu6w55vVh5KwCTJKogv1THR6Rdw+plu/Pdzz/n7zx5AvkvdxEE9APO9QXGsKl4
+         onKtSjOYRLSe6B3GYobBoXK3uhGYOc1Yqq+8UBbHX0tbgY6Nc3enPhLDQYu2MrYIPoyY
+         oQ1HXsgCQgur67WEhvdv7b0dH7+0fTIt9GHaQCIo9zWE3NK+ogs+s5wczjjLt4OmOEWS
+         5huJWI8h03zUMr9mbu6vIzN5AwAhbgcoS/EiS12lXs7zVMhRJllgQhIVRbLAmBBIpwFO
+         5e0Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798402368; x=1799007168; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
+        b=q3jCMiSnredX+w1x1VXroO0BtnUIL05robUwu8gsFUZc1jiUx3ceGPWvPCA3A8vpqW
+         tubDfDVI0Ys4kIy1p3IUdgKnImok5HWV15+1S1WHGFLmjVKMDkasw9vjt+yGiBzAfpx0
+         MnPanhs3oedAC48tIZrPClJYOLQzrcHIXNGVC9oGL90zqIdEdHJ0e2fUUEj1YZWEj2c8
+         oT6RoS+IsltCGFkiPebmrNjHiQgGXZmygMkFgeGQunlpxYOOxBr0DZi/FZ1PROnRT9Mq
+         RG35kYjp27d2ykcW7pR+G0tp8Kjwwbp81zfITsdYxY5ARR+9vpqqJyMXUYt4ATLptfyu
+         t/bA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798402368; x=1799007168;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=v1jMrhzYR6EzIQrGUyqtpVlV6eIEdIEa38/KI1KHa+c=;
+        b=rz4Zg1NuS8mKcxrtjpx28zvLyD6BUC19EjiwHP6L/JCcNmtlML2NapgN+Nrgzcn1/s
+         JnbXsFK6XE0VW1c7icNNudEsTbKBpSndElzEN7Nzn6WMIzSFNTxEmiW2g5DAPZDWkTxk
+         +oaEWKsWvHufj4NeJk/OwgzDTpj4ioDPWkzN5CdXvUOlOMaEw3dQHPUYi4HeiwJOzHVm
+         cCVsH7LcvUkU1aG/mRdJPBaxOsVEgJEl4bFqf4HL7YNGHaJbahIeXumRBwUoduKe0T+5
+         cXulyS4tIRvWYanSX+0e6/CTNACc+H2EpMoUZUBbB+KnbvSJku4p8/PvnpsVdu37LlTN
+         QI7g==
+X-Forwarded-Encrypted: i=1; AL+hErGySK4fN+DyuTZWXYekXTZ2rJ3EBjn3qghTAytqT4Qh1NKVfmWDJTe7Gj98PnAsuA+Nfx8PXQTQGJRMKgzye9s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGCqTVcJp+O6sDqlWIdMDr06IrUYGza0+F05iDP24NJ25LsD6l9
+	Aa2FM8ixuV5utedOnVuVHsOBQ122/uu61XaexAvIo6+SDuFer2BF33LJ9EdkawyRU3fLBEh0YzR
+	1gyP9ZPmSiL9OMnNthAUobkPhlOGT3UQ=
+X-Gm-Gg: AZFdTZe+GJi5uEyMl/rpwWtLjB9EgrKx8Nwkn7DGy020P0cKo/ZgYzuPFOK4LZJVhG9
+	IkaYzPHKgMeRxXsmOkpiZTen/OjySzTt5T9Dss2LIY/S0uFvjRWpV662+02K6EDEvU0YFi/zq2U
+	svUkvb7aTp0/lEQXgedDV4NSZtWzYWAxbO6UYMycWQoJjGS1GQ/2YUOfOP8LR/3WZjxdga5fdJ4
+	l0mWMLBzRRx3kEpma4kQOhUgZ+EoUy1lswQDIT9sS4bGxAA7CZZnv4sGyLSrlwIllyEeP3ix75k
+	PRkxng7EFrmaZoS627sgibtr6zIGvvpKQrj71UbB/JFEmrzjv98APL+tHf/TE41aCPwIKL+khzD
+	xqy/NVc1KX4OhsFR43Z6KUQLzN7BRasulMlJAOahQQmz2HwQ3Hbn5WKtw2Hk=
+X-Received: by 2002:a05:6402:3646:b0:6bc:ab23:9871 with SMTP id
+ 4fb4d7f45d1cf-6d2ff9c74bcmr8795877a12.21.1798402367354; Sun, 27 Dec 2026
+ 12:12:47 -0800 (PST)
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -94,109 +103,96 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jy0c52m73z9wFT
+References: <20261223212209.39051-1-juanagusnicco@gmail.com> <willemb.3230431235903@google.com>
+In-Reply-To: <willemb.3230431235903@google.com>
+From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
+Date: Sun, 27 Dec 2026 15:12:36 -0500
+X-Gm-Features: Aa3M54pMzTXijYWHHbTV8IS6j4mbg3npIIoHju7mOsq-uxyZXer-Wy73HmIeYBs
+Message-ID: <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
+Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
+ confusions in 14 subsystems
+To: Willem de Bruijn <willemb@google.com>
+Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
+	Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
+	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
+	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
+	Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
+	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
+	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
+	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 27 Dec 2026 00:49:53 +0800, Xavier HSINYUAN <XavierHsinyuan@outlook.com> wrote:
-> Hi Ralf,
+Willem de Bruijn wrote:
 >
-> Thanks for this series! I noticed a few issues, hoping these comments
-> don't put a damper on your holiday. :)
-
-Hi Xavier,
-
-not at all, thanks for spending some of yours on it!
-
-[...]
-> >+	/* replace outer L3 area: drop IPv4 hdr, reserve IPv6(+Frag) hdr */
-> >+	ipxlat_replace_l3(skb, old_l3_len, new_l3_len, new_l3_len);
-> >+	skb->protocol = htons(ETH_P_IPV6);
+> Juan Agustin Niccolini wrote:
+> > A packet can carry a route of the other IP family, because code that sets
+> > the packet's type does not drop the route it already has.
+> >
+> > 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
+> > HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
+> > and ovpn.
+> >
+> > I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
+> > kernel BUG [1]. An unprivileged user can reach 36 of them through a
+> > user namespace. There are both reads and writes.
+> >
+> > Fix this by dropping a route whose family does not match the packet's
+> > type. Do it once for every received packet, in __netif_receive_skb_core(),
+> > and wherever the type changes on a path that can send the packet without
+> > going through there.
+> >
+> > Link: https://github.com/agusnicco/very-confused [1]
+> > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 >
-> ipxlat_replace_l3() moves skb->data back, and then writing the IPv6
-> header will overwrite the old L2 header and possibly part of the XDP
-> metadata before it. However, skb->mac_header and skb_shinfo(skb)->meta_len
-> are left unchanged.
+> This combines a lot of code in a single fix.
 >
-> This could surprise callers that still rely on that stuff after
-> translation. For example, in IPv6 PRE_ROUTING, nft_payload_eval() uses
-> skb->mac_header for NFT_PAYLOAD_LL_HEADER, so an `ether saddr` expression
-> would read bytes from the IPv6 header instead of the original source
-> macaddr.
+> Can it be split up, a patch per root cause.
 >
-> Since ipxlat seems to focus on the network and transport layers rather
-> than the L2 (and XDP), could we unset the skb's L2 and XDP metadata here?
-> This would help expose callers that still depend on the original L2
-> headers or metadata, without requiring the translation engine to preserve
-> or update all this stuff during translation. Would this be a reasonable
-> approach?
-
-Yes, agreed, the translated packet shouldn't carry any L2 or XDP state
-from the original one. Sashiko flagged the stale mac header as well, but
-missed the metadata.
-
-For the mac header I'd rather reset it to an empty one at the network
-header than unset it, as the IPv4/IPv6 tunnels do on receive, since some
-receive paths assume it is set. For example, tcp_reqsk_record_syn with
-TCP_SAVE_SYN == 2 uses skb_mac_header and skb_mac_header_len without
-checking skb_mac_header_was_set. nft_payload and xt_mac handle an empty
-one just fine. So v4 will do skb_reset_mac_header, skb_reset_mac_len and
-skb_metadata_clear (like lwtunnel does) once the outer header is
-replaced, which also takes care of the stale h_proto you mention below.
-
-[...]
-> >+	/* replace outer IPv6 header with IPv4 in-place */
-> >+	ipxlat_replace_l3(skb, old_l3_len, new_l3_len, new_l3_len);
-> >+	skb->protocol = htons(ETH_P_IP);
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
 >
-> For 6->4, a large IPv6 exthdr chain after defragmentation can grow
-> headroom enough to overflow the skb->{network,transport}_header
-> in ipxlat_replace_l3().
+> > @@ -6299,6 +6300,9 @@ another_round:
+> >
+> >       __this_cpu_inc(softnet_data.processed);
+> >
+> > +     /* A device may have changed the type of a packet that has a route */
+> > +     skb_dst_drop_wrong_family(skb);
+> > +
+> >       if (static_branch_unlikely(&generic_xdp_needed_key)) {
+> >               int ret2;
+> >
 >
-> How about also checking whether the new skb header offsets would be
-> truncated and rejecting the translation if so? That would catch this
-> before the skb is reinjected into the IPv4 stack.
+> This patch introduces checks in the hot path. It is preferable to detect
+> and address issues at the root. I think the patch includes a few of those
+> already, such as in OVS.
 
-Good catch. The validation bounds the offsets relative to skb->data and
-ignores the headroom, so a shrink by a long enough chain wraps them.
-Defragmentation makes this reachable on ordinary links, since chains
-longer than the stack's 12-header limit escape the first-fragment check
-and can continue into later fragments.
+I don't think the same mistake in 14 different subsystems has 14
+different root causes. The root cause fits in one sentence, it is in
+the commit message. It looks like one flaw with no clean fix to me.
 
-In v4 the header walk will stop at IP6_MAX_EXT_HDRS_CNT like the stack's
-own parsers, which bounds the chain by the first fragment, and on top of
-that the translation will check that the new offsets fit and reject it
-otherwise, as you suggest.
+Also, is the code diff really that big? It adds a new function and
+puts it in a bunch of places. It does touch a hot path but it is only
+4 extra instructions on the common case, and I tested L1 or L2 cache
+hit rate to be 99.9%. It is not the most elegant, that's for sure.
 
-> Separately, for ethernet packets, h_proto is still 0x86dd after 6->4
-> translation, so issues mentioned for ipxlat_46_translate() should still
-> apply here too.
+A serious option I have been thinking of is to add some quick and
+dirty padding to rtable so it is the same size of rt6_info. This would
+reduce the impact of most of these into a crash at most. I have been
+finding these type confusions all around.
 
-Right, covered by the above.
+> Additionally, the current checks only detect type confusion when the L3
+> protocol switches between IPv4 and IPv6, which is a subset of the class
+> of bugs of stale routes.
 
-[...]
-> >+	ipxlat_64_build_l3_hdr(net, iph4, &outer6, tot_len4, frag_off,
-> >+			       l4_proto4, pi->saddr4, pi->daddr4,
-> >+			       outer6.hop_limit, frag6,
-> >+			       max_t(u16, 1, skb_shinfo(skb)->gso_segs));
->
-> For skbs with SKB_GSO_DODGY set, skb_shinfo(skb)->gso_segs can still be
-> zero here (for example, on skbs received from virtio-net). In that case,
-> only a single IPv4 ID is reserved when DF is unset, even though TCP or
-> UDP-L4 GSO needs one IPv4 ID per segment. As a result, different packets
-> may end up with the same IPv4 ID, which may confuse the receiver's
-> reassembler if they get fragmented after translation.
->
-> How about computing the segment count before reserving the IDs for
-> SKB_GSO_DODGY & ~SKB_GSO_UDP? Legacy UFO still needs only one IPv4 ID
-> since all its fragments belong to the same UDP datagram.
->
+True
 
-Agreed, I forgot that gso_segs isn't trustworthy for DODGY skbs. v4 will
-compute the segment count from gso_size in that case, keeping a single
-ID for legacy UFO.
-
-Thanks again for the careful review!
-
--- 
-Ralf Lici
-Mandelbit Srl
+Let me know your thoughts.
