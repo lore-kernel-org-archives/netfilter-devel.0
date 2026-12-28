@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798471930;
-	b=kBnWjiFR/1eKkY0FeahZWuRX1cZQN6LHrTQWZdlOwGKptjabbqfvGsx165kJGhz/IN4j
-	 1nPiOXUJVUyC3s8NrskAkZyLSPxwlGwDh7mg1xJNAkYHy0kkXRtddWQ7N1BztKpacSJu9
-	 Camax9Z0IvK5luxRyQZv92DgupT9eb5gqTzcaJDBzNjO0571HscknW+8kE74DsJx3UqXX
-	 WgN6zAypyQLsTrI/d0a1vEzqpqq4j228PbsNEBpBn5/d5BzAp1OSTuGkIAx2g7kXai8bR
-	 sxr3PFf/PECeEe3sO6LaRRFhX5F+ubJjaXMVSrI08TB7hnrs8OyHgkKJO4ROK0suwDg==
+	t=1798473125;
+	b=bSN8kZVE4FspM9Mj8JkdGcT4PUbrz0r0WIdwSPhZDJi44NbFU9MZkxi37IYHt7jH/Gsc
+	 R2kE0WAXovliSkZLVKGj4dqKlcnq3CrGARwcZhOfBRvdgkZHAb4k51HRxdSUj0ZKyB6RJ
+	 d/gM+ExSmRcM970WtbE5Qk8Pr5l/fdaOhU/R7nXIhJPmqQVMkDEGr5Kn5K0lGGqVfMZgX
+	 cWDmncTNrGT5bUSikpe84rWImExIJbQnkqgQVLTpbS0PL9FdO+j+kcDphmgqn0s2966GI
+	 kvW3vXgsaNfrkwpwF/1/GbVjTtA4pyol54VDMN1vReuk4Faq463rXaXUFpAwfJ5Fnhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798471930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798473125;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=/SYHw4Uvwf98Xpq3Lfvy7P+D4i39PrNUz7JHqQNB2iI=;
-	b=gFo5Motb+E5JtvfbezrbBnCv7Mn/uQxvMeXHs9ZubhcNkYRL+ESsRZaiRfOE3CEvNGt9
-	 hVXSX6ETcf6DK7hOHRrIGWEHgn3LWIFE7iHD6+F6XJgJDxY+MRllzNVJvjPQXe0CKzNDX
-	 byjT0Gnmr4K6SBo3zwADPgclg1cNXdVw5tQmNEF4VGh9BMv9y2X1FJOQo5vRIVx5aAD5n
-	 QlpV/kz9hJfco6oWuPdcrFrmp/Fvuei5x9X0INptaOZF5u2W33zOvNjGKqbe7cczOYKNZ
-	 BFz9k10+1PicBdG7xx0dTfu2McB1VQsamQ7uIeyMDzVd+sbXdRF7B1PtOQ/SnFfCUKw==
+	bh=ebezGkBJHKjIDuVQM4C1mtuWD0T7RfAWkNfxZm4bgTc=;
+	b=Ct3xoPfiSb3WyH/5+vMcEIB/FIsDMzIoDomWS14SNRH2GuJZZPzf88mQ7fAZWWTa2Ge1
+	 EzEImW058J7lvLCmO1IHzrmHyPlETWHOqQVMPUSa+UJDsQFLVpfQlooahlTVItm52dzSS
+	 w2gkIng9bI8E2WE6C4diY8MlaGf6f/3KCj90gb3gB9vtI0LAHCJ9oMpjMIOIDVKCO7hWq
+	 pv/qeOg9Hq5JXYAhPExNHx2eeYMqr0iK7/jkfP54ZuHFZxpTpwkDa6cO7Hp4jP1BhRWsI
+	 1U7UukkswK4bR7a9AETK6ZZw6T8AqjfAqJS166r+chxNms5zF9WEpqztknxSBtMG8Aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=oCiE5qj9;
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=0C0dvmCR;
+	arc=none smtp.remote-ip=195.10.208.47
+Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A4C5606A31F;
-	Mon, 28 Dec 2026 15:32:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A4C5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D731A606A31F;
+	Mon, 28 Dec 2026 15:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D731A606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=oCiE5qj9
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=0C0dvmCR
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jygLQ4R97znq;
-	Mon, 28 Dec 2026 16:31:58 +0100 (CET)
+	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jygnS0tpkz3ys3;
+	Mon, 28 Dec 2026 16:51:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798471918;
+	s=MBO0001; t=1798473116;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/SYHw4Uvwf98Xpq3Lfvy7P+D4i39PrNUz7JHqQNB2iI=;
-	b=oCiE5qj9LxiqLYrQmM6pC8ed3cYD95SWL+vWFyCRfg30ehoIVD9LXrK8gSyIbuwIlcltzI
-	A+1z/pQvuErdbDe7h3NLjOTduUwbEpe/X/8SI9jkMJ+5iUARu4WRf4fpAEISSRutfeeAVC
-	jtAseGxpdqO9pdFECpVgQQGXmAzzgOspmF2pYJVByTwXJeVpXRv4VJ2S6+nVC32Z6i0VZo
-	McJFTsjKOoHLu/v26KodAJu/h+nqxip1QmVzyze2FRwjyL1qUkqIcnSInmKO9U44ToDNew
-	yA65OQF0x9/kRu1XvMF75NOIvzORgN59wau89/V615VrwsOTeU9P+hgfyqtcxg==
+	bh=ebezGkBJHKjIDuVQM4C1mtuWD0T7RfAWkNfxZm4bgTc=;
+	b=0C0dvmCR78KDG1Pj6M2B/ETV/2oj09PZxfY81dvU1IgnRW+lPHjLTvlRlvGTMLQDYFz/Rh
+	tDKJLJEM94xO0jxl16xhEimu7aXjGuMui255F2YXVa3nAKt2BWWX8wF3OUlg77yQnzchyq
+	5mxNs2B3Y27fzBO1crA6hSUrCl+nCmFEmi6tmATjcQMvGMXkAyupjoDriGmCD+S6CosPCI
+	MF0sS6P6PvUK8IDYmhDtkir7mJw6CZQKxlkCklNt9Zc7rdpdtnIARtzKGXCpMTa6u1qpvw
+	l3jazydLGO4LQTy5qOIJ6nCJnY/3biIQ/YIrKdOxutBEVkBJ1tKVQj7dS98xgw==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
+	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
 From: Ralf Lici <ralf@mandelbit.com>
 To: lvjunyu <lvjunyu@cmss.chinamobile.com>
 Cc: davem@davemloft.net,
@@ -65,16 +65,13 @@ Cc: davem@davemloft.net,
 	pablo@netfilter.org,
 	netfilter-devel@vger.kernel.org,
 	bpf@vger.kernel.org,
-	Aaron Conole <aconole@redhat.com>,
-	Eelco Chaudron <echaudro@redhat.com>,
-	Ilya Maximets <i.maximets@ovn.org>,
 	Florian Westphal <fw@strlen.de>
-Subject: Re: [PATCH RFC net-next v2 3/5] net: leave a disabled UDP checksum alone under CHECKSUM_PARTIAL
-Date: Mon, 28 Dec 2026 16:31:47 +0100
-Message-ID: <20261228153148.708591-1-ralf@mandelbit.com>
+Subject: Re: [PATCH RFC net-next v2 4/5] netfilter: nft_payload: fix L4 csum update for CHECKSUM_PARTIAL
+Date: Mon, 28 Dec 2026 16:51:45 +0100
+Message-ID: <20261228155146.742835-1-ralf@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228024749.1312869-4-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261228024749.1312869-4-lvjunyu@cmss.chinamobile.com>
+In-Reply-To: <20261228024749.1312869-5-lvjunyu@cmss.chinamobile.com>
+References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261228024749.1312869-5-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -85,70 +82,91 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jygLQ4R97znq
+X-Rspamd-Queue-Id: 4jygnS0tpkz3ys3
 
-On Mon, 28 Dec 2026 10:47:47 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
-> Several callers rewrite the UDP checksum under CHECKSUM_PARTIAL even
-> when the checksum field is zero, and turn the zero into CSUM_MANGLED_0:
->
-> 	if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-> 		inet_proto_csum_replace*(&uh->check, ...);
-> 		if (!uh->check)
-> 			uh->check = CSUM_MANGLED_0;
-> 	}
->
-> A zero UDP checksum means that the checksum is disabled
-> (udp_set_csum() with nocheck).  When such a packet is CHECKSUM_PARTIAL,
-> its offload target is the inner transport header and the outer field
-> stays zero.  0xffff is a valid checksum value, not
-> the "no checksum" marker, so the peer verifies a checksum that does not
-> match and drops the packet.  Before the previous patch the update
-> itself was skipped for a zero field and only the 0xffff remained; now
-> the delta is written into the field.
->
-> Keep the update for a zero field only when the field holds a
-> pseudo-header seed, where zero is a legitimate value that has to follow
+Just a couple of nits.
 
-But is zero really a legitimate value for the pseudo-header seed? I
-don't think a valid UDP CHECKSUM_PARTIAL seed can ever be 0x0000 (proto
-= 17 and len >= 8 guarantee a non-zero 1's-complement sum, which always
-folds to [0x0001, 0xffff]), as Sashiko also pointed out in [1]. More on
-this below...
+On Mon, 28 Dec 2026 10:47:48 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
+> diff --git a/net/netfilter/nft_payload.c b/net/netfilter/nft_payload.c
+> index 5b76af68b704..310b425785fb 100644
+> --- a/net/netfilter/nft_payload.c
+> +++ b/net/netfilter/nft_payload.c
+> @@ -742,8 +742,32 @@ static int nft_payload_l4csum_update(const struct nft_pktinfo *pkt,
+>  					      tsum);
+>  		}
+>  	} else {
+> -		sum = ~csum_fold(csum_add(csum_sub(csum_unfold(sum), fsum),
+> -					  tsum));
+> +		__sum16 *csump;
+> +
+> +		/* Under CHECKSUM_PARTIAL this is only reached for a network
+> +		 * header rewrite, i.e. a pseudo-header change.  Let the
+> +		 * helper tell the seed at the offload target apart from a
+> +		 * complete checksum (LCO, fraglist GRO).  It writes the
+> +		 * field in place, so make it writable first;
+> +		 * skb_ensure_writable() may move skb->data.
+> +		 */
+> +		if (skb_ensure_writable(skb, l4csum_offset + sizeof(sum)))
+> +			return -1;
+> +
+> +		csump = (__sum16 *)(skb->data + l4csum_offset);
+> +		inet_proto_csum_replace_by_diff(csump, skb,
+> +						csum_sub(tsum, fsum),
+> +						true,
+> +						pkt->state->pf == NFPROTO_IPV6);
 
-> pseudo-header changes: the offload target, or the outer UDP checksum of
-> a GSO tunnel.  skb_csum_is_seed() identifies both.  A disabled checksum
-> is not updated at all.
-[...]
-> diff --git a/net/ipv6/ila/ila_common.c b/net/ipv6/ila/ila_common.c
-> index b78179bfc4c7..435b692cd419 100644
-> --- a/net/ipv6/ila/ila_common.c
-> +++ b/net/ipv6/ila/ila_common.c
-> @@ -96,7 +96,7 @@ static void ila_csum_adjust_transport(struct sk_buff *skb,
->  			struct udphdr *uh = (struct udphdr *)
->  					(skb_network_header(skb) + nhoff);
+nit: Rather than accessing the pf like that, what about using
+nft_pf(pkt) for consistency with the other functions around here?
+
+> +		/* A complete checksum that folds to zero must be stored as
+> +		 * CSUM_MANGLED_0: for IPv6 UDP and UDP-Lite zero is not a
+> +		 * valid checksum, and for IPv4 UDP it would turn a
+> +		 * checksummed packet into a nocheck one.  A seed may
+> +		 * legitimately be zero and must not be mangled.
+> +		 */
+> +		if (*csump == 0 && !skb_csum_is_seed(csump, skb))
+> +			*csump = CSUM_MANGLED_0;
+> +		return 0;
+>  	}
 >  
-> -			if (uh->check || skb->ip_summed == CHECKSUM_PARTIAL) {
-> +			if (uh->check || skb_csum_is_seed(&uh->check, skb)) {
+>  	if (skb_ensure_writable(skb, l4csum_offset + sizeof(sum)) ||
 
-So the skb_csum_is_seed check here (and at the other sites in this
-patch) looks unnecessary for UDP.
+nit: Since skb_ensure_writable is already called here for the
+non-CHECKSUM_PARTIAL case, what do you think about pulling it up and
+reshaping the function like below (comments omitted for brevity)? That
+also avoids the unused skb_copy_bits on the CHECKSUM_PARTIAL path and
+drops skb_store_bits altogether:
 
-Additionally all the call sites handled here (and
-udp_partial_csum_update in patch 5) still unconditionally run
-if (!uh->check) uh->check = CSUM_MANGLED_0 right afterward, directly
-contradicting patch 4's comment that "A seed may legitimately be zero
-and must not be mangled."
+static int nft_payload_l4csum_update(const struct nft_pktinfo *pkt,
+				     struct sk_buff *skb, __wsum fsum,
+				     __wsum tsum)
+{
+	unsigned int l4csum_offset;
+	__sum16 *sum;
 
-Finally, on default IPv4 VXLAN/Geneve (nocheck, uh->check == 0, inner
-CHECKSUM_PARTIAL), if (uh->check || skb_csum_is_seed(...)) enters
-skb_csum_is_seed, misses sum == target, and loads
-skb_shinfo(skb)->gso_type on every single packet.
+	if (nft_payload_l4csum_offset(pkt, skb, &l4csum_offset) < 0)
+		return 0;
 
-I'd suggest simply using if (uh->check) which matches udp_manip_pkt and
-__udpv4_gso_segment_csum and is a single check with zero skb_shinfo
-touch.
+	if (skb_ensure_writable(skb, l4csum_offset + sizeof(*sum)))
+		return -1;
 
-[1] https://sashiko.dev/#/patchset/20261222092050.523576-1-lvjunyu%40cmss.chinamobile.com?part=1
+	sum = (__sum16 *)(skb->data + l4csum_offset);
+
+	if (skb->ip_summed != CHECKSUM_PARTIAL) {
+		nft_csum_replace(sum, fsum, tsum);
+		if (skb->ip_summed == CHECKSUM_COMPLETE) {
+			skb->csum = ~csum_add(csum_sub(~(skb->csum), fsum),
+					      tsum);
+		}
+		return 0;
+	}
+
+	inet_proto_csum_replace_by_diff(sum, skb, csum_sub(tsum, fsum), true,
+					nft_pf(pkt) == NFPROTO_IPV6);
+	if (*sum == 0 && !skb_csum_is_seed(sum, skb))
+		*sum = CSUM_MANGLED_0;
+	return 0;
+}
 
 -- 
 Ralf Lici
