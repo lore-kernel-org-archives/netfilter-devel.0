@@ -1,76 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798470352;
-	b=zTrxMjaj7LChBWLtRCYcpiWk7sE6xG0X0s3HLSRg2ysRbRf7/VF/qjX+PXHZiZJI5//M
-	 HjVRXBxdvu7j0e3w2PGMZmBgzRn9tSfK7SXNmI8o/vHd3DSyP+KnuPkiaHI+syKpPUYph
-	 jQlPLYSYefINJMdZuhNf+dxQ5KkY+eicnxXQkv5/gUxh3eS6BwTyPI84Ld/6NAHSFyh5t
-	 QEeQ9FQUk41zATtLs6WjhQXjCc+mI3rI8+/QK2PjbrA1j6fjhqRUH8LOvhVyq/6BtCEuX
-	 9uDeJXWtzDQ+nFZ8JCratlLouT+MWUPPHYpdRlGmIGnluI2KOHoZbKleo6lq1+MOB+A==
+	t=1798470951;
+	b=kYgSrRHD1GnTm3QLtVxV9ogfYnCrLCVLuILIFrJbVHOfOSMT1k8npvQ7zScnZnA/01rI
+	 OUhICEt+d085cywcd7LVVq4nKKmjLgBhCTYNihuuVUvNUqa8IxiV1zppLzIAlAgCPJUJa
+	 w7TFsyqsRipH0VBzIhIa6Ed7LnaBn15+sbsKjr2o+XtVUEO9PsC9Gp4pVvdvaZI+u9qKK
+	 HE+OnZ1UuzEjXV3+74qRB7ZJJHyAHH6mXWuygap9MzFBrtUBwjxSRuBuHM/MXm5VMKeV2
+	 ut1fovzOaFRQlmS10iq/stk4kPFjBCR/+QbvceGD2o41DoydbVLlz6HscUBiyP6mWOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798470352;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=+lCo/97DIO4RlA1YDwjJRx59OvNaXDrZdxKK0/zvzDg=;
-	b=2S66wAKZ6tkP3t1pNEF3GXcUAnAnB3aOWhBas8huv+wpuaknNGRPboKr27sUMaaHG8b8
-	 vnttNkZ03NghJnWQHynxJOgUUtAXoEMtdmNVagHacAnJQC7VVM7sQTrzY4p3dEya/K49/
-	 1AlLLHTWElbm/L3qjBwLHzwlNeudbMN8ZXdsH8O+yUpq4LHt0jTwW1qR50JvGPF+fqYx4
-	 gW/Ddci0hH831eNNU2vNzr8WjKLx4Wzi8PMA2fjlDHjCpevt1ZOvM5FIG8FMeUzI++sig
-	 Ffc9kcYzmNq0Q6hnmwJe1U1caKr8kelVMgDZMaxq9dSRY8jbJjnfNmH1uGxvTUQsqqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798470951;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=TA5bwtRsQeaRgMppvdAGEr7oQx9/uO8oZp+VBtcfCYM=;
+	b=SgGOVy6+C6N7yAcINk7aZzX59sUo6A1mbavsPbxBAt1YU276fPZKVbPoKw0L1u0Tu8lX
+	 eY8NTtNnLSEzGu3kPprvgHoXWeNykxeE2PwQIo7PN5VZqeYviD6bNqipkOjP+bc2IjH/x
+	 k89lncSfTtpuJe1B9oah6KmTArXHITXgq6Xe4B0yrgcFFeI7Zh5b5emTcBkkt4jpDsM9L
+	 3yo6fhebfKObARPtARQQhyqLuRDxdOOjSvQ3M3mWeyp9YO0vAXze93USayHlMOlJK9xea
+	 Hjingw2QlF7g7bXcf5mYx6uEqqTVo2shNCBKNMyRQhhFIK0FzkXI2mFohztpmw43XfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dBvAGqbk;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oPtHM8wh;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B24606A31F;
-	Mon, 28 Dec 2026 15:05:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93B24606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA502606A31F
+	for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 15:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA502606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dBvAGqbk
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jyfm61nxTz9v1g;
-	Mon, 28 Dec 2026 16:05:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798470342;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+lCo/97DIO4RlA1YDwjJRx59OvNaXDrZdxKK0/zvzDg=;
-	b=dBvAGqbkXEYbi1qvWjCpLGGDXrwpvd7CseWbzIeSc7k8MNC0t6Sp0ojhCxYpSPzztyfwui
-	8nAKnf82Tp6yT8aT+Ux1TAMKeQ9gPnxhz+InVnEHWXzGyANgjx0O5FlruRVRvSiJCDmJoQ
-	QUKQ4xwneN8ge9p+o332RLTjy2nE3hXJNPzV1FDOivub6p+N7cGwExiGcmELg8Pv1Jtv2Y
-	d+klR3cLzK6w9OiytyMW2pelFn6nAIH06DMxHS7JPfLdR8772D0uqfgVWqoZSO4yGT77Rc
-	3lSugRk3NNBMP+TejA9f+lgIP+Ei54ZGaC8n8IYitgwhQi55cMuWjKZIHuOujw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	horms@kernel.org,
-	pablo@netfilter.org,
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oPtHM8wh
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so44948805e9.2
+        for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 07:15:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798470949; x=1799075749; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TA5bwtRsQeaRgMppvdAGEr7oQx9/uO8oZp+VBtcfCYM=;
+        b=oPtHM8whoQizHzF204CNZdQ9LgzLi6daK1oDi3EKZCaFwjRtc7gJlZuMnKYbADOfhH
+         3QI+oTywkYTxh/gLk4sRFU0lD5nGBU5vikKx3+HzmuLDD8/jjaKx7bx6NWxQjwlRuXIo
+         WABebGrVK691SsIGKShWwCykmTJ/C4OA9+jUkNT+g8cv1kpZE2ndJITWjPihAHFk06DN
+         2asp6/NplsUUPUxWJDlcTEjieRtj73QVIHACIfq1E2gGpa74gBnP1hQwA7xzXGAiRRdc
+         ocRxY+UMZ14n/TSMpO4Yx3BKgjM4iIcdTai811yxob+xosv4kdzjdhxeb1K0yQ20twXq
+         pXnw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798470949; x=1799075749;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TA5bwtRsQeaRgMppvdAGEr7oQx9/uO8oZp+VBtcfCYM=;
+        b=J7DUfNCZa1tS+gA95s09glaBwzwbXmwe0iSaG1XCZm8iiYKqwDZNwaMR7FLMrQvL+l
+         3OvA8lwAENCt4VvBsYSGahsnPmEvNNccDNYCsUvMvOUxhlDJRGeueZ8n3m/HrkwguaLT
+         1oaUZUuN2Vkw/MyjlLmHYLtWZQuBhOwRXqFQ2xlLskNBbRGY++iT+X4W4Km8axwzjTRY
+         fVO6ujOqQeWDn4C7ulfmCWYphfuhBmCzLnLSII1YoN1N66mRbhVyb1WcQRZ0y1CwaTdW
+         hZ+ePYPj4YTNMv88ZSfQ4f15CPPgoSND8Z3RPsFbuHe4/MQP3aG//S9aY8tERixFEXI6
+         SuRw==
+X-Forwarded-Encrypted: i=1; AL+hErHUlRQyijMqe84Z0aL+R0t3vnWv1iLhE7OMgIICFdP0TxVMdzIfwFoi1a8If0LLR58ArCKKBTt75H3M9bRWlAw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uERJwokS23Uaf2L3VTHhIw8PDLm8yWjldiaejXzyNYEttKaJmVX
+	AkiQZJKGoAym0FDY6Ffp9U20RQ967MjtoOg6E2khp2k2nx1+o9ejmA7W
+X-Gm-Gg: AZFdTZeGL8PwzCzq2lQLBPgK8OfT3bgProDNnHWOVGghgmIelf5Tc2gIkZAG17RR0Xy
+	MeSWi5BLDVHnKYFffF9tqVbCeCxYGMgxX0eejrziJ5LzVtov5bO2/eSKaANf7pEhtzERIqwg/BQ
+	Efx6rjjK7FgtG5L/6EmUJ4U0n61DWoXsFl4bxqXLpDXYPAtwzaFb+rhiv2rpEEUvXxkMqPM3khP
+	SyZl0mC5STDEeJ14ymHUlEbu0AjloAlVQ+7vkvfqrtFjfTdUqnJu66PqH49R60tVr/l7ZJJvFnS
+	Fs8UI8D0bQzrwCf6bqsrAcKI/J8JSK7zuRlSwQti0Egq0+WVF8a14okPN/2QS/u7vsVIrV2wxOX
+	uWOjSIISvv42c/Jaiv74+mf4Qk2f4tmW/+QKEzIyxu3WdijQnvKMSvR0ube04KXl90cBq2ruvyV
+	gXoahafO3xs2+teN2VVfYut+PTJkgQj9PBqdeGQjS8BKV9Kl33k761Lo4ZxzZZsvo6tj66Gknvx
+	Wnt1KpPGZXZYRVB00552DtGr4m/k/mQNjXYUWmvDI4v2k5Ycy+IKpNJeAFSR6N2nwL12+ucJYcY
+	Z2XJQ0jIHtBgZgHfcDoK/GOEavAayErfVsTALbxBrDKsP8XW
+X-Received: by 2002:a05:600d:82d1:b0:4bd:bcf1:8f7f with SMTP id 5b1f17b1804b1-4bdcf8d60cbmr331737755e9.19.1798470949202;
+        Mon, 28 Dec 2026 07:15:49 -0800 (PST)
+Received: from metepc ([46.197.184.18])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm724642345e9.4.2026.12.28.07.15.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 07:15:48 -0800 (PST)
+From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
 	netfilter-devel@vger.kernel.org,
-	bpf@vger.kernel.org
-Subject: Re: [PATCH RFC net-next v2 2/5] docs: checksum-offloads: describe inet_proto_csum_replace*() behaviour
-Date: Mon, 28 Dec 2026 16:05:28 +0100
-Message-ID: <20261228150529.678032-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228024749.1312869-3-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261228024749.1312869-3-lvjunyu@cmss.chinamobile.com>
+	coreteam@netfilter.org
+Subject: [PATCH nf] netfilter: xt_CT: clear template helper pointer on rule removal
+Date: Mon, 28 Dec 2026 18:07:13 +0300
+Message-ID: <20261228151525.310165-1-omermetekaya0@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -80,63 +97,39 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jyfm61nxTz9v1g
 
-On Mon, 28 Dec 2026 10:47:46 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
-> Describe how the checksum rewriting helpers tell a pseudo-header seed
-> from a complete checksum under CHECKSUM_PARTIAL, and that the helpers
-> do not treat a zero checksum field specially, so callers that may
-> rewrite a disabled UDP checksum have to test for it themselves.
->
-> Suggested-by: Ralf Lici <ralf@mandelbit.com>
+xt_ct_put_helper() drops the helper reference held by the conntrack
+template but leaves help->helper in place.  The template can outlive the
+rule: an skb sitting in nfqueue still holds a reference on it.
 
-Erm... not that I remember actually :)
+If the helper is unregistered before the packet is reinjected,
+nf_conntrack_in() passes the template to __nf_ct_try_assign_helper(),
+which then calls refcount_inc_not_zero() on freed memory.
 
-[...]
-> +LCO and checksum rewriting helpers
-> +----------------------------------
-> +
-> +When a header rewrite changes fields that are covered by a checksum field,
-> +inet_proto_csum_replace4(), inet_proto_csum_replace16() and
-> +inet_proto_csum_replace_by_diff() update that field.
-> +
-> +Under CHECKSUM_PARTIAL, two kinds of checksum fields hold the
-> +pseudo-header seed that the device combines with the checksum it
-> +computes, and both are updated as seeds:
-> +
-> +  - the offload target, the field at csum_start + csum_offset;
-> +  - the outer UDP checksum of a GSO tunnel (SKB_GSO_UDP_TUNNEL_CSUM),
-> +    which lies before csum_start.  After a GSO partial segmentation
-> +    (SKB_GSO_PARTIAL) it holds a complete checksum instead.
-> +
-> +skb_csum_is_seed() identifies these fields.
-> +
-> +Any other checksum field in the packet holds a complete checksum, for
-> +instance the LCO checksum of a locally generated encapsulated packet, a
-> +transport header aggregated by GRO, or a transport header embedded in an
-> +ICMP error.  It is updated in place, in the same way as when ip_summed is
-> +not CHECKSUM_PARTIAL.
-> +
-> +The helpers do not treat a zero checksum field specially when they
-> +update a complete checksum: zero is a valid checksum value, and a caller
-> +that chains several updates on the same field relies on a zero
-> +intermediate result being updated by the next call.  A UDP checksum of
-> +zero means that the checksum is disabled and cannot be told apart from a
-> +complete checksum of zero, so a caller that rewrites a UDP checksum under
-> +CHECKSUM_PARTIAL leaves a zero field alone unless skb_csum_is_seed()
-> +reports it, as it already does for the other ip_summed values.
+Clear the pointer before dropping the reference, like
+nf_ct_destroy_timeout() does for the timeout policy.  The helper is
+released via kfree_rcu(), so concurrent readers remain safe.
 
-This sits under the LCO section, yet much of it describes non-LCO cases
-(offload target, GSO tunnel seed, GRO, ICMP errors) and the last
-paragraph reads like caller-contract instructions for
-inet_proto_csum_replace*.
+Fixes: ac46f3f35b6e ("netfilter: nf_conntrack_helper: add refcounting from datapath")
+Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+---
+ net/netfilter/xt_CT.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Keeping a short 3-4 line note under LCO pointing to skb_csum_is_seed
-(and moving any remaining detail into kernel-doc on
-inet_proto_csum_replace4/skb_csum_is_seed) would fit much better IMHO
-(and you could probably merge this into the previous patch).
-
+diff --git a/net/netfilter/xt_CT.c b/net/netfilter/xt_CT.c
+index 205bc6dd9812..40f3736831e4 100644
+--- a/net/netfilter/xt_CT.c
++++ b/net/netfilter/xt_CT.c
+@@ -148,6 +148,7 @@ static void xt_ct_put_helper(struct nf_conn_help *help)
+ 	 * already detached (post-replacement).
+ 	 */
+ 	helper = rcu_dereference_raw(help->helper);
++	RCU_INIT_POINTER(help->helper, NULL);
+ 	if (helper)
+ 		nf_conntrack_helper_put(helper);
+ }
 -- 
-Ralf Lici
-Mandelbit Srl
+2.43.0
+
