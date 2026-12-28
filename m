@@ -1,74 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.247.119
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798466633;
-	b=jIjpp6mylK9CKSxijs1MNqzEv1XUcDaOUG/sypcjxcyEIoU4hBIM2VYR1kKrQrkoKIHf
-	 y5wQ2biwOJoSOfAezejk12u8gZt371jyfJnEbtx19yBjX1z06f5KLb8KiWo4ArMILNy8C
-	 gICCLIjK4K9/hn6JWQbaBmrcwNYBwpSLFEuq14wAFiVkiXi99T2tD2IbAC8WRPmIp9mdl
-	 wE4kf7Ty+LHL8Mg9OUNAJFbDomP3WsxBrNmza2zmfzlZV7gkH68x9B3b2G8Vv3LtLQ9/B
-	 34AV7QFCI41brH8nm/Auq0zzPuHg09AKyyl8UFuqEmhUCdFIWT5J0e7yBCneENshEzQ==
+	t=1798466967;
+	b=crK7+RKhkh7psIg2X1MKWBoUjvntyma2Nh/qzk8ubWHSD7+jAkxw/cG1UuNYe7DDtmij
+	 FszqftsgQKo8fxWp4m0RaJ9rYrfEok1znDEe+deT5PrSZbd50rlpPwucME03/Rw6/2pF+
+	 cj0zsDhYlU8WeoiyMrrDvBmEFit75BN6TCWBx+6lY66pizBd5hBIbsV4xepshe6mQeWqI
+	 xl48YXrHHXi48GIhxK3AyFbUavLVX/tf6yhdnwRjnI77CtFpbdInKaxDHm4foYDRvmCva
+	 1ix0bvey7+fOS0mJROnHgwv4pR30nyoV+454n2uQbGxRR7iGDvwQlFVd3n/xO6d/tHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798466633;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-Virus-Scanned:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Spam-Status:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Queue-Id:
-	 X-Rspamd-Action:X-Rspamd-Server:X-NC-CID;
-	bh=+X9g0clbUrSFB9Wz4DcfjD7dP2Y+pCe0dfRVK5jDGVE=;
-	b=AExrYigCHmq2Rct+y3mQ8pcq9OL3dRp4N96cFWj9/MuMzo19ySlAC3uANjHhVA0wbmjC
-	 aJIItdbRj5nMcDlomtDeGiBoCrTXxouOLry5EVr6EDJyq83Mg8ZgmvYYsmMPAZsmsVZMj
-	 +BsfYUxPeqY4Oq08akEBXa5L1tUHLDgcksicnrZ3PCaU/vsowAsXHr0jW6Y4Ygt4jlGfj
-	 givnjYEUVpDBkJ40z0xbAsD5Fwc7A5ZVVc1uDbEDIqowiFpi259EPr2uvDRFUaAibqoIT
-	 7kap4rUv41CQmFxBDUg2l2mgElg69n+n6OCB82wd+I3o9qR57aiWlbGuUlT+uWPHKug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798466967;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=nz5g453tLmBEFYwmS4+fgS2DXgnvhZf2KSPegmIr4h8=;
+	b=SCuxeuR5h5twQWxvGKMlAN7OShLxI7Xt42CCWdurwf6wSA7Zs8P39noa4ih4ZD38Qau+
+	 iDxz24oGYxyut2F4q48N+lAn2OnyEYOt2/ApzgXCyRT2M+x7wXTF1hGhEpA2qXkngSSD5
+	 p/hqCG8oh8tHWehAifOwfkubNlEXsWvazXm1KMlHnE7AjsAKcsG81bQE8rLMIWQL3onQZ
+	 VBBbbTzuPw9nBL3fHke/YHmnnyXWWjN7IJaEfwnV6INVRiIL/7t3fccKNV9baOX0V7isx
+	 oDqgOsT+1WHfk4BPWyiXJhlZNLW/uGXdA1DMle8aKFj5WZbbyL9YsiLJrADPgwd1jZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goerisch.eu;
-	spf=pass smtp.mailfrom=goerisch.eu;
-	dkim=pass header.d=goerisch.eu header.i=@goerisch.eu header.a=rsa-sha256 header.s=key2 header.b=hN7HajQg;
-	arc=none smtp.remote-ip=46.38.247.119
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [46.38.247.119])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n66e+7Ws;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85DBF606A31F;
-	Mon, 28 Dec 2026 14:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85DBF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=goerisch.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goerisch.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38CD606A31F;
+	Mon, 28 Dec 2026 14:09:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=goerisch.eu header.i=@goerisch.eu header.a=rsa-sha256 header.s=key2 header.b=hN7HajQg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=goerisch.eu; s=key2;
-	t=1798466547; bh=CIPTxKScgubZWhg6OWRbsmjxYirGSIASVPsrKa3gFnQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=hN7HajQg1cHsIoT4DF98yU4pBsXsDEFKrZy+xfO6fU/yxpnnQ4/0FlU06iDCL90gm
-	 SnTfjV1wwFOqu6LrSQoFmbiXiomaIkGrC6ImQ22W8PJ+DDQ/T+2ldu7Os35fFoEICh
-	 8vxGStlLj7d46+s3HaSUYpdCIfo+DlWdDrDPW3GkIdr0YwuNeKg/EVVIqr5UnHa3Wd
-	 1qdqHnXz2ce4C5oYKtnlEtGen+bcXrrnrj6J4SShbe0MNMoBheQK65tbIAeUnQTK8u
-	 0NTsK04ZE0PKUmZVE3rQK28L+IhVGCqA5jT1OpLoYxCcf49d/racYWk52MxKhLTRlq
-	 a9SN/vRu4BWuA==
-Received: from mors-relay-8404.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jydM75dTbz8J9b;
-	Mon, 28 Dec 2026 15:02:27 +0100 (CET)
-Received: from policy01-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8404.netcup.net (Postfix) with ESMTPS id 4jydLN6wSQz4vyh;
-	Mon, 28 Dec 2026 15:01:48 +0100 (CET)
-X-Virus-Scanned: Debian amavis at policy01-mors.netcup.net
-X-Spam-Flag: NO
-X-Spam-Score: -2.9
-X-Spam-Level: 
-Received: from mxe80c.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy01-mors.netcup.net (Postfix) with ESMTPS id 4jydLT6VHHz8tQ0;
-	Mon, 28 Dec 2026 15:01:53 +0100 (CET)
-Received: from [IPV6:2a02:908:c211:cd18:b34:1c79:af58:76d4] (unknown [IPv6:2a02:908:c211:cd18:b34:1c79:af58:76d4])
-	by mxe80c.netcup.net (Postfix) with ESMTPSA id C39A21C438C;
-	Mon, 28 Dec 2026 15:01:52 +0100 (CET)
-Authentication-Results: mxe80c;
-        spf=pass (sender IP is 2a02:908:c211:cd18:b34:1c79:af58:76d4) smtp.mailfrom=goetz@goerisch.eu smtp.helo=[IPV6:2a02:908:c211:cd18:b34:1c79:af58:76d4]
-Received-SPF: pass (mxe80c: connection is authenticated)
-Message-ID: <5db2e431-4f63-4aeb-ab00-3d7d16010a29@goerisch.eu>
-Date: Mon, 28 Dec 2026 15:01:51 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n66e+7Ws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 854161F000D9;
+	Mon, 28 Dec 2026 14:09:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798466967;
+	bh=nz5g453tLmBEFYwmS4+fgS2DXgnvhZf2KSPegmIr4h8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=n66e+7Wsvj4Z+5kqLU+9+j8mvA8ZrqB3mNaxJpbUax7fwsyR80DKx1cRiCRy9au0T
+	 tHr7PguIINqaB2L+UCcFwdr/Er5ICMlF7R7bgOOHH3qrAJkaMFbJj4CNwJkWyR+jQo
+	 tb+kIqZoGoSpwjUu+iH5mcM7Q2La9kIeJvJO/HaJ0q87FFt7Y0slVgBmRjxP1SCoh7
+	 wH+LUPddEsxXyHBVGQKVA1k8VuSUBrLBH4qCZgc/40tQcA2D313gTbMmLwAChH/CHY
+	 irbqV/jX08iTzF2fZKgvS4GiLMsFrjATAYEXlo4O4q2w35/LrUTjPoFvWvu/YJukKO
+	 FkzbY0KJHFPSA==
+Subject: Re: [PATCH net] net: bridge: Run prerouting Netfilter hook on
+ link-local frames
+From: netdev-bot+sashiko@kernel.org
+To: karol@lacina.io
+Cc: netfilter-devel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
+ razor@blackwall.org, idosch@nvidia.com, pablo@netfilter.org, fw@strlen.de,
+ phil@nwl.cc, netdev@vger.kernel.org, bridge@lists.linux.dev,
+ coreteam@netfilter.org
+Date: Mon, 28 Dec 2026 14:09:26 +0000
+Message-ID: <179846696604.179043.9312235402430392907@kernel.org>
+In-Reply-To: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
+References: <d19f5b56-6545-4b7f-a74c-01493598287c@lacina.io>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -78,117 +65,296 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC net-next v3 15/15] docs: networking: add ipxlat guide
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: netdev@vger.kernel.org, netfilter-devel@vger.kernel.org,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, David Ahern <dsahern@kernel.org>,
- Ido Schimmel <idosch@nvidia.com>, Willem de Bruijn <willemb@google.com>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
- Phil Sutter <phil@nwl.cc>, coreteam@netfilter.org,
- linux-kernel@vger.kernel.org, =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?=
- <toke@kernel.org>, Beniamino Galvani <bgalvani@redhat.com>,
- =?UTF-8?Q?Daniel_Gr=C3=B6ber?= <dxld@darkboxed.org>,
- Antonio Quartulli <antonio@mandelbit.com>,
- Xavier Hsinyuan <XavierHsinyuan@outlook.com>,
- =?UTF-8?Q?David_H=C3=A4rdeman?= <david@hardeman.nu>,
- Alberto Leiva Popper <ydahhrk@gmail.com>,
- =?UTF-8?Q?Maciej_=C5=BBenczykowski?= <maze@google.com>,
- ipv6@lists.monostack.org
-References: <cover.1796635693.git.ralf@mandelbit.com>
- <023c678a7edc75fc3fbea2fb253f193e1b99e11f.1796635693.git.ralf@mandelbit.com>
- <31c3a87e-d061-4ea6-bf7e-f2b510dc0d11@goerisch.eu>
- <20261227131114.296414-1-ralf@mandelbit.com>
-Content-Language: en-US, de-DE, en-GB
-From: Goetz Goerisch <goetz@goerisch.eu>
-In-Reply-To: <20261227131114.296414-1-ralf@mandelbit.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179846651333.1953505.3308861878302717531@mxe80c.netcup.net>
-X-Rspamd-Queue-Id: C39A21C438C
-X-Rspamd-Action: no action
-X-Rspamd-Server: rspamd-worker-8402
-X-NC-CID: EE23vDwlLSy7M06j4CDHsy1rrcCTS/Kcm6DfycXQpCoX
 
-Hi Ralf,
-Thank you for your feedback.
+Thank you for your contribution! Sashiko AI review found 8 potential
+issue(s) to consider.
 
->> draft-ietf-v6ops-nat64-wkp-1918-14 updates RFC 6052 Section 3.1 to lift
->> this restriction so non-globally reachable IPv4 addresses are reachable
->> using 64:ff9b::/96 (and public DNS64).
->> Specifically, the draft mandates that CLATs translate non-globally
->> reachable IPv4 addresses under the WKP by default, while PLATs must
->> provide a configuration toggle to allow or drop them.
->>
->> Before freezing the netlink UAPI, consider making this behavior
->> configurable on the ipxlat object (e.g., via an optional flag to allow
->> non-global IPv4 addresses under 64:ff9b::/96) rather than hardcoding the
->> drop in the kernel.
-> 
-> Good to know that this limitation is being lifted as it makes ipxlat
-> carry less arbitrary-looking policy, so I'm happy to get rid of this
-> filter in the next revision. What I'm less convinced about, at least for
-> now, is making this configurable through an ipxlat-specific UAPI option.
-> 
-> I see [2] mandates it for PLAT, but the knob can also be synthesized
-> through facilities Linux already exposes, namely nftables rules that
-> reproduce the drop. That is clunkier than a flag, since it needs a set
-> of about 15 non-global IPv4 prefixes but a PLAT is likely filtering
-> bogons already, and RFC 6052 section 5.3 asks that packets to or from
-> IPv4-embedded addresses get the same filtering as those to or from the
-> embedded IPv4 addresses, so the drop becomes part of a filter the PLAT
-> should have anyway. It also keeps ipxlat agnostic of (unsettled) policy
-> and its UAPI smaller, without ruling out such an option later if needed.
-> 
-> This would of course come with documentation, maybe a "Filtering"
-> section showing where translated packets meet the IPv4 filters. With the
-> placement of the PLAT example (6->4 at postrouting, 4->6 at prerouting),
-> 6->4 packets enter IPv4 at LOCAL_OUT rather than FORWARD, so the filter
-> belongs in an IPv4 output or postrouting chain, while 4->6 replies leave
-> IPv4 at prerouting before routing, so they need an IPv4 prerouting
-> filter with a priority before the translation rule's.
-> 
-> Would this work for you?
+Critical: 0 · High: 3 · Medium: 3 · Low: 2
 
-[2] updates WKP prefix handling to:
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-- CLAT MUST translate non-global IPv4 addresses using WKP unless there 
-is a configuration option.
+- [High] The commit message says it is "consistently running both
+  prerouting and input hooks on all non-forwarded link-local frames",…
+- [High] The new is_link_local_ether_addr(h_dest) drops in
+  br_nf_pre_routing() (net/bridge/br_netfilter_hooks.c) also hit link-…
+- [High] The new guards in br_nf_pre_routing()
+  (net/bridge/br_netfilter_hooks.c) test the current destination MAC,…
+- [Medium] The commit message does not disclose that existing firewall
+  rulesets will behave differently.
+- [Medium] The new NF_BR_PRE_ROUTING call in br_handle_frame()
+  (net/bridge/br_input.c) ignores…
+- [Medium] The new NF_BR_PRE_ROUTING nf_hook() call in br_handle_frame()
+  (net/bridge/br_input.c) uses br_handle_local_finish() as its okfn, but…
+- [Low] The commit message describes a user-visible defect in
+  br_handle_frame() and says "This patch fixes the above issue", but it…
+- [Low] The commit message says stolen frames are passed to
+  br_handle_frame_finish "instead of br_handle_async_local_finish".
 
-- PLAT MUST translate unless disabled by configuration option.
+--
 
-Having the filtering separate from ipxlat for PLAT use case, is fine for 
-me, as long as for the CLAT use case it is always translated.
+net: bridge: Run prerouting Netfilter hook on link-local frames
 
-Thank you for considering.
+This commit runs the bridge prerouting hook before the input hook for
+link-local frames that br_handle_frame() delivers locally. It also makes
+br_nf_pre_routing() drop IPv4 and IPv6 frames with a link-local destination
+MAC, using a new drop reason, so that br_netfilter does not divert them into
+br_handle_frame_finish().
 
-> Host CLATs may eventually be better served by a different harness of the
-> same engine, e.g. a device, but that's outside this series.
+> Before this patch, arbitrary frames arriving through bridge ports with
+> a link-local destination address would only be processed by the input hook.
+> That contradicts the user documentation for nftables, which unconditionally
+> says that the prerouting hook is called before any routing decision is
+> made.
 
-Possibly.
-Currently we have 3 eBPF implementations for CLAT and two out of tree 
-kernel modules. With ipxlat being available they could be potentially 
-replaced.
+[Severity: Medium]
+Could the commit message also describe the effect on existing rulesets?
 
-> Agreed, I'll note that computing the checksum is the default RFC 7915
-> describes and that the rule is how to get its optional drop (I'd still
-> present it in the doc as a consequence of keeping policy out of the
-> translator rather than as RFC compliance, for the same reason as the WKP
-> point above). The Wi-Fi Calling case is a good concrete example and I'll
-> mention it.
+Until now, bridge prerouting chains never saw locally delivered link-local
+frames handled by the default case in br_handle_frame() in
+net/bridge/br_input.c, such as LACP (01:80:C2:00:00:02) and 802.1X
+(01:80:C2:00:00:03).
 
-Please note that an update [4] to RFC7915 is also underway.
+With this change, any non-accept verdict from NF_BR_PRE_ROUTING makes
+br_handle_frame() return RX_HANDLER_CONSUMED. A prerouting chain with a
+default-drop policy or an EtherType allowlist would start discarding these
+frames after a kernel upgrade, with no change to the ruleset.
 
->> [1] https://datatracker.ietf.org/doc/draft-ietf-v6ops-claton/
->> [2] https://datatracker.ietf.org/doc/draft-ietf-v6ops-nat64-wkp-1918/
->> [3] https://datatracker.ietf.org/doc/draft-ietf-v6ops-6mops/
-[4] https://datatracker.ietf.org/doc/draft-ietf-v6ops-rfc7915-bis/
+A prerouting queue rule would lose them even when userspace accepts, since
+br_handle_local_finish() frees the reinjected frame.
 
-> Thank you for your interest in ipxlat!
+> This patch fixes the above issue by consistently running both prerouting
+> and input hooks on all non-forwarded link-local frames.
 
-Looking forward ipxlat being available.
+[Severity: Low]
+Should this have a Fixes: tag? The message describes a user-visible defect in
+br_handle_frame() and says the patch fixes it, but the only trailer is the
+Signed-off-by.
 
-Best regards,
-Goetz
+Documentation/process/maintainer-netdev.rst says:
+
+    for fixes the Fixes: tag is required, regardless of the tree
+
+The message also doesn't say how long the behaviour has existed or whether a
+backport is wanted. If this is intended as a behavioural change instead, could
+the message present it that way?
+
+> Running the prerouting hook on link-local frames does introduce a bit of
+> complexity though, because when br_netfilter is enabled, the frame may be
+> stolen by br_nf_pre_routing, which will later pass it down to
+> br_handle_frame_finish instead of br_handle_async_local_finish. But that
+
+[Severity: Low]
+This isn't a runtime bug, but is br_handle_async_local_finish the intended
+name here? No function with that name exists in the tree.
+
+Both nf_hook() calls in br_handle_frame() pass br_handle_local_finish() from
+net/bridge/br_input.c as the okfn.
+
+> diff --git a/net/bridge/br_input.c b/net/bridge/br_input.c
+> index 74f8436dd905e..5706ead376b33 100644
+> --- a/net/bridge/br_input.c
+> +++ b/net/bridge/br_input.c
+
+[ ... ]
+
+> @@ -432,7 +432,10 @@ static rx_handler_result_t br_handle_frame(struct sk_buff **pskb)
+>  		 * On 1 the frame is passed on here. The okfn() only runs if a
+>  		 * queued frame is reinjected later, and must consume it then.
+>  		 */
+> -		if (nf_hook(NFPROTO_BRIDGE, NF_BR_LOCAL_IN,
+> +		if (nf_hook(NFPROTO_BRIDGE, NF_BR_PRE_ROUTING,
+
+[Severity: High]
+Do all non-forwarded link-local frames reach this call? The commit message
+says both hooks now run consistently on all of them, but two addresses still
+return from inside the switch in br_handle_frame(), before either hook:
+
+	case 0x00:	/* Bridge Group Address */
+		...
+		*pskb = skb;
+		__br_handle_local_finish(skb);
+		return RX_HANDLER_PASS;
+	...
+	case 0x0E:	/* 802.1AB LLDP */
+		...
+		*pskb = skb;
+		__br_handle_local_finish(skb);
+		return RX_HANDLER_PASS;
+
+This applies to 01:80:C2:00:00:00 when STP is enabled and bit 0 is not in the
+forward mask, and to 01:80:C2:00:00:0E when bit 14 is not in the forward mask.
+
+Neither branch checks the EtherType. Can an adjacent sender put any payload,
+including IPv4 or IPv6, behind these addresses and avoid every bridge
+prerouting and input rule? The source MAC can still be learned into the FDB,
+and the frame is still delivered on the port.
+
+The early returns predate this patch and were deliberate. Commit 56fae404fb2c
+says no LOCAL_IN hook will be called for the Bridge Group Address, and commit
+baedbe55884c says netfilter will never receive LLDP packets coming through a
+bridge port.
+
+If that exemption is meant to stay, could the commit message say so?
+Otherwise, should these two cases also go through the hooks?
+
+> +			    dev_net(skb->dev), NULL, skb, skb->dev, NULL,
+> +			    br_handle_local_finish) == 1 &&
+
+[Severity: Medium]
+Is br_handle_local_finish() the right okfn for the prerouting hook? It is
+terminal, so an accepted frame never continues to NF_BR_LOCAL_IN:
+
+net/bridge/br_input.c:br_handle_local_finish() {
+	__br_handle_local_finish(skb);
+	kfree_skb(skb);
+
+	return 0;
+}
+
+If a bridge prerouting rule queues a non-forwarded link-local frame to
+userspace and userspace returns NF_ACCEPT, the sequence looks like this:
+
+nf_reinject()
+  remaining NF_BR_PRE_ROUTING hooks
+  entry->state.okfn() -> br_handle_local_finish()
+    __br_handle_local_finish()    source MAC may be learned
+    kfree_skb()                   accepted frame is freed
+
+The frame is lost without reaching the port's protocol handlers, and its
+source MAC can be learned although the input rules never evaluated it.
+
+Frames queued at NF_BR_LOCAL_IN were already lost this way, as commit
+98382d41f92f notes. This patch extends the loss to prerouting queue rules,
+which did not affect frames such as LACP and 802.1X before.
+
+[Severity: Medium]
+What happens here when a prerouting hook sets br_netfilter_broute? Both
+ebt_broute() and the nft "meta broute set 1" statement ask for the frame to be
+routed instead of bridged by setting this flag while the hook returns
+NF_ACCEPT.
+
+The existing dispatcher for this hook, nf_hook_bridge_pre(), checks the flag
+after every accept:
+
+	case NF_ACCEPT:
+		if (BR_INPUT_SKB_CB(skb)->br_netfilter_broute) {
+			*pskb = skb;
+			return RX_HANDLER_PASS;
+		}
+		break;
+
+The plain nf_hook() call cannot see the flag, and br_handle_frame() does not
+check it afterwards. A brouted link-local frame would still run the remaining
+prerouting hooks and NF_BR_LOCAL_IN, any of which may drop it, and its source
+MAC can be learned into the bridge FDB.
+
+If it is an IP frame and br_netfilter is active, wouldn't the new check in
+br_nf_pre_routing() drop the frame that the broute rule asked to route?
+
+> +		    nf_hook(NFPROTO_BRIDGE, NF_BR_LOCAL_IN,
+>  			    dev_net(skb->dev), NULL, skb, skb->dev, NULL,
+>  			    br_handle_local_finish) == 1) {
+>  			*pskb = skb;
+> diff --git a/net/bridge/br_netfilter_hooks.c b/net/bridge/br_netfilter_hooks.c
+> index e15355ff215a7..9b44b821bc4a5 100644
+> --- a/net/bridge/br_netfilter_hooks.c
+> +++ b/net/bridge/br_netfilter_hooks.c
+> @@ -510,6 +510,9 @@ static unsigned int br_nf_pre_routing(void *priv,
+>  			return NF_DROP_REASON(skb, SKB_DROP_REASON_IPV6DISABLED, 0);
+>  		}
+>  
+> +		if (is_link_local_ether_addr(eth_hdr(skb)->h_dest))
+> +			return NF_DROP_REASON(skb, SKB_DROP_REASON_LINK_LOCAL_MAC, 0);
+> +
+
+[Severity: High]
+Can this check in br_nf_pre_routing(), and the matching IPv4 one below, also
+drop link-local frames that the bridge is configured to forward?
+
+In br_handle_frame(), a matching bit in the bridge or per-port group_fwd_mask
+takes the forward path, as does 01:80:C2:00:00:00 with STP disabled:
+
+	fwd_mask |= p->br->group_fwd_mask;
+	if (fwd_mask & (1u << dest[5]))
+		goto forward;
+
+That path runs the same hook list:
+
+br_handle_frame()
+  goto forward
+  nf_hook_bridge_pre()
+    br_nf_pre_routing()
+      NF_DROP_REASON(skb, SKB_DROP_REASON_LINK_LOCAL_MAC, 0)
+
+With br_netfilter loaded and call_iptables or call_ip6tables enabled (both
+default to 1), an IPv4 or IPv6 frame on this path is now freed. Before this
+patch it continued to br_handle_frame_finish() and was forwarded.
+
+This seems to contradict the documented meaning of IFLA_BR_GROUP_FWD_MASK,
+IFLA_BRPORT_GROUP_FWD_MASK and the sysfs group_fwd_mask attribute, none of
+which mention an exception for IP payloads.
+
+The drop is only needed for frames on the non-forwarded local path. Should
+the check test the path chosen by br_handle_frame() instead of the
+destination MAC?
+
+>  		nf_bridge_pull_encap_header_rcsum(skb);
+>  		return br_nf_pre_routing_ipv6(priv, skb, state);
+>  	}
+> @@ -521,6 +524,9 @@ static unsigned int br_nf_pre_routing(void *priv,
+>  	    !is_pppoe_ip(skb, state->net))
+>  		return NF_ACCEPT;
+>  
+> +	if (is_link_local_ether_addr(eth_hdr(skb)->h_dest))
+> +		return NF_DROP_REASON(skb, SKB_DROP_REASON_LINK_LOCAL_MAC, 0);
+> +
+
+[Severity: High]
+Can an earlier prerouting hook that rewrites h_dest defeat this check and the
+IPv6 one above? They read the current destination MAC, not the path that
+br_handle_frame() already chose.
+
+The ebtables nat PREROUTING hook runs at priority -300, before
+br_nf_pre_routing() at 0, and both ebt_dnat_tg() and ebt_redirect_tg()
+overwrite h_dest.
+
+For an IP frame to 01:80:C2:00:00:03 with call_iptables or call_ip6tables
+enabled and a matching dnat or redirect rule, this appears possible (IPv4
+shown):
+
+br_handle_frame()                 link-local branch, p->state not checked
+  nf_hook(NF_BR_PRE_ROUTING)
+    ebt_dnat_tg()                 rewrites h_dest
+    br_nf_pre_routing()           check no longer matches, frame stolen
+      br_nf_pre_routing_finish()
+        br_handle_frame_finish()
+
+In the non-MST case, br_handle_frame_finish() itself rejects only
+BR_STATE_DISABLED and BR_STATE_LEARNING. The other states are normally
+filtered under the forward label in br_handle_frame(), which this branch never
+reaches.
+
+With VLAN filtering off, could a frame received on a port in
+BR_STATE_BLOCKING or BR_STATE_LISTENING then be forwarded, flooded or passed
+up?
+
+There is a second effect for frames that br_netfilter does not steal, such as
+non-IP frames. br_handle_frame() never re-reads h_dest after the hook, so the
+rewrite has no effect on the forwarding decision and the frame is still
+delivered locally on the port.
+
+Before this patch these frames never entered NF_BR_PRE_ROUTING, so both
+outcomes are new. Could the check follow the path decision instead, for
+example through a flag in br_input_skb_cb? The handling of rewritten
+destinations on the local path would also need to be defined.
+
+>  	nf_bridge_pull_encap_header_rcsum(skb);
+>  
+>  	if (br_validate_ipv4(state->net, skb))
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/d19f5b56-6545-4b7f-a74c-01493598287c%40lacina.io
