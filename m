@@ -1,81 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798482214;
-	b=UabCzAFyPq70IlI35QMkUJY+Sbxwb5EL+mMedNt6XOEehJmK8EiuFj3+HViJyolj8FHn
-	 2LmHs3Ie2+Hep2Y/4aaRI0OCHgED9TjW0iSi1gOBMlZBN8ONysM9SXluDOLOirDpFnxwX
-	 q56iix9AHxBxB2FpaYnlHJk8CZ3+kF5Vq7/Qm656qdElHjc8UrCU7RvWjh3nhh3G64p+3
-	 ZiGC8TjD2E/NrxxT6XhFQ/EAns0QlArzYhD3Vs3xiawEBFPKMNjTRnzoaURcmCQN0qirM
-	 n+DID/Iyt18DYKYtBZk42XDtBwKa9S0QMs5qwV2R6znsdtbIhLalq71sBN+1dQlohtg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798482214;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=7WNjLEHhLTw19RVWzWFNJp2Ti3du+ExWdR3DkKsRE8g=;
-	b=lhXbKhvnI0I2NBWnCYNb4essg0n8xtH/HoGPdWtU2ExdALL8w7xQMcbaMMWc44Vsrtcn
-	 Ud0M0VAbjcthZe9BQyJM9dIUhPoPRgt35u52CJNMnGPipbYzps/vtc1e547c95GQw5UFp
-	 u2k9EhJvrOr+T92j5bOlCmX+hto/kKFvHyUPHs3oWID8jYd8ComIQT0/JZbNch7pM6s6t
-	 nUyMLkCQsJ/+kx2lxXPqROP5NQBFCYKU4WiOr2QyrlxxbKKqxznbsJMXq6u0L/jbMDPsG
-	 sjakN/OByrkPQAx99jCGQsX1nbFKoTly7hCSyANab9yWpr4DX6YtAtOeM8V3yT7CGNA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=y8fCUBKu;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=140.113.235.122
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798488179;
+	b=EtTeSMSglLLFB2bbPTn7CtHJ+YqPSszuYE9lOdqZRELAifyXjawAwBBaj4UIVy5DDpO2
+	 fjdnvcYpSeJyVLyFXlLccMSwYTCp2EY3s5HJOkIrpnrZqMNhqWk2hEiuwM6VIx3P2Li7t
+	 h86FqVC3ktmkqIxfDCpzWJiubZofXZPKHz0ETMg+oaVZ6xGvFmHFqVKNKpKHv4pMxGouw
+	 XMWHKE1gm5FIZhDt7RqLTxVmSDf5BCUBW5ZjvSuIZkwrDQP+W7X29UiT8aqmN+cyjuVef
+	 aCXC89C34t4UyyKvP5mQBvXuRdsj6Yb5irC9mbY983Bh3Xbkh76t4xa3OFcOBLJs4yg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798488179;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Mailpolicy:X-Policy-Status;
+	bh=B/FPepCwn53cYbJxPL2cuACytlLAF/TyHBrl9wIqS4w=;
+	b=YIX754zOjB5R2YTvlVDLxOmS6xIiklcDRYV/+ioIPZBUdl2yVwGuLtENwSk4hyh+jdV+
+	 sKA22hfvNNwOhbt6wOLYf1+Vffim0OhaMoDb3yUkg0kQpRHC8sXWED6DTW+rzJFGTwZXO
+	 BYqY4AmEiMfmd0ogEu7BF0Re7/XuwajDCbKYWSXemmw2BGNUgDlEZaXegxokR1JuPZxky
+	 NYJjPp4o4SLjUpvAa7HBiRCcFuf8aZVpWv1jaKXTEkqwABTbDgvGDU09+0hImSniDxHlE
+	 5oFJpQLN20UfFdXfbWASYsafFoZ7n5oPQrXcYIwPpYNS9sc5zskOXgRRZ2mxW9nepnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cs.nycu.edu.tw;
+	spf=pass smtp.mailfrom=cs.nctu.edu.tw;
+	dkim=pass header.d=cs.nycu.edu.tw header.i=@cs.nycu.edu.tw header.a=rsa-sha256 header.s=20211117.mailer1.cs.nycu header.b=SYoNiKRT;
+	arc=fail smtp.remote-ip=140.113.235.122
+Received: from mailer3.cs.nctu.edu.tw (mailer3.cs.nctu.edu.tw [140.113.235.122])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE9DE606A31F;
-	Mon, 28 Dec 2026 18:23:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE9DE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9BE606A684
+	for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 20:02:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E9BE606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cs.nycu.edu.tw
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cs.nctu.edu.tw
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=y8fCUBKu
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 3C8DE22A45;
-	Mon, 28 Dec 2026 20:23:23 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=7WNjLEHhLTw19RVWzWFNJp2Ti3du+ExWdR3DkKsRE8g=; b=y8fCUBKuxUsk
-	7gaH7YVbLdQD1Q13Ul/Swov27NYAd4Tt9WBxCcF62/a8kzNdlUWdVCHjCPp5A48q
-	1Ck9Qv9+oKAriiWxw/VkUzre6EJWMlN8+v2QMT63YX3IG+yBZtr+eAbR+Rrh4pD1
-	mFK/n0dkqbz4yIbtEssIdDZ5n2zPaC6EPDQ+zCPvtvfpTsAW+0bp4fvXG/9WfpHB
-	IX+0USUQ2OOWpknAGTLX+7go2OMQye+KoZ/luktbGBDm7FlNmYiUv9V7Lvqc5ICB
-	uMKGv/GBL/Gg5gAT80jwnuuFglb8oJpsclBWNf1l9XrVe84roH+cl5KEE1fNuXAd
-	HYeH0RJbTiWdeC8AZGWa9pC4gqeGH1gG+VFgXYFPa2pD7s1UOb109t+jsn/9seVi
-	vOZeGrYNFDhjeN7kI/KqZoLFwMUcneM22uFhmnLj3sXXRt8d5elDsJFlbDzqdE9z
-	H/1HzBQfRutmMROEd02WUmKlV6cHL8HURNJd+D/1OWRwMtNVVwm982sr74Dcbp8T
-	Dl95YtQ2Kd8AqtF6hI4fREnKykRn64RVyCmBlSscH5YookJH3cyPAOeI76OaPfMU
-	J4ayHzWvoX8gqpadOeP/FW89c3lAPxqr20MQI1OUleM/IxYD7Y6AeDayTm79tsE0
-	VBexhkwga/TPr5WH2CSWjOh6c+3ftXg=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Mon, 28 Dec 2026 20:23:23 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id 9BAA26097F;
-	Mon, 28 Dec 2026 20:23:22 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BSINCTr071296;
-	Mon, 28 Dec 2026 20:23:13 +0200
-Date: Mon, 28 Dec 2026 20:23:12 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: James Sawyer <james@jamessawyer.co.uk>
-cc: Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>,
-        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
-        netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
-        linux-kernel@vger.kernel.org, Eric Biggers <ebiggers@kernel.org>
-Subject: Re: [PATCH nf v2] ipvs: use a keyed hash for the LBLC and LBLCR
- caches
-In-Reply-To: <20261224-ipvs-lblc-siphash-v2-1-07248c81f2cd@jamessawyer.co.uk>
-Message-ID: <3f2e9b13-841a-5e91-acad-cfbdf9bcd1ef@ssi.bg>
-References: <20261224-ipvs-lblc-siphash-v2-1-07248c81f2cd@jamessawyer.co.uk>
+	dkim=pass (1024-bit key) header.d=cs.nycu.edu.tw header.i=@cs.nycu.edu.tw header.a=rsa-sha256 header.s=20211117.mailer1.cs.nycu header.b=SYoNiKRT
+Received: from csmail8.cs.nctu.edu.tw (csmail8.cc.cs.nctu.edu.tw [10.1.9.25])
+	by mailer3.cs.nctu.edu.tw (Postfix) with ESMTP id 5A256182468;
+	Mon, 28 Dec 2026 20:02:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cs.nycu.edu.tw;
+	s=20211117.mailer1.cs.nycu; t=1798488169;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=B/FPepCwn53cYbJxPL2cuACytlLAF/TyHBrl9wIqS4w=;
+	b=SYoNiKRT6hfMKVjKrne+QEkhQyAVmS+MSuSsKDIOJsuK5m+TWgT/aD3zWWMkPvocpSNp7C
+	HhJnbtElNCjbd3vA99U0SSiiaWArIWRKuQlVx2JlMQbiXAFC9+ll4cHdC/C/Umk3vzW6le
+	N9WdoaP6c0Zx/s2uzPvkNXM7IF7tgwk=
+ARC-Seal: i=1; s=20191018.mailer1; d=cs.nctu.edu.tw; t=1798488169;
+	a=rsa-sha256; cv=none;
+	b=W08BT0p2Q5eEc3x9TFX62WxdXYDjgpBakogT6SVnAK1FGd/Ad9S+sUecBCYL9+ETpGeGch
+	ZHCtqXY7sDoxlAniThvX8WKA3pz9ytReIQakDLzlMNXb99ARJefxD3tr2J3KEXeUe0e+PO
+	bI1Wp5Nwqd9U9f+HUUiSENVjTDeoTgQ89tH8OHQEfBYgFFbx0iDN1h2/s4chsm0bz9/y+M
+	gxt2ZgEgCZgLJE1t6oJVy6EleAdrRewPfypFaWe8YL5v2CyT0Xjr/paXhhgTU2XYDQqwjj
+	KOXBS+h0+/Hsf+sN+BQNkVMi7RLmvLf3uKlf5tvAaR/VngEeJsdnZbx8scvwyZJhJ3VLaf
+	tpEVYeR070Z8VrcyJFLOK6YDZNPZFZVUggAN8gzbc9GZiyPpPnZsa1fBvmm3aFTr+iG90w
+	3Nzkj/t1SVYa4dGh8UK+IHvVRcX5LFy+38Ebc6RE0pntKohqMUqqXajJnf9hmpWfKwpc9s
+	56nhiLnVh1UvwZStsqsx/phk2I2AKo3o4BGGI/b0wb18JDzmADUTGIGKCzRYGL4jXc2idq
+	RbYK+396oLhSLx7O4YhtK0gvgPjsAs/nYhQJw7ogr0gVQ0KQT0LTafPrnkh0nXNO1+NU7m
+	T6JyM7QFVUdb7bWn6ReAJCOmLvBkj7ZDpQzrAbU1ecXlFQkb/H/2M=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=cs.nctu.edu.tw;
+	s=20191018.mailer1; t=1798488169;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=B/FPepCwn53cYbJxPL2cuACytlLAF/TyHBrl9wIqS4w=;
+	b=gclnL1B/yTjxaP1zM8hpACuOo0obwiQEzNMntynPWCs+PBa1qwOafqYkxlD4Eltlv4EpLQ
+	dMBj9/5SwjsVwfWQh5qyKbnyxp5hKu3lTTAaHH5fV9FJkiboUiMxiTxEmschAQir2Vv850
+	VblxSzSwttTMpRkyGBscTsztVYJVA58w2/hAc3aBbFozKpHjvH+Y9vnxt6oAorA6sXVfYr
+	SprrOUIavJqpLfZ4CY2wj5xhddwQPK4pEvQ9YraRWZK3oWR0+uCadB+jX8chx/VKv3Dk1C
+	cOjhik1ArT+8X0hSYFN4k0FQpVWTz9ySPyc2J6QaYs1XiqFrhQk/zlICwKLI5PyMIyHq+v
+	FExaxj5ayFHihP0RbTv8nRvJlnPiEct9co0NT3/4M7DFQuTbI7osMpzVE5L/vXLzCvQCJx
+	VkDgu0yrYTLZ8r9aFLCVBfDhr1e20RJLg+JmQbNCHRGOFKo8x6TS49p0uyY9YMr+9FpDdg
+	jSi3JlcAdPfLZeMQqpOF09qR07LuuGXHANgOgK2f97QiSHpqbQUOz3hBqfUgXIcCd5bB2I
+	zwGP3SrUZxxqlu/PIvJwfVey4HwWizzuq5CE1XTq46ANZ+q4jRV9E3XiopcguVugOWHfWS
+	wyDLicpQiiVBzBr/DN3g6G9sDfJoS1pWCDenLDFZGchtIlpJPW3/o=
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	none
+Received: from localhost.localdomain (unknown [140.113.105.19])
+	(Authenticated sender: hctsai1006)
+	by csmail8.cs.nctu.edu.tw (Postfix) with ESMTPA id A2A107FC59;
+	Tue, 29 Dec 2026 04:02:48 +0800 (CST)
+From: Hsiu-Chi Tsai <hctsai1006@cs.nycu.edu.tw>
+To: netfilter-devel@vger.kernel.org
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	Hsiu-Chi Tsai <hctsai@linux.com>
+Subject: [iptables PATCH] nft: set SO_SNDBUF before SO_SNDBUFFORCE
+Date: Tue, 29 Dec 2026 04:02:48 +0800
+Message-ID: <20261228200248.1455500-1-hctsai1006@cs.nycu.edu.tw>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -85,351 +99,56 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+X-Mailpolicy: cs.nycu.edu.tw
+X-Policy-Status: accepted
 
+From: Hsiu-Chi Tsai <hctsai@linux.com>
 
-	Hello,
+SO_SNDBUFFORCE fails with EPERM in an unprivileged user namespace, so the
+netlink send buffer stays at net.core.wmem_default and a larger batch
+fails with "Message too long". SO_SNDBUF works there, up to
+net.core.wmem_max. Try it first, as nftables does since commit
+375505a4a806 ("mnl: set SO_SNDBUF before SO_SNDBUFFORCE").
 
-On Thu, 24 Dec 2026, James Sawyer via B4 Relay wrote:
+Signed-off-by: Hsiu-Chi Tsai <hctsai@linux.com>
+---
+I tested this in a rootless container on a 7.0 kernel, with
+net.core.wmem_default and net.core.wmem_max raised above their defaults.
+Without the patch 66000 rules load and 70000 fail with "Message too
+long". With it, 80000 and 160000 rules load.
 
-> From: James Sawyer <james@jamessawyer.co.uk>
-> 
-> ip_vs_lblc_hashkey() and ip_vs_lblcr_hashkey() pick the cache bucket
-> with hash_32() of the packet's destination address. hash_32() has no
-> key, and an IPv6 address is first folded by XOR-ing its four words, so
-> anyone who can send traffic through a fwmark LBLC/LBLCR service can
-> choose destinations that all land in one of the 1024 buckets. Commit
-> 2a3c3de660f9 ("ipvs: bound LBLCR and LBLC cache growth") caps the cache
-> at max_size * 3 / 2 = 24576 entries, but one bucket can hold all of
-> them.
-> 
-> A packet for an uncached destination walks its bucket twice: in
-> ip_vs_lblc_get() under RCU and again in ip_vs_lblc_new() under
-> svc->sched_lock. Once the cache is full no entry is added, so the same
-> uncached destinations can be sent again and again.
-> 
-> Measured on a 2 vCPU x86_64 VM running a 7.0 stable kernel that has the
-> cap, with the modules rebuilt from v7.0 sources plus the cap (and plus
-> this patch for the "patched" rows). The service is fwmark-based with the
-> usual "local 0/0" policy route, the cache is pre-filled with 24576
-> entries, and each figure is the mean ip_vs_*_schedule() time over 2000
-> new destinations:
-> 
->                    spread over buckets   all in one bucket
->   LBLC                     4.2 us              970 us
->   LBLC, patched            5.2 us              5.4 us
->   LBLCR                    6.1 us             1028 us
->   LBLCR, patched           6.3 us              6.6 us
-> 
-> Unpatched, about 1000 one-byte UDP datagrams per second keep a CPU busy
-> in softirq.
-> 
-> Hash the whole address with siphash and a random per-table key, as the
-> connection table already does. Compute the bucket once in the schedule
-> function and pass it to the get, new and hash helpers.
-> 
-> The problem was found with an AI coding assistant (Claude, Anthropic)
-> while auditing unkeyed hash tables in the kernel. The assistant also
-> wrote the patch and this changelog and ran the measurements above. I
-> have reviewed all of it.
-> 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
+ iptables/nft.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-	Patch looks good to me, thanks!
-
-Acked-by: Julian Anastasov <ja@ssi.bg>
-
-> ---
-> Changes in v2:
-> - Compute the bucket once in the schedule function and pass it to the
->   get, new and hash helpers (Julian Anastasov).
-> - Hash IPv6 addresses with siphash_4u32() over the four address words
->   (Eric Biggers).
-> - Disclose AI assistance in the changelog.
-> - The timings in the changelog were measured with v1. v2 changes no
->   lookup logic and was build-tested only.
-> - Link to v1: https://patch.msgid.link/20261223-ipvs-lblc-siphash-v1-1-148742b106ab@jamessawyer.co.uk
-> ---
->  net/netfilter/ipvs/ip_vs_lblc.c  | 44 ++++++++++++++++++++++++----------------
->  net/netfilter/ipvs/ip_vs_lblcr.c | 44 ++++++++++++++++++++++++----------------
->  2 files changed, 52 insertions(+), 36 deletions(-)
-> 
-> diff --git a/net/netfilter/ipvs/ip_vs_lblc.c b/net/netfilter/ipvs/ip_vs_lblc.c
-> index e1111c3b2721..4506f927e7de 100644
-> --- a/net/netfilter/ipvs/ip_vs_lblc.c
-> +++ b/net/netfilter/ipvs/ip_vs_lblc.c
-> @@ -42,7 +42,8 @@
->  #include <linux/kernel.h>
->  #include <linux/skbuff.h>
->  #include <linux/jiffies.h>
-> -#include <linux/hash.h>
-> +#include <linux/random.h>
-> +#include <linux/siphash.h>
->  
->  /* for sysctl */
->  #include <linux/fs.h>
-> @@ -99,6 +100,7 @@ struct ip_vs_lblc_entry {
->   */
->  struct ip_vs_lblc_table {
->  	struct rcu_head		rcu_head;
-> +	siphash_key_t		hash_key;	/* hash key for bucket */
->  	struct hlist_head	bucket[IP_VS_LBLC_TAB_SIZE];  /* hash bucket */
->  	struct timer_list       periodic_timer; /* collect stale entries */
->  	struct ip_vs_service	*svc;		/* pointer back to service */
-> @@ -145,16 +147,19 @@ static inline void ip_vs_lblc_del(struct ip_vs_lblc_entry *en)
->   *	Returns hash value for IPVS LBLC entry
->   */
->  static inline unsigned int
-> -ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
-> +ip_vs_lblc_hashkey(const struct ip_vs_lblc_table *tbl, int af,
-> +		   const union nf_inet_addr *addr)
->  {
-> -	__be32 addr_fold = addr->ip;
-> -
->  #ifdef CONFIG_IP_VS_IPV6
->  	if (af == AF_INET6)
-> -		addr_fold = addr->ip6[0]^addr->ip6[1]^
-> -			    addr->ip6[2]^addr->ip6[3];
-> +		return siphash_4u32((__force u32)addr->all[0],
-> +				     (__force u32)addr->all[1],
-> +				     (__force u32)addr->all[2],
-> +				     (__force u32)addr->all[3],
-> +				     &tbl->hash_key) & IP_VS_LBLC_TAB_MASK;
->  #endif
-> -	return hash_32(ntohl(addr_fold), IP_VS_LBLC_TAB_BITS);
-> +	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
-> +	       IP_VS_LBLC_TAB_MASK;
->  }
->  
->  
-> @@ -163,10 +168,9 @@ ip_vs_lblc_hashkey(int af, const union nf_inet_addr *addr)
->   *	returns bool success.
->   */
->  static void
-> -ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
-> +ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en,
-> +		unsigned int hash)
->  {
-> -	unsigned int hash = ip_vs_lblc_hashkey(en->af, &en->addr);
-> -
->  	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
->  	atomic_inc(&tbl->entries);
->  }
-> @@ -174,10 +178,9 @@ ip_vs_lblc_hash(struct ip_vs_lblc_table *tbl, struct ip_vs_lblc_entry *en)
->  
->  /* Get ip_vs_lblc_entry associated with supplied parameters. */
->  static inline struct ip_vs_lblc_entry *
-> -ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
-> +ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl, unsigned int hash,
->  	       const union nf_inet_addr *addr)
->  {
-> -	unsigned int hash = ip_vs_lblc_hashkey(af, addr);
->  	struct ip_vs_lblc_entry *en;
->  
->  	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
-> @@ -193,12 +196,13 @@ ip_vs_lblc_get(int af, struct ip_vs_lblc_table *tbl,
->   * address to a server. Called under spin lock.
->   */
->  static inline struct ip_vs_lblc_entry *
-> -ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, const union nf_inet_addr *daddr,
-> -	       u16 af, struct ip_vs_dest *dest)
-> +ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, unsigned int hash,
-> +	       const union nf_inet_addr *daddr, u16 af,
-> +	       struct ip_vs_dest *dest)
->  {
->  	struct ip_vs_lblc_entry *en;
->  
-> -	en = ip_vs_lblc_get(af, tbl, daddr);
-> +	en = ip_vs_lblc_get(af, tbl, hash, daddr);
->  	if (en) {
->  		if (en->dest == dest)
->  			return en;
-> @@ -219,7 +223,7 @@ ip_vs_lblc_new(struct ip_vs_lblc_table *tbl, const union nf_inet_addr *daddr,
->  	ip_vs_dest_hold(dest);
->  	en->dest = dest;
->  
-> -	ip_vs_lblc_hash(tbl, en);
-> +	ip_vs_lblc_hash(tbl, en, hash);
->  
->  	return en;
->  }
-> @@ -356,6 +360,7 @@ static int ip_vs_lblc_init_svc(struct ip_vs_service *svc)
->  		return -ENOMEM;
->  
->  	svc->sched_data = tbl;
-> +	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
->  	IP_VS_DBG(6, "LBLC hash table (memory=%zdbytes) allocated for "
->  		  "current service\n", sizeof(*tbl));
->  
-> @@ -487,11 +492,14 @@ ip_vs_lblc_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
->  	struct ip_vs_lblc_table *tbl = svc->sched_data;
->  	struct ip_vs_dest *dest = NULL;
->  	struct ip_vs_lblc_entry *en;
-> +	unsigned int hash;
->  
->  	IP_VS_DBG(6, "%s(): Scheduling...\n", __func__);
->  
-> +	hash = ip_vs_lblc_hashkey(tbl, svc->af, &iph->daddr);
-> +
->  	/* First look in our cache */
-> -	en = ip_vs_lblc_get(svc->af, tbl, &iph->daddr);
-> +	en = ip_vs_lblc_get(svc->af, tbl, hash, &iph->daddr);
->  	if (en) {
->  		/* We only hold a read lock, but this is atomic */
->  		en->lastuse = jiffies;
-> @@ -521,7 +529,7 @@ ip_vs_lblc_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
->  	/* If we fail to create a cache entry, we'll just use the valid dest */
->  	spin_lock_bh(&svc->sched_lock);
->  	if (!tbl->dead)
-> -		ip_vs_lblc_new(tbl, &iph->daddr, svc->af, dest);
-> +		ip_vs_lblc_new(tbl, hash, &iph->daddr, svc->af, dest);
->  	spin_unlock_bh(&svc->sched_lock);
->  
->  out:
-> diff --git a/net/netfilter/ipvs/ip_vs_lblcr.c b/net/netfilter/ipvs/ip_vs_lblcr.c
-> index dfb5bf83750d..3cdf372c8f21 100644
-> --- a/net/netfilter/ipvs/ip_vs_lblcr.c
-> +++ b/net/netfilter/ipvs/ip_vs_lblcr.c
-> @@ -41,7 +41,8 @@
->  #include <linux/jiffies.h>
->  #include <linux/list.h>
->  #include <linux/slab.h>
-> -#include <linux/hash.h>
-> +#include <linux/random.h>
-> +#include <linux/siphash.h>
->  
->  /* for sysctl */
->  #include <linux/fs.h>
-> @@ -269,6 +270,7 @@ struct ip_vs_lblcr_entry {
->   */
->  struct ip_vs_lblcr_table {
->  	struct rcu_head		rcu_head;
-> +	siphash_key_t		hash_key;	/* hash key for bucket */
->  	struct hlist_head	bucket[IP_VS_LBLCR_TAB_SIZE];  /* hash bucket */
->  	atomic_t                entries;        /* number of entries */
->  	int                     max_size;       /* maximum size of entries */
-> @@ -308,16 +310,19 @@ static inline void ip_vs_lblcr_free(struct ip_vs_lblcr_entry *en)
->   *	Returns hash value for IPVS LBLCR entry
->   */
->  static inline unsigned int
-> -ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
-> +ip_vs_lblcr_hashkey(const struct ip_vs_lblcr_table *tbl, int af,
-> +		    const union nf_inet_addr *addr)
->  {
-> -	__be32 addr_fold = addr->ip;
-> -
->  #ifdef CONFIG_IP_VS_IPV6
->  	if (af == AF_INET6)
-> -		addr_fold = addr->ip6[0]^addr->ip6[1]^
-> -			    addr->ip6[2]^addr->ip6[3];
-> +		return siphash_4u32((__force u32)addr->all[0],
-> +				     (__force u32)addr->all[1],
-> +				     (__force u32)addr->all[2],
-> +				     (__force u32)addr->all[3],
-> +				     &tbl->hash_key) & IP_VS_LBLCR_TAB_MASK;
->  #endif
-> -	return hash_32(ntohl(addr_fold), IP_VS_LBLCR_TAB_BITS);
-> +	return siphash_1u32((__force u32)addr->ip, &tbl->hash_key) &
-> +	       IP_VS_LBLCR_TAB_MASK;
->  }
->  
->  
-> @@ -326,10 +331,9 @@ ip_vs_lblcr_hashkey(int af, const union nf_inet_addr *addr)
->   *	returns bool success.
->   */
->  static void
-> -ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
-> +ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en,
-> +		 unsigned int hash)
->  {
-> -	unsigned int hash = ip_vs_lblcr_hashkey(en->af, &en->addr);
-> -
->  	hlist_add_head_rcu(&en->list, &tbl->bucket[hash]);
->  	atomic_inc(&tbl->entries);
->  }
-> @@ -337,10 +341,9 @@ ip_vs_lblcr_hash(struct ip_vs_lblcr_table *tbl, struct ip_vs_lblcr_entry *en)
->  
->  /* Get ip_vs_lblcr_entry associated with supplied parameters. */
->  static inline struct ip_vs_lblcr_entry *
-> -ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
-> +ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl, unsigned int hash,
->  		const union nf_inet_addr *addr)
->  {
-> -	unsigned int hash = ip_vs_lblcr_hashkey(af, addr);
->  	struct ip_vs_lblcr_entry *en;
->  
->  	hlist_for_each_entry_rcu(en, &tbl->bucket[hash], list)
-> @@ -356,12 +359,13 @@ ip_vs_lblcr_get(int af, struct ip_vs_lblcr_table *tbl,
->   * IP address to a server. Called under spin lock.
->   */
->  static inline struct ip_vs_lblcr_entry *
-> -ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, const union nf_inet_addr *daddr,
-> -		u16 af, struct ip_vs_dest *dest)
-> +ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, unsigned int hash,
-> +		const union nf_inet_addr *daddr, u16 af,
-> +		struct ip_vs_dest *dest)
->  {
->  	struct ip_vs_lblcr_entry *en;
->  
-> -	en = ip_vs_lblcr_get(af, tbl, daddr);
-> +	en = ip_vs_lblcr_get(af, tbl, hash, daddr);
->  	if (!en) {
->  		if (atomic_read(&tbl->entries) >= tbl->max_size * 3 / 2)
->  			return NULL;
-> @@ -380,7 +384,7 @@ ip_vs_lblcr_new(struct ip_vs_lblcr_table *tbl, const union nf_inet_addr *daddr,
->  
->  		ip_vs_dest_set_insert(&en->set, dest, false);
->  
-> -		ip_vs_lblcr_hash(tbl, en);
-> +		ip_vs_lblcr_hash(tbl, en, hash);
->  		return en;
->  	}
->  
-> @@ -518,6 +522,7 @@ static int ip_vs_lblcr_init_svc(struct ip_vs_service *svc)
->  		return -ENOMEM;
->  
->  	svc->sched_data = tbl;
-> +	get_random_bytes(&tbl->hash_key, sizeof(tbl->hash_key));
->  	IP_VS_DBG(6, "LBLCR hash table (memory=%zdbytes) allocated for "
->  		  "current service\n", sizeof(*tbl));
->  
-> @@ -650,11 +655,14 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
->  	struct ip_vs_lblcr_table *tbl = svc->sched_data;
->  	struct ip_vs_dest *dest;
->  	struct ip_vs_lblcr_entry *en;
-> +	unsigned int hash;
->  
->  	IP_VS_DBG(6, "%s(): Scheduling...\n", __func__);
->  
-> +	hash = ip_vs_lblcr_hashkey(tbl, svc->af, &iph->daddr);
-> +
->  	/* First look in our cache */
-> -	en = ip_vs_lblcr_get(svc->af, tbl, &iph->daddr);
-> +	en = ip_vs_lblcr_get(svc->af, tbl, hash, &iph->daddr);
->  	if (en) {
->  		en->lastuse = jiffies;
->  
-> @@ -705,7 +713,7 @@ ip_vs_lblcr_schedule(struct ip_vs_service *svc, const struct sk_buff *skb,
->  	/* If we fail to create a cache entry, we'll just use the valid dest */
->  	spin_lock_bh(&svc->sched_lock);
->  	if (!tbl->dead)
-> -		ip_vs_lblcr_new(tbl, &iph->daddr, svc->af, dest);
-> +		ip_vs_lblcr_new(tbl, hash, &iph->daddr, svc->af, dest);
->  	spin_unlock_bh(&svc->sched_lock);
->  
->  out:
-> 
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261223-ipvs-lblc-siphash-059070ac322e
-> 
-> Best regards,
-> --  
-> James Sawyer <james@jamessawyer.co.uk>
-
-Regards
-
---
-Julian Anastasov <ja@ssi.bg>
+diff --git a/iptables/nft.c b/iptables/nft.c
+index 63955f70..0579c48d 100644
+--- a/iptables/nft.c
++++ b/iptables/nft.c
+@@ -163,11 +163,23 @@ static void mnl_err_list_free(struct mnl_err *err)
+ static void mnl_set_sndbuffer(struct nft_handle *h)
+ {
+ 	int newbuffsiz = nftnl_batch_iovec_len(h->batch) * BATCH_PAGE_SIZE;
++	socklen_t len = sizeof(int);
++	int cursiz = 0;
+ 
+ 	if (newbuffsiz <= h->nlsndbuffsiz)
+ 		return;
+ 
++	/* SO_SNDBUF is capped by wmem_max, do not shrink a larger buffer */
++	getsockopt(mnl_socket_get_fd(h->nl), SOL_SOCKET, SO_SNDBUF,
++		   &cursiz, &len);
++	if (newbuffsiz <= cursiz)
++		return;
++
+ 	/* Rise sender buffer length to avoid hitting -EMSGSIZE */
++	setsockopt(mnl_socket_get_fd(h->nl), SOL_SOCKET, SO_SNDBUF,
++		   &newbuffsiz, sizeof(socklen_t));
++
++	/* SO_SNDBUFFORCE needs CAP_NET_ADMIN in the initial user namespace */
+ 	if (setsockopt(mnl_socket_get_fd(h->nl), SOL_SOCKET, SO_SNDBUFFORCE,
+ 		       &newbuffsiz, sizeof(socklen_t)) < 0)
+ 		return;
+-- 
+2.53.0
 
