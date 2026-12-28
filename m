@@ -1,94 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798461032;
-	b=sxp/zjXTCWvOvLOnX7B+IEPsZnp/rnPFC3+lnOg0jmUZCHzoxNS5t5yyZkjcZQeKQ48g
-	 TrbEBfKd7SZpAFq6J3nyBkQyFn/8ngLK+5mM0jvV5hwzAGxDXEOiXjQJr2Cf9pykQhqsJ
-	 qqBiJ/7ynOQc1bB8J28H/2OWkINXxHJTV+pMg/cQjd2JjSufXaRmnfd4r59WAdrxxMYKu
-	 MFdLYCjsnPQVRY+OIj676M3EiastKkIeIRPLQb5+C2O9FsaXlNVyHqmRvT08K9IS7urns
-	 Le/G60KEVV2YcZtaJJdLYPRA59xhKHmZfSa8GH0UrUeYX2HmxwxItanEHFkLOtb21Cw==
+	t=1798461036;
+	b=wGeqkhb0Nt8oYbpYASNbttkQZmRL1yTezFrknEDC/xoPiofOExs6F/IHZhRsyK7dBc1y
+	 81AQ68NMzTtc0A6e2IQuTApuRRCfS8zqCIDH7k27Ei9i5mPOq6t7VUfmHQwFDq2ey4o2g
+	 yu8Riwak2SSyRNCT9NPZzhm0NTFVrUCJBtZQfFzGaEXnl5Ovk5a8zulVdCwtOCpmkx1KZ
+	 CN/AFWfg3c0kEoICyRLhpcdOX5ZhkGwdpF/jt/u1Ax9Lu+5314hDIwhVJmxSq76V006bC
+	 7BGAKBt4rAXMV3oidFeFSgc7nliWUG39W0gTDBuIrQZijguYoWB1DlFKnOizU4KlyTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798461032;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798461036;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=d958lAZQLPMxTfsW/73gtPabPuAOVBMFuBENa5BoDpU=;
-	b=GEZB9hCscIwRtsB2Poe8DeE92fKjKk2CCZEOgw0iOsefRQzncz9TzcTIvtrtyilurB21
-	 bucRv1wBwDCyfGEQwm7m1JHCjeJuzp2qwEVdpzTWHhMZvKoI8+ROb3qbp3iPe8RNAZysj
-	 7cNbcQZDOehQYC3a1lFWfieYApREuVwmLDJeyMaNw5lPwn1ilzWFjUL5/g1xlorJ4JtkP
-	 wA1iNNEwoJDRW+XVEFy7RtmfseP2Wu7gwvM7YFaBujIWUCOlViJ4ONxxYKYe69KLBq8j/
-	 FtNRrxYXirNOIc/BiAq14txGoxgaFbrOUjrxFEGrvECw0IAAuH73lI9GKrJjuHha9hQ==
+	bh=kXB0NTGA9dLJHxWFPDItIv94/fhrP0nSkSgnGkoYRxc=;
+	b=Zuj1KRA81vrO1Ex4FGtCpyqfOE5rg4ooY1Sv3uL1DCBsMzFcuO6KScu6W0jek9XZqDIg
+	 nVoDXn7mYuA3Cb4dffQma+ZiVmw36cPCxjtEFmQ8L6Jw7RNmvpPctH3AfC5uqo+lDXIHI
+	 sz6iWbmO/RIL0KFJwFvzzoQIL54wSan3aL0YhyzJLgYd/S1qLU6aC6IanlyaPEBizUOxo
+	 zjGyfvvMyeElFublY4grvO09rKJv3YCgquYTjL05E/YNzn99fU4Muo1yNobY055FmvHNF
+	 5K2F3R29ZNT5zIY2Hn+kXgO/jajn7fTorp4aaoPbzHyRFqLu3vEM+MJ0XXe7X6LYtxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DyWvFTla;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyG0UHDK;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 039C6606A31F
-	for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 12:30:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 039C6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C170606A31F
+	for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 12:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C170606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DyWvFTla
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso44240805e9.0
-        for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 04:30:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cyG0UHDK
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso3901832f8f.0
+        for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 04:30:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798461030; x=1799065830; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798461034; x=1799065834; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d958lAZQLPMxTfsW/73gtPabPuAOVBMFuBENa5BoDpU=;
-        b=DyWvFTlaQbxddbxg9ygdt79DYf5Ct0G/vUxn0gymMr262bZMEJIdqWbgNF8oHUuxa3
-         zuiTjjnqvSBQn+XRbI/6I2nzHCyMgSBgLUYPk71zHJR3G2o1dfUm1uVQnjQ+Np3S535q
-         12iOmXBCLKIfOSexfzJ/2KmKvZ9qQMGs3eYD4dPAZZWhfJmpVR46MrihJEWQCJvQgGtn
-         UeYmwfkg5vHpkLGPE164l89K1dOXv/1wZrSYeCMT7nK2G09lmnd5GJKev6QPPOn/XU3P
-         lda1bn5WXyDxdYtYmA+WgI4Cq1JtPvEyYVwKaLnk3oDKOOSBHbpw8UOJG7yrVHRwsJOu
-         ZOIQ==
+        bh=kXB0NTGA9dLJHxWFPDItIv94/fhrP0nSkSgnGkoYRxc=;
+        b=cyG0UHDKT8/cpfSyQKqw+qMPTcIzXf0aYI3HY+omcveQYlAAEp3hZw+UfQGxpcCLNi
+         rAk5+tI3VM7w79fglpB5mkIxL8sfKz0zpHRkIN60kgHS1rvOF1FM61G5XOYXG/OLm3pJ
+         /AEKH9VVQB7laZf3qjDGmen87OkQ2lCs/28mjzQQXc/gu7tlAGIMHu/VWbBSo9Kb2ggO
+         bB8G0EHL1FiRVli7F1yvMim6U/Bbhy6n9zMUOrCeGJx15YEqNk/7Q9u658iqK0EDkIXw
+         O482oRSTeJG8nklSVrk5MsNxAHQunnGJAEixkWh171hjFQHD/YkhoLpEcH75RddBNu8u
+         t2Gg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798461030; x=1799065830;
+        d=1e100.net; s=20260707; t=1798461034; x=1799065834;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d958lAZQLPMxTfsW/73gtPabPuAOVBMFuBENa5BoDpU=;
-        b=lbyuUBCtMtfd6b1+sIJBrnrChWrO72N4m3eXCC0ZeW3t/Xo7+jBXMvM8819WH1bh9s
-         gC7u0WCZk5azBVcu7cDpM1/KKc1SfYMLefOe29IZv3Y7ORlOkb0T4XOXx3r/nkYmd6GB
-         gKqdF9FALVL+/tt7wBkJ9UoMZYjsEy3KYlDO9gRtiBcBsrykRjBWLwOguoSiFaAss843
-         /45eKVcZpy27uCm2YrEb4QoNAmdt5rIVyOn9RJhZwNeNmQ5pyzNE1mE4Wa+LoYfAdt+E
-         XHkvyQj6Ge09T1uIufa8RFCa30YqBUSLNXhd/U6cc4blKoiyQsfbpp+o0niNbXJjzeKY
-         hvoA==
-X-Forwarded-Encrypted: i=1; AL+hErF+FCtyeaTBIy/D70tYjPvLr6fY+A9AUCocA0bWIacHYQBUeEGWUekIZwIDasB3omhb+86LbfeMoYP23KeQ+MM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDuBfFnSm1jkOgOPSp2GWtCxPEpTfFF4uNdzHu9GgyFc9NP2SA
-	5Ol86/Y8DQb0QZ82NnlrmbCxJXcEEWT4E82OC0MICA1AaT6u1c7Xzx9dPTwhf1pg
-X-Gm-Gg: AZFdTZctW3rI+H7gIJp8C6wXA0iUXSHVn0SW5A/sWhbaO9xH+BIAJswzPo2ht8sEaOa
-	dVo0YjAjz3Hqqa8to+fQZ5c9/KTBjUO/ll/zGq5qG2XRWERgTXBHfa9s0eMj8KTDDaT5dJd6DOG
-	BkfsGL0uCoLwU10JNVT/vAlktEDl+1amaDqcWsdWibPASWRSttqYipLC/r+57BNX6pcX+nLu8HG
-	Pe0X4BnvYCXXlbVoAasEcdmN9M2Po/XmRTs6B3DOAjfy00X0WoRiSsTgkHfJ2o6X18ZnVMSW59X
-	EW9e6gFQJnkjeByN2pYFYV59/d0tn0LaPTEEPnYBxBOstFaIXOAAWNqfGfCE/T2VgvjznrcU9Iv
-	pgAJvhc47agxwIsTLo1KQZQ1Zscxfp3yiUH6QetE09Qc9ibFxFDN+qqUaL9U3+hTvu/ftF8Aqgz
-	fV6Tei7H30srA4OFBdlFCxQi3ZuOENyU6TUsh0AAoauzjeJWIXSZRiwafSSAMTG6ab6sFApmCpE
-	8BiQm9iqF8TzaBjAiQC6vYdDndJ1Enu9Vts1zPEFKNTG89eQG1x6PCwD5E5Fk8uQB27/NMWbkyI
-	NmDXUNFvrAemPZDpvRz0f4go9b3u5Hoe+oljD/Vd9HBT
-X-Received: by 2002:a7b:c4d0:0:b0:4bd:9716:6a59 with SMTP id 5b1f17b1804b1-4bdccdcc64emr297647945e9.0.1798461030116;
-        Mon, 28 Dec 2026 04:30:30 -0800 (PST)
+        bh=kXB0NTGA9dLJHxWFPDItIv94/fhrP0nSkSgnGkoYRxc=;
+        b=kwY4sUfTsrmYtO7DNe2UEUNnHDExa8V6bnmARlkVQaikyLOzdFFIQDRof098BMqbGS
+         2P42t03csQqW+mO8Q869iWEkj/aJYJlxAgccnWn0xEX37IT9k8AZTkf/7dX+z68eJQCI
+         kLOGOjz9kyPC4SiShS/QgE6h/N0Ka8Tt2Qrrnm3iDNto1/Ua9QaQbJ14bVHAFvPWIuIU
+         wp32xBvTv0vukTcrGz0GPi33hqphCOitVmDPBI7cGxgblEIgZ63uuT+Wx5NF8BXQJnqo
+         OHkvgWcPv3s8G8ncwNUHPFQQRDwEEzaANnd1Z6Wk2lO5lYNVDyQupx4SkcOVNHyeHUAV
+         wo3w==
+X-Forwarded-Encrypted: i=1; AL+hErGLjbnft4L5g4wWpzpEBv2laXO/WDeQ65MbehkfOUVHOwUCoLc8OekdrDQIjESnHNXupK/MFBMmb+AfZ+NJGOM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1BoDHIUR5QSdphjv5HyOLKpy48Oh/OVdebG+tn5et6GCmuwBk
+	1bv2cDZSd7QRUWbvBHp8uRplrNGYNkFo/J5VCp1msq/34BC9WY4Jml4KT16QtVkB
+X-Gm-Gg: AZFdTZe+d8u30lFMDU10ffZht7HRPDiSchYKiKAAZtXty7bf+hTGEZj7YOeHtem8c5l
+	ntCUtAuwev1n7K9MbyUrJBbkpIHf+AlXbCDKXlA5to4TTuDLj/mQfCNlkci1SMO6Gb0YtrNYMVi
+	0nuakrG8egkRql1ZCsT+IsMxRC8Ggmw0kdAZp0KxKFHpTTBbzvGBEv+TW29aLc8fvbe3zXSlZqv
+	Q5/Bh+YO0jRuOlTKfqeRBzCKC/zt9/t+HgZkBWtIFjXrryG5k4uIgmpKtdx8djFp1Z3PnoFAZqh
+	GNbBuM1lrOdOflSagi7aQvh3xXJvYt1PR7NfmPS8d/kQZE50NuqLS1NHBUOWmV4QBW3g6pgLkcU
+	hUjrqJ+BpjSXKhEOVEUZ3wYc83iMRep1qmZrDHjBgENYh1JjCERH5xWLQbOTztr4e2B09EW7D26
+	Dn2uzoMJsjDCta5xdzIVJMhYwzRPcAvFqqFB5seJPhvXyA9iJNMHg7ZvKVM0rTgr269XyQYSojD
+	wEt7q+WEVZHjomcUWsLbClYzPWyPmu7UANGlvyy5CImkc4H+2ww7g7IeDdzi06M/JnNdxGReZoh
+	mjJ2Akz+1aBYHZ/Yd1i6zA8sxgHTCHVfd0DlfpLtwGXIJOyp+JmVIR5qEh9F3lRsIg==
+X-Received: by 2002:a05:6000:26cb:b0:4f1:5768:1419 with SMTP id ffacd0b85a97d-4f157681581mr17908682f8f.57.1798461034247;
+        Mon, 28 Dec 2026 04:30:34 -0800 (PST)
 Received: from Csonic ([2a02:8108:8721:1300:ab1:5540:f777:5b57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efce5163f6sm50932984f8f.46.2026.12.28.04.30.29
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efce5163f6sm50932984f8f.46.2026.12.28.04.30.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:30:29 -0800 (PST)
+        Mon, 28 Dec 2026 04:30:33 -0800 (PST)
 From: Manuel Garcia <1904cruz@gmail.com>
 To: John Morkel <john@morkel.me>
 Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Florian Westphal <fw@strlen.de>,
 	netfilter-devel@vger.kernel.org
-Subject: Re: [PATCH nf,v2] netfilter: flowtable: force a cleanup before unbinding flow_block
-Date: Mon, 28 Dec 2026 13:29:58 +0100
-Message-ID: <20261228123005.9087-1-1904cruz@gmail.com>
+Subject: [RFC PATCH nf 1/2] netfilter: flowtable: install both directions of a flow under one lock
+Date: Mon, 28 Dec 2026 13:29:59 +0100
+Message-ID: <20261228123005.9087-2-1904cruz@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261228073644.19624-1-john@morkel.me>
+In-Reply-To: <20261228123005.9087-1-1904cruz@gmail.com>
 References: <20261224170845.440649-1-pablo@netfilter.org> <010101a2aa384ef0-3e49480e-af6b-47dc-9f0a-82e98c120ddd-000000@us-west-2.amazonses.com> <20261227104839.90717-1-1904cruz@gmail.com> <20261228073644.19624-1-john@morkel.me>
+ <20261228123005.9087-1-1904cruz@gmail.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -100,87 +101,124 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi John,
+A worker that adds a flow takes flow_block_lock for each direction on its
+own, and sets IPS_HW_OFFLOAD_BIT without it. The forced flush at unbind
+can come at any point in between:
 
-thank you for reproducing this, and for the "remove eth1" row in
-particular. You are right about dev == NULL: it tears down unrelated flows
-and does not help when a single device is removed. Both patches follow as
-replies to this mail. They apply to nf 4fce10a18a46 plus v2:
+- Before the first direction or between the two: the flow is flushed and
+  NF_FLOW_HW_DEAD is set, but the worker goes on and installs it through
+  the devices that are still bound. Nothing removes it from the hardware
+  again, since the flow counts as dead.
 
-  1/2 checks NF_FLOW_HW_DEAD, adds the rules of both directions and sets
-      IPS_HW_OFFLOAD under one flow_block_lock
-  2/2 offloads a flow only if both of its devices are bound (act_ct is
-      exempt, see below)
+- After a direction was installed: the flush clears IPS_HW_OFFLOAD_BIT,
+  and the worker sets it afterwards. The connection shows up as
+  [HW_OFFLOAD] in conntrack until it ends or is offloaded again, although
+  no hardware handles it. Checking NF_FLOW_HW_DEAD for each direction is
+  not enough here, one direction that succeeded before the flush makes the
+  worker set the bit.
 
-They replace both earlier changes, so please test them without
-dev == NULL.
+Take the lock once for the check of NF_FLOW_HW_DEAD, both directions and
+the bit. The flush holds it for writing until NF_FLOW_HW_DEAD is set, so
+it now sees either all of it or nothing.
 
-All new results below are from an x86 QEMU VM, with a netdevsim that was
-given one simulated flow table for all of its devices. I have not run the
-patches on the MT7988A yet, nor on real DSA hardware or with a real act_ct
-driver.
+Tested in a VM with lockdep and a netdevsim that was given a flow table:
 
-> I'd keep the NF_FLOW_HW_DEAD check too. If I remove a device from the
-> flowtable and add it back before a queued add takes the lock, both
-> devices are bound again.
+- 500 ms to install a rule, flowtable deleted while four flows were being
+  added: all four connections kept IPS_HW_OFFLOAD_BIT in 20 of 20 runs,
+  also when NF_FLOW_HW_DEAD was checked for each direction, and none in
+  20 runs with this change.
 
-I agree, 1/2 keeps it. I have now tested this case: with both patches, the
-add workers of 12 flows were held back before the lock while one device
-was removed and added back. With the check switched off for the test, 24
-rules of dead flows were left after the table was deleted in 8 of 8 runs.
-With the check, none were left in 8 runs.
+- Workers held back before the lock, one of the two devices of 12 flows
+  taken out of the flowtable and added again meanwhile, flows only
+  offloaded between bound devices as in the next patch: without the check
+  of NF_FLOW_HW_DEAD, 24 rules of dead flows were left after the table was
+  deleted in 8 of 8 runs, and none in 8 runs with it.
 
-> I think the original direction succeeded before the flush. That's
-> enough for flow_offload_work_add() to set the bit afterwards even
-> if the check skips the reply direction.
+Found by reading the code with an AI assistant (Claude), which also wrote
+the patch and ran the tests.
 
-Yes, I can confirm that. With 500 ms per FLOW_CLS_REPLACE and the table
-deleted while four flows were being added, all four conntrack entries kept
-[HW_OFFLOAD] in 20 of 20 runs, both with v2 and with v2 plus the check for
-each direction. In the second case no rules were left, as in your test.
-With 1/2 the flush can no longer run between the adds and set_bit(), and
-none kept it in 20 runs. I did not repeat the part where you resumed
-traffic.
+Suggested-by: John Morkel <john@morkel.me>
+Link: https://lore.kernel.org/netfilter-devel/010101a2aa384ef0-3e49480e-af6b-47dc-9f0a-82e98c120ddd-000000@us-west-2.amazonses.com/
+Signed-off-by: Manuel Garcia <1904cruz@gmail.com>
+---
+Applies to nf 4fce10a18a46 plus "[PATCH nf,v2] netfilter: flowtable: force a
+cleanup before unbinding flow_block".
 
-> One caveat is that act_ct flowtables have callbacks but no bound
-> devices.
+ net/netfilter/nf_flow_table_offload.c | 39 ++++++++++++++-------------
+ 1 file changed, 21 insertions(+), 18 deletions(-)
 
-2/2 does not check them: the flowtable type of act_ct has no ->setup(),
-and that is what the patch looks at. I tested it with a netdevsim that
-adds its callback from a flower rule with a ct action. 12 connections had
-12 rules in the table, both with v2 and with both patches.
+diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
+index f58fcf0366..53408b662a 100644
+--- a/net/netfilter/nf_flow_table_offload.c
++++ b/net/netfilter/nf_flow_table_offload.c
+@@ -978,11 +978,13 @@ static int flow_offload_tuple_add(struct flow_offload_work *offload,
+ 				  struct nf_flow_rule *flow_rule,
+ 				  enum flow_offload_tuple_dir dir)
+ {
+-	return nf_flow_offload_tuple(offload->flowtable, offload->flow,
+-				     flow_rule, dir,
+-				     offload->flowtable->priority,
+-				     FLOW_CLS_REPLACE, NULL,
+-				     &offload->flowtable->flow_block.cb_list);
++	lockdep_assert_held_read(&offload->flowtable->flow_block_lock);
++
++	return __nf_flow_offload_tuple(offload->flowtable, offload->flow,
++				       flow_rule, dir,
++				       offload->flowtable->priority,
++				       FLOW_CLS_REPLACE, NULL,
++				       &offload->flowtable->flow_block.cb_list);
+ }
+ 
+ static void flow_offload_tuple_del(struct flow_offload_work *offload,
+@@ -995,20 +997,27 @@ static void flow_offload_tuple_del(struct flow_offload_work *offload,
+ 			      &offload->flowtable->flow_block.cb_list);
+ }
+ 
+-static int flow_offload_rule_add(struct flow_offload_work *offload,
+-				 struct nf_flow_rule *flow_rule[])
++static void flow_offload_rule_add(struct flow_offload_work *offload,
++				  struct nf_flow_rule *flow_rule[])
+ {
+ 	int ok_count = 0;
+ 
++	/* A forced flush holds this lock for writing. It must not run between
++	 * the two directions, and nothing is to be installed after it.
++	 */
++	down_read(&offload->flowtable->flow_block_lock);
++	if (test_bit(NF_FLOW_HW_DEAD, &offload->flow->flags))
++		goto out;
++
+ 	ok_count += flow_offload_tuple_add(offload, flow_rule[0],
+ 					   FLOW_OFFLOAD_DIR_ORIGINAL);
+ 	if (test_bit(NF_FLOW_HW_BIDIRECTIONAL, &offload->flow->flags))
+ 		ok_count += flow_offload_tuple_add(offload, flow_rule[1],
+ 						   FLOW_OFFLOAD_DIR_REPLY);
+-	if (ok_count == 0)
+-		return -ENOENT;
+-
+-	return 0;
++	if (ok_count)
++		set_bit(IPS_HW_OFFLOAD_BIT, &offload->flow->ct->status);
++out:
++	up_read(&offload->flowtable->flow_block_lock);
+ }
+ 
+ static void flow_offload_work_add(struct flow_offload_work *offload)
+@@ -1020,13 +1029,7 @@ static void flow_offload_work_add(struct flow_offload_work *offload)
+ 	if (err < 0)
+ 		return;
+ 
+-	err = flow_offload_rule_add(offload, flow_rule);
+-	if (err < 0)
+-		goto out;
+-
+-	set_bit(IPS_HW_OFFLOAD_BIT, &offload->flow->ct->status);
+-
+-out:
++	flow_offload_rule_add(offload, flow_rule);
+ 	nf_flow_offload_destroy(flow_rule);
+ }
+ 
+-- 
+2.43.0
 
-> For DSA, the callback belongs to the conduit while iifidx
-> identifies the user port.
-
-The list in 2/2 holds the device that nf_flow_table_offload_setup() is
-called for, not the owner of the callback. For DSA that is the user port.
-The request is forwarded to the conduit only inside dsa_user_setup_tc().
-The path lookup (DEV_PATH_DSA) puts the user port into iifidx too, so they
-match. I tested this with dsa_loop on top of a netdevsim conduit, with
-flows between lan1 and another device.
-
-Runs with rules left in the simulated table, with traffic running and
-100 us added per FLOW_CLS_DESTROY:
-
-                                             v2       v2 + both
-  delete table, flow devices first          12 of 20      0 of 20
-  remove one flow device, keep the table     8 of 8       0 of 8
-  delete table, with a DSA user port         7 of 16      0 of 16
-  remove the DSA user port, keep the table   8 of 8       0 of 8
-
-Lockdep was enabled and printed no warnings.
-
-Results from airoha_eth in QEMU, and later from the AN7581, would be very
-welcome, above all for "remove eth1, keep the table".
-
-Pablo, 1/2 contains the NF_FLOW_HW_DEAD check that John suggested for v3,
-plus the locking that IPS_HW_OFFLOAD needs. 2/2 builds on 1/2. Feel free
-to fold them into v3. If you prefer to take only the check from John
-first, I can rebase the rest on top of it.
-
-The tests were run and this mail was drafted with an AI assistant
-(Claude), which also wrote the patches.
-
-Thanks,
-Manu
