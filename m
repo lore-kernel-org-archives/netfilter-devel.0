@@ -1,66 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=76.223.180.40
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.190.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798473770;
-	b=KiwRmDKP5SB5FebQ/uN9iLueP2WrmuJpK6v6rZNMFspYw656OxjjgfiMTDiRkiE6GltD
-	 UPk96f1kJA6KzuIBwReZDgDfc303DV1bUtbJd47HKTNJOTguh/m19BTQc2Ytbgk5mFpz/
-	 VUZmlH4o2F4QrhQKGVeQ0AlZKH51qwZ6swUpVUSQQVCK7c2AYGsKwHk4QowWnlhZl4PWm
-	 6y++ObmTJde80+3nBvML9nMYY1cPbAAxtEK1QLJrKTDWROEhsMqqBupnk8+yLcVNFbj4i
-	 sS9CDrkDvnLaja6S0XHm0WR8E7Y1uZdQ+MA45Wyd/rDrdL6RZNbq28lvACNZcpXPTFA==
+	t=1798474424;
+	b=3Lx/TsowgmEY+PaBwRjaKefbMaQtOgdiVD6thGRAiDYfOJPuOBgksNS5t6Xy6kxq+EIW
+	 9tRgzDjTidiw/c44KURYdy9ZA98WJXFFVcsYW3pb64JTkjx43kqriJcgPkkQDQRwfX5vt
+	 KsjqnCEYGWq5bR9/yPJlpiEg5dTVE6pmM6PhwVsuU7daYdb8w2tKIG9KlVFSPEWpnWz5v
+	 AjwS5mW6QgR1iYXwNpZ2hh4NM27IkJG/qBrQbpMIqiJOzgkdAMOBcfpbiKZn1JS/4LK2+
+	 XafOZW/kg/fjB29BPspgJaRB1xX8cxbqYIP5Fx1SHEtbnnQcp/VoGOtWn/s1w7kNW/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798473770;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Feedback-ID:X-SES-Outgoing;
-	bh=M10AHfbOqccDzuOPR6W9NJayvKcmnuKgqTTA9mEtMDg=;
-	b=TEd2nzSIZnQ6FGnZzWu7pqNWxLXLHNDWu2JPmzD556Njjt1DMstOTPXw8Gs9opApm66u
-	 x6a2qLMWpLCZDtQrSR+57LLezg49+jYsuseOg5kOpSWFKtQ8X/dz58nN9TpGVOxwkQyFp
-	 vo/LqKgzH+jPDUL6hwy9C7/uGij63bAbksL0Gm8cOipD9hzKW1dHlPkbS/L9WD2LqUQ8H
-	 1qnpRjvwKxheDxI5ymFjKsI7tRtsjz/tVnN0DbXEoCcey2ZXZ4yVvg/0KgRqyfkjmTYKd
-	 ukjvuZrPFoMDH6GYH/JvA2L9i+/NcAfo2jL2CobOYIFe+mqzVfkbd7vBsovimU7BZOg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798474424;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=tpwbuXXzlG/XfYKDOdV53R3n64POvpNL1o9Zsgbz0V4=;
+	b=VmWjjKpH05HsKPyNajOmzGdj5N5pLdv6DshoP+Df5Nk04tgBVMny+qylIw9aLdq4zxM0
+	 bHeVLW5lK+1I3FYdEK1CX0G1VMxx33f9As6U/I0pyYWbtaj5UWHLxpPOOeD6g9kLY30jC
+	 XSyZyLpq4dHPfC8vDCJE77nKDvunK4mHRk6w8+6Y8YoHCNZzmx9gd3wepqqc7o9k9jfoQ
+	 BCXQ5UxBOl4tCGN8pz8PHSJZm1oV2HmqI/qgOlggaY7B34mW3op6AYT2GvGNP1073Zj9D
+	 TQCAjgcKwtrprJKSb0QTwIXZuLC3YELZn23JbDr1r3EGvuFquIgqlTnESn7eLdzPB4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=blackroot.com.np;
-	spf=pass smtp.mailfrom=bounce.blackroot.com.np;
-	dkim=pass header.d=blackroot.com.np header.i=@blackroot.com.np header.a=rsa-sha256 header.s=z4pag54trnftrhopirtm7nk4cbjo2ims header.b=J2B06Umo;
-	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=rlntogby6xsxlfnvyxwnvvhttakdsqto header.b=ieXPXu1j;
-	arc=none smtp.remote-ip=76.223.180.40
-Received: from c180-40.smtp-out.ap-south-1.amazonses.com (c180-40.smtp-out.ap-south-1.amazonses.com [76.223.180.40])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=netfilter.org;
+	spf=pass smtp.mailfrom=netfilter.org;
+	dkim=pass header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Q6NMGQoM;
+	arc=none smtp.remote-ip=217.70.190.124
+Received: from mail.netfilter.org (mail.netfilter.org [217.70.190.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84BF8606A31F
-	for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 16:02:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84BF8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=blackroot.com.np
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bounce.blackroot.com.np
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23DC2606A682
+	for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 16:13:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23DC2606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=netfilter.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=netfilter.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=blackroot.com.np header.i=@blackroot.com.np header.a=rsa-sha256 header.s=z4pag54trnftrhopirtm7nk4cbjo2ims header.b=J2B06Umo;
-	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=rlntogby6xsxlfnvyxwnvvhttakdsqto header.b=ieXPXu1j
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=z4pag54trnftrhopirtm7nk4cbjo2ims; d=blackroot.com.np;
-	t=1798473767;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding;
-	bh=0/rg2zzPCwLBvCyzlR8rRAvq3Lx3cHqw5k5NnZ/lmps=;
-	b=J2B06UmoyoZ/uThaECft5IpHvfVvvKJls9CSSweMp0Pu8qDTldWLccD7kHeeA3Ef
-	EvMB020V928ux6eBOP6ssor4+Npjh6+jqvKlLviHwpNNv+fXrmN8TejHhoVlxZEFLV5
-	V16aP5xCEX8SxprKYQT7Of2WBC2XR+QlFYPgmM2D9XLsxtBo0R4Myz5ExqI3LFex/Pv
-	lWoG5qekFOnPAq7WSypbMLcv57LoP/zHVr1sgekDewlVkzrieEZBzGdFqgmJq3okd28
-	3FsuLW0AtmRP7QahKhk3r4gBLH1A8u2SUdk9O1UcrJXDyNv92jmmQJvWkvp9a03tn0h
-	Iv7mD6sn9w==
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=rlntogby6xsxlfnvyxwnvvhttakdsqto; d=amazonses.com; t=1798473767;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Transfer-Encoding:Feedback-ID;
-	bh=0/rg2zzPCwLBvCyzlR8rRAvq3Lx3cHqw5k5NnZ/lmps=;
-	b=ieXPXu1j5tS2W4IjaVSi/hs9SV2NWmFZCi3mVZppHDlG+QMK9h0DkIvXT0OyTh0b
-	U+GY1Fulz76aLA6yennDyCn67XSoJVIw7TVBRclXDSrzBIS87Fnt5kOcwRweIRSpme2
-	onAoD2EscuqLELm7A44JDeOe3O1vrmqd+CJVE37w=
-From: "Vision K.C" <vision@blackroot.com.np>
-To: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>
-Cc: Phil Sutter <phil@nwl.cc>, netfilter-devel@vger.kernel.org, 
-	coreteam@netfilter.org
-Subject: [PATCH] netfilter: nft_set_pipapo: fix big-endian range expansion
-Date: Mon, 28 Dec 2026 16:02:47 +0000
-Message-ID: <010901a2bd63d922-53609c90-154a-4883-821c-d08a1bd2759f-000000@ap-south-1.amazonses.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=netfilter.org header.i=@netfilter.org header.a=rsa-sha256 header.s=2025 header.b=Q6NMGQoM
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netfilter.org;
+	s=2025; t=1798474420;
+	bh=tpwbuXXzlG/XfYKDOdV53R3n64POvpNL1o9Zsgbz0V4=;
+	h=From:To:Subject:Date:From;
+	b=Q6NMGQoMKHB1wQl5ZVns22SServxZa8RdZTFvYSSCmU780XJ+rCjCHGYvcMXmqe6k
+	 xk1irxscdc1J2TMiaXKKYbNafHYxUt2wvDzQ20i3VxRMMggEQY8GuMRdxQeDcv9Sij
+	 JBFen5lBfhQcfYNuxxlNg7QE0jGPTQ7GHTGgaYti60K1T4E2/KZPjaxMnlptZ2ue+w
+	 5NCaN3rpJlJdqu4IWXtkmFqwPlXY60ZlNhAM8SVllbWwCYuGfyfUT4su5rHbJK3MnG
+	 g1EMVRNZwHr4j95CuNs/w9lYB7I1JXW1nLVJojXcTY+TNaQ330W3otvJQynwpZbn0P
+	 S6axwqnEMsr8A==
+Received: from localhost.localdomain (mail-agni [217.70.190.124])
+	by mail.netfilter.org (Postfix) with ESMTPSA id 8FC3860377
+	for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 17:13:40 +0100 (CET)
+From: Pablo Neira Ayuso <pablo@netfilter.org>
+To: netfilter-devel@vger.kernel.org
+Subject: [PATCH nf,v3] netfilter: flowtable: force a cleanup before unbinding flow_block
+Date: Mon, 28 Dec 2026 17:13:37 +0100
+Message-ID: <20261228161337.818764-1-pablo@netfilter.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -71,84 +62,205 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Feedback-ID: ::1.ap-south-1.fZa9NZRJe7JrE+/5R1l2VCVWS4DWJdJGU87VTKte2f0=:AmazonSES
-X-SES-Outgoing: 2026.12.28-76.223.180.40
 
-From: Vision KC <vision@blackroot.com.np>
+Flush the existing flows in hardware for a net_device removed before
+flow_block unbinding happens, otherwise flows in hardware are not
+released. The flow_block lock is held to prevent packet path from adding
+new flows into hardware via workers while the forced flush is being
+performed.
 
-pipapo_step_diff(), pipapo_step_after_end() and pipapo_base_sum() contain
-__BIG_ENDIAN__ branches that address the network-order key byte array from
-the opposite end compared to the little-endian path.  pipapo_insert() and
-pipapo_get_boundaries() always interpret the key bytes as MSB-first network
-order, regardless of host byte order.
+The flow_block lock critical section is extended to couple the original
+and reply direction flow tuples, before this patch it was grabbed and
+released on each flow tuple.
 
-On big-endian systems this mismatch makes pipapo_expand() collapse a normal
-range to a single rule covering only its start key.  When such a ranged
-element is deleted, nft_pipapo_remove() reconstructs the boundaries, fails
-the comparison with the stored KEY/KEY_END, emits WARN_ON_ONCE() at
-nft_set_pipapo.c:2142 and returns without dropping the mapping.  The
-transaction still completes and frees the element, leaving a stale element
-pointer in the lookup table that can be dereferenced by later lookups or
-set destruction.
+This forced flush approach temporarily disables the flowtable GC, then
+it collects a batch of flows to be removed from hardware. Finally,
+escape the rcu section when walking the flowtable to delete the batch of
+flows from hardware in process context.
 
-Remove the endian-conditional branches and always use the network-order
-byte addressing that was previously selected for little-endian builds.
-Host endianness does not affect the layout of a network-order byte array.
+In-flight FLOW_CLS_RESTORE commands losing race will be ignored because
+the flow_block has been already dismantled after the forced flush +
+flow_block unbind command.
 
-This issue was identified and analyzed with the assistance of an AI coding
-assistant (Blackroot) from a session focused on reviewing nft_set_pipapo
-range expansion and preparing a minimal defensive fix; the assistant
-proposed this change and performed the build and isolated QEMU regression
-testing.  Tested on ppc64 big-endian KASAN and x86_64 little-endian KASAN
-kernel builds.
-
-Fixes: 3c4287f62044 ("nf_tables: Add set type for arbitrary concatenation of ranges")
-Signed-off-by: Vision KC <vision@blackroot.com.np>
+Fixes: 13210fc63f35 ("netfilter: nf_tables: imbalance in flowtable binding")
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
 ---
- net/netfilter/nft_set_pipapo.c | 12 ------------
- 1 file changed, 12 deletions(-)
+v3: - update nf_flow_table_gc_cleanup() instead of adding a new function:
+      this function is also called from netdev event path too.
+    - collect only flow that belong to the device going away.
+    - hold lock while deleting the two tuples that represent the flow
+      to address a possible race.
 
-diff --git a/net/netfilter/nft_set_pipapo.c b/net/netfilter/nft_set_pipapo.c
-index a40f9d952184..99cdd4d1bfb5 100644
---- a/net/netfilter/nft_set_pipapo.c
-+++ b/net/netfilter/nft_set_pipapo.c
-@@ -1045,12 +1045,8 @@ static int pipapo_insert(struct nft_pipapo_field *f, const uint8_t *k,
- static bool pipapo_step_diff(u8 *base, int step, int len)
+ net/netfilter/nf_flow_table_core.c    | 66 +++++++++++++++++++++------
+ net/netfilter/nf_flow_table_offload.c | 20 ++++++--
+ 2 files changed, 68 insertions(+), 18 deletions(-)
+
+diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
+index a186645ae12c..8bf5ea6b355f 100644
+--- a/net/netfilter/nf_flow_table_core.c
++++ b/net/netfilter/nf_flow_table_core.c
+@@ -852,23 +852,63 @@ int nf_flow_table_init(struct nf_flowtable *flowtable)
+ }
+ EXPORT_SYMBOL_GPL(nf_flow_table_init);
+ 
+-static void nf_flow_table_do_cleanup(struct nf_flowtable *flow_table,
+-				     struct flow_offload *flow, void *data)
++#define NF_FLOW_FLUSH_BATCH	64
++
++void nf_flow_table_gc_cleanup(struct nf_flowtable *flow_table,
++			      struct net_device *dev)
  {
- 	/* Network order, byte-addressed */
--#ifdef __BIG_ENDIAN__
--	return !(BIT(step % BITS_PER_BYTE) & base[step / BITS_PER_BYTE]);
--#else
- 	return !(BIT(step % BITS_PER_BYTE) &
- 		 base[len - 1 - step / BITS_PER_BYTE]);
--#endif
+-	struct net_device *dev = data;
++	struct flow_offload *flows[NF_FLOW_FLUSH_BATCH];
++	struct flow_offload_tuple_rhash *tuplehash;
++	unsigned int num_flows = 0, i;
++	struct rhashtable_iter hti;
++	struct flow_offload *flow;
++
++	lockdep_assert_held(&flow_table->flow_block_lock);
++
++	cancel_delayed_work_sync(&flow_table->gc_work);
++
++	rhashtable_walk_enter(&flow_table->rhashtable, &hti);
++	rhashtable_walk_start(&hti);
++
++	while ((tuplehash = rhashtable_walk_next(&hti))) {
++		if (IS_ERR(tuplehash)) {
++			if (PTR_ERR(tuplehash) != -EAGAIN) {
++				DEBUG_NET_WARN_ON_ONCE(1);
++				break;
++			}
++			continue;
++		}
++		if (tuplehash->tuple.dir)
++			continue;
++
++		flow = container_of(tuplehash, struct flow_offload, tuplehash[0]);
+ 
+-	if (!dev ||
+-	    flow->tuplehash[0].tuple.iifidx == dev->ifindex ||
+-	    flow->tuplehash[1].tuple.iifidx == dev->ifindex)
+ 		flow_offload_teardown(flow);
+-}
+ 
+-void nf_flow_table_gc_cleanup(struct nf_flowtable *flowtable,
+-			      struct net_device *dev)
+-{
+-	nf_flow_table_iterate(flowtable, nf_flow_table_do_cleanup, dev);
+-	flush_delayed_work(&flowtable->gc_work);
+-	nf_flow_table_offload_flush(flowtable);
++		if (dev && tuplehash->tuple.iifidx != dev->ifindex)
++			continue;
++
++		if (!test_bit(NF_FLOW_HW, &flow->flags) ||
++		    test_bit(NF_FLOW_HW_DEAD, &flow->flags))
++			continue;
++
++		if (num_flows >= NF_FLOW_FLUSH_BATCH) {
++			rhashtable_walk_stop(&hti);
++			for (i = 0; i < num_flows; i++)
++				nf_flow_table_offload_purge(flow_table, flow);
++
++			rhashtable_walk_start(&hti);
++			num_flows = 0;
++		}
++		flows[num_flows++] = flow;
++	}
++	rhashtable_walk_stop(&hti);
++	rhashtable_walk_exit(&hti);
++
++	for (i = 0; i < num_flows; i++)
++		nf_flow_table_offload_purge(flow_table, flow);
++
++	queue_delayed_work(system_power_efficient_wq, &flow_table->gc_work, HZ);
  }
  
- /**
-@@ -1074,11 +1070,7 @@ static bool pipapo_step_after_end(const u8 *base, const u8 *end, int step,
+ void nf_flow_table_cleanup(struct net_device *dev)
+diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
+index 41580f87ef69..f261a51b5123 100644
+--- a/net/netfilter/nf_flow_table_offload.c
++++ b/net/netfilter/nf_flow_table_offload.c
+@@ -887,7 +887,6 @@ static int nf_flow_offload_tuple(struct nf_flowtable *flowtable,
+ 	if (cmd == FLOW_CLS_REPLACE)
+ 		cls_flow.rule = flow_rule->rule;
  
- 	/* Network order, byte-addressed */
- 	for (i = 0; i <= step; i++)
--#ifdef __BIG_ENDIAN__
--		tmp[i / BITS_PER_BYTE] |= BIT(i % BITS_PER_BYTE);
--#else
- 		tmp[len - 1 - i / BITS_PER_BYTE] |= BIT(i % BITS_PER_BYTE);
--#endif
+-	down_read(&flowtable->flow_block_lock);
+ 	list_for_each_entry(block_cb, block_cb_list, list) {
+ 		err = block_cb->cb(TC_SETUP_CLSFLOWER, &cls_flow,
+ 				   block_cb->cb_priv);
+@@ -896,7 +895,6 @@ static int nf_flow_offload_tuple(struct nf_flowtable *flowtable,
  
- 	return memcmp(tmp, end, len) > 0;
- }
-@@ -1095,11 +1087,7 @@ static void pipapo_base_sum(u8 *base, int step, int len)
- 	int i;
+ 		i++;
+ 	}
+-	up_read(&flowtable->flow_block_lock);
  
- 	/* Network order, byte-addressed */
--#ifdef __BIG_ENDIAN__
--	for (i = step / BITS_PER_BYTE; i < len; i++) {
--#else
- 	for (i = len - 1 - step / BITS_PER_BYTE; i >= 0; i--) {
--#endif
- 		if (carry)
- 			base[i]++;
- 		else
-
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+ 	if (stats)
+ 		memcpy(stats, &cls_flow.stats, sizeof(*stats));
+@@ -1019,10 +1017,14 @@ static void flow_offload_work_stats(struct flow_offload_work *offload)
+ static void flow_offload_work_handler(struct work_struct *work)
+ {
+ 	struct flow_offload_work *offload;
++	struct nf_flowtable *flowtable;
+ 	struct net *net;
+ 
+ 	offload = container_of(work, struct flow_offload_work, work);
++	flowtable = offload->flowtable;
+ 	net = read_pnet(&offload->flowtable->net);
++
++	down_read(&flowtable->flow_block_lock);
+ 	switch (offload->cmd) {
+ 		case FLOW_CLS_REPLACE:
+ 			flow_offload_work_add(offload);
+@@ -1039,6 +1041,8 @@ static void flow_offload_work_handler(struct work_struct *work)
+ 		default:
+ 			WARN_ON_ONCE(1);
+ 	}
++	up_read(&flowtable->flow_block_lock);
++
+ 	smp_mb__before_atomic();
+ 	clear_bit(NF_FLOW_PENDING, &offload->flow->flags);
+ 
+@@ -1222,8 +1226,8 @@ static void nf_flow_table_indr_cleanup(struct flow_block_cb *block_cb)
+ 	struct nf_flowtable *flowtable = block_cb->indr.data;
+ 	struct net_device *dev = block_cb->indr.dev;
+ 
+-	nf_flow_table_gc_cleanup(flowtable, dev);
+ 	down_write(&flowtable->flow_block_lock);
++	nf_flow_table_gc_cleanup(flowtable, dev);
+ 	list_del(&block_cb->list);
+ 	list_del(&block_cb->driver_list);
+ 	flow_block_cb_free(block_cb);
+@@ -1253,9 +1257,7 @@ static int nf_flow_table_offload_cmd(struct flow_block_offload *bo,
+ 
+ 	nf_flow_table_block_offload_init(bo, dev_net(dev), cmd, flowtable,
+ 					 extack);
+-	down_write(&flowtable->flow_block_lock);
+ 	err = dev->netdev_ops->ndo_setup_tc(dev, TC_SETUP_FT, bo);
+-	up_write(&flowtable->flow_block_lock);
+ 	if (err < 0)
+ 		return err;
+ 
+@@ -1273,12 +1275,20 @@ int nf_flow_table_offload_setup(struct nf_flowtable *flowtable,
+ 	if (!nf_flowtable_hw_offload(flowtable))
+ 		return nf_flow_offload_xdp_setup(flowtable, dev, cmd);
+ 
++	down_write(&flowtable->flow_block_lock);
++
++	if (cmd == FLOW_BLOCK_UNBIND)
++		nf_flow_table_gc_cleanup(flowtable, dev);
++
+ 	if (dev->netdev_ops->ndo_setup_tc)
+ 		err = nf_flow_table_offload_cmd(&bo, flowtable, dev, cmd,
+ 						&extack);
+ 	else
+ 		err = nf_flow_table_indr_offload_cmd(&bo, flowtable, dev, cmd,
+ 						     &extack);
++
++	up_write(&flowtable->flow_block_lock);
++
+ 	if (err < 0)
+ 		return err;
+ 
+-- 
+2.47.3
 
