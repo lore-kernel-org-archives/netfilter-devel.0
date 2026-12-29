@@ -1,78 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798544714;
-	b=1a8BFoDKx2goJkeanKrp2zepMebVDhv1TeX7u68vHt9zlYOaYR3WJg6rPAbg/Nv59l26
-	 YJ9roy0tjVoIIsAU+8T2N5noX+bdB80nJiNk4+WblY9xIL7RqMj7tF/BaI36aGllJq4Oo
-	 fkS7NvW2e0Lsc3Kc9uMDXM+m8E0AmdXBFPWALAEB3YjAQgAcq4P5+J5k7UyYROXHPof0e
-	 x1lLq4EvB4TRwK3O8BoDabZC2PuPmJtt1BYFu7UAp5qvngYNktByckSYOeKLSluvg1z0G
-	 WdDS+JbCRNVp68BeF19/rODGLxS5cQ39td67TpU0QaSmhRIf87FElBcBrp3fv8DpTtA==
+	t=1798547415;
+	b=4QVyCrVJ3+OolinrsGLy1/RhmMS4uxL5yT5keDyKcQVask5M/1SeISpx8xV9XxPni7bM
+	 dqY+dTReTR6C8BWZVBNrKcgnm1urv+O13dvj3Oae4XXyG/l5dXka8ty5qMQ5qJ8o5TMfr
+	 pMop9NGUk1f82TXkajg7sAlANdiz3TLWjsl9viPtPHpVzHTRECsIJ4DidIbQw023Kv38H
+	 ekhGjB+I9jrchajPNFWDsifpI0Vdm7fMeDcmTDUQ65W648Od/CcOlv72V9l/1Qe8w/FzI
+	 3/chs++S93E1/fBJm4koEhnQsCFpixwnkCRTXdqLOhk62Rl0kyZUPkqcP+ZlzC7hNgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798544714;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=0yc8R5dzi7XixJ7F0M9yMqyFpCubEPdUXQk/nvIbaaU=;
-	b=0uZhDUIuGDrk9O0eXlBQPjhWGSANefU0OiWdmojOecYJBT97UE0Fbf8enzpI2r1EcCCJ
-	 kOqz6Um4Iktt+9F02fuxQjeeOfILgzVye25qze+BpXvwAeg4Yj7M+XqmN/+t/VsvUdUh/
-	 4A2nLl/SqEFzcQUSBUqCQOdJXhjNjV+E6S++hRkleIMjGvgkt3Kv7oPdxUsLWV9awglGa
-	 o9DHB4KjSRyUGd3LA84KGAC6zf0c0YIWp1hZqCrCMBSiT4C1dk1Bg/+AdcCuRaDdXW8DJ
-	 JrRdieYqB8zcB73+w47VD/X7GGIMUN2e68+Jcw1859mjC7lFPX/AtnRVuY57/yleZCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798547415;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=GgixBONBvUjWX+lXE8N0A1/z1LGxloAJNUanmxayBYI=;
+	b=eXVhJexLuNkm5z6xDXMYhsQ5ndgmwbs7yoIb1ymr83fymG6xWML83G45xeb/9cIgY/rj
+	 wZACnBlZI6HlwQOCNYsZnX2iOXkt/1K4aH3QqHySCIOqLhIurNJ1okrIGXmRl7t+TwzmZ
+	 w7rX9icwQOt17WDOwOnezv3OfsYqEerne8gvLbi/F44vxu1vmeQ057DwD2X8kzXFkK9z7
+	 elnWsT8ssKTKYDAC7f2nI9OxHRGasVkFa1ka+NkS1zft9Z9YKMdLYg0rFajuPT5JN1qiK
+	 GyEoQstVySFEp4nre0E3di7kwqDTu5ochbdR0H4yhWn05WJrdFRlONlyLLQ4snlNb6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="dkyqOL/o";
-	arc=none smtp.remote-ip=195.10.208.51
-Received: from mout-b-206.mailbox.org (mout-b-206.mailbox.org [195.10.208.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fY1Ih6N8;
+	arc=none smtp.remote-ip=162.62.57.137
+Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67659606A684;
-	Tue, 29 Dec 2026 11:45:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67659606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B94F7606A335
+	for <netfilter-devel@vger.kernel.org>; Tue, 29 Dec 2026 12:30:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B94F7606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=dkyqOL/o
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-206.mailbox.org (Postfix) with ESMTPS id 4jzBGF5ZRqzQN;
-	Tue, 29 Dec 2026 12:45:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798544709;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=0yc8R5dzi7XixJ7F0M9yMqyFpCubEPdUXQk/nvIbaaU=;
-	b=dkyqOL/o9yA9CJPkm0LwdVV8o9s+XauHp4X4ugh6V1bSuuvFzzp1/dsejwqT85faJO5lKA
-	aCY8nK/CNP6Nii8PK/my9r/WP2Oov+wdoC/s45cqZU7ZgR2aFxqNBsvxUu9kkMrX7D/24l
-	DgcJ6aB5xv1do1cEAqJ+RI9eYI2Gb8PfpPV/Kn6RTiLPAp8WYNgynQVQdQBJAf2LBYHYz9
-	GdzP9bZ0JoZA77/dxvVWrk7l5Cizq5Mz51L2WbRXhthZQm4UtkP/aA8+KhI/t+Tht0TcEu
-	/auDsn5zv5FFazKIcnx5Y8dL6MWj1givzFWj3U+/NLP4qjuzIJjldllMPvbsaA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: lvjunyu <lvjunyu@cmss.chinamobile.com>
-Cc: davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	netdev@vger.kernel.org,
-	horms@kernel.org,
-	pablo@netfilter.org,
-	netfilter-devel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	Julian Anastasov <ja@ssi.bg>,
-	lvs-devel@vger.kernel.org
-Subject: Re: [PATCH RFC net-next v3 5/5] ipvs: use inet_proto_csum_replace*() for CHECKSUM_PARTIAL updates
-Date: Tue, 29 Dec 2026 12:44:59 +0100
-Message-ID: <20261229114459.395885-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229091148.1522972-6-lvjunyu@cmss.chinamobile.com>
-References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com> <20261229091148.1522972-6-lvjunyu@cmss.chinamobile.com>
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=fY1Ih6N8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1798547409; bh=GgixBONBvUjWX+lXE8N0A1/z1LGxloAJNUanmxayBYI=;
+	h=From:To:Cc:Subject:Date;
+	b=fY1Ih6N86DwBTxiL/NKBX+5Ffcl5k2f0Ym6O/rTJvDqVbhgW+fSSf6pUl9jWSXFNS
+	 7j2kO471+R60pSZl1CdjPbw62C++eJwIRRQPwPybpMzUG8WRENCTRF6qBkUpuWLyLS
+	 SX5LMXdE4A+hETtEu1da2TZmRu2qoJLtZATj7EeI=
+Received: from martis.localdomain ([110.178.11.222])
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 78629429; Tue, 29 Dec 2026 20:30:06 +0800
+X-QQ-mid: xmsmtpt1798547406tmf9bzcdf
+Message-ID: <tencent_6D6C0D4AFBE20992E717393CCC304FFF4609@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25GevpqaKte0ffKVZa72guOc7hgUSvuXE/w83PKduu7KKaNhJ4Fwl
+	 P3a9bKQRZdO/dj3IQdzg6vEDO8gTj2USswJ+e4j5Kr0FDRx+Y9c933NjN+YNt7jeDRAwwIjUTI5G
+	 NDfT9T6HIS1spi3lrtJhIfAQk/loXdCgW4VXHyp8hFNNzwRV08WKEWZsvlgXtX/t4O5D85BQDX9H
+	 Ja/4HVwToXgHZNW2HL/bTHQr68FuRUaNuYksMNj28W7QbmWpiPq2x9lIoiva2x6gdzJH0TOZ9/tW
+	 R65NhZDvE+eVz3yBN/Rqaojpm7aqtxQfOw4ZMiU+qC9Lf7LX5zeVeu0oozxC+Z3jaoBOdIXLUaqn
+	 oJDIh3yOUtmwvYG52E3p6+P1mBqqwM1p5qjSsNvlpFQyDBzp74P2UDAI7RxjpqLVj8doPgtTVu8d
+	 BEbnU9WA5lzMeo+Y6OYrj69m5W8LllxUBjeRs7WJaMDHJs2oFU5T0FZ3v83nIKFqpZPwUyt5TiLH
+	 IRK7HUsaduTaikfkW3gv7ySUGFb3HU3g9vYq6uIYURQRyQU6irJkX5F693yoMxdVH/OHSrj+I16K
+	 VbgmxcOcAj2iUWmgNh05nekau9y/o5mn4I26bmRBbtKPvAOVOU2EyPufBxZkjuHagVdGlKaPY9Kq
+	 GNsvd+UTZDUGEGaideND2cSxO+OxTgJ4d0Y/CVsEaY0qTRODjt2QrEzcLBjRb3r8dmlGxnG3bFnm
+	 wpITarZEoovI0VrUAfv0BLIoGSWOpm2O9JctK7rrn71qkGhPVLToGfcE1Mjer65wHCeAGmJDEGb5
+	 nqf1NtLJC2eOoRYQhaj4rtuPZ1nPpcW+4XNm/s63fuwGqLo/3wA4KrEWXT51yqQB22IJdsT6UibR
+	 h16hMltmNBXj/iUGmbwgu7GBYFyO9rsX5gMepTWev1AtaTdmgbbxM2hZCO2vAeMVPx0y4YzV1BnS
+	 zu0k4jC3VddWf3BBZSLjsgPmNzopS/W8QvVsqj+fk7qfO91k9eU6VGAFpyRMLGLukZUGnFJTOMkI
+	 5/n4eWa9Cje9L7domwdqBiIIHBPBUgD5TfprdwHWgNTwZes3vK7WpA94Iu+DjmO9rZ8JS1Eg==
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+From: Haoxiang Lin <1328216639@qq.com>
+To: netfilter-devel@vger.kernel.org, Pablo Neira Ayuso <pablo@netfilter.org>,
+ Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+ coreteam@netfilter.org
+Cc: Shirong Qu <qc_n3ep@outlook.com>, Haoxiang Lin <1328216639@qq.com>
+Subject: [PATCH nf] netfilter: nf_tables: do not mark reg_inited during set
+ bind validation
+Date: Tue, 29 Dec 2026 07:30:09 -0500
+X-OQ-MSGID: <179854740952.2738906.13821278216437712985@qq.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -82,47 +79,63 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jzBGF5ZRqzQN
 
-On Tue, 29 Dec 2026 17:11:48 +0800, lvjunyu <lvjunyu@cmss.chinamobile.com> wrote:
-> tcp_partial_csum_update() and udp_partial_csum_update() open-code the
-> CHECKSUM_PARTIAL update as a pseudo-header seed adjustment.  That is
-> correct only when the transport header is the offload target.  When
-> ip_summed refers to another header - for the outer UDP header of a
-> locally generated encapsulated packet (LCO) - the rewritten field holds
-> a complete checksum: the delta is applied with the wrong sign, and the
-> peer drops the packet with a bad checksum.  For a disabled (zero) UDP
-> checksum the open-coded update writes the delta into the zero field.
->
-> Call inet_proto_csum_replace16/4/2() instead, which tell the seed at
-> the offload target apart from a complete checksum.  Pass the transport
-> port delta in with a separate inet_proto_csum_replace2(..., pseudohdr
-> = false) call: on a seed it stays the no-op it has always been (the
-> device or the segmentation computes the range that covers the port),
-> while a complete checksum now picks the port change up, as
-> tcp/udp_fast_csum_update() always have.  The length and port updates are
-> gated on old != new to skip no-op calls on the fast path.
->
-> The port rewrite happens before the call, so the handlers pass
-> cp->dport/cp->vport (SNAT) and cp->vport/cp->dport (DNAT), as the fast
-> path call sites do.
->
-> UDP only: udp_partial_csum_update() returns early on a zero checksum,
-> leaving a disabled checksum alone.  A complete checksum can fold to
-> zero, which the peer would read as a disabled checksum; 0xffff is the
-> same value in one's complement arithmetic and is written instead,
-> after the last update, since a further update with equal old and new
-> values folds an intermediate 0xffff back to zero.
->
-> Suggested-by: Ralf Lici <ralf@mandelbit.com>
-> Cc: Simon Horman <horms@verge.net.au>
-> Cc: Julian Anastasov <ja@ssi.bg>
-> Cc: lvs-devel@vger.kernel.org
-> Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+nft_validate_register_store() currently calls nft_saw_register_store()
+to mark bits in ctx->reg_inited. However, nft_validate_register_store()
+is also called from nft_setelem_data_validate() during
+nf_tables_bind_set() when binding a map set (NFT_SET_MAP) to a rule,
+passing the rule's live nft_ctx.
 
-Reviewed-by: Ralf Lici <ralf@mandelbit.com>
+When an nft_lookup expression references a non-anonymous map set without
+NFTA_LOOKUP_DREG (lookup-only), or with NFTA_LOOKUP_DREG targeting a
+register other than NFT_REG_1, nf_tables_bind_set() walks the set
+elements and calls nft_validate_register_store() with
+dreg = nft_type_to_reg(set->dtype), marking registers starting at
+NFT_REG_1 as initialized in ctx->reg_inited even though those registers
+are never written at runtime. Subsequent expressions in the same rule
+can then pass nft_parse_register_load() and read uninitialized
+struct nft_regs stack memory.
 
+Move nft_saw_register_store() out of nft_validate_register_store() and
+into nft_parse_register_store(), so only expressions that actually
+parse and store to a destination register update ctx->reg_inited.
+
+This issue was found via manual code inspection assisted by AI/LLM
+analysis and confirmed at runtime in an isolated x86-64 QEMU/KVM VM: a
+rule with immediate + lookup (non-empty map, no DREG) + dynset is
+accepted instead of returning -ENODATA, while identical control rules
+without the non-empty map lookup are rejected with -ENODATA.
+
+Fixes: 14fb07130c7d ("netfilter: nf_tables: allow loads only when register is initialized")
+Co-developed-by: Shirong Qu <qc_n3ep@outlook.com>
+Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
+Signed-off-by: Haoxiang Lin <1328216639@qq.com>
+---
+Note: AI assistance was used during problem analysis and draft preparation;
+all code changes and commit text were reviewed by the authors.
+
+ net/netfilter/nf_tables_api.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -11815,7 +11815,6 @@ static int nft_validate_register_store(const struct nft_ctx *ctx,
+ 		break;
+ 	}
+ 
+-	nft_saw_register_store(ctx, reg, len);
+ 	return 0;
+ }
+ 
+@@ -11835,6 +11834,7 @@ int nft_parse_register_store(const struct nft_ctx *ctx,
+ 	if (err < 0)
+ 		return err;
+ 
++	nft_saw_register_store(ctx, reg, len);
+ 	*dreg = reg;
+ 	return 0;
+ }
 -- 
-Ralf Lici
-Mandelbit Srl
+2.47.0
+
