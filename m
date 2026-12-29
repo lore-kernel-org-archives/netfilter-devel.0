@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.160
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1798506026;
-	b=qtSQLb7fvYyAM1l61/nOxzNXl+o/G55dGji7mbQCTC5HBy1S0iil+YCn94yuDnZJqd2b
-	 iSX76oFPZSXY8J5SsmmwWuZer/iLq5B1AY6N8tm249fZwVfxGfqJ+NT1yQKZFX+94KPKt
-	 MCvkavheLxS7n1Kw7hVLCipPi5C6cImoMm6XZJUa0x7LqqsK3fySisCWzVlRE5JvdPc0v
-	 kD9h7sxbhqnMm1PscJD1Mw0bNDhUtbJnsSJKcD5jSYVyEx/8mEuNw2/OeK168ihfEwDm+
-	 wV0g0CpUdbuoGsEDzGKyjNPvKI26DC+9tuTG4TOrIgJgzBU1MoQ+jF8GoYsbwOZEMGQ==
+	b=hP7vk/Vge21NpLtigYfDrcFIUStAs7oz9uKvnIRTXHTsC9G87MSUg//eUWvkTrtPyM01
+	 dYci9nn7FaMU7KJu5T2xLf8iZdxS8LD+679NO8lddTDW1a/ROX1Xsa3JeOtDsyl3dFol1
+	 +dPGiMTIk1uMa8lOyWi2r4hxqM4gel718hloV0a75zPBVQqu0uVTD7Iqle811OLKMwxHL
+	 wPeVcaSb72A0iP7peTHx3VHXarrbI9x+R1ryQnZHqNVhJx53hHRmDFfRmRTSRAoTJwNjY
+	 YZNtpjcC+5Odtn6O9Qbm1d55H4yMcQqY8cIskEeLobHtyd15m+qhqIrmC/MyHGuf9ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798506026;
 	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=lFk3X0hVYVrOSYjBZath1RbAeAmu1KhlciTWWm/FqlQ=;
-	b=xWaUNPAMBAEQuWZDjbuJUNdR4XfabdfUwGtQj5Nf4Vx6dM/CCKUsYuADhBN8ALzzHTVt
-	 g5YfUsYdzlZjps7ETreDi5CEt7YZuS5ZfBsRrS8CgqrjOcOJ+YCrnwxmSIEK0TBS7C56B
-	 h40YYm0zqLae3my9VOU9i+KAYgz6NO4ztaMzpcUtcPqUES/5023vCf1OH3ojarSFNOmNb
-	 lO97yEWlKQydb0XK+BhVpCdB+HO37MaPVxUCESbBfC1GhezMfNyqjNATF983ZK+xN/RXW
-	 3rRPJfQdTxOU5BjdOz1ZvIGJrOAtFW7LEB217hfwvI47eTSzVGnVMtOZNH+em2XzX/g==
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DdnaBinoHaoV6eAYc3vky9FYXiCyiRF0vOz9x/N/0V0=;
+	b=ku5FjPg8CSQH0ouKqIf2Cxm7eTrp21kFTzXXb4KbpTfOPfgmzfEgcQHd+5dDbpS1rxhq
+	 NVAz75qBZcJ/VubqRW8Isynzbv12QR8Ml4uep0kDCX76/7B6G8zTQuksvRJWs0IHM1dUV
+	 0Vh4keNMrw0qMT1dZYq+pb78iYuiau2AhCxwSiRH212YAiUuvNXyTM7BJxQxSU+AndQKl
+	 pyw/N9R/Ix5RZ6OEPaMVJWIta/5t6I4HTq53CpioINlHLsWwzpviWUrrH/POFNxmAOJPU
+	 6w7l326+cpbQ9m9vZDD2kI8i/ar/mpyshyiw0WxDfnUHeLI1tXW559P/6QEsQReGDqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=okhsunrog.dev;
 	spf=pass smtp.mailfrom=okhsunrog.dev;
-	dkim=pass header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=txIFSmcy;
-	arc=none smtp.remote-ip=51.250.60.161
-Received: from forward101d.mail.yandex.net (forward101d.mail.yandex.net [51.250.60.161])
+	dkim=pass header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=sJyTk0Uv;
+	arc=none smtp.remote-ip=51.250.60.160
+Received: from forward100d.mail.yandex.net (forward100d.mail.yandex.net [51.250.60.160])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B165606A31F;
-	Tue, 29 Dec 2026 01:00:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B165606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB56C606A330;
+	Tue, 29 Dec 2026 01:00:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB56C606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=okhsunrog.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=okhsunrog.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=txIFSmcy
+	dkim=pass (1024-bit key) header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=sJyTk0Uv
 Received: from mail-nwsmtp-smtp-production-main-55 (mail-nwsmtp-smtp-production-main-55.yp-c.yandex.net)
-	by forward101d.mail.yandex.net (postfix) with ESMTPS id A4BCCC0041;
-	Tue, 29 Dec 2026 04:00:19 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-55 with ESMTPSA id E0aNXujYjiE0-hiKkmhLR;
-	Tue, 29 Dec 2026 04:00:18 +0300
+	by forward100d.mail.yandex.net (postfix) with ESMTPS id C0F8AC00F0;
+	Tue, 29 Dec 2026 04:00:17 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-55 with ESMTPSA id E0aNXujYjiE0-3SDIj9bW;
+	Tue, 29 Dec 2026 04:00:17 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=okhsunrog.dev;
-	s=mail; t=1798506018;
-	bh=lFk3X0hVYVrOSYjBZath1RbAeAmu1KhlciTWWm/FqlQ=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=txIFSmcyVxXgGNJO6N6RhOqHOpjB5UTTHEDWab/y+BZbfCCnNIjfzy0RkJ/3KYy2o
-	 yVqRJdxvCOkHkZ/rXCFiuBJRAbxNPBx2UMZDSfSQ5bD50c+d/Xt9gac+XkFthe3wYJ
-	 d5JQjRUeSdcSe5kW6VNevouxEBOZx8+rs2i1/YHs=
+	s=mail; t=1798506017;
+	bh=DdnaBinoHaoV6eAYc3vky9FYXiCyiRF0vOz9x/N/0V0=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=sJyTk0UvYxUR9IKREbLVywIkNtQr7PRQ/C9vNEWUuQRof4nr+hMIHqw0aBsdO9Jbt
+	 Bk8PoXWwjRkrLO4OMUVBDV1gPi3NuFcoQDh3xrRVoKik+gPilRF0mY4FvQUaF4ARBB
+	 TPxbJsm/CMZXUx9CwKbnZWtjUoX78he6ejXksulk=
 Authentication-Results: mail-nwsmtp-smtp-production-main-55; dkim=pass header.i=@okhsunrog.dev
 From: Danila Gornushko <me@okhsunrog.dev>
 To: Pablo Neira Ayuso <pablo@netfilter.org>,
@@ -56,14 +56,11 @@ Cc: Phil Sutter <phil@nwl.cc>,
 	Shuah Khan <shuah@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Danila Gornushko <me@okhsunrog.dev>,
-	stable@vger.kernel.org
-Subject: [PATCH nf 1/2] netfilter: ipv4: preserve socket UID in ip_route_me_harder()
-Date: Tue, 29 Dec 2026 04:00:13 +0300
-Message-ID: <20261229010014.897129-2-me@okhsunrog.dev>
+	Danila Gornushko <me@okhsunrog.dev>
+Subject: [PATCH nf 0/2] netfilter: ipv4: preserve the socket UID on reroute
+Date: Tue, 29 Dec 2026 04:00:12 +0300
+Message-ID: <20261229010014.897129-1-me@okhsunrog.dev>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229010014.897129-1-me@okhsunrog.dev>
-References: <20261229010014.897129-1-me@okhsunrog.dev>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -75,44 +72,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-After an OUTPUT mark change, ip_route_me_harder() constructs a new
-flowi4 but leaves flowi4_uid zero.  A packet from a non-root socket
-can therefore take a route selected by a uidrange 0-0 rule.
+Hi,
 
-Set the flow UID with sock_net_uid() as ip6_route_me_harder() does.
-This uses the socket owner when available and handles a missing
-socket.
+I noticed that an Android app excluded from a VPN could still send
+IPv4 packets into the tunnel after an OUTPUT rule changed the packet
+mark. Tracing showed that ip_route_me_harder() received a socket with
+the app's UID, but the subsequent route lookup used UID 0.
 
-Observed on Android and reproduced on unmodified Alpine Linux 6.18.71
-in an arm64 KVM guest.  With two dummy devices and a UID 0 rule, an
-echo request from UID 1000 switched devices after an nftables route
-output chain set the mark.  No routing rule matched the mark.
+This also reproduces without Android or a VPN. With a separate route
+for UID 0, changing the mark alone moves a non-root socket's packets
+onto that route even though no routing rule matches the mark.
 
-Tested with x86_64 kernels built from this tree and booted in QEMU
-with an Alpine 3.22 initramfs.  The reproducer fails before this change
-(marked UID 1000 packet on root0) and passes after it (both packets on
-app0).  The selftest in patch 2/2 passes, including the UID 0 control
-route.
+Patch 1 initializes flowi4_uid with sock_net_uid(net, sk), as IPv6
+already does. Patch 2 adds an nftables regression test that also checks
+that a root socket still takes the UID 0 route.
 
-Fixes: e2d118a1cb5e ("net: inet: Support UID-based routing in IP protocols.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Danila Gornushko <me@okhsunrog.dev>
----
- net/ipv4/netfilter.c | 1 +
- 1 file changed, 1 insertion(+)
+I tested x86_64 kernels in QEMU with an Alpine 3.22 initramfs: the
+reproducer and selftest fail before patch 1 and pass after it.
 
-diff --git a/net/ipv4/netfilter.c b/net/ipv4/netfilter.c
-index ce9e1bfa4..6d1ca6757 100644
---- a/net/ipv4/netfilter.c
-+++ b/net/ipv4/netfilter.c
-@@ -49,6 +49,7 @@ int ip_route_me_harder(struct net *net, struct sock *sk, struct sk_buff *skb, un
- 	fl4.flowi4_oif = sk ? sk->sk_bound_dev_if : 0;
- 	fl4.flowi4_l3mdev = l3mdev_master_ifindex(dev);
- 	fl4.flowi4_mark = skb->mark;
-+	fl4.flowi4_uid = sock_net_uid(net, sk);
- 	fl4.flowi4_flags = flags;
- 	fib4_rules_early_flow_dissect(net, skb, &fl4, &flkeys);
- 	rt = ip_route_output_key(net, &fl4);
+I used OpenAI Codex to help trace the failure, develop the reproducer,
+fix and selftest, and draft the submission.
+
+Thanks,
+Danila
+
+Danila Gornushko (2):
+  netfilter: ipv4: preserve socket UID in ip_route_me_harder()
+  selftests: netfilter: add IPv4 route UID selftest
+
+ net/ipv4/netfilter.c                          |  1 +
+ .../testing/selftests/net/netfilter/Makefile  |  1 +
+ .../selftests/net/netfilter/nft_route_uid.sh  | 92 +++++++++++++++++++
+ 3 files changed, 94 insertions(+)
+ create mode 100755 tools/testing/selftests/net/netfilter/nft_route_uid.sh
+
 -- 
 2.56.1
-
