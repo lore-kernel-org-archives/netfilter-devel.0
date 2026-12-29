@@ -1,99 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798517788;
-	b=nw0DQ9Z3Y/uN1CgYsmrcmoC6PCc+ADqgugoP7tLd/XCxTVDXOUf8niy0lznD11CDQs/m
-	 8Tkj8H+I0nsuFrstu2x38QI/IW3WuiN4ogHdCORQphcMgyoVPatPUlG759URc5KnyCSPP
-	 XwprW3K6CPnj/1jy1cLRM2hExEPn4IRLG6yxDtJ3KVhumPpGzZc/aRDKbzF+cTL5BBgdg
-	 c2VJ1VlD3p4P8VeCJQcOia+B72SdPgUwL9u4KklpRaRv07ZrYVUO1Ykrq9We8sIb1Affg
-	 rYn5gw6N68VrErL+MrUyHsXzNx5N4JgtfRA/zqvkc9vPh7kuRMau8w5eLywr5GCKxYg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798517788;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798533976;
+	b=c6XYqyUkj52AKVRvbZ5SIShFtKfYZy0F54vfmG3ywOD1u16C/QpVHzvW1dGYL/Js63sk
+	 7ureDYZJsWhMhS++I54VlT/e7i0HRA8Y8rYWdQNb2m8CQ5bTEVKTJ5cbn0T9MBLYzKJb1
+	 ZKEIDLEiaW+AJrOPzeNH0hwE3Nt/h46jWmCNnCewmjr7/B/DOdVa0+3DbPg8RwL85gftn
+	 fI3L1v3e6oIv44c60BK9FLfqeMFUPd2QNw8zmTBsCbhwCdb2aUFKgXBeIIknNjk/kkpJ7
+	 A2btZRfxkOkCp5YHY/Drh/SqWqAHbwVDlgjK398mRGb7ju9rxnhfov4mxxAnhpSgxIg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798533976;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-	b=yfgOprDSsJJQgCHOVXbydiEbEhThtHNnoTlHjfN0VqSTVs528sk5b+yBlJRp0uQqRKXZ
-	 JytpcgAEEJNfHbpcWVS0oMjQmIN/rPYU2GYCUt7Rq+TM3K7Wddyzx4yMZdq+0RrnKOyN1
-	 qXf2y5vuI4I7ByNea50nPq2Qeld5jWuKWQgbz/BcyQiHdBn0TRzHp2u6PZgg008LtsGIF
-	 k3MjSvgQxRahmVw6zLZqqJVJfEUNobs8d5/Z2zMrwdhScl32ijMIS8obMn6b9KlXBTh+J
-	 ju4BX/kE6R4bqT6yvHbbZDtX7h/ONO2o/bJfCvgjVjQ9xCvikW5oa+3Xht1zgiPDEVA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MDEgoPepVd9ih3nUNExmKfHnJwrNRTiwVopGVjGuam4=;
+	b=BwNLSRovTp8Droc53SjEFH5JFC9QCVdwTUnsgCr2fko2TW0L8eMMAREqHflFO35lME1N
+	 NhyGXGWnTYsyDxh5+oUuSiTJmotmSTKXT+aCwgWtE13uM937m1SvEaeXKJBZs0kbZkpoh
+	 jFbUobLh6guNo/Cen5N8lbwloLRyQyEJOiYbj8LZvmYnxYstT7+JmHRobf2ZD94s+D/mv
+	 EAbdjPZeMjXQen6mqUQjzwGIdPoXJ3uiTeczQpU/S+MG834lu+jbAy8D2pFvDSGZ3Au1l
+	 0CH7VvDCafP6RMlB5EcqfgQhnodANf7Cv2bHB5LxbJiZM81d+9w5U1cXKMUE1ScSI5g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cd0BmITk;
-	arc=fail smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adKYqUTn;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2798606A682
-	for <netfilter-devel@vger.kernel.org>; Tue, 29 Dec 2026 04:16:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2798606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38184606A335
+	for <netfilter-devel@vger.kernel.org>; Tue, 29 Dec 2026 08:46:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38184606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cd0BmITk
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6de3cd256a3so1258687a12.0
-        for <netfilter-devel@vger.kernel.org>; Mon, 28 Dec 2026 20:16:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798517786; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BQkILRd1kwjeHnGNoLDLmrR/E4a/+m6cvC7uJJj6qrtA73KNbtDW+OcijGMxAxxaF1
-         iP0Q8G95HzM5C0ejou0dTVN7tJWy1ueQeWm23nNNy19DEtWs1rD/rQVRm7H6Ht2Xyeg4
-         x9mjdThhlVQU3ETTduv5YEOXpP3LXexo3K6teqnpVqFGCsmQk7FtozBi1+wcMFqlaWPb
-         cqMOsWckWliS79G1LKEWCmvycQqpdqdC3tr6C3Vpr9M0qbIqJK/UvBzDf8hHDLDjWApj
-         5WDUWGZV5vKmYfoMvoRSvrurgM7xNxFj+X9lRycopnBr/fJLzANKLRFsv/GWUaaTI3uW
-         Ph2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-        fh=DveFswXYCse16sKHg5O71WgDzodr9jKJKUEcptChyN4=;
-        b=dJugvzIQPCxboDK1oQTDLd3a/De3gDcLhlB/wo3F9qVO5NU4R5WlsJpEBiQ05Wet7o
-         y92ctFXdh/SG0zlkNnWz7K5ghq9MVGSW+y23bo+beHCTTmg/XpvUwvcWecmXXtZJGQAO
-         Hm/1xSuKvrIo0K7IVXoRVtYRTZL/VPQApZXNXbmq3bvPvX4xUPrRx0ziS/+18l6zQA2Z
-         +jbMSnJfymEPHHHT5TKHOGSYgngf9l7v+rX+UqZ98Ci6VNsVclOYivaq9PFh2rGKojAz
-         gN4pxjlnzE3siYrFRmsYAC+xtq8kXFOuj5kKKIiVnmXEAhHfkwSeBGODmi9irTQBAGzo
-         m6BA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=adKYqUTn
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38adbe81e8dso7369591eec.1
+        for <netfilter-devel@vger.kernel.org>; Tue, 29 Dec 2026 00:46:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798517786; x=1799122586; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-        b=Cd0BmITk5RKZNyams2cRPjMcKNXBPZhZu+dJ5GkF7Oa5sbIKd5rBiViE+E4AHcVb4r
-         yYnjj4lsWD2W/FmFsfey4nW6hLTRhm/sw+TLpcUCf129SOlsxG+c7wxxUQ7/Xemn37ML
-         XPP9I+9zvLmQo9KOpPJw6uz8h9OK6koGCwvMh1P2olTtJCSvIVziMdc1Rqc+/v4jkPeh
-         cYYNYil6ko8KwZf/b6udPha8TEU8jSVMf+XGLEqt+NDUA0pmykY45Q1KYsXZXi/GTYAV
-         uAr4eidD2b+009qovQcRjvXJA8C/G7aSYeWbVAoLvGERODRZ0OVPYFcc4eGdecEpiZXb
-         sbUg==
+        d=gmail.com; s=20260707; t=1798533974; x=1799138774; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MDEgoPepVd9ih3nUNExmKfHnJwrNRTiwVopGVjGuam4=;
+        b=adKYqUTnvYoFx4AOGgHY3QOEwhuOpmUl/cUy0xV9Hs1QV/feAlaLJylttSQ/jZ8d8r
+         JPQdPk3UebWL6IjQQkjAhKMcMIumkI6P47FnkW5dcY+d45WQqa4+fNfENchfIzihxOKg
+         gXgXVwczDYLa6J0FRK3LOlzJckc9tDfcdG3vegigoJ6VakEvP5+IcctTNtGqok3Yt0/o
+         JGuj3efVm5LjT4GLD3rbQW/LFYeNt8lmn9QU9Efk30tYK3C0iWTu+5rUCOAEQBtQpgqj
+         c6Gn6kSORjkABPeu6doDKObXb2zwu3DS3QwtVdMjj8Cucjbx5gdcapDloun10X88Gbmt
+         fJYw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798517786; x=1799122586;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=J9uv/cmKipQiY8s7iuqw1Ikft8nD5NST/kXteZe2swI=;
-        b=GRp4z8Ik6Zq8IdEZ57XFp9UZV7+qK9cWv/iz3YFwfDJyH06351je0wr4ZqKhYDSoUk
-         ys5hKiK/lou8TplhZ+xFXnT5gK/leqcZ8Sr0EjWOFGFLSbK6cBgduSi/WjHUNFrT6li1
-         2p0ijHh1xgVrihW0aa0BIoFbTlkL4X7ozMttBNL/IQbFhFyxb5cT2YGNUCRz5OiO6VuL
-         rwDW96kPX/Rm7GqfRp3MJYD3q/IXvGRju44jT66JcOEy9nEzp/oNuFo3PLVtYhWVK3Qg
-         Seea52BnNEnN4ZUAdcQ1M2u+mgxbbiIOa4TdXFv5oL+ofMkLCo5mGQN7d4vNdH+pfT0G
-         KdsQ==
-X-Forwarded-Encrypted: i=1; AL+hErFJOTt/J4Nv2QH8bp2iajCaRz3jjm6qQH6bdYDySSR/xbRCbyVdW4QlSLw45+ovjO0Sy38qeMWS92mWgI6w1UY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZCZQ5g/wDonZ3K4/txUzJjxFAw2iOQa3UCEV4kLYK60BiIPUh
-	J0EH5T7CwqJo9YhAXgGT0DaL0mUPKLWd4BR9M84/1NzRUNTHbCYcrNrb7T0MQOdL4IYXFSovZW/
-	aTeF/vf4hBRIrNcOPedEHYYerTcKfHlo=
-X-Gm-Gg: AZFdTZf7K/ZhxXzuUxJt63CDxeaeJuFpt+AkN43tRn1LQW/tGfY6r2weje7wXZlkkgF
-	Vqsh50d69gm/BR9F6NdE1R7DyEPXSMmCExRzWJ9Xdwp4gakWfUmRQtCUiItxqkGVEWMPKT14fKa
-	ywEPRsIDawnPlxcESwTQjX9cz7hFp8NqzCPZerfR6R+MmLuO3vlFjzVSinFBngXYvGge4zIZHRL
-	nEmajagoSnx4uXXHvwzEXGsvkvZ5Psh9sSjk/6SCMloLkRp6l1jpAImcLjPdurrJQdLohohBhu0
-	hv6UZvxQxnZQGW48em8VS06Goo3uCUS3GK/F+YjF8l4zhnXzXHrSwjbDIxplf9JBCwJSUa1jjzz
-	szG76cppV5DB/KkR1AuSfA8Q7MBnf3cc79GOe53F4QTztE65LuQfebDC14jc=
-X-Received: by 2002:a05:6402:1f06:b0:6d6:bf01:e293 with SMTP id
- 4fb4d7f45d1cf-6d6bf01e600mr6085366a12.37.1798517785806; Mon, 28 Dec 2026
- 20:16:25 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798533974; x=1799138774;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MDEgoPepVd9ih3nUNExmKfHnJwrNRTiwVopGVjGuam4=;
+        b=ybB1BiwrkZBg8MvCDnYDnLkLTJzy4fYgnI5SpedCFUuttcXmk/SbJAO2d6jWbS9dmH
+         PyrTL8I6y7MbpUxZhwlqHtp2ItXfIKdHFgsoPoek/Z6YHEf+z3fPCeBjGJ3EBoFLUeVc
+         CibR6THXBqxQEETYh2cw2Js2uPEXDVPwTr+e6vD6bRkK1EMkbFrz1SgjLAHJyreHQLdZ
+         cGIQUtXzly6d69FpDByFo+xv98zK/TofELS2vgCng8Em95jRMZfcdsZEGD9Pp6ZPRp9Z
+         seM7ypfP5Up84fCpwdleI9Yg8vZ9dDun90aaSnSZaP3OF7zOSInM6U61N4qRaxIFrPIk
+         Fzfg==
+X-Forwarded-Encrypted: i=1; AL+hErG3JVDT8hiN++4peS7leuPDIBqG26Tc0VTPJqT9THBPHXFqZOmI0GToMP469Csn4rgbK8MEWJ/xkOdVPpyFzdc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGqKVSQC4Hat/ANivexI2YU7f5dvjaVAyIfn4K2ru4PPbokkZ6h
+	baltUumxy/Cie6v7UF7I5jIYZfQ2XEu7rIH3vQd2/daMdQv5QnngRDr2
+X-Gm-Gg: AZFdTZefMsAu1M6zAY+6Kq+blcRcLBbIbN+LlihdmcNepZxsUFmNdUeh5KLtJqjD291
+	TSn4EqqVsexMuVlGgpN4HFDFKieBWFXYxomiViESv+XPPWupOAvoEIKPxxAZMEw5vOHYfvQ51kc
+	zND9Ix3NoMnTZtjx8eqxqexE425qvn5JtKo8uhb+3uIaNwpbHdW4rTqFbKcUee1as0DfvF4b5at
+	ilTZkO6dDvOkvUXNnXO7nswyJj2BLTcCRVH8hRt8dp7VuPq8owzA2FcqehXvQ5QEDXagDjmeNp7
+	6cF7Bu1dswP4zDFvzNarUhv7bqhbdktq4w0fb2mJfmJ0E1Obu2tKbaleSL3g1jozFXQNY8ZqQgN
+	gXDUfCEuxR0CJwWK0KeAqQ/40Ca/BRsNMYsLim5sVA2LJrey+s4Vi9AOi1ygGvAlpFksgoJEcNY
+	2pHZ3aTDlyfiDO4gyWdiQSiNdQp4IQocti6qcokhu+YeJWzRjiOcZ4vVPgqVCjbCBE7VK2ivGkt
+	f0uX1AE5p1tqJ+Lh5kvo5qAISr5Kupbi2GvofTo/+LhgxpeKGS2UPdVTer1A7GbG7p7L3y3PQaa
+	vF/aEP3tuSdCRIZiFjs6Qytj55gQ2tcmB3yEgTzMPyt7Frer6dNOmeM=
+X-Received: by 2002:a05:7300:fe0b:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-38b27880f0dmr31991455eec.31.1798533974064;
+        Tue, 29 Dec 2026 00:46:14 -0800 (PST)
+Received: from yyh-VMware20-1.. ([45.32.131.238])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38bfd67a38asm73427816eec.3.2026.12.29.00.46.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 00:46:13 -0800 (PST)
+From: Yanghan Ye <yyh94306@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	netdev@vger.kernel.org,
+	Yanghan Ye <yyh94306@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH nf] netfilter: flowtable: trim packets to declared IP length
+Date: Tue, 29 Dec 2026 00:46:07 -0800
+Message-ID: <20261229084607.887461-1-yyh94306@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -103,155 +99,142 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261223212209.39051-1-juanagusnicco@gmail.com>
- <willemb.3230431235903@google.com> <CACQ4AcjkT+QFBUWa9Ue0C+ek-n+F-OQjz+HnqNxcF4hYuG2sdQ@mail.gmail.com>
- <willemb.2ff2257b5b6f8@google.com>
-In-Reply-To: <willemb.2ff2257b5b6f8@google.com>
-From: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-Date: Mon, 28 Dec 2026 23:16:14 -0500
-X-Gm-Features: Aa3M54pF0x0i1VWDujSRkRTvn52u45UQsFPHK5wSYHoF76f6HlfDWM_GpGpPOHo
-Message-ID: <CACQ4Acg=Hc51VHeqMJtY49mVMVs8HKKU6QzohjBduMuJJfW2QQ@mail.gmail.com>
-Subject: Re: [PATCH net] net: drop wrong family routes to fix 43 type
- confusions in 14 subsystems
-To: Willem de Bruijn <willemb@google.com>
-Cc: "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, 
-	Nikolay Aleksandrov <razor@blackwall.org>, Ido Schimmel <idosch@nvidia.com>, 
-	Daniel Borkmann <daniel@iogearbox.net>, Alexei Starovoitov <ast@kernel.org>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Aaron Conole <aconole@ovn.org>, Eelco Chaudron <echaudron@ovn.org>, 
-	Ilya Maximets <i.maximets@ovn.org>, Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>, 
-	Simon Horman <horms@kernel.org>, Phil Sutter <phil@nwl.cc>, 
-	John Fastabend <john.fastabend@gmail.com>, Stanislav Fomichev <sdf@fomichev.me>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, coreteam@netfilter.org, 
-	bridge@lists.linux.dev, bpf@vger.kernel.org, dev@openvswitch.org, 
-	Sabrina Dubroca <sd@queasysnail.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Steffen Klassert <steffen.klassert@secunet.com>, Herbert Xu <herbert@gondor.apana.org.au>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Willem de Bruijn wrote:
->
-> Juan Agustin Niccolini wrote:
-> > Willem de Bruijn wrote:
-> > >
-> > > Juan Agustin Niccolini wrote:
-> > > > A packet can carry a route of the other IP family, because code that sets
-> > > > the packet's type does not drop the route it already has.
-> > > >
-> > > > 14 subsystems are affected by this bug: IPv4/IPv6, UDP, VRF, tc, BPF/XDP,
-> > > > HSR/PRP, MACsec, batman-adv, rmnet, netfilter, Open vSwitch, bridge, IPsec,
-> > > > and ovpn.
-> > > >
-> > > > I found 43 type confusions causing 41 KASAN reports, a KMSAN report and a
-> > > > kernel BUG [1]. An unprivileged user can reach 36 of them through a
-> > > > user namespace. There are both reads and writes.
-> > > >
-> > > > Fix this by dropping a route whose family does not match the packet's
-> > > > type. Do it once for every received packet, in __netif_receive_skb_core(),
-> > > > and wherever the type changes on a path that can send the packet without
-> > > > going through there.
-> > > >
-> > > > Link: https://github.com/agusnicco/very-confused [1]
-> > > > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> > >
-> > > This combines a lot of code in a single fix.
-> > >
-> > > Can it be split up, a patch per root cause.
-> > >
-> > > > Cc: stable@vger.kernel.org
-> > > > Signed-off-by: Juan Agustin Niccolini <juanagusnicco@gmail.com>
-> > >
-> > > > @@ -6299,6 +6300,9 @@ another_round:
-> > > >
-> > > >       __this_cpu_inc(softnet_data.processed);
-> > > >
-> > > > +     /* A device may have changed the type of a packet that has a route */
-> > > > +     skb_dst_drop_wrong_family(skb);
-> > > > +
-> > > >       if (static_branch_unlikely(&generic_xdp_needed_key)) {
-> > > >               int ret2;
-> > > >
-> > >
-> > > This patch introduces checks in the hot path. It is preferable to detect
-> > > and address issues at the root. I think the patch includes a few of those
-> > > already, such as in OVS.
-> >
-> > I don't think the same mistake in 14 different subsystems has 14
-> > different root causes. The root cause fits in one sentence, it is in
-> > the commit message. It looks like one flaw with no clean fix to me.
->
-> There are a discrete number of causes of a previously correct
-> skb_dst becoming stale
->
-> - tunnel devices that decap but fail to drop the cached route
-> - TC actions that rewrite
-> - BPF programs that do the same
->
+The ordinary IPv4 and IPv6 receive paths (ip_rcv_core() and
+ip6_rcv_core()) validate the declared IP length against skb->len and
+strip trailing link-layer padding via pskb_trim_rcsum(). The software
+flowtable ingress hooks nf_flow_offload_ip_hook() and
+nf_flow_offload_ipv6_hook() bypass those receive paths and forward skbs
+without trimming.
 
-I think that works. I will go with something like this on v2. I am
-thinking of a 3-5 patch series covering everything.
+This was discovered at runtime when forwarding wired LAN traffic through
+an nftables flowtable to an ARPHRD_NONE TUN device used by EasyTier
+v2.7.2 on Linux 6.18.68. With the 14-byte Ethernet header removed from
+60-byte minimum Ethernet frames (excluding FCS), 40-byte IPv4 TCP ACKs
+without TCP options arrived with skb->len == 46 (an IPv4 total length of
+40 bytes plus 6 trailing zero bytes) and were delivered untrimmed to the
+TUN device once offloaded. Because EasyTier v2.7.2 rejects packets whose
+buffer length differs from the IPv4 total length, it dropped the padded
+ACKs in the affected transfers and stalled TCP downloads after ~50-110 KB.
+By code inspection, the same omission can also affect 44-byte IPv6/GRE
+packets over Ethernet when CONFIG_NF_CT_PROTO_GRE is enabled, and
+untrimmed trailing bytes can also be included in outer header lengths
+written by nf_flow_pppoe_push(), nf_flow_tunnel_ip_push(), and
+nf_flow_tunnel_ip6_push().
 
-> These should drop the cached dst. The skb->protocol no longer
-> matching is a strong hint.
->
-> The exact number and locations of these possible spots is indeed
-> hard to establish.
->
-> But we try very hard to avoid adding tests in the main hot path
-> like __netif_receive_skb_core, adding cost to every packet, for
-> such extremely rare edge cases.
->
-> One option may be to keep such a test, but on if CONFIG_DEBUG_NET.
-> For instance in a DEBUG_NET_WARN_ON_ONCE.
->
-> Or instead where these structs are being cast, e.g.,
->
->     #ifdef CONFIG_DEBUG_NET
->     #define dst_rtable(_ptr) ({                        \
->         const struct dst_entry *__d = (_ptr);                \
->         DEBUG_NET_WARN_ON_ONCE(!IS_ERR_OR_NULL(__d) &&            \
->                        __d->ops->family != AF_INET);        \
->         container_of_const(_ptr, struct rtable, dst);            \
->     })
->     #else
->     #define dst_rtable(_ptr) container_of_const(_ptr, struct rtable, dst)
->     #endif
+Validate the IPv4 total length or IPv6 payload length of the IP header
+selected for forwarding (accounting for encapsulation headers in
+ctx->offset) before pulling transport headers in nf_flow_tuple_ip() and
+nf_flow_tuple_ipv6(). Keep the full skb when the length field is zero on
+a TCP GSO skb, and fall back to the slow path for invalid lengths or
+other GSO length mismatches. Trim the skb with pskb_trim_rcsum() after
+the forwarding eligibility checks and before skb_ensure_writable() and
+flow_offload_refresh().
 
-I had not thought of that. syzbot may be good at hitting these edge
-cases and flagging them.
+Runtime-tested on hardware running Linux 6.18.68 with the equivalent fix
+and software/hardware flowtable offload enabled: packet captures on tun0
+showed 40-byte IPv4 TCP ACKs instead of 46-byte padded packets, and
+previously stalled EasyTier v2.7.2 TCP transfers completed cleanly.
 
->
-> > Also, is the code diff really that big? It adds a new function and
-> > puts it in a bunch of places. It does touch a hot path but it is only
-> > 4 extra instructions on the common case, and I tested L1 or L2 cache
-> > hit rate to be 99.9%. It is not the most elegant, that's for sure.
->
-> It's less the size than the precedence of adding a branch to the hot
-> path for a rare edge case. That is death by a thousand cuts. We've been
-> here before and usually can find a way to avoid it.
->
+Fixes: 97add9f0d66d ("netfilter: flow table support for IPv4")
+Fixes: 0995210753a2 ("netfilter: flow table support for IPv6")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+---
+Notes:
+- Rebased onto netfilter/nf main (commit 4fce10a18a46, where
+  net/netfilter/nf_flow_table_ip.c also matches netdev/net main
+  commit 38541e187605).
+- This rebased nf patch was compile-tested with W=1 KCFLAGS="-Werror"
+  under both CONFIG_IPV6=y/CONFIG_NF_CT_PROTO_GRE=y and
+  CONFIG_IPV6=n/CONFIG_NF_CT_PROTO_GRE=n; runtime hardware testing was
+  performed with the equivalent fix on Linux 6.18.68 (not directly on
+  an nf.git kernel).
 
-That makes sense. I can see how adding small checks can add up.
+ net/netfilter/nf_flow_table_ip.c | 34 ++++++++++++++++++++++++++++++--
+ 1 file changed, 32 insertions(+), 2 deletions(-)
 
-> > A serious option I have been thinking of is to add some quick and
-> > dirty padding to rtable so it is the same size of rt6_info. This would
-> > reduce the impact of most of these into a crash at most. I have been
-> > finding these type confusions all around.
->
-> Interesting. Yes everything I wrote above is only _detection_.
->
-> > > Additionally, the current checks only detect type confusion when the L3
-> > > protocol switches between IPv4 and IPv6, which is a subset of the class
-> > > of bugs of stale routes.
-> >
-> > True
-> >
-> > Let me know your thoughts.
->
->
+diff --git a/net/netfilter/nf_flow_table_ip.c b/net/netfilter/nf_flow_table_ip.c
+index f120de02e..8ff2e8364 100644
+--- a/net/netfilter/nf_flow_table_ip.c
++++ b/net/netfilter/nf_flow_table_ip.c
+@@ -150,6 +150,7 @@ struct nf_flowtable_ctx {
+ 	__be16			ether_type;
+ 	u32			offset;
+ 	u32			hdrsize;
++	u32			pkt_len;
+ 	struct {
+ 		/* Tunnel IP header size */
+ 		u32 hdr_size;
+@@ -213,6 +214,27 @@ static void nf_flow_tuple_encap(struct nf_flowtable_ctx *ctx,
+ 	}
+ }
+ 
++static bool nf_flow_may_pull_l4(struct nf_flowtable_ctx *ctx,
++				struct sk_buff *skb, unsigned int base,
++				__be16 len, unsigned int needed)
++{
++	unsigned int end = base + ntohs(len);
++
++	if (unlikely(end != skb->len)) {
++		if (skb_is_gso(skb)) {
++			/* BIG TCP may leave the IP length field zero. */
++			if (len || !skb_is_gso_tcp(skb))
++				return false;
++			end = skb->len;
++		} else if (end < needed || end > skb->len) {
++			return false;
++		}
++	}
++
++	ctx->pkt_len = end;
++	return pskb_may_pull(skb, needed);
++}
++
+ static int nf_flow_tuple_ip(struct nf_flowtable_ctx *ctx, struct sk_buff *skb,
+ 			    struct flow_offload_tuple *tuple)
+ {
+@@ -253,7 +275,8 @@ static int nf_flow_tuple_ip(struct nf_flowtable_ctx *ctx, struct sk_buff *skb,
+ 	if (iph->ttl <= 1)
+ 		return -1;
+ 
+-	if (!pskb_may_pull(skb, thoff + ctx->hdrsize))
++	if (!nf_flow_may_pull_l4(ctx, skb, ctx->offset, iph->tot_len,
++				 thoff + ctx->hdrsize))
+ 		return -1;
+ 
+ 	switch (ipproto) {
+@@ -502,6 +525,9 @@ static int nf_flow_offload_forward(struct nf_flowtable_ctx *ctx,
+ 		return 0;
+ 	}
+ 
++	if (pskb_trim_rcsum(skb, ctx->pkt_len))
++		return -1;
++
+ 	if (skb_ensure_writable(skb, thoff + ctx->hdrsize))
+ 		return -1;
+ 
+@@ -1065,7 +1091,8 @@ static int nf_flow_tuple_ipv6(struct nf_flowtable_ctx *ctx, struct sk_buff *skb,
+ 	if (ip6h->hop_limit <= 1)
+ 		return -1;
+ 
+-	if (!pskb_may_pull(skb, thoff + ctx->hdrsize))
++	if (!nf_flow_may_pull_l4(ctx, skb, thoff, ip6h->payload_len,
++				 thoff + ctx->hdrsize))
+ 		return -1;
+ 
+ 	switch (nexthdr) {
+@@ -1127,6 +1154,9 @@ static int nf_flow_offload_ipv6_forward(struct nf_flowtable_ctx *ctx,
+ 		return 0;
+ 	}
+ 
++	if (pskb_trim_rcsum(skb, ctx->pkt_len))
++		return -1;
++
+ 	if (skb_ensure_writable(skb, thoff + ctx->hdrsize))
+ 		return -1;
+ 
+-- 
+2.43.0
 
-Thanks a lot for the feedback
