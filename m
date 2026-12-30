@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637028;
-	b=utoftZ1LFVpVtzkNKL9M+5RfgYfg7gjjXmsMhtz7/gJgWtl66hxR3lsiBg16WzCdsulB
-	 GAoCx+2UK+MIJhKib6gOtWG1xZwkwUlxYFQp4s8lnVLymNhQygisR9cEdmKIANyIbv5CA
-	 7sebaymR76lCt8ZMgPv4B4ORjdb1rwhfyN8PyiutkGPPGcngbXqqWUx65z8crIbeIVwcG
-	 F0FnzCZTnrlPrr0p44K2hf5CpGDDJK3+y7rfDDxibs5LYcHm4dEv6/fuitS7QtpWwe+YZ
-	 OfuASXM12bkiac7qyzZq1mmAn86E9mhuKDUjRjwB59/Dr3SvZKS8t8v55yhcLxbeY8w==
+	t=1798637032;
+	b=MG4werSExi3KTHELYdAJ394GBt2Pl0TZXeucH6ojdSiy7kwOIEuxcLPCbqSGZfD2kTEf
+	 7WQXoRnLjoenFEL0ngmm7/yuoyV2NCbdFSfyiXyzehcVCeFSInquq7U4gNEFCoG3o6lsF
+	 4YMthtXj+qHb3+43ZdONyt1bGrVrLsKIL7YWnUuTunXKTT7efdxvSN3vDVTg24HS0ogI7
+	 eFJ+/BAXUDxUnwONg3NpZccfiRSi5Jr8+Ht/GxsVZhDNv1SKRWvUjYaMeXYJSQZyDkvEh
+	 DW3o7dVqYXJd2+rSizvfbvjB/we+DdjqzsBEflZL5hU0DOSNRfa8anV9nD2h+M1K0pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637032;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dbLlGEICO7zAAHbBCPFeBDW/mwLPE75qwGfRFof1SBI=;
-	b=biE7BlUOKB4ixp9ZUz9katQoXnUR5UDfT3sOfSMEYrEwCBJ29nyJ+Ao7/H4LXiCzwzAw
-	 fbVYqqYyk5Be/xBgtzanoDXTpR6eDdUf7+jRmztpeM1xI4L16mA4OCb2TMUpnaoK2DiRJ
-	 UYtOZ63+khQd0TfDacIgOf6/6ZsgtA3bnZ01QtTLdYjXej3sXwdToVQr8mzhG8R00YUXf
-	 8e/R1xoA+D9R/8ng0xm1VdiIRIt+E/zGy6Lk4Y6cFibMgFJdAtrlKD1HuHg2ZV4/3LH7n
-	 JFjtEH9po2OPBuywiFJqdfkGQ+V4w/q/5KN+jgGxCn2y0wKnqkJOnYUqr5/8jyRBqkg==
+	bh=zLq+hBb2kJpd1HCvHF7ApD/4ZOGdV8STU9vMtdGCP8Y=;
+	b=Pd9K1mj4QPwf0h9jXyrMnk3aQ9/UmSBy5LhIdlvr83UxGL8LIgUWpJH+t06RTVs9E/V3
+	 kbWh4v17qZIKbUubODUpjmm0PWuCZuclOX3OW+megKjWjlxiqO+OL2AcgcJv5szBrE1Vn
+	 v969wRpO7dXkAJS/o3go5idlyX9rp4ovWzMyPhMVUySM6uzI7bYrVoFqgG6ZHwHfJpybR
+	 ZAi7GZAzIgUTPsO9dNUqZLQ4WeibfM8Jik0yk8iiMAQLK6YEMdgi8G0wKuGtbaVmYX7/p
+	 NW7pkAC9NhDeNiPf4ljU9m3YXcdomigyPipT5K9DyjechRDnbasLvMduCqH0a8+2zEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DFD6606A31F
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 13:23:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DFD6606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02FE606A31F
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 13:23:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C02FE606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 14B0B603C7; Wed, 30 Dec 2026 14:23:46 +0100 (CET)
+	id 5B5C9603C7; Wed, 30 Dec 2026 14:23:50 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH lnftnl 09/10] src: chain: fix use-after-free in nftnl_chain_list_lookup_byname()
-Date: Wed, 30 Dec 2026 14:22:56 +0100
-Message-ID: <20261230132257.26319-10-fw@strlen.de>
+Subject: [PATCH lnftnl 10/10] expr: immediate: fix invalid free in nftnl_expr_immediate_free()
+Date: Wed, 30 Dec 2026 14:22:57 +0100
+Message-ID: <20261230132257.26319-11-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230132257.26319-1-fw@strlen.de>
 References: <20261230132257.26319-1-fw@strlen.de>
@@ -51,142 +51,114 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nftnl_chain_unset(NFTNL_CHAIN_NAME) releases the name string, but the
-chain stays linked in the chain list:  nothing removes it from the name
-hash and c->name isn't cleared either.
+The verdict chain name and the plain data value of an immediate
+expression share the same union (nftnl_data_reg): data.chain is
+stored at the offset of data.val[2] and data.val[3].
 
-A later lookup of a chain by name then reads the freed string:
+nftnl_expr_immediate_free() releases data.chain when the CHAIN
+attribute flag is set, but setting the DATA attribute overwrites
+the union via nftnl_data_cpy() without releasing the chain string
+or clearing its attribute flag:
 
-    nftnl_chain_set_str(c, NFTNL_CHAIN_NAME, "foo")
-    nftnl_chain_list_add(c, list)
-      key = djb_hash(c->name) % CHAIN_NAME_HSIZE
-      hlist_add_head(&c->hnode, &list->name_hash[key])
-    nftnl_chain_unset(c, NFTNL_CHAIN_NAME)
-      xfree(c->name)                        // name released, not cleared
-      c->flags &= ~(1 << NFTNL_CHAIN_NAME)  // chain not unlinked from hash
-    nftnl_chain_list_lookup_byname(list, "foo")
-      hlist_for_each_entry(...)             // c is still in the bucket
-        strcmp(chain, c->name)              // reads freed memory
+    nftnl_expr_set_str(e, NFTNL_EXPR_IMM_CHAIN, "foo")
+      imm->data.chain = strdup("foo")            // heap pointer
+      e->flags |= (1 << NFTNL_EXPR_IMM_CHAIN)
+    nftnl_expr_set(e, NFTNL_EXPR_IMM_DATA, val, 16)
+      nftnl_data_cpy(&imm->data, val, 16, ...)
+        memcpy(dreg->val, val, 16)               // bytes 8..15 land on
+                                                 // the chain pointer
+    nftnl_expr_free(e)
+      nftnl_expr_immediate_free(e)
+        xfree(imm->data.chain)                   // releases value bytes
 
-Remove the chain from the name hash in nftnl_chain_unset() instead: once the
-name is gone there is nothing left to index, and unlinking at unset time
-also keeps re-add/re-set sequences well defined.  hlist_del_init() is used
-so that a later second unlink (via nftnl_chain_list_del() or
-nftnl_chain_list_free()) is safe: plain hlist_del() poisons the node and
-crashes on the double unlink.
+free() is then called with a pointer assembled from the value bytes:
 
-Also clear c->name, c->table and c->type in nftnl_chain_unset():
-nftnl_chain_snprintf() prints the name and the table without checking
-the attribute flags, and the type is printed while only the hooknum
-attribute flag is checked.
+    free(): invalid pointer
+    Aborted (core dumped)  ./tests/nft-rule-test
 
-Switch hlist_del() to hlist_del_init() in nftnl_chain_list_del() and
-nftnl_chain_list_free() for consistency, so any order of unset/del/free
-is safe.
+The netlink parser allocates a fresh expression per message and
+stores at most one representation in the data union, so this is
+only reachable when an application sets the data of an immediate
+expression that already has a verdict chain attached.
+f15f1e3feb13 made nftnl_expr_immediate_free() release data.chain
+based on the CHAIN attribute flag, which is what turns the union
+aliasing into an invalid free; before that commit there was no
+free path for the chain name at all.
 
-AddressSanitizer confirms the read:
-
-    ERROR: AddressSanitizer: heap-use-after-free ... READ of size 1
-    #1 nftnl_chain_list_lookup_byname src/chain.c:1005
-    freed by thread T0 here:
-    #1 nftnl_chain_unset src/chain.c:145
-
-There is no known user that unsets the name of a chain that is still
-in a chain list, so no behaviour change is expected for existing
-callers.
+The same problem was fixed for set elements in the preceding patch
+("src: set_elem: fix invalid free in nftnl_set_elem_free()").
 
 Found by an LLM based memory-safety audit.
 
-Fixes: 1a829ec0c328 ("chain: Add lookup functions for chain list and rules in chain")
+Fixes: f15f1e3feb13 ("expr: immediate: check for chain attribute to release chain name")
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/chain.c            | 12 ++++++++++--
- tests/nft-chain-test.c | 23 ++++++++++++++++++++++-
- 2 files changed, 32 insertions(+), 3 deletions(-)
+ src/expr/immediate.c  |  9 +++++++++
+ tests/nft-rule-test.c | 21 +++++++++++++++++++++
+ 2 files changed, 30 insertions(+)
 
-diff --git a/src/chain.c b/src/chain.c
-index d50572a0001f..7ea3779c3ca0 100644
---- a/src/chain.c
-+++ b/src/chain.c
-@@ -142,15 +142,23 @@ void nftnl_chain_unset(struct nftnl_chain *c, uint16_t attr)
- 
- 	switch (attr) {
- 	case NFTNL_CHAIN_NAME:
-+		/* the chain may still be linked into a list's name hash:
-+		 * unlink it so lookups don't touch the freed name string.
+diff --git a/src/expr/immediate.c b/src/expr/immediate.c
+index 94531984bafc..64352e1863a2 100644
+--- a/src/expr/immediate.c
++++ b/src/expr/immediate.c
+@@ -32,6 +32,15 @@ nftnl_expr_immediate_set(struct nftnl_expr *e, uint16_t type,
+ 		memcpy(&imm->dreg, data, data_len);
+ 		break;
+ 	case NFTNL_EXPR_IMM_DATA:
++		/* the data value shares the union with the verdict chain
++		 * string: release it before the storage is reused,
++		 * nftnl_expr_immediate_free() would otherwise release the
++		 * raw value bytes.
 +		 */
-+		hlist_del_init(&c->hnode);
-+
- 		xfree(c->name);
-+		c->name = NULL;
- 		break;
- 	case NFTNL_CHAIN_TABLE:
- 		xfree(c->table);
-+		c->table = NULL;
- 		break;
- 	case NFTNL_CHAIN_USE:
- 		break;
- 	case NFTNL_CHAIN_TYPE:
- 		xfree(c->type);
-+		c->type = NULL;
- 		break;
- 	case NFTNL_CHAIN_HOOKNUM:
- 	case NFTNL_CHAIN_PRIO:
-@@ -929,7 +937,7 @@ void nftnl_chain_list_free(struct nftnl_chain_list *list)
++		if (e->flags & (1 << NFTNL_EXPR_IMM_CHAIN)) {
++			xfree(imm->data.chain);
++			e->flags &= ~(1 << NFTNL_EXPR_IMM_CHAIN);
++		}
+ 		return nftnl_data_cpy(&imm->data, data,
+ 				      data_len, byteorder, NULL);
+ 	case NFTNL_EXPR_IMM_VERDICT:
+diff --git a/tests/nft-rule-test.c b/tests/nft-rule-test.c
+index d865d267366e..a8279aca6db3 100644
+--- a/tests/nft-rule-test.c
++++ b/tests/nft-rule-test.c
+@@ -9,6 +9,8 @@
  
- 	list_for_each_entry_safe(r, tmp, &list->list, head) {
- 		list_del(&r->head);
--		hlist_del(&r->hnode);
-+		hlist_del_init(&r->hnode);
- 		nftnl_chain_free(r);
- 	}
- 	xfree(list);
-@@ -973,7 +981,7 @@ EXPORT_SYMBOL(nftnl_chain_list_del);
- void nftnl_chain_list_del(struct nftnl_chain *r)
- {
- 	list_del(&r->head);
--	hlist_del(&r->hnode);
-+	hlist_del_init(&r->hnode);
- }
+ #include <netinet/in.h>
+ #include <linux/netfilter/nf_tables.h>
++#include <libmnl/libmnl.h>
++#include <libnftnl/expr.h>
+ #include <libnftnl/rule.h>
+ #include <libnftnl/udata.h>
  
- EXPORT_SYMBOL(nftnl_chain_list_foreach);
-diff --git a/tests/nft-chain-test.c b/tests/nft-chain-test.c
-index 9aba8d17f8e9..ca6a9ebdb42d 100644
---- a/tests/nft-chain-test.c
-+++ b/tests/nft-chain-test.c
-@@ -81,7 +81,8 @@ static void cmp_nftnl_chain(struct nftnl_chain *a, struct nftnl_chain *b)
- int main(int argc, char *argv[])
+@@ -64,6 +66,8 @@ int main(int argc, char *argv[])
  {
- 	const char *devs[] = { "eth0", "eth1", "eth2", NULL };
--	struct nftnl_chain *a, *b;
-+	struct nftnl_chain *a, *b, *c;
-+	struct nftnl_chain_list *chain_list;
+ 	struct nftnl_udata_buf *udata;
+ 	struct nftnl_rule *a, *b;
++	struct nftnl_expr *expr;
++	uint8_t imm_data[16];
  	char buf[4096];
  	struct nlmsghdr *nlh;
  
-@@ -144,6 +145,26 @@ int main(int argc, char *argv[])
- 	nftnl_chain_free(a);
- 	nftnl_chain_free(b);
+@@ -103,6 +107,23 @@ int main(int argc, char *argv[])
  
-+	c = nftnl_chain_alloc();
-+	chain_list = nftnl_chain_list_alloc();
-+	if (c == NULL || chain_list == NULL)
+ 	nftnl_rule_free(a);
+ 	nftnl_rule_free(b);
++
++	expr = nftnl_expr_alloc("immediate");
++	if (expr == NULL)
 +		print_err("OOM");
 +
-+	nftnl_chain_set_str(c, NFTNL_CHAIN_NAME, "test-chain");
-+	nftnl_chain_list_add(c, chain_list);
++	nftnl_expr_set_str(expr, NFTNL_EXPR_IMM_CHAIN, "test-chain");
 +
-+	if (nftnl_chain_list_lookup_byname(chain_list, "test-chain") != c)
-+		print_err("chain lookup by name failed");
++	/* the chain name shares the union with the immediate data: this
++	 * used to make nftnl_expr_free() release the raw value bytes as
++	 * if they were the chain name */
++	memset(imm_data, 0xff, sizeof(imm_data));
++	if (nftnl_expr_set(expr, NFTNL_EXPR_IMM_DATA,
++			   imm_data, sizeof(imm_data)) < 0)
++		print_err("setting immediate data failed");
 +
-+	nftnl_chain_unset(c, NFTNL_CHAIN_NAME);
-+
-+	/* this used to read freed memory: the lookup called strcmp() on
-+	 * the name string released by nftnl_chain_unset() above */
-+	if (nftnl_chain_list_lookup_byname(chain_list, "test-chain") != NULL)
-+		print_err("chain found by name after unset");
-+
-+	nftnl_chain_list_free(chain_list);
++	nftnl_expr_free(expr);
 +
  	if (!test_ok)
  		exit(EXIT_FAILURE);
