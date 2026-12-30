@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798636993;
-	b=QupleCq5wiEDW4IncLM4wJxNwYpZPFCcRMbTkEkUyyvk3jGC8wEQ9Rz6t9JplA6NNgpN
-	 6rchWDPoeJxBmkBsqaF9pFxXhRhSS9W+CoY1RF5+B6alLXqlHuXIyDFl2M1YbPqKMkMa4
-	 J+AWXeJB/vYaAFnUB0oUcY00yye3/boNBYgS8LTd+Pk5aN3nWTcD5R/NuuaoyC8sWjKyX
-	 kC9wN6iKFqCLaGc9kSVYOumITxafENnTfM8pCE3uzducqEUET+9pG2fxB9NBAmhAkWIgZ
-	 sHVFOOa6uTk/qqa2cUtZsH8myxcqcsSqsRYn1rC/jgp17hJqrq3+AIDBZl8trLXaPaw==
+	t=1798636998;
+	b=Ei8u9o50rz3kVZP6lvsewmcR8MKUT/YUNY8EtQXhgRa/dFRgobu50UiuuNsVMt/7sBx8
+	 gA+ccQO/yD85NpGiWdpn+2iKhA33U8IQKiBOqkWAezJ8D766mJi+GaMVpvjBJhWhk/T/f
+	 DI4Q6M5qPktEQswKHteqd5dy/H1gKf4rbXO0Aw1NKmveVxOfoVsJEkLvZIlMkTQ4A9hek
+	 yuAc/H8NCIza23vZqYa4tH5HtLkSAnNIshu06MeJOVwUqrHbhDTBoRMevQKWIu/V4W5um
+	 fpGCkr+MY7+FADORoW7+q9IBYLlDWRrtqJLqAvB/QqB8CUkKPL13lonFOILXiWpilpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798636993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798636998;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=PRzsvYs2SeuMOeED5AD62txZR3G14uI85wpYS0gP+nE=;
-	b=rgBQL+5JQqrzuNdGYvMdliya0XL8mcJSNvu2bIvmXJWRzYrPhUJ4CQ2df4ZKVrTVVU6p
-	 dR52h8nWp64Knjc0SYWXEmz1ySSQwhx9jBQDez6fVrQ7M4X+/ZFKhiU8okOwtXBjcWRnc
-	 4xKj/y2jmzOISsU+jxUNwUZHJ3dv4b75SYbnGXVwWiGJG2VUHt+KAaGzUHHA0+f5zrpTs
-	 +Aige1kIgb5AlCyZWvH2NOlGzSscqBSEulrHeg+U0CSEFHYJjNFEF7Cvap6vSJ9vmwkHH
-	 70mkizD2Yn8th2ZPnw3hgvE2MI1IHInEpDl6CVlHLHjw+2o8pQGj0Tl407oEl5eHw7Q==
+	bh=Zklh9/u+n4/g9zrgBpfTV+i76rf4sn5czINEutBWnnw=;
+	b=ji2PRDFGTZWA6z2p8HwuFrHAdukCaZwMLKJxnp2N1EDt7ikqc8Vy4yb/yCP0mS+ymfMd
+	 e2jhNpoTTLvuSGEux7Vx+wfr2DoKM7c2InPIWQrYajH0ak7nRZlZBCfEah6f75CY4G2vE
+	 0XB4SrGmY5iYbDDYIA0+tq6vCOP85xpfATtFNN/K39m2dX2RJH19BpQ6BKJT8bmCA11Op
+	 HIV+a8iihRiFfZccfH1tGCMPh1UF2dIuhK/lLS4OFCM1m3P7y9FXxQ3piHg/q2WuhybCa
+	 VT7MYmYEfgk9/jIK3PwS+SH37mytShV7Ns1F0Ir8MJvugss69yWlVAC0lJO4sLXrEkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6699F606A682
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 13:23:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6699F606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 855BD606A31F
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 13:23:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 855BD606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 9483C603C7; Wed, 30 Dec 2026 14:23:11 +0100 (CET)
+	id E94CC603D9; Wed, 30 Dec 2026 14:23:15 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH lnftnl 01/10] src: set_elem: unlink elements from list before freeing
-Date: Wed, 30 Dec 2026 14:22:48 +0100
-Message-ID: <20261230132257.26319-2-fw@strlen.de>
+Subject: [PATCH lnftnl 02/10] src: batch: fix uint32_t overflow in page buffer allocation
+Date: Wed, 30 Dec 2026 14:22:49 +0100
+Message-ID: <20261230132257.26319-3-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230132257.26319-1-fw@strlen.de>
 References: <20261230132257.26319-1-fw@strlen.de>
@@ -51,35 +51,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-LLM finding:
- nftnl_set_elem_free frees each nftnl_expr from ->expr_list without calling
- list_del.
+nftnl_batch_page_alloc() computes the page buffer size as
+batch->page_size + batch->page_overrun_size in 32 bit unsigned
+arithmetic and passes the wrapped result to malloc(), while
+mnl_nlmsg_batch_start() stores the unwrapped page_size as the
+limit that mnl_nlmsg_batch_next() enforces.
 
-The entire struct is free'd immediatly after, so the dangling pointers
-do not matter here, but lets just 'fix' this to reduce LLM finding
-noise.
+If the sum wraps, e.g. page_size 0xfffffff0 and an overrun size
+of 0x20 makes malloc(16) succeed even though the limit is
+0xfffffff0, the bounds check in mnl_nlmsg_batch_next() always
+passes and the messages written via nftnl_batch_buffer() run past
+the end of the heap allocation.
 
+Compute the size in size_t, which removes the wrap on 64 bit
+builds, and reject sizes that wrapped on 32 bit ones.
+
+Found by an LLM based logic and integer-safety audit.  All known
+users of the nftnl_batch_alloc() API (e.g. nft) pass fixed page
+sizes that do not wrap, so no existing caller is known to be
+affected.
+
+Fixes: 1c9b43818b9c ("src: add batch abstraction")
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/set_elem.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ src/batch.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/src/set_elem.c b/src/set_elem.c
-index fd8d03b910b5..268aa0259a9a 100644
---- a/src/set_elem.c
-+++ b/src/set_elem.c
-@@ -45,8 +45,10 @@ void nftnl_set_elem_free(struct nftnl_set_elem *s)
- 	if (s->flags & (1 << NFTNL_SET_ELEM_CHAIN))
- 		xfree(s->data.chain);
+diff --git a/src/batch.c b/src/batch.c
+index 2fca5fc698d7..d84c228d4f81 100644
+--- a/src/batch.c
++++ b/src/batch.c
+@@ -24,13 +24,18 @@ struct nftnl_batch_page {
+ static struct nftnl_batch_page *nftnl_batch_page_alloc(struct nftnl_batch *batch)
+ {
+ 	struct nftnl_batch_page *page;
++	size_t bufsize;
+ 	char *buf;
  
--	list_for_each_entry_safe(e, tmp, &s->expr_list, head)
-+	list_for_each_entry_safe(e, tmp, &s->expr_list, head) {
-+		list_del(&e->head);
- 		nftnl_expr_free(e);
-+	}
+ 	page = malloc(sizeof(struct nftnl_batch_page));
+ 	if (page == NULL)
+ 		return NULL;
  
- 	if (s->flags & (1 << NFTNL_SET_ELEM_USERDATA))
- 		nftnl_mem_blob_free(&s->user);
+-	buf = malloc(batch->page_size + batch->page_overrun_size);
++	bufsize = (size_t)batch->page_size + batch->page_overrun_size;
++	if (bufsize < batch->page_size) /* uint32_t sum wrapped */
++		goto err1;
++
++	buf = malloc(bufsize);
+ 	if (buf == NULL)
+ 		goto err1;
+ 
 -- 
 2.56.1
 
