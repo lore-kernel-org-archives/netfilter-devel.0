@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798653217;
-	b=t5UFruYbVhXR9Hm7OhY2DrVHA8BqkzRgpOvalbDKf71Q4wpGSZ9rmr2w0e3E7JfUQKv9
-	 nalDcBgaWRe1BpArVLNZexluGN2pQbW3YKpfiubxMdKq+j+UGP5M8Pm7c8B1ezNx/rtcY
-	 K3KHQ62yb95Nxw6jM3tnraIxt0JIZSKfGe3qEr/I0/xXwStzeCMesZS1/bN+mTeXjhBXi
-	 UFwYqBAAVJC+zMK75E7uRwt++p5JDibreiIa8FTk1kP1nXYJ2rJQif9dzLGCK1qPFLMmB
-	 gpgbzbfNpgrJWh1jkiPvIDXIOb3PaTfF0SgwBbx96+l2s015pDxyZViApp8iVt/ctUg==
+	t=1798653278;
+	b=xzgjXL25uQd+/hgfBOQu6CvxjedAOCDTo263Z35a73Nhux0137T6ZU7gCWl9x+dRpALv
+	 yOCsjdmi3KdmIjPdUoa2NIKyb12dZxrRXCDbRQs/sck6Rn9f/jXCaQH5BXaQGFTScp8YT
+	 YR/W6459jL6uwVEnMD1zxa/7RIgu4tofE1GpAcBgYGKkSaD9xSeoN7Oz89vqOCle+qbjs
+	 YLTFiuk5d90YHI8U2XFm0tS6psJOLPfRVnSw55Bk8yTHIHMpHYzbv2VeZatRYl9/nz3aN
+	 0Ug9+VUYrB1bsf1TYzOylcl9lLJgwkKsja0fN3nhIO/Y2XCHUV2xw4DInZxEJfVOVwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798653217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798653278;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=OUhlVEBLmYSaPIjqLrCRRUqdU/BPPzToXF/iWLXnz7k=;
-	b=e7jRvrE9v07RC/8oz6hAEXf6mPJrW1ds0dKaE1n9AH6Jbfouut/ONh2ERSM5YxaBFuMO
-	 hUrLqBwFyE1hsQutfqBb1xTphrqieZWMpfYwtOmgA5OV0JhmOnatIcjVHQvZagLOcU9nX
-	 HPfgiEU6mABGVk174YIBkgkX5biobhQDc06E4Ih2DItzSLVYvCioP6L5IoV4jEFn/OCjo
-	 UQyRyyPPjtCH4oD6m6tyu5kf4t9i8WRP4oM0fH0j1O8sTfXZBclb/sC6LFbGkCr8G6WB3
-	 f5zaSFz9fcTANfHeyLUIAFKz6so7BdjteAtuilSVFcQeaK/MrOZFe0DZd0EKesza6yQ==
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=J0VqQfBdK5HaZBu818WovG9zdBFV3D0DWldZSTwSUcM=;
+	b=W5oQ3faYgVC9xlYkdcwfclGk7GEnTf2DA2csLJpxdolgitWiie7Pea1njliE0apjzmjQ
+	 m7r7JOriSq0eEaVR0d4rBStJpqYpLkY5ZtQFB1bVPG7J3FXfBFZb42hGZDn8nHTwxQH2M
+	 UZGerJ3QxDDJzEJml3QiLI3w7mkxvQkwtNfTcpq+5BG+L2JLlGqIleYq/JrSzKAI6b03e
+	 chLbVNkCzwxt8q/U6vN3YfIkEsA2It8khqAA2IKZ+Y4ARQUUgNcRYGbzT72iRjh9BZFNY
+	 N39RUWpwihCdXE+dTH1ylMISzq4qQfYlG6yX4yV9Rh9NJJl/BWqDTluEtj6JZo+dzKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=000ty.net;
 	spf=pass smtp.mailfrom=000ty.net;
-	dkim=pass header.d=000ty.net header.i=@000ty.net header.a=rsa-sha256 header.s=protonmail3 header.b=f2HSLJdh;
-	arc=none smtp.remote-ip=79.135.106.25
-Received: from mail-10625.protonmail.ch (mail-10625.protonmail.ch [79.135.106.25])
+	dkim=pass header.d=000ty.net header.i=@000ty.net header.a=rsa-sha256 header.s=protonmail3 header.b=P4rhI05j;
+	arc=none smtp.remote-ip=109.224.244.22
+Received: from mail-24422.protonmail.ch (mail-24422.protonmail.ch [109.224.244.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01FBB606A68B
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 17:53:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01FBB606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C43606A31F
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 17:54:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C43606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=000ty.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=000ty.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=000ty.net header.i=@000ty.net header.a=rsa-sha256 header.s=protonmail3 header.b=f2HSLJdh
+	dkim=pass (2048-bit key, unprotected) header.d=000ty.net header.i=@000ty.net header.a=rsa-sha256 header.s=protonmail3 header.b=P4rhI05j
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=000ty.net;
-	s=protonmail3; t=1798653214; x=1798912414;
-	bh=OUhlVEBLmYSaPIjqLrCRRUqdU/BPPzToXF/iWLXnz7k=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=f2HSLJdhzt33UMFXWuf01MV8jr1RlKAl+GEQyKh9MtBkIA384zxRRh8Lm9aJWeslS
-	 iH2/1eGZaE+hDYw+IVz6+e0+R1wikjmnjwUS8SfBYvsfYIual6GujHyhsfyJFxwZyf
-	 tYGAPC6QKC3JjMB4ZYQHOJbj/dj4lHhJ+iPJ2OWnZwIredd86aMv6HdS7xnfUca1wV
-	 i5lqUh0xPieJVUucN7U5Hs5szoOXOI7Y1RHDitEnN7xscbDp7sjRLGVi90B/9wD9sy
-	 aZ6TStxIi1O6yX7dQ0n6cH5S2Vp4OB669z1Y5aum/Ju+GsUd1LRAPwxN/zy218EJYS
-	 KeRluFRYtcYNQ==
-Date: Wed, 30 Dec 2026 17:53:29 +0000
-To: yigitturan29@gmail.com
+	s=protonmail3; t=1798653276; x=1798912476;
+	bh=J0VqQfBdK5HaZBu818WovG9zdBFV3D0DWldZSTwSUcM=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=P4rhI05jG8t0kHzTIaMb8Mymrf/993agKaGfb9hJE+HrjuoJbJCHLjfVeGeSsuw3K
+	 nzLrxqO9LNhEMBB0rHTSRv3sPIc8mLlw5FycIUhMfvVwfnZxTuW14mA1skgB77LnYV
+	 Sum+qmO5L4fyx/uZzbHsyWIQUkr36k3vbQ6XBlAbYROgbTseKMR7vEX2ccTC2FNibE
+	 DUWiBFBGicjhxxbD4IqDGpD5pkBPY9uAg/1Kd2LbSEH+ArhAEUyAt6c48d5O1c3k51
+	 0nZvmQOGMgqZs7xXlNSPPz3XsHAUiqBkYyPmY6NbUvEjHRIVZPfQ4r6TZJthSOsCSY
+	 YYblroa1qZglA==
+Date: Wed, 30 Dec 2026 17:54:32 +0000
+To: netfilter-devel@vger.kernel.org
 From: Tamaki Yanagawa <ty@000ty.net>
-Cc: netfilter-devel@vger.kernel.org, pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, coreteam@netfilter.org, linux-kernel@vger.kernel.org, ty@000ty.net
-Subject: Re: [PATCH nf v2] netfilter: ipset: don't mask the element in place in mtype_test_cidrs()
-Message-ID: <20261230175322.329-1-ty@000ty.net>
-In-Reply-To: <20261230162257.494841-1-yigitturan29@gmail.com>
-References: <20261018052340.29588-1-ty@000ty.net> <20261230162257.494841-1-yigitturan29@gmail.com>
+Cc: pablo@netfilter.org, fw@strlen.de, phil@nwl.cc, coreteam@netfilter.org, linux-kernel@vger.kernel.org, yigitturan29@gmail.com, ty@000ty.net
+Subject: [PATCH nf v3] netfilter: ipset: don't mask the element in place in mtype_test_cidrs()
+Message-ID: <20261230175424.626-1-ty@000ty.net>
 Feedback-ID: 168296199:user:proton
-X-Pm-Message-ID: 630cd061e54e3dfa3281124f75ef4ac7d6cf491e
+X-Pm-Message-ID: 3a79fed3678bd40d51a601b331b7b43db792bce5
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -67,20 +64,155 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Yi=C4=9Fit Turan <yigitturan29@gmail.com> wrote:
-> The IPSET_NET_COUNT =3D=3D 2 types are affected as well.
-> mtype_data_reset_elem() only restores ip[1], so ip[0] stays masked
-> across a retry. Your fix covers that too, only the changelog doesn't
-> mention it.
+mtype_test_cidrs() masks the element under test in place with
+mtype_data_netmask() while walking the cidr array from the most to the
+least specific prefix. Since the walk is restarted on concurrent cidr
+array updates, it rescans with an element already masked to the widest
+prefix tried, so a lookup can wrongly match a more specific entry at the
+network base address (e.g. 10.200.3.4 matching 10.0.0.0/29). The
+IPSET_NET_COUNT =3D=3D 2 types are affected too, as mtype_data_reset_elem()
+only restores ip[1] and leaves ip[0] masked. Work on a local copy of the
+element that is reinitialised on every scan instead.
 
-You're right, I missed that. I'll mention it in the v3 changelog.
+Fixes: e80456d79ec8 ("netfilter: ipset: remove need to allocate memory on d=
+elete operations")
+Suggested-by: Florian Westphal <fw@strlen.de>
+Signed-off-by: Tamaki Yanagawa <ty@000ty.net>
+Assisted-by: Claude:claude-opus-5-6
+---
+v3: rebase on top of the rhashtable conversion, no change in logic;
+    mention the IPSET_NET_COUNT =3D=3D 2 types in the changelog (Yi=C4=
+=9Fit Turan)
+v2: https://lore.kernel.org/netfilter-devel/20261018052340.29588-1-ty@000ty=
+.net/
+v1: https://lore.kernel.org/netfilter-devel/20261018035205.1008-1-ty@000ty.=
+net/
 
-> Would you like to send a v3 yourself? If not, I can post the rebase with
-> your authorship and Signed-off-by kept, and the changelog updated for
-> the two-net types.
+ net/netfilter/ipset/ip_set_hash_gen.h        | 17 +++++++++--------
+ net/netfilter/ipset/ip_set_hash_netnet.c     |  4 ++--
+ net/netfilter/ipset/ip_set_hash_netportnet.c |  4 ++--
+ 3 files changed, 13 insertions(+), 12 deletions(-)
 
-Yes, I'll send v3 myself, rebased on nf main, and Cc you.
+diff --git a/net/netfilter/ipset/ip_set_hash_gen.h b/net/netfilter/ipset/ip=
+_set_hash_gen.h
+index 9fd689085a..5095d59f31 100644
+--- a/net/netfilter/ipset/ip_set_hash_gen.h
++++ b/net/netfilter/ipset/ip_set_hash_gen.h
+@@ -1492,18 +1492,18 @@ mtype_group_test(struct htype *h, const struct mtyp=
+e_elem *d,
+  * sizes added to the set
+  */
+ static int
+-mtype_test_cidrs(struct ip_set *set, struct mtype_elem *d,
++mtype_test_cidrs(struct ip_set *set, const struct mtype_elem *orig,
+ =09=09 const struct ip_set_ext *ext,
+ =09=09 struct ip_set_ext *mext, u32 flags)
+ {
+ =09struct htype *h =3D set->data;
+ =09struct net_prefixes *nets0;
++=09struct mtype_elem d;
+ #ifndef IP_SET_HASH_WITH_MULTI
+ =09struct mtype_rht_elem *e;
+ #endif
+ #if IPSET_NET_COUNT =3D=3D 2
+ =09struct net_prefixes *nets1;
+-=09struct mtype_elem orig =3D *d;
+ =09unsigned int seq1;
+ =09int ret, j, k;
+ #else
+@@ -1514,6 +1514,7 @@ mtype_test_cidrs(struct ip_set *set, struct mtype_ele=
+m *d,
+=20
+ =09pr_debug("test by nets\n");
+ retry:
++=09d =3D *orig;
+ =09stop =3D false;
+ =09nets0 =3D ipset_dereference_bh_nfnl(h->rnets[0]);
+ =09seq0 =3D read_seqcount_begin(&nets0->seq);
+@@ -1527,23 +1528,23 @@ mtype_test_cidrs(struct ip_set *set, struct mtype_e=
+lem *d,
+ =09=09if (!p0.count)
+ =09=09=09continue;
+ #if IPSET_NET_COUNT =3D=3D 2
+-=09=09mtype_data_reset_elem(d, &orig);
+-=09=09mtype_data_netmask(d, p0.cidr, false);
++=09=09mtype_data_reset_elem(&d, orig);
++=09=09mtype_data_netmask(&d, p0.cidr, false);
+ =09=09for (k =3D 0; k < nets1->len && !stop; k++) {
+ =09=09=09struct net_prefix p1 =3D READ_ONCE(nets1->nets[k]);
+=20
+ =09=09=09if (!p1.count)
+ =09=09=09=09continue;
+-=09=09=09mtype_data_netmask(d, p1.cidr, true);
++=09=09=09mtype_data_netmask(&d, p1.cidr, true);
+ #else
+-=09=09mtype_data_netmask(d, p0.cidr);
++=09=09mtype_data_netmask(&d, p0.cidr);
+ #endif
+ #ifdef IP_SET_HASH_WITH_MULTI
+-=09=09ret =3D mtype_group_test(h, d, &stop, ext, mext, set, flags);
++=09=09ret =3D mtype_group_test(h, &d, &stop, ext, mext, set, flags);
+ =09=09if (ret)
+ =09=09=09goto check_retry;
+ #else
+-=09=09e =3D rhashtable_lookup(&h->ht, d, mtype_rht_params);
++=09=09e =3D rhashtable_lookup(&h->ht, &d, mtype_rht_params);
+ =09=09if (e) {
+ =09=09=09ret =3D mtype_data_match(&e->elem, ext, mext, set, flags);
+ =09=09=09if (ret !=3D 0)
+diff --git a/net/netfilter/ipset/ip_set_hash_netnet.c b/net/netfilter/ipset=
+/ip_set_hash_netnet.c
+index a6bd24e3b1..9431b92374 100644
+--- a/net/netfilter/ipset/ip_set_hash_netnet.c
++++ b/net/netfilter/ipset/ip_set_hash_netnet.c
+@@ -84,7 +84,7 @@ hash_netnet4_data_reset_flags(struct hash_netnet4_elem *e=
+lem, u8 *flags)
+=20
+ static void
+ hash_netnet4_data_reset_elem(struct hash_netnet4_elem *elem,
+-=09=09=09     struct hash_netnet4_elem *orig)
++=09=09=09     const struct hash_netnet4_elem *orig)
+ {
+ =09elem->ip[1] =3D orig->ip[1];
+ }
+@@ -321,7 +321,7 @@ hash_netnet6_data_reset_flags(struct hash_netnet6_elem =
+*elem, u8 *flags)
+=20
+ static void
+ hash_netnet6_data_reset_elem(struct hash_netnet6_elem *elem,
+-=09=09=09     struct hash_netnet6_elem *orig)
++=09=09=09     const struct hash_netnet6_elem *orig)
+ {
+ =09elem->ip[1] =3D orig->ip[1];
+ }
+diff --git a/net/netfilter/ipset/ip_set_hash_netportnet.c b/net/netfilter/i=
+pset/ip_set_hash_netportnet.c
+index 8575a2c5e2..a4da39151a 100644
+--- a/net/netfilter/ipset/ip_set_hash_netportnet.c
++++ b/net/netfilter/ipset/ip_set_hash_netportnet.c
+@@ -87,7 +87,7 @@ hash_netportnet4_data_reset_flags(struct hash_netportnet4=
+_elem *elem, u8 *flags)
+=20
+ static void
+ hash_netportnet4_data_reset_elem(struct hash_netportnet4_elem *elem,
+-=09=09=09=09 struct hash_netportnet4_elem *orig)
++=09=09=09=09 const struct hash_netportnet4_elem *orig)
+ {
+ =09elem->ip[1] =3D orig->ip[1];
+ }
+@@ -380,7 +380,7 @@ hash_netportnet6_data_reset_flags(struct hash_netportne=
+t6_elem *elem, u8 *flags)
+=20
+ static void
+ hash_netportnet6_data_reset_elem(struct hash_netportnet6_elem *elem,
+-=09=09=09=09 struct hash_netportnet6_elem *orig)
++=09=09=09=09 const struct hash_netportnet6_elem *orig)
+ {
+ =09elem->ip[1] =3D orig->ip[1];
+ }
 
-Thanks for the rebase, the tests and the reminder,
-Tamaki
+base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
+--=20
+2.56.1
+
 
