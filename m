@@ -1,46 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=207.46.229.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620074;
-	b=nW2XINruWIzftoGwIb67hj93Sb6Nvf/utkeMyoEwsmkjRHJCiCJA+1dts71bDiuzcrWk
-	 TYrJ5gIWmjGsv/npNGyjMHQtRvHh5t/PcYLGlgoxjknTFYkYnPKgitwRzz/j/+TQZAW/e
-	 83/aPhLeWCuL62RqIKYE+UETBkfGwLEQY5yZLHJxi8b0KJ1Z18WF40Er3pHO6Gr4zhwrI
-	 MABcEe/CJmGaqPycA0t1Eb+LjzJHVy7QHxoPfHRZ6YvaF5glKXka48n8bX4gn5pdKvPZM
-	 u80pb5ZI4sofCvKVJdwio94xRggUmULCQnPnZ8nw7NJR39r20uAbXx+H3KU5zLa7gNw==
+	t=1798620075;
+	b=EzDdzaKOnGI0PHRWKqJDaq2nOCFU4hF6piBKzMZuVWl1fyRmTGOG4burXdc/21mwW8qh
+	 qM9OL7D824knwlZnfSJy4Mdn25A1OKOkJ2TSaQ7to/FR7qTkfg5zXrOnPPHLhPjBsS1mj
+	 +VDWFtaUug559Mxnem/zrofnD1xDPIFWvPhYzCoXTEXfszCuNiIqJ1YPZ0/tJOThRwVB2
+	 yiv8JSfI9JPHGnnzbreUEpej6wHrIiqti3XFa12GtB+NUURzyLcegAxmjl4k4JOlI1UYg
+	 Hm0p+8UW4VIHFYbGRYaf+dX4FjS1LC/hBVR3qt+MrmJEOaxn49QotB3MPSYKn2hR3tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798620075;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=67jyVfisYlMQzWyuguXlNVC+Uokrt2R/tb+RqF9XaM0=;
-	b=W+e/Rsp8XppwERX9ZgT24tPDkEDSr5EXJh+kcXAaiFG/MpDjGxd3s25+oRMukQZ2vSuw
-	 QrkABH5wgB8/NUOEUIaniWqa37SqsxN9lG6BPtRf1NpopspIj51tMeqKxAA+e4AjZRkZN
-	 w9IQEU66IXun8xjA1faFxuulc6BNXyPNveNfRvnSm0t+5gRDdjxpjW69u38ExN9tlqDnP
-	 JRe0yf8GvhBvk9Bb7CSyo1PNMJjEvl+dBC0LQiY2HRphdR8VR2k5LW10gixj+b2O2rtzE
-	 iE2mEXwKBWsStc9veKZf9b1KD35pWdfuarLEWr9/6vQnSZv7M3cvK3L89JbUc0QL7QA==
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=NGIkgErETKbIbv2T7rF7clbjy0EpAGBMooHB+bRZsww=;
+	b=JmKN5NgeaMr8sBXcNIbn4e87NCQeCYrzA+Uu1rZUjpGEdwIkT9z9RN/rRVBKZOPAzT+2
+	 dAp250BSY+4z+B1LhDInnIp3c7D//9aF1p2nJ3zw2vC+EORBxv1jHaPnTSj4eG4QFqqmt
+	 wb4RFLRZbjXSRA+jIKZQrZsDjDhukJz9OqorYNqdwbrwNJHKQT7foLKIIRaZh6r1q5XNv
+	 n3Vei5m7SPsrBWIETPuAoUWu79+uuq4FL0ngnQXMNAfA6vv0UmyN2dhqFFlLBIfsPhl9C
+	 SAwV4I6UD6xeL1WvnnWcD5LdSyCvBLxRZwYgbR0oUZ+ua5XYSDlOhtcu6Xiy+6/C+DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mails.tsinghua.edu.cn;
 	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Kkq/xeue";
-	arc=none smtp.remote-ip=207.46.229.174
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [207.46.229.174])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 916CD606A6BA;
-	Wed, 30 Dec 2026 08:41:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 916CD606A6BA
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VnO8cPub;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 58E3D606A692;
+	Wed, 30 Dec 2026 08:41:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58E3D606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Kkq/xeue
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=VnO8cPub
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=67jyVfisYlMQzWyuguXlNVC+Uokrt2R/tb
-	+RqF9XaM0=; b=Kkq/xeueTooUto+qHprIkBir5A1otcBBzYJIDCfLiUejHv4g9k
-	NsxLiE+yYNuiYVIyvYHO20zxdRolKxJdDCkjrylr9mNDgREPTlrSf9lES4yCHubS
-	+HM4HpuuV1W8+Kippwxfc5Km5pFDiuAziUnoyIijQdpZAIL7l9NEvY/GU=
+	Date:Message-Id:MIME-Version:Content-Transfer-Encoding; bh=NGIkg
+	ErETKbIbv2T7rF7clbjy0EpAGBMooHB+bRZsww=; b=VnO8cPubLh9UhzINfXCmi
+	Xo8fdq584u5HFouwzFu64gYZiMCYlVeXYSWAGh8NCudryZqmxsIrSw8mSzKZefh0
+	/pGhI6cg6xKSeQYWu7VGv9LqvDo8Nt2Mc+g3Be4X+DrGvrTmn9ENnyz+HxIUQtjq
+	hAj8FHRvbGeZcuYBrtBCSE=
 Received: from localhost.localdomain (unknown [101.52.241.91])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQDXXrqcwzRrM0FaAA--.48101S4;
-	Wed, 30 Dec 2026 16:41:02 +0800 (CST)
+	by web2 (Coremail) with UTF8SMTPA id yQQGZQBXtrujwzRr4lwvAA--.5742S2;
+	Wed, 30 Dec 2026 16:41:08 +0800 (CST)
 From: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
 To: netfilter-devel@vger.kernel.org
 Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
@@ -50,12 +49,10 @@ Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
 	coreteam@netfilter.org,
 	netdev@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: [PATCH nf-next v2 2/2] selftests: netfilter: add packetdrill test for stale FIN in ESTABLISHED
-Date: Wed, 30 Dec 2026 16:41:00 +0800
-Message-Id: <20261230084100.816037-3-yangyx22@mails.tsinghua.edu.cn>
+Subject: [PATCH nf-next v2 0/2] netfilter: conntrack: tcp: do not accept right-edge FIN as in-window
+Date: Wed, 30 Dec 2026 16:41:06 +0800
+Message-Id: <20261230084108.816457-1-yangyx22@mails.tsinghua.edu.cn>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261230084100.816037-1-yangyx22@mails.tsinghua.edu.cn>
-References: <20261230084100.816037-1-yangyx22@mails.tsinghua.edu.cn>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -66,95 +63,70 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQDXXrqcwzRrM0FaAA--.48101S4
-X-Coremail-Antispam: 1UD129KBjvJXoWxAw1xCFykKr1DJr1DAFWDurg_yoW5uFWrpa
-	1rC343Jr1UXFyYkw1jk34UtFy5tFs3uF1fZr98tFyFvwsayw1fKw4xKrZrWF9rWFW8tw4f
-	Aa40vryUAF4rJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmSb7Iv0xC_Cr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
-	8067AKxVWUXwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
-	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0cI8IcV
-	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
-	6xkF7I0E14v26rxl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEnc
-	xIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E
-	87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxV
-	Aaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCj
-	c4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4
-	CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4U
-	MIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r
-	1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBI
-	daVFxhVjvjDU0xZFpf9x07jIZXOUUUUU=
+X-CM-TRANSID:yQQGZQBXtrujwzRr4lwvAA--.5742S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Cw4ruF17Zw1kCFWrur1rZwb_yoW8KF4Dp3
+	9Y93s8Xw18Xw1Skws2k348AFy5Xrs3Gr1fu347AFyrCwsIqa4aka13Kw47Zas8GwnrJw4I
+	yF18ur1rAF4kA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9qb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
+	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAw
+	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
+	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxV
+	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
+	6r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
+	WUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0
+	rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r
+	4UJbIYCTnIWIevJa73UjIFyTuYvjxUx1xRUUUUU
 X-CM-SenderInfo: 51dqw5r0ssqzpdlo2hxwvl0wxkxdhvlgxou0/
 
-Add conntrack_stale_fin.pkt under
-tools/testing/selftests/net/netfilter/packetdrill/ to verify over IPv4
-and IPv6 that a stale bare FIN+ACK ending at or before
-seen[!dir].td_maxack leaves an assured ESTABLISHED entry in ESTABLISHED
-(even after the peer's duplicate ACK), while a subsequent new FIN+ACK
-transitions conntrack to CLOSE_WAIT normally.
+Retargeted from nf to nf-next per Pablo's feedback on the companion TCP
+conntrack series, with the Fixes tag dropped and a packetdrill
+regression test added.
 
-Signed-off-by: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
----
+Patch 1/2 stops treating a FIN starting at the tracked receive window
+right edge (seq == sender->td_maxend) as in-window and guards the
+overshot branch's sender->td_end assignment with after(end,
+sender->td_end) so a redirected FIN cannot move an already-higher
+td_end backward (while keeping the existing overshot path, including
+the possible 300-second UNACK timeout on advancing FINs, unchanged).
+Patch 2/2 adds an IPv4/IPv6 packetdrill regression test verifying both
+the right-edge FIN case and a subsequent legitimate in-window FIN
+transition to CLOSE_WAIT.
+
+Discovery and testing:
+Found via manual code inspection of
+net/netfilter/nf_conntrack_proto_tcp.c and local packetdrill/netns
+testing on nf-next/main (Linux 7.4.0, base 52ea7895c537).  Verified in a
+KVM guest with strict conntrack settings (nf_conntrack_tcp_loose=0,
+nf_conntrack_tcp_be_liberal=0, "ct state invalid drop"): all 6
+pre-existing plus conntrack_right_edge_fin.pkt (14/14 IPv4/IPv6 runs)
+pass on the patched kernel, conntrack_right_edge_fin.pkt reproduces the
+bug on unpatched nf-next/main, and standalone 3-netns forwarding tests
+confirm both pre-fix failure, post-fix behavior, and legitimate
+zero-window bare FIN acceptance.
+
+Changes since v1:
+- Retargeted from nf to nf-next and dropped the Fixes tag.
+- Wrapped commit message lines to 80 columns and included discovery,
+  pre-fix symptoms, and post-fix verification details.
+- Added Patch 2/2 with conntrack_right_edge_fin.pkt verified over IPv4
+  and IPv6.
+
+v1: https://lore.kernel.org/netfilter-devel/20261225105330.1995918-1-yangyx22@mails.tsinghua.edu.cn/
+
+Yuxiang Yang (2):
+  netfilter: conntrack: tcp: do not accept right-edge FIN as in-window
+  selftests: netfilter: add packetdrill test for right-edge FIN
+
+ net/netfilter/nf_conntrack_proto_tcp.c        | 15 ++++++--
  .../net/netfilter/nf_conntrack_packetdrill.sh |  1 +
- .../packetdrill/conntrack_stale_fin.pkt       | 37 +++++++++++++++++++
- 2 files changed, 38 insertions(+)
- create mode 100644 tools/testing/selftests/net/netfilter/packetdrill/conntrack_stale_fin.pkt
+ .../packetdrill/conntrack_right_edge_fin.pkt  | 34 +++++++++++++++++++
+ 3 files changed, 47 insertions(+), 3 deletions(-)
+ create mode 100644 tools/testing/selftests/net/netfilter/packetdrill/conntrack_right_edge_fin.pkt
 
-diff --git a/tools/testing/selftests/net/netfilter/nf_conntrack_packetdrill.sh b/tools/testing/selftests/net/netfilter/nf_conntrack_packetdrill.sh
-index c6fdd2079..bb66a8d29 100755
---- a/tools/testing/selftests/net/netfilter/nf_conntrack_packetdrill.sh
-+++ b/tools/testing/selftests/net/netfilter/nf_conntrack_packetdrill.sh
-@@ -20,6 +20,7 @@ conntrack_syn_challenge_ack.pkt
- conntrack_synack_old.pkt
- conntrack_synack_reuse.pkt
- conntrack_rst_invalid.pkt
-+conntrack_stale_fin.pkt
- "
- 
- if ! packetdrill --dry_run --verbose "packetdrill/conntrack_ack_loss_stall.pkt";then
-diff --git a/tools/testing/selftests/net/netfilter/packetdrill/conntrack_stale_fin.pkt b/tools/testing/selftests/net/netfilter/packetdrill/conntrack_stale_fin.pkt
-new file mode 100644
-index 000000000..38ca500d1
---- /dev/null
-+++ b/tools/testing/selftests/net/netfilter/packetdrill/conntrack_stale_fin.pkt
-@@ -0,0 +1,37 @@
-+// Check that a stale FIN whose end has already been cumulatively ACKed
-+// does not move an ESTABLISHED conntrack entry to FIN_WAIT / CLOSE_WAIT,
-+// while a subsequent new FIN closes the connection normally.
-+
-+`packetdrill/common.sh`
-+
-++0 `$xtables -A INPUT -p tcp -m conntrack --ctstate INVALID -j DROP`
-++0 `$xtables -A OUTPUT -p tcp -m conntrack --ctstate INVALID -j DROP`
-+
-++0 socket(..., SOCK_STREAM, IPPROTO_TCP) = 3
-++0 fcntl(3, F_SETFL, O_RDWR|O_NONBLOCK) = 0
-+
-+0.1 connect(3, ..., ...) = -1 EINPROGRESS (Operation now in progress)
-+0.1 > S 0:0(0) win 65535 <mss 1460,sackOK,TS val 1 ecr 0,nop,wscale 8>
-++0.05 < S. 0:0(0) ack 1 win 65535 <mss 1460>
-++0 > . 1:1(0) ack 1 win 65535
-+
-++0 < P. 1:1001(1000) ack 1 win 65535
-++0 > . 1:1(0) ack 1001 win 65535
-++0 read(3, ..., 1000) = 1000
-+
-++0 `conntrack -f $NFCT_IP_VERSION -L -p tcp --dport 8080 2>/dev/null | grep ASSURED | grep -q ESTABLISHED`
-+
-+// Stale bare FIN+ACK ending at 1001 (already cumulatively ACKed):
-+// client drops it and sends dup-ACK; conntrack must remain ESTABLISHED.
-++0.01 < F. 1000:1000(0) ack 1 win 65535
-++0 > . 1:1(0) ack 1001 win 65535
-+
-++0 `conntrack -f $NFCT_IP_VERSION -L -p tcp --dport 8080 2>/dev/null | grep ASSURED | grep -q ESTABLISHED`
-+
-+// Legitimate new FIN+ACK (end == 1002 > td_maxack): transitions to CLOSE_WAIT.
-++0.01 < F. 1001:1001(0) ack 1 win 65535
-++0 > . 1:1(0) ack 1002 win 65535
-+
-++0 `conntrack -f $NFCT_IP_VERSION -L -p tcp --dport 8080 2>/dev/null | grep -q CLOSE_WAIT`
-++0 `$xtables -v -S INPUT  | grep INVALID | grep -q -- "-c 0 0"`
-++0 `$xtables -v -S OUTPUT | grep INVALID | grep -q -- "-c 0 0"`
 -- 
 2.25.1
 
