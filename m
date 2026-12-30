@@ -1,22 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798633965;
-	b=M5qaEcXIwjdCjUXovNvr/qztEyVvAQ358k6pJlOTWvRTAyOPJ0Nb+O/8MVDTOhR4G0co
-	 MdJ+v3ToKzyotYF4nccy8jyygNm9xRKy7WjiP3j2AWYDyzl+i3UTcv57/amrJNbEsmF9/
-	 y0amuveJ3b0hBGrm9l/8ZubO0c6DwT3vKdUqyIMS3Rt2eGn3KUEIQaiIh1qrsXKuFD9ig
-	 IQMxFSF9jjo5RgO0QPPrILRSfnpXX2BizDiRzHhG/pI6ns+XhZpq6mgV7Bj5RdzOrfd+T
-	 kCe3x0ZNIchaEn5SXkRqZnhyrWs0+A0ltDtqGNR5IK6m5RAfhGRdpV+wFwhgqok0rMA==
+	t=1798633968;
+	b=bDnaI/yWeHe3amykLo5oyu54vr3//5Zc34fVnW4iCvlJBgaT7iZRPTo754GKbo/QjNps
+	 4lZFvMOE64lDxV14dF5imzPGj4cH82fPPXbvfFOQcQPEu5jTwyTAzmBuBdWVm1MaF98iy
+	 f3SUe94aweP0Pe1FiUB2hIQx5LPVqjSW5erONHsEfx+xEpd98s6fvOJJw4B81Q8JrTmSm
+	 5AwOJ1/xsKMQZBHTImW3Rh51PfW7ilT7vPFxT3AiFb7qUm3QhkJ/Q7EVoGOlhNOnQapY2
+	 JeP0j6OcVGIzzsNTHyth4YZMVMymHW7oO5eR469uZUXw+l6ODs1E73qubxp6uasLuTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798633965;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798633968;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=0LYDLZ3bHuNtsfRiCjZwjyIBHsP4EBkkxvZQnxTwjHo=;
-	b=fH3PjUMw64mF76/zEfPtX2ouYjbcHxUviRVtfS8ctzvqgBmP5oSxcBms8XRO5sTjUx40
-	 lqkQWfEPv3RrwNj/+15YwOwz8fRyiPtblkR5HTS1JFC4W2OpW6D9f1USD1g5bE5WOKfTK
-	 IegChIC8HbHfuWqfEIm9YN/XtWQ7mX1NQkvfH2LkNCupFQIy2/xMt4Cq2uN4K1X5L+olJ
-	 cxeaYk009161VLYsuyxHzy1ncAZlrIPJmWJQc1FCChAnPfqBLkhr1ChzPZ80UHXswrhem
-	 8HidOD4Tc+S5NVWCu/KD9t+yzjerdvibPcph5cclrrcUZCjLcHBKs+4vtmfC6PkCjtQ==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=vZRiwhr6MwQEiTBlpuQjL9aBcB7oP5IS7Dl+9/rj9IE=;
+	b=J87RCWGyq5dp4Rmeq/uFcBLiYnrj7YBylnpyCSL3TdE0ul+QTdNrf53nlj/0IbKjcTYU
+	 ++WJVrksgc0KpuM5L+5iP+M0csE93UnRjSQt0zfp2PzjpaZXe/p2CciNdlqxaLWH3ERk/
+	 JvH+WCS9KnoczB6+TjLJ6MbSKxYERwfH8vbC9ixz7weC7C9eO+4r38O3BoavFfPCXiGFY
+	 4qNpTtkmkF2uG1LESnJLKJcbghsDfARQ66XymB39NQN84l44GAmO+ycnh6cE5Ww5BqtUi
+	 8+xTfqpacFdVhLndStBm2Y1cWg3roqW68lOUKSdW6D0Q72cVg96AEFAZchxe2lbICLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -25,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFAB606A335
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 12:32:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFAB606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C59606A31F
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 12:32:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5C59606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 8E5D1603D9; Wed, 30 Dec 2026 13:32:37 +0100 (CET)
+	id 44939603C7; Wed, 30 Dec 2026 13:32:46 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nft 1/8] expr: tolerate non-byte divisible constant expressions
-Date: Wed, 30 Dec 2026 13:32:16 +0100
-Message-ID: <20261230123223.19004-2-fw@strlen.de>
+Subject: [PATCH nft 3/8] src: json: check for fmemopen failure
+Date: Wed, 30 Dec 2026 13:32:18 +0100
+Message-ID: <20261230123223.19004-4-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230123223.19004-1-fw@strlen.de>
 References: <20261230123223.19004-1-fw@strlen.de>
@@ -50,53 +49,33 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 LLM finding:
- `constant_expr_join` computes the stack-buffer size as
- `(e1->len + e2->len) / BITS_PER_BYTE` but splits the export into
- `e1->len / BITS_PER_BYTE` and `e2->len / BITS_PER_BYTE` bytes each; when
- neither operand length is a multiple of 8, the two truncated quotients
- sum to less than the total, leaving a trailing byte of `data[]`
- uninitialised and driving a zero-length call into `mpz_export`
- where `(…+size−1)/size` divides by zero.
+  expr_print_json` does not check the return value of `fmemopen`.
+  subsequent fprintf() calls would use NULL fp.
 
-I can't spot a constant_expr that would not end on a byte boundary,
-but then again lets just change this to accept such inputs.
-
+Fixes: e66f3187d891 ("json: add table map statement support")
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/expression.c | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ src/json.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/src/expression.c b/src/expression.c
-index 870c7ee1db7d..ba3d7f0ff684 100644
---- a/src/expression.c
-+++ b/src/expression.c
-@@ -508,16 +508,17 @@ struct expr *constant_expr_alloc(const struct location *loc,
+diff --git a/src/json.c b/src/json.c
+index f0ae48361aaa..6fb3ebb3ce96 100644
+--- a/src/json.c
++++ b/src/json.c
+@@ -83,6 +83,10 @@ static json_t *expr_print_json(const struct expr *expr, struct output_ctx *octx)
  
- struct expr *constant_expr_join(const struct expr *e1, const struct expr *e2)
- {
--	unsigned int len = (e1->len + e2->len) / BITS_PER_BYTE, tmp;
-+	unsigned int len1 = div_round_up(e1->len, BITS_PER_BYTE);
-+	unsigned int len2 = div_round_up(e2->len, BITS_PER_BYTE);
-+	unsigned int len = len1 + len2;
- 	unsigned char data[len];
+ 	fp = octx->output_fp;
+ 	octx->output_fp = fmemopen(buf, 1024, "w");
++	if (!octx->output_fp) {
++		octx->output_fp = fp;
++		return json_null();
++	}
  
- 	assert(e1->etype == EXPR_VALUE);
- 	assert(e2->etype == EXPR_VALUE);
+ 	ops->print(expr, octx);
  
--	tmp = e1->len / BITS_PER_BYTE;
--	mpz_export_data(data, e1->value, e1->byteorder, tmp);
--	mpz_export_data(data + tmp, e2->value, e2->byteorder,
--			e2->len / BITS_PER_BYTE);
-+	mpz_export_data(data, e1->value, e1->byteorder, len1);
-+	mpz_export_data(data + len1, e2->value, e2->byteorder,
-+			len2);
- 
- 	return constant_expr_alloc(&e1->location, &invalid_type,
- 				   BYTEORDER_INVALID, len * BITS_PER_BYTE,
 -- 
 2.56.1
 
