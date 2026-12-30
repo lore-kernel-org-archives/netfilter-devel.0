@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637015;
-	b=1xY18PGZZr/ZennS6m9/oO+pn4YV4p5nDDg1gFZgA1bjwCzSMfsBPHMRapQHMXUPn3sQ
-	 12GgRVZ94NWZg0NSooIjdsol5t5ymnK2X8K8GNaFnqu0K9M6mqUmVoNPH7iGKC2xnIBjq
-	 64IOpi1tinStpzWH4EB/bssbtn4x/0JJBZfVLDjb+1cBRpUdKYa0TvTGgVZUr/OXnuRCi
-	 hrRZxJtL6qTLV9itK1qp8B1Ow5z1wjThwzbbDTvuDjpRfbbbgVlfA+UsxjKDWX1H5Kffz
-	 eZgwsxECYNZJ6rPoHebNjznmUYORLMIFLGRw1lXIixtXfaPrn0ldw3RPeoYTbW2c3vQ==
+	t=1798637019;
+	b=Tw+iltMbE3JIbVlrbYOsRH4pkWiI6TIJ0VsLpZ3lnPZdnSAmNol/jyEtIgzxdkW96fOI
+	 8JrgWLOmge4A400YCZ8UASEP0HSEMoihMmqMq9mGaYZ0CdrFnqUOpVCq5uZKhT0WspBGi
+	 WplPEo4+84Hz1pBEjEo8esWHBgzLwF425nie0K9x6H6ZnUMi7uyavSpIOy/m8OmoWW6zy
+	 t6HQ7w4fbS3Z0d7fEM0KNuMlKZ3hBMq8lBdOSXmZDyreFGpYfa5aEQrt5wiJ0DEU8fnIG
+	 FcByrBf5Zo5e3YFf8s/C9rZmFTF16no1I3gpwFHL+dSQrW4t0de9J0wgsehXThbpFrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637019;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lkqGpuqgyf9UYcpts8MRAybywfJ1RJum9zaHtuYVcVU=;
-	b=Y7xAjAyq/3UKXMVSz/y2v9sl81DG6H+SwG4TajOIUpjWtBR8BGMCDfszRRFu123bK9Gm
-	 sJSz7a1ukB6lLJc1X1qJqfruSMUKRxZ0ymRth0GddcIgz0I/u17JQnHmxmSVZfIFyx6I6
-	 3GW8X3UhsS81yPEQQUCxdbFZYkjEFQ+YUeB0o1kPfnYuQRGRURLb0qX6ubMNMcVdEVncS
-	 GDgUs+sX0tC2MRwVQl6l7UpZiUeLwnHtb3z97jCsDaPEEnW1634gj+noejejF01pCssfP
-	 HmmwzrwM2YB1nMs07AFVj1aSr+mZk5ea+QmCkXy9zriZIvvyyIUr4CX15WY9aIOpYWQ==
+	bh=THO0FhKy0+N679WFkBYStW5YwjWpJ51Ud8zLre1WTTo=;
+	b=kCb3JmQ/GwIXAPITjLsaFQ0y71VhJu53uUbtmYC5LkZHwjfNk9mlB2L+eHcGZu46C+rI
+	 xZoGssNYVgm/an1+XCnn0jgZ7oT2cqFyhL8S2ZBZsFxJ9LpR4UQhkXwGpSmwgXaDTjbap
+	 ZUWD4Gd/tNYxHCe1b7bEnjWZfVlEVtMHoNtffmbfSKoDCwfE8J3Hg2WncMEbiUWs/V/Ut
+	 9O12pTkjTnjHZ5pL2gaR4y+vjnXCEbRNuQbnqUXw4HuSPHK3n8Wk44GAgYR2F5u8xAMem
+	 wrgNrmFzAfMuAgdLJOfkKIEHxVPytxoMgt4HPZq9seg7WWlIIM8g+Q6H1tNe6NM0oQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E74F0606A31F
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 13:23:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E74F0606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20BE3606A31F
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 13:23:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20BE3606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 368B4603C7; Wed, 30 Dec 2026 14:23:33 +0100 (CET)
+	id 7CC59603D9; Wed, 30 Dec 2026 14:23:37 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH lnftnl 06/10] src: make nftnl_*_set_array() argument const-correct
-Date: Wed, 30 Dec 2026 14:22:53 +0100
-Message-ID: <20261230132257.26319-7-fw@strlen.de>
+Subject: [PATCH lnftnl 07/10] src: batch: fix silent drop of messages larger than page_size
+Date: Wed, 30 Dec 2026 14:22:54 +0100
+Message-ID: <20261230132257.26319-8-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230132257.26319-1-fw@strlen.de>
 References: <20261230132257.26319-1-fw@strlen.de>
@@ -51,113 +51,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nftnl_chain_set_array() and nftnl_flowtable_set_array() take a
-'const char **' argument although they only read from the array.
-Callers that pass the result of the matching getters, which return
-'const char * const *', need a cast that discards const.
+nftnl_batch_update() spilled a message that did not fit on the current
+page by allocating a new page and copying it there, but ignored the
+return value of the second mnl_nlmsg_batch_next() call. If the message
+is larger than page_size, that call fails, the fresh page's buflen stays
+0, and nftnl_batch_update() still returns 0 (success):
 
-Change the parameter type to 'const char * const *' so the getter
-result can be passed back without a cast.
+  - the message is never included in any iovec, so it is silently
+    never transmitted (e.g. a rule missing from the batch), and
+  - a new page is appended to the page list even though the message
+    cannot be committed to it: the copy spilled to the start of the
+    new page buffer is overwritten by the next message the consumer
+    writes, so one page is wasted per oversized message.
 
-This does not change the ABI: the symbol names in libnftnl.map are
-untouched and both types are passed as a single pointer argument
-with identical representation, so no library (soname) revision bump
-is needed.
+Return -1 instead: a message longer than page_size can never be
+committed to an empty page (buflen == 0, limit == page_size), so fail
+before allocating a page.
 
-The change is source-visible only: tests already passed
-'const char *' arrays.
+The second mnl_nlmsg_batch_next() call, the one that commits the
+spilled message on the new page, remains unchecked: it cannot fail,
+the new page is empty (buflen 0) and its limit is page_size, and a
+pending message larger than that was rejected above.
 
-Passing a non-const 'char **' array now need an explicit cast.
-
-There are no such callers in netfilter at this time,
-neither nftables nor iptables call these functions.
-
+Fixes: 1c9b43818b9c ("src: add batch abstraction")
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- include/libnftnl/chain.h     | 3 ++-
- include/libnftnl/flowtable.h | 3 ++-
- src/chain.c                  | 2 +-
- src/flowtable.c              | 2 +-
- tests/nft-chain-test.c       | 4 +---
- 5 files changed, 7 insertions(+), 7 deletions(-)
+ src/batch.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/include/libnftnl/chain.h b/include/libnftnl/chain.h
-index bac1f5f8af77..51d35f2adac0 100644
---- a/include/libnftnl/chain.h
-+++ b/include/libnftnl/chain.h
-@@ -49,7 +49,8 @@ void nftnl_chain_set_u32(struct nftnl_chain *t, uint16_t attr, uint32_t data);
- void nftnl_chain_set_s32(struct nftnl_chain *t, uint16_t attr, int32_t data);
- void nftnl_chain_set_u64(struct nftnl_chain *t, uint16_t attr, uint64_t data);
- int nftnl_chain_set_str(struct nftnl_chain *t, uint16_t attr, const char *str);
--int nftnl_chain_set_array(struct nftnl_chain *t, uint16_t attr, const char **data);
-+int nftnl_chain_set_array(struct nftnl_chain *t, uint16_t attr,
-+			  const char * const *data);
+diff --git a/src/batch.c b/src/batch.c
+index d84c228d4f81..8cc24d18f77e 100644
+--- a/src/batch.c
++++ b/src/batch.c
+@@ -109,6 +109,9 @@ int nftnl_batch_update(struct nftnl_batch *batch)
  
- const void *nftnl_chain_get(const struct nftnl_chain *c, uint16_t attr);
- const void *nftnl_chain_get_data(const struct nftnl_chain *c, uint16_t attr,
-diff --git a/include/libnftnl/flowtable.h b/include/libnftnl/flowtable.h
-index 168f8334cdb1..9da90c17a3bf 100644
---- a/include/libnftnl/flowtable.h
-+++ b/include/libnftnl/flowtable.h
-@@ -41,7 +41,8 @@ void nftnl_flowtable_set_u32(struct nftnl_flowtable *t, uint16_t attr, uint32_t
- void nftnl_flowtable_set_s32(struct nftnl_flowtable *t, uint16_t attr, int32_t data);
- void nftnl_flowtable_set_u64(struct nftnl_flowtable *t, uint16_t attr, uint64_t data);
- int nftnl_flowtable_set_str(struct nftnl_flowtable *t, uint16_t attr, const char *str);
--int nftnl_flowtable_set_array(struct nftnl_flowtable *t, uint16_t attr, const char **data);
-+int nftnl_flowtable_set_array(struct nftnl_flowtable *t,
-+			       uint16_t attr, const char * const *data);
+ 	last_nlh = nftnl_batch_buffer(batch);
  
- const void *nftnl_flowtable_get(const struct nftnl_flowtable *c, uint16_t attr);
- const void *nftnl_flowtable_get_data(const struct nftnl_flowtable *c, uint16_t attr,
-diff --git a/src/chain.c b/src/chain.c
-index 34fa295552a1..d50572a0001f 100644
---- a/src/chain.c
-+++ b/src/chain.c
-@@ -293,7 +293,7 @@ int nftnl_chain_set_str(struct nftnl_chain *c, uint16_t attr, const char *str)
++	if (last_nlh->nlmsg_len > batch->page_size)
++		goto err1; /* message can never fit in an empty page */
++
+ 	page = nftnl_batch_page_alloc(batch);
+ 	if (page == NULL)
+ 		goto err1;
+@@ -116,6 +119,9 @@ int nftnl_batch_update(struct nftnl_batch *batch)
+ 	nftnl_batch_add_page(page, batch);
  
- EXPORT_SYMBOL(nftnl_chain_set_array);
- int nftnl_chain_set_array(struct nftnl_chain *c, uint16_t attr,
--			  const char **data)
-+			  const char * const *data)
- {
- 	return nftnl_chain_set_data(c, attr, data, 0);
- }
-diff --git a/src/flowtable.c b/src/flowtable.c
-index fa9cf5a4100b..14020f91b738 100644
---- a/src/flowtable.c
-+++ b/src/flowtable.c
-@@ -171,7 +171,7 @@ void nftnl_flowtable_set_u64(struct nftnl_flowtable *c, uint16_t attr, uint64_t
+ 	memcpy(nftnl_batch_buffer(batch), last_nlh, last_nlh->nlmsg_len);
++	/* Cannot fail: the page is empty and the message was checked to
++	 * fit in an empty page above.
++	 */
+ 	mnl_nlmsg_batch_next(batch->current_page->batch);
  
- EXPORT_SYMBOL(nftnl_flowtable_set_array);
- int nftnl_flowtable_set_array(struct nftnl_flowtable *c, uint16_t attr,
--			      const char **data)
-+			      const char * const *data)
- {
- 	return nftnl_flowtable_set_data(c, attr, data, 0);
- }
-diff --git a/tests/nft-chain-test.c b/tests/nft-chain-test.c
-index 8ae94ffd005b..9aba8d17f8e9 100644
---- a/tests/nft-chain-test.c
-+++ b/tests/nft-chain-test.c
-@@ -81,7 +81,6 @@ static void cmp_nftnl_chain(struct nftnl_chain *a, struct nftnl_chain *b)
- int main(int argc, char *argv[])
- {
- 	const char *devs[] = { "eth0", "eth1", "eth2", NULL };
--	const char * const *cur_devs;
- 	struct nftnl_chain *a, *b;
- 	char buf[4096];
- 	struct nlmsghdr *nlh;
-@@ -131,9 +130,8 @@ int main(int argc, char *argv[])
- 
- 	/* re-set with the object's own getter result: this used to make
- 	 * nftnl_str_array_set() read freed memory */
--	cur_devs = nftnl_chain_get_array(a, NFTNL_CHAIN_DEVICES);
- 	nftnl_chain_set_array(a, NFTNL_CHAIN_DEVICES,
--			      (const char **)cur_devs);
-+			      nftnl_chain_get_array(a, NFTNL_CHAIN_DEVICES));
- 
- 	nlh = nftnl_nlmsg_build_hdr(buf, NFT_MSG_NEWCHAIN, AF_INET, 0, 1234);
- 	nftnl_chain_nlmsg_build_payload(nlh, a);
+ 	return 0;
 -- 
 2.56.1
 
