@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798633985;
-	b=P5R2V0FvFHdxF8LoSd6Uj43VfEiOp+p4T237OzNk6fw0lY1aKZO3lQ+uvyPCtWo4mypI
-	 EO4G7COml5A/Buy7w19JmrNZUVMIO/IEiojxjq5dZrWZyQn7sAodziLVaIY3XHDPLErmI
-	 rnUBGkKHRfL53d0nFbRgTucUuMfJpcmaIevc/Zxr6CmjKJT++ad2WH1VbwMbGwmiWOXBd
-	 ETz9KeB4IpWX66BIeUF2v7p3Fkxje4Tb9tbs30qlzD1pZX7cOseLi1OuugcMu70JAk8MO
-	 vfubRb+NPSayr9lyzd8q8aStNbByA2K9+qXXdUCzGY7ke8OgcYrRh81KFLwUGcTa9lw==
+	t=1798633990;
+	b=1bir4rykIjO71Z1rlFQoMdmf5o3VlPhRS4S2L23TJPhLn7gqooIjchxD2NZaYc1PxJ2Z
+	 v2QiK1udic0Xdp5ntswXis9LMIq7lFoS37DK5Se/0erYp7Pbp5DvAwXOLxl3AKnze509D
+	 h7y+zl4v0mPLkHEhufvuiSuw4uEuhVm9AbiyNejhj0dR79MzX0FxCZdbh5kdgiqG5r0tm
+	 80amsx1qwetEycQXxNW++jrZqy2iUVlxP+XLZ71Mpfzr22xvbN1WQyk/9dVIv7o812dFH
+	 aJB/UUbGqG/yJ/Gk55NRzo6BdVklcgpGe098wMEkYS6LSgjM2fWOaYMrp4TiQyJC1AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798633985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798633990;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=vUFt4v/g36QRhX5ExjbSSL385WUzA4nvJlT5bFlzDnc=;
-	b=iFIF6V1Ym6eLHKf/B197jsOF0w1dwaBSySBui7rWgNtyxE5cUrKpF06xznjI+N5EXBx9
-	 QEK/srk8lE0Cdxl75qi/CGSsA02I8Q0avxb3+Fn1DtiJmuml8YDDlNAJrYZ2mT422tCTa
-	 Luz1vDau7TaIRg95FV99vug2KIVGga3W+JTs2Q48cymSGAzBX631pUsIsYR3eKoG3HUlq
-	 yTePrewXLq6atD+UkyqcLmsaIOjNjqWXbq4TN6AakpDqrqkoehVJhQ9xHxEb0lg/fNEN/
-	 GTOEYi1rY0aoj6HKY2QqVKWg6JNOQGFa+Yzu07ggPA9xKxF5BrQIHRTzFYh4iqzT/bQ==
+	bh=wSfR9QkrfEq42MfmaCbOyG0rlON2YvlQx6kM79VANxQ=;
+	b=QeuyVgN4qxIW0o1Wvt9dWnYSvI3rUcE5jqNn6yEJpuaZ/hE7AY+WV+04CPjxvXB2IIUH
+	 BjNC1ssAqqyHClZEiXjjca0yqu4y5+uHx5wN97TgUoT04kH/RvOAOcurfqakImeAs8ttp
+	 W4tZU74CJESLIVNj2gesXDuk57RfNmjBibx59YdFiI03NRMDrGTPuAXArUoDH1hwL+Oap
+	 tJOruRmoEZkTiZQHm24vDtt7eeRVoDrH5QHscnllcU+nl14a+NohvPkcATHNufCZsFhQe
+	 12gYr9AD+Bxrg36g2ofbIYqpan0ekI9nLwW1s5qKlHex4A3IGWrr/gVpWr2yfNAXdOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2DE1606A31F
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 12:33:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2DE1606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DF41606A335
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 12:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DF41606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id 81AF3603D9; Wed, 30 Dec 2026 13:33:03 +0100 (CET)
+	id DDF73603C7; Wed, 30 Dec 2026 13:33:07 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nft 7/8] mnl: fix poll error handling in batch and monitor paths
-Date: Wed, 30 Dec 2026 13:32:22 +0100
-Message-ID: <20261230123223.19004-8-fw@strlen.de>
+Subject: [PATCH nft 8/8] mnl: handle EINTR in recv paths
+Date: Wed, 30 Dec 2026 13:32:23 +0100
+Message-ID: <20261230123223.19004-9-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230123223.19004-1-fw@strlen.de>
 References: <20261230123223.19004-1-fw@strlen.de>
@@ -51,68 +51,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-poll() can be interrupted by a signal (EINTR) - in that case the
-operation should be retried, not aborted.  Handle EINTR in both
-mnl_batch_talk() (poll with timeout 0) and mnl_nft_event_listener()
-(poll with infinite timeout).
+In nft_mnl_recv(), EINTR from mnl_nft_recvfrom_kernel() was not
+deferred like EINTR from mnl_cb_run().  Defer it via eintr=true so
+already-received multipart messages are processed before reporting the
+interruption.  EAGAIN is left as a hard error (return -1) - returning
+0 would make mnl_nft_setelem_get_one() miss the error path that frees
+the allocated set and would return an empty set as success.
 
-In the monitor path, receive when poll() reports POLLERR: the kernel
-raises the socket error ENOBUFS when a multicast event had to be
-dropped, and this pending error is only reported (and cleared) by a
-recv() call that finds no more queued messages.  Without this, the
-monitor spins on the socket error as soon as events were lost and no
-further events arrive.  Only POLLHUP/POLLNVAL and unexpected receive
-errors stop the monitor loop.
+In mnl_batch_talk(), EINTR from recvmsg() should retry the poll loop,
+not abort the batch.
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/mnl.c | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ src/mnl.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/src/mnl.c b/src/mnl.c
-index db89dd0b9320..feb37bedb6e9 100644
+index feb37bedb6e9..bb480209e956 100644
 --- a/src/mnl.c
 +++ b/src/mnl.c
-@@ -534,8 +534,11 @@ int mnl_batch_talk(struct netlink_ctx *ctx, struct list_head *err_list,
- 	/* receive and digest all the acknowledgments from the kernel. */
- 	while (true) {
- 		ret = poll(&pfd, 1, 0);
--		if (ret == -1)
-+		if (ret == -1) {
-+			if (errno == EINTR)
-+				continue;
- 			return -1;
-+		}
- 
- 		if (ret == 0)
- 			break;
-@@ -2553,13 +2556,24 @@ int mnl_nft_event_listener(struct mnl_socket *nf_sock, unsigned int debug_mask,
- 
- 	while (1) {
- 		ret = poll(pfd, array_size(pfd), -1);
--		if (ret < 0)
+@@ -206,6 +206,13 @@ nft_mnl_recv(struct netlink_ctx *ctx, uint32_t portid,
+ 		}
+ 		ret = mnl_nft_recvfrom_kernel(ctx->nft->nf_sock, buf, sizeof(buf),
+ 					      mnl_nft_debug_fp(ctx));
 +		if (ret < 0) {
++			if (errno == EINTR) {
++				eintr = true;
++				break;
++			}
++			break;
++		}
+ 	}
+ 	if (eintr) {
+ 		ret = -1;
+@@ -549,6 +556,8 @@ int mnl_batch_talk(struct netlink_ctx *ctx, struct list_head *err_list,
+ 			/* Too many errors, not all errors are displayed. */
+ 			if (errno == ENOBUFS)
+ 				continue;
 +			if (errno == EINTR)
 +				continue;
+ 
  			return -1;
-+		}
- 
- 		if (sigfd >= 0 && (pfd[1].revents & POLLIN))
- 			check_signalfd(sigfd);
- 
--		if (!(pfd[0].revents & POLLIN))
-+		if (pfd[0].revents & (POLLHUP | POLLNVAL))
-+			break;
-+
-+		/* POLLERR is raised when the kernel dropped an event:
-+		 * the pending ENOBUFS error is only reported and cleared
-+		 * by the receive below, once the queued events have been
-+		 * processed.
-+		 */
-+		if (!(pfd[0].revents & (POLLIN | POLLERR)))
- 			continue;
- 
- 		ret = mnl_nft_recvmsg_kernel(nf_sock, buf, sizeof(buf),
+ 		}
 -- 
 2.56.1
 
