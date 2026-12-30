@@ -1,70 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613882;
-	b=GZOgxva6gmYamS6Es+y1cf6IfVQqSjOVxArKp5yFbWvxC3fkG2R280QM3c8k44GzEO+F
-	 QKIH8LPRLc3qlbFktYkTeG+ClbhzOd2poeVuM5lC5EWi9JMT0JybnMzLj9A6PwO11ekSR
-	 gfvGSDiJAbwRwZ70uXyFirUcz5Vk4zGcm9Uai6kFIo8xIPwygAba/o2E5apVpSEvgDW5V
-	 Bcoc24jVkyFghseluHVXVI8Y4yDCVTEcRkJAPPd66e06Mg+W5o5T7D5vDxPVkn4ddyspN
-	 zOxRFS+wld2JAF1lkoAxUStXOLnvHWMAgkT18u42WF+sL+pBo/Xe+GfavBkkWEznjjg==
+	t=1798613901;
+	b=p762EVEJfdAH6aEupMt/gJ4AAzAscIyO8+tvXSJTTRyYRizxJ28+mxYZB8l+yicmRhZ8
+	 uXj+Dez8HIDvnI2VPvOWMwBM8OX4iBarRYoEO6ddHk4+ZaKTC5q/vNdeu2eJ7JuBNpFiR
+	 p7sN7vXv5yITBchEVr3N22esMwOllLyOVt6NKjY7YADMNirOvB/wVTBej7P54wErTw1Ii
+	 F/FSfU+F5zUjN0iftv8X5j8DkOJGt8OQQj0QEgzCXKxzigJBRcdahZXIf16wXrG4fe2ok
+	 X7bRkSnqoCZU9kFJD5U75lYe33ybBVY7nUaD+bN2soYgRHee+e5rmMv3GYbdREAKi4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613882;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798613901;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
 	bh=ci09Y0ZCiUFyma6PLpwgw2QYDh6+mY1SGL2yqnoXslM=;
-	b=40PuueVrdXKVkbsV68lpB/VuxbehZY6aEnK1tT1zDYReqaM0LQv3Jvk+ny9ls8dL8mQl
-	 4ifvva0IDR+8mEAdgRxalPHlHERJ2AyFOMFkCTvkI/se6Xvop+sVGIi7KgRQ9TrjrppUh
-	 UgwFTqOoBcvrLp03IsJkVco4q8KnnmiMsoQ/rWChpym0S8rwi9HboUh24pZb15QY92+Ql
-	 38WOfhSfIRNxqusRtOusBaM198dckfItdntRGLRZ769NUPGFJPxynVK+GNgapTQbf+XbX
-	 E8Xdj5Xx0ga0jiBrCgFcf8fBGXoiCtODX6NhFdkii3pZzPurAeRBqSGdZyBFjHNbXxg==
+	b=kbw/V8iLyUoFfs5bwOE5/X2Yd5niQ+czoqzgHToix88wv31VhXPfgxilVBwUqjOtNX8K
+	 cUvx49wGgi0K54EZfJW6emvGDqXOE2zy5HEFNIpO/7tQBuJ+7/tlesxNZlN3I44BmZQfW
+	 LBCVEchyotplA2aGHzXW7nMnvF3RGTmkZ/41uocs4ab0IKfS7dcwEMW5KsPYjcQzLBCF8
+	 P2bigDl2TNcP7q7fSNskSAiUcUl2U2oIbeHY3LneYaf0fxMxsJYXkEzH/Wzesj1iSCzJw
+	 gK2M0UJWO78PVEZTmOaTdNtC0sx5el6jhx34yFsVZIik/nNnszgSF/YVzxhzlRioM9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sCJw+np6;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MBfyXXms;
+	arc=none smtp.remote-ip=162.62.57.87
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E76606A31F;
-	Wed, 30 Dec 2026 06:58:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2E76606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50989606A689;
+	Wed, 30 Dec 2026 06:58:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50989606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=sCJw+np6
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MBfyXXms
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798613876; bh=ci09Y0ZCiUFyma6PLpwgw2QYDh6+mY1SGL2yqnoXslM=;
+	t=1798613889; bh=ci09Y0ZCiUFyma6PLpwgw2QYDh6+mY1SGL2yqnoXslM=;
 	h=From:To:Cc:Subject:Date;
-	b=sCJw+np6CMZbY4yg46afU7ONZdfyUe2bpX2iZrEFps3hOtI3Qinmuc6oDm5Z8JMWg
-	 2sIV/TJZHVhvd/GcMjbPVNbjwiDBxNlpAIYaIp+SZQmz4ZKOmBAr7Auv5sABsPxfjH
-	 1MgiyM+TuDHWHu1UNKcCTSqsMXVBDf5C9SiIBXYQ=
+	b=MBfyXXmsHv/yA/dShdQbIkEWB/nIHLjiF46x2VTUUYG0P8Jazog7N1O+AJ4iA0Xsi
+	 KH/ajfWjMwShycM0xrRSkUEL0R3lyH/AMXRIQvS7dgpNglrGCLF7uZm7wFze6kYf1a
+	 rmcAB5qbISxoPU7yDnAtAnpFSKRWyeUChp2Xea7w=
 Received: from martis.localdomain ([110.178.14.218])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id E7526A3F; Wed, 30 Dec 2026 14:57:53 +0800
-X-QQ-mid: xmsmtpt1798613873tqpodcn20
-Message-ID: <tencent_1C2D556978BC5F72E8A2AAC72566D51FAF06@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5ki1D2S1/bKvO21+YbaKXCUEQMEuaicyGcrPxDjZna2Uga4Wrna
-	 /5ujRR4bt9d4/X1Ky1OYW1/FuX+R0crhlghLcGHqqLziQA1eOM7C6cMAG08Dv6R9a6ccZq5nz8ug
-	 joLfkDYyjrpAlPo6K3jsnJzUCzBX9vpEcZQpO6BeeSuCct/ZIHuz7luqJYJuyaxCy0X8dY2ndKdu
-	 Smwcc7ZyitjRyg9B/LbUiLfQHKLpgCItJy4eOHnUr9O+A8QgIzIyk8NVesvEN+vDiY2AD+YsTyoa
-	 VGybJov+RpZ6W5wLDuzghE4OrI9sAGdMB0qE1gLMvQ7Wpv+khJsrtMpOQxbfnpujI3zWHuwF+PnD
-	 mX+ZIWYUzvxN5w+uB2WyKJ/l0fQ4Cc/nPvRRSnNy7tn3f99aMy5Dt1XaVFh5x7RF1DUcELoJuMGW
-	 XWxc5jcsHi2A/IWlmEwoIrie1B00ASPcmTgS3mZc6V+vMC4ZUhRLKOT9YulIiWG+HmtIFAu/ZHkc
-	 BJPLMca5ysl6MS9bPcQxWhQjH/xSRJO+vfKlT3mSKsj/5S0Hyk9OLdcs/b1EsBUMPDaeUzHbchD9
-	 QKq3jzFnsW/MO83j/ElurrxhRw4hygCdH3UC+5gD5qhQaWfA36mOmBXO+gf/aCwYPqYG+0uhD7fI
-	 ptgvyHfHg7GGKVhNsbntZwvWcjvlIeWC7urZhoJ7DXERvfg1hiGxN08zt7/GuKzbLW1n+yYGPyhZ
-	 rrZKqVSff03a8GnH2dHakkoufq/VvLIijz7KnYfgWiMOff8A+IKQ+pUQDr2LASXYZZsDbZdDB8pq
-	 iN/rmnsnMuHFQNQs3PiNIUAO+TBo/hssAUtHKhGSHSXwSQh+gY1PX//K8Yq6iVjxZ9l97Xbxf+JN
-	 SfMZEnxRf8RZIZTCQJaU7h/eA+wK173vKjFbhRM677qbrsgpX3BDiTDlhO+/oMZjpoXzSKm77CwI
-	 yajVetXeR3UXcqX8Z6WzxkcmQ5T4BpuAr4zrzl3+ahBcY15LM2sJUraZQOdZsIoJbdndd/8mAbHW
-	 csmSSzEtXLuPrSoW5UH6TE/fPv7eA3ur7jXA5ORy5y9Jux56PNROdFxGZSaUKQlv3P5MliFA==
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id E8318872; Wed, 30 Dec 2026 14:58:03 +0800
+X-QQ-mid: xmsmtpt1798613883t3bzcojmi
+Message-ID: <tencent_493075FF4A6C334AAFE237931D16693DB009@qq.com>
+X-QQ-XMAILINFO: N8xf3Kn/xs1HgZ8jBx0OPrceX3GOGhV6lio/PXw5olDgy8WP4NO6dGBLfd1R/Z
+	 hYUlXX234Hx0aS/+ZIgdJy9MCIZ6tM31uei2SkyEv+q9wLdtBEJlkvhkr1xrED81noEFDLOPJiJQ
+	 uF0ls4SrGRmKHbv6ZtuzsulL9Nav42nM3N+lsHElNOOpIDeQcKagzyOexOliUHi9A0ZwEi7WzJJo
+	 qPW8ZOZ2/WUt013UaQmLINY99QxRZaAvSBxssqNvyFC1H0x9H9uU+NkxMEgfdFIlku6oXZdqXnRN
+	 EEEuvvNUEBfgPlggTzXd/TAVfBRNhV50zIqcqxYFPHVtHIPnOKd+xETGAvBomgKNfcTZaO5EyLAm
+	 jbBVNiZOq+33CgongxFq0wtuMQ1cawJE1XUF1k1jp4FHGyIPazo3LyD7nCSqsitpn1cHsh5fSWN7
+	 p0WXcIs1G8FUznoiYVy9tFoEf//i5/3t9UyB+IXb5Gh4kf8g1K3HzsuBVyQbbcrcTGxLVAO6F6/j
+	 84eByMG7+aNdduT02ZvAnKApPQR4gB9q2hXIRyM6/b5WaXrQctotuh4UTALhGQaC/qmqcjuxzaLQ
+	 B2osZc1EsEdaIcq9tiUJkn2RaMEXCLUosLTWq6VMhIkaYd0UgvgIywcgcznzyWmqjHZCGXn6rAgR
+	 sO7eebapKDGDzA/QCJd2O3h2Hy3umB2qxkreRzBlFJYS9WBpmAI9GxDA4hE3kO7akTJtBVrTeAM+
+	 tB9LVGno1Iba5yo+Y3EytlZgMV3dRs5jA8PFAHQre+JKtp6vkWNgUhitBQ5ibcuwmmuxWIfNsRJA
+	 Qg1WTJZcXwrbMPVZc3/NoLfQZJa+7q9fR2WWoXnUnOauZXZ3JdttQvFOMsTms4XG31z9gfd5XRl4
+	 fhOf1D2Tip+dFo0wZLWQmw8IB0F8PTDwjl6X27dfHcSSnSTLPYu4fA74SfFTbEPIN43LM6VW2YU+
+	 iVCtFsNHixRMuD6mpAw7wMZ8SiTjB5al37RaqTsLpNF8T2vvT4nujuQxP97085QEPHjWnBiMj28e
+	 02xcwYJQ8sUiYHoGOEphrToDJ40DXiOKbLBl+ASDdL5iXPocn51XTnTEezyIvIlATqeCjmSCTGCB
+	 Zv5TIyy/jTIE975ajGk9+xw+16j+BvZrZo8/NmnYVqRdO3rzwVCfoBG0pQd5jiq2Y04yw3
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 From: Haoxiang Lin <1328216639@qq.com>
 To: netfilter-devel@vger.kernel.org, Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, coreteam@netfilter.org
 Cc: Shirong Qu <qc_n3ep@outlook.com>, stable@vger.kernel.org
 Subject: [PATCH nf v2] netfilter: nf_tables: do not mark reg_inited during set bind validation
-Date: Wed, 30 Dec 2026 01:57:53 -0500
-X-OQ-MSGID: <179861387341.43578.6641115767700930560@qq.com>
+Date: Wed, 30 Dec 2026 01:58:03 -0500
+X-OQ-MSGID: <179861388355.43783.1556411427288649546@qq.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
