@@ -1,56 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.220.35
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798654137;
-	b=RBfF7/jlWlr3zC/qHrqRExKKHXfeQOtPe2tMtVvDNT/KHt0mBJasq4MiDwW7SKfSRAwO
-	 EsDJ3vG1UMgwuMijubteUHxhn7js94oMtM8+KKzZjyKdetmQusrF5xKpiw+TeROmNanxo
-	 1/isFxORUqj8tJJ6AEZ9sAcsLLog/8CIiuS64XfN2bkUkkI/TIvrouLYufncCRAfoa4kU
-	 ZFiUfHrFsojYqMsB4TMxSLkqchnBe1IbleOh49EmC+k7FAwTWf8R/JMibZaxfsSSPhj4d
-	 VldhWCiqJ3FDrrYlc9n1I3ydPsGmpY5d2uMVXVGt+KKpKMTiqWlTFB11w2JTUgvtoJw==
+	t=1798668437;
+	b=ZZn8UVBpGusjxpCt9zO53AfLKkPuZKabZQbLp26McRiwWIEYHXA3sDu3UYaGPAA1OTkw
+	 turBp5e3j/4oCa7Nq3ft6XoWlYvkygqqpnggo4H0CG66rPxsJo849P52RjRRfmQ8GfLKB
+	 YFd+OyJkikSX7ifI9CsEI/69njPyqLdQhINTblNCjYFe/2IjBciB3M4zoX0Tws6ZHcCeA
+	 XnxiRAxfPHGf8448OG7DbicQYEDDOs8Pu1RkYt8q37o3MQahSwuR8WTTZ+Pmli/EWP0I6
+	 93Q6YM0z8/+qYe1YKB3On0BM7nrnLQ2ZNcjDS2wtKBqQSVnFPP4FM9Xnw6FdBG5YGtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798654137;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=w8lYZEHiQdYtjt3fOEYebyq13F5thFBNsDajYGAwzuI=;
-	b=WAjIXXEf6EpsSLSg1zH30c1fqO7ewJDIDjTpwjVB6XtXomH2ibvspKZGnMZPaZfohcm1
-	 F21tr4RaQ97h7ltQHQ7LO+efWDG9SZI2+6UezEgswDBgZhNDZjK/3MGN99I8wQ6r+moy+
-	 yupIXOb8W9CpD84QAP61+Z6P9ZKrj0Nqwsp8n5EsVwlZ4cP7EpC5zmOGbIDm8InqtrEGj
-	 6YPQXHeJe24s5m4eaAHmiIey2LOL1ucecc1SUYakYTPY0Pp3rx/OM5r3QPeAg64qN11Cn
-	 AHpGAsy+WxKlm0nSslxO1M0VKVpLAlEdFekSOIfbeaDfzY8m2kqVnPzeHHLJl6ZOs6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668437;
+	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Slimy-Lettuce:
+	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:X-Hostinger-Mail-Ref:
+	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-CM-Analysis:
+	 X-CM-Envelope:X-AuthUser:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bkxIGYTOHldTIEttFJvu0pBFhhhUGmCJRISu49JafEY=;
+	b=jkRxdAhC5kYhoqKi+2kZgJI74RCh2kzsmuHUp/DjS0PCv3CHhDin5O1n70QBdUKD0KKe
+	 pW/xiVec7ZmHGewd977evbWHRuW5CcWJabrHfM0jnBXHNLOjlHgtVRiEO496xs0L+0P21
+	 +oZDfKQVlVdNgJ4pe6M7BLZgoPgtpGCa9cuIKxRQBKLIwklp/6EKYKy+bDoTPCQRmQ3DJ
+	 24FZgSKJn9tfXpREAN9wjNRViqjkNCVq+NiIWcoA43p9sJ7cKJlobtUFXge7Ow8bEHphr
+	 Rd30puvcGZ48tUW6DRxo0ECC5VapC4xxeRTqMY5NIgiHF1Gj9wqMSA3uAaEKZFsR0jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex-team.ru;
-	spf=pass smtp.mailfrom=yandex-team.ru;
-	dkim=pass header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b="MN8JG/ly";
-	arc=none smtp.remote-ip=93.77.172.5
-Received: from forwardcorp2e.mail.yandex.net (forwardcorp2e.mail.yandex.net [93.77.172.5])
+	dmarc=pass header.from=ioarx.com;
+	spf=pass smtp.mailfrom=ioarx.com;
+	dkim=pass header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=jIGTAUPy;
+	arc=none smtp.remote-ip=23.83.220.35
+Received: from chocolate.yew.relay.mailchannels.net (chocolate.yew.relay.mailchannels.net [23.83.220.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F6B606A684;
-	Wed, 30 Dec 2026 18:08:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F6B606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex-team.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex-team.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C298606A31F
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 22:07:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C298606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ioarx.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ioarx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=yandex-team.ru header.i=@yandex-team.ru header.a=rsa-sha256 header.s=default header.b=MN8JG/ly
-Received: from mail-nwsmtp-smtp-corp-main-80 (mail-nwsmtp-smtp-corp-main-80.yp-c.yandex.net)
-	by forwardcorp2e.mail.yandex.net (postfix) with ESMTPS id 009C0C01E7;
-	Wed, 30 Dec 2026 21:08:55 +0300 (MSK)
-Received: from [127.0.1.1]
-	by mail-nwsmtp-smtp-corp-main-80 with ESMTPSA id r8swLg1YA8c0-VaWsmNrn;
-	Wed, 30 Dec 2026 21:08:54 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex-team.ru;
-	s=default; t=1798654134;
-	bh=w8lYZEHiQdYtjt3fOEYebyq13F5thFBNsDajYGAwzuI=;
-	h=Cc:Message-Id:To:From:Date:Subject;
-	b=MN8JG/lyjQwItWB3nCaPhWm5YX6JY6nont6+cSV5s4f4d43Z96ZsBp+9Vimcjxjjo
-	 Dokw+v3XMvKSBQo6Dp4nmUhgYGGDHUaLFui61Y8vCo8pzZ8acL+CglWsif4CqZOoeG
-	 HAht4XqoM+APn/yVjAQW4taXwu8JABksSCYX8mjA=
-Authentication-Results: mail-nwsmtp-smtp-corp-main-80; dkim=pass header.i=@yandex-team.ru
-From: Mikhail Rudenko <xyzzy@yandex-team.ru>
-Date: Wed, 30 Dec 2026 21:08:41 +0300
-Subject: [PATCH 6.12] selftests: net: move wait_local_port_listen to lib.sh
+	dkim=pass (2048-bit key, unprotected) header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=jIGTAUPy
+X-Sender-Id: hostingeremail|x-authuser|security@ioarx.com
+Received: from relay.mailchannels.net (localhost [127.0.0.1])
+	by relay.mailchannels.net (Postfix) with ESMTP id 1640E8C1A32
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 22:07:10 +0000 (UTC)
+Received: from fir7.relay.mail.hostinger.com (100-103-64-166.trex-nlb.outbound.svc.cluster.local [100.103.64.166])
+	(Authenticated sender: hostingeremail)
+	by relay.mailchannels.net (Postfix) with ESMTPA id E9BE58C0B27
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 22:07:08 +0000 (UTC)
+X-Sender-Id: hostingeremail|x-authuser|security@ioarx.com
+X-MC-Relay: Good
+X-MailChannels-SenderId: hostingeremail|x-authuser|security@ioarx.com
+X-MailChannels-Auth-Id: hostingeremail
+X-Slimy-Lettuce: 7c3cdb1e1236b595_1798668429382_2204662942
+X-MC-Loop-Signature: 1798668429382:17815098
+X-MC-Ingress-Time: 1798668429375
+Received: from fir7.relay.mail.hostinger.com (fir7.relay.mail.hostinger.com
+ [148.222.54.71])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.103.64.166 (trex/8.0.2);
+	Wed, 30 Dec 2026 22:07:09 +0000
+X-Hostinger-Mail-Ref: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibmV0ZmlsdGVyLWRldmVsQHZnZXIua2VybmVsLm9
+	yZyIsInRlbmFudCI6InNlY3VyaXR5PWlvYXJ4LmNvbSIsInhfY3VzdG9tZXIiOiJzZWN1cml0eU
+	Bpb2FyeC5jb20ifQ==
+X-Hostinger-Mail-Id: 5a3d4476049d11f298aebc2411963110
+Received: from smtp.hostinger.com (136.159.30.183)
+  by smtp.hostinger.com (KumoMTA 172.65.255.143) 
+  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id 5a3d4476049d11f298aebc2411963110 for <netfilter-devel@vger.kernel.org>;
+  Wed, 30 Dec 2026 22:07:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ioarx.com; s=hostingermail-a;
+	t=1798668427;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bkxIGYTOHldTIEttFJvu0pBFhhhUGmCJRISu49JafEY=;
+	b=jIGTAUPy9bgPNZFfami4mJhSswTm+no3+nOj9jcKpxaf0EgBqJdU9iEHwwWRXCfKvw4SPk
+	NvF8oRqVZpZFSqsxYjF4f4bniChhf0T/Mqdxfz3rFmysHqjCpBQ2CswRqq1LnlOUxet6Ow
+	kapFFnVtr6S8Vzb1Nn4UgaEQEVU217rFs1BlNDCP9TaTppzRregl8PH4ESrsbV/GZq38rh
+	SJROklv01/yDQHoIJV1wy5+qejjrS65BrFEMnbkxDcAV6Rqyh0u9+lJEay8Vv6Es2LQph0
+	KIGTEM6H1jc9GgyjHNEbAoQ3fzH28/RJalwU679Segkj0Srjtvostz9u7Y1kEQ==
+X-CM-Analysis: v=2.4 cv=P6tohTAu c=1 sm=1 tr=0 ts=6b35808b a=E0bnLSsyYiZzMZiXWNkdgA==:117 a=E0bnLSsyYiZzMZiXWNkdgA==:17 a=pUM-KoujPXoA:10 a=3HDBlxybAAAA:8 a=YyWad-C4AAAA:8 a=pwRBzN59ljh1qJMtwMkA:9 a=laEoCiVfU_Unz3mSdgXN:22 a=axF2gdSAH91XkHQ5xmYM:22
+X-CM-Envelope: MS4xfL4aK16rHLBhXh/dizXrxgxG6b364jR9xHH2K4Gx/MjDQ8/RmFJiimsoP0DwwFMyd5I8lawyshjF6v71bzl58lHB3IHHs+7f189oPNvc1jPGEURSlNqm J1WA8t8I7YxYfxdPXhI0C3QWnIxqhXJ4fK4V4EkDEU4dWejNnhgNuAOub+EsDHVvb6b7Av3IN7z/NZd2Kx5g0g49Re344eNSVlBrCs9UtEZMJsZM8chhRlX1 RaXDKLcSMhP8jrU51PAdSHdpktv+L2dSlqBTtb+CZqS1dUqDGP22goSTBRLHD+WgDNpYRh5J9LXGGa1b5kc0u6V0LjZZV2hNN5nCDJTFOldn5QQUU5Lyri2z IUSjg2BhAFQh+92ifszd1CuOC6uKzMxGiU6237BaE2NW5VHMeHzdXM3mwJNsSKUfuf5ukRyW
+X-AuthUser: security@ioarx.com
+Received: from Ruzbahani.ucalgary.ca ([136.159.30.183])
+	by smtp.hostinger.com with ESMTPSA
+	id kCChMIWANWugDToA1MgVLw:T2
+	(envelope-from <security@ioarx.com>); Wed, 30 Dec 2026 22:07:04 +0000
+From: Ali Mohammadi Ruzbahani <security@ioarx.com>
+To: stable@vger.kernel.org
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	Weiming Shi <bestswngs@gmail.com>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org
+Subject: [PATCH 6.18.y 1/5] netfilter: nf_tables: move set_update_list to nftables per-netns
+Date: Wed, 30 Dec 2026 17:06:03 -0500
+Message-ID: <20261230220608.3513-2-security@ioarx.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261230220608.3513-1-security@ioarx.com>
+References: <2026123035-synopses-famine-8586@gregkh>
+ <20261230220608.3513-1-security@ioarx.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -60,311 +109,198 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261230-b4-stable-6-12-selftests-netfilter-v1-1-7a1683345253@yandex-team.ru>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNzQrCMBAGX6Xs2ZVmU+LPq4iHpv2ikRAlG0Uof
- XejHmcOMwspSoTSsVuo4BU13nMDs+louo75Ao5zY5JenBHbsx9Y6+gT2LERVqRQoVU5o4aYKgr
- LwQ4yY2fdHtRCj4IQ37/JidzWCJ3/Vp/+hql++7SuH9/PkjKMAAAA
-X-Change-ID: 20261230-b4-stable-6-12-selftests-netfilter-29342de7368e
-To: stable@vger.kernel.org
-Cc: Hangbin Liu <liuhangbin@gmail.com>, Florian Westphal <fw@strlen.de>, 
- netdev@vger.kernel.org, netfilter-devel@vger.kernel.org, 
- "Matthieu Baerts (NGI0)" <matttbe@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Mikhail Rudenko <xyzzy@yandex-team.ru>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-From: Hangbin Liu <liuhangbin@gmail.com>
+From: Pablo Neira Ayuso <pablo@netfilter.org>
 
-[ Upstream commit d9d836bfa5e6e255c411733b4b1ce7a1f8346c54 ]
+commit b343ededb3f961dd44b16d148b7ada697fe80c95 upstream.
 
-The function wait_local_port_listen() is the only function defined in
-net_helper.sh. Since some tests source both lib.sh and net_helper.sh,
-we can simplify the setup by moving wait_local_port_listen() to lib.sh.
+This list is used to invoke the set .commit and .abort ops for the
+rbtree and pipapo to run GC on expired elements and replace the current
+datastructure view by the clone. For the rbtree, this also rebuild the
+datapath b-search array.
 
-With this change, net_helper.sh becomes redundant and can be removed.
+From abort path, remove the set from the update_list if it is already
+bound to rule, then the rule itself takes care of releasing the set and
+its elements, otherwise, memleak is possible because set ops .abort
+only deals with removing the set data structure, not the elements.
 
-Signed-off-by: Hangbin Liu <liuhangbin@gmail.com>
-Reviewed-by: Matthieu Baerts (NGI0) <matttbe@kernel.org>
-Link: https://patch.msgid.link/20250526014600.9128-1-liuhangbin@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+This is a preparation patch to call set .commit before processing the
+transaction list for the rbtree, no functional changes are intended.
 
-[6.12: Remove the net_helper.sh import from netcons_basic.sh instead of
-lib_netcons.sh. Omit the hunk for the absent busy_poll_test.sh.]
-
-Signed-off-by: Mikhail Rudenko <xyzzy@yandex-team.ru>
+Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
+Signed-off-by: Ali Mohammadi Ruzbahani <security@ioarx.com>
 ---
-Please apply the attached backport to 6.12.y so nf_nat_edemux.sh can
-wait for the socat listener on TCP port 5201 before connecting.
+ include/net/netfilter/nf_tables.h |  1 +
+ net/netfilter/nf_tables_api.c     | 49 ++++++++++---------------------
+ 2 files changed, 16 insertions(+), 34 deletions(-)
 
-Already backported in Linux 6.12.54
-
-  selftests: netfilter: query conntrack state to check for port clash resolution
-  upstream e84945bdc619 -> 6.12.y a794af484367
-
-The backport added a call to wait_local_port_listen(). Upstream had
-already moved that helper into net/lib.sh, which the test loads through
-net/netfilter/lib.sh. On 6.12.y the helper is still in net_helper.sh,
-so the client can race the listener.
-
-Running the imports and wait call in isolation on 6.12.124 reproduced
-the following error.
-
-  nf_nat_edemux.sh: line 75: wait_local_port_listen: command not found
-
-Missing upstream prerequisite for 6.12.y
-
-  upstream d9d836bfa5e6e255c411733b4b1ce7a1f8346c54
-  selftests: net: move wait_local_port_listen to lib.sh
-
-This move is already in v6.18. It also makes the helper available to
-amt.sh and fcnal-test.sh, which source lib.sh and call the helper.
-
-The backport moves the helper unchanged and updates the imports and
-installation lists. It handles netconsole directly in
-netcons_basic.sh and omits busy_poll_test.sh, which is absent in 6.12.
-
-All modified shell scripts pass bash -n. In a scripts-only netfilter
-install, sourcing lib.sh now exposes the helper. It detected a TCP
-listener in a loopback check with the namespace wrapper stubbed out.
-The full NAT test skipped at the iptables prerequisite check.
----
- tools/testing/selftests/drivers/net/Makefile       |  1 -
- .../testing/selftests/drivers/net/netcons_basic.sh |  1 -
- .../selftests/drivers/net/netdevsim/peer.sh        |  2 +-
- tools/testing/selftests/net/Makefile               |  2 +-
- .../selftests/net/ipv6_route_update_soft_lockup.sh |  1 -
- tools/testing/selftests/net/lib.sh                 | 21 ++++++++++++++++++
- tools/testing/selftests/net/mptcp/Makefile         |  2 +-
- tools/testing/selftests/net/mptcp/mptcp_lib.sh     |  1 -
- tools/testing/selftests/net/net_helper.sh          | 25 ----------------------
- tools/testing/selftests/net/pmtu.sh                |  1 -
- tools/testing/selftests/net/udpgro.sh              |  2 +-
- tools/testing/selftests/net/udpgro_bench.sh        |  2 +-
- tools/testing/selftests/net/udpgro_frglist.sh      |  2 +-
- tools/testing/selftests/net/udpgro_fwd.sh          |  2 +-
- 14 files changed, 28 insertions(+), 37 deletions(-)
-
-diff --git a/tools/testing/selftests/drivers/net/Makefile b/tools/testing/selftests/drivers/net/Makefile
-index 39fb97a8c1df2..8bee2e94049b2 100644
---- a/tools/testing/selftests/drivers/net/Makefile
-+++ b/tools/testing/selftests/drivers/net/Makefile
-@@ -1,7 +1,6 @@
- # SPDX-License-Identifier: GPL-2.0
+diff --git a/include/net/netfilter/nf_tables.h b/include/net/netfilter/nf_tables.h
+index ac04b4eb17d7..79bb21262f48 100644
+--- a/include/net/netfilter/nf_tables.h
++++ b/include/net/netfilter/nf_tables.h
+@@ -1948,6 +1948,7 @@ struct nftables_pernet {
+ 	struct list_head	binding_list;
+ 	struct list_head	module_list;
+ 	struct list_head	notify_list;
++	struct list_head	set_update_list;
+ 	struct mutex		commit_mutex;
+ 	u64			table_handle;
+ 	u64			tstamp;
+diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
+index ae02d2591c5c..4f1bad311644 100644
+--- a/net/netfilter/nf_tables_api.c
++++ b/net/netfilter/nf_tables_api.c
+@@ -594,10 +594,15 @@ static void nft_trans_commit_list_add_tail(struct net *net, struct nft_trans *tr
+ static void nft_trans_commit_list_add_elem(struct net *net, struct nft_trans *trans)
+ {
+ 	struct nftables_pernet *nft_net = nft_pernet(net);
++	struct nft_trans_elem *te;
  
- TEST_INCLUDES := $(wildcard lib/py/*.py) \
--		 ../../net/net_helper.sh \
- 		 ../../net/lib.sh \
+ 	WARN_ON_ONCE(trans->msg_type != NFT_MSG_NEWSETELEM &&
+ 		     trans->msg_type != NFT_MSG_DELSETELEM);
  
- TEST_PROGS := \
-diff --git a/tools/testing/selftests/drivers/net/netcons_basic.sh b/tools/testing/selftests/drivers/net/netcons_basic.sh
-index 06021b2059b71..3c275a9f107e3 100755
---- a/tools/testing/selftests/drivers/net/netcons_basic.sh
-+++ b/tools/testing/selftests/drivers/net/netcons_basic.sh
-@@ -39,7 +39,6 @@ NSIM_DEV_2_ID=$((512 + RANDOM % 256))
- 
- # Used to create and delete namespaces
- source "${SCRIPTDIR}"/../../net/lib.sh
--source "${SCRIPTDIR}"/../../net/net_helper.sh
- 
- # Create netdevsim interfaces
- create_ifaces() {
-diff --git a/tools/testing/selftests/drivers/net/netdevsim/peer.sh b/tools/testing/selftests/drivers/net/netdevsim/peer.sh
-index aed62d9e6c0a4..1bb46ec435d45 100755
---- a/tools/testing/selftests/drivers/net/netdevsim/peer.sh
-+++ b/tools/testing/selftests/drivers/net/netdevsim/peer.sh
-@@ -1,7 +1,7 @@
- #!/bin/bash
- # SPDX-License-Identifier: GPL-2.0-only
- 
--source ../../../net/net_helper.sh
-+source ../../../net/lib.sh
- 
- NSIM_DEV_1_ID=$((256 + RANDOM % 256))
- NSIM_DEV_1_SYS=/sys/bus/netdevsim/devices/netdevsim$NSIM_DEV_1_ID
-diff --git a/tools/testing/selftests/net/Makefile b/tools/testing/selftests/net/Makefile
-index 2c4b6e404a7c7..0891b19b2340c 100644
---- a/tools/testing/selftests/net/Makefile
-+++ b/tools/testing/selftests/net/Makefile
-@@ -105,7 +105,7 @@ YNL_GEN_FILES := ncdevmem
- TEST_GEN_FILES += $(YNL_GEN_FILES)
- 
- TEST_FILES := settings
--TEST_FILES += in_netns.sh lib.sh net_helper.sh setup_loopback.sh setup_veth.sh
-+TEST_FILES += in_netns.sh lib.sh setup_loopback.sh setup_veth.sh
- 
- TEST_GEN_FILES += $(patsubst %.c,%.o,$(wildcard *.bpf.c))
- 
-diff --git a/tools/testing/selftests/net/ipv6_route_update_soft_lockup.sh b/tools/testing/selftests/net/ipv6_route_update_soft_lockup.sh
-index a6b2b1f9c641c..c6866e42f95c8 100755
---- a/tools/testing/selftests/net/ipv6_route_update_soft_lockup.sh
-+++ b/tools/testing/selftests/net/ipv6_route_update_soft_lockup.sh
-@@ -69,7 +69,6 @@
- # which can affect the conditions needed to trigger a soft lockup.
- 
- source lib.sh
--source net_helper.sh
- 
- TEST_DURATION=300
- ROUTING_TABLE_REFRESH_PERIOD=0.01
-diff --git a/tools/testing/selftests/net/lib.sh b/tools/testing/selftests/net/lib.sh
-index 32230e3508b99..c456c02c34b60 100644
---- a/tools/testing/selftests/net/lib.sh
-+++ b/tools/testing/selftests/net/lib.sh
-@@ -154,6 +154,27 @@ slowwait_for_counter()
- 	slowwait "$timeout" until_counter_is ">= $((base + delta))" "$@"
++	te = nft_trans_container_elem(trans);
++	if (te->set->ops->commit && list_empty(&te->set->pending_update))
++		list_add_tail(&te->set->pending_update, &nft_net->set_update_list);
++
+ 	if (nft_trans_try_collapse(nft_net, trans)) {
+ 		kfree(trans);
+ 		return;
+@@ -10831,11 +10836,11 @@ static void nf_tables_commit_audit_log(struct list_head *adl, u32 generation)
+ 	}
  }
  
-+wait_local_port_listen()
-+{
-+	local listener_ns="${1}"
-+	local port="${2}"
-+	local protocol="${3}"
-+	local pattern
-+	local i
-+
-+	pattern=":$(printf "%04X" "${port}") "
-+
-+	# for tcp protocol additionally check the socket state
-+	[ ${protocol} = "tcp" ] && pattern="${pattern}0A"
-+	for i in $(seq 10); do
-+		if ip netns exec "${listener_ns}" awk '{print $2" "$4}' \
-+		   /proc/net/"${protocol}"* | grep -q "${pattern}"; then
-+			break
-+		fi
-+		sleep 0.1
-+	done
-+}
-+
- # Check for existence of tools which are built as part of selftests
- # but may also already exist in $PATH
- check_gen_prog()
-diff --git a/tools/testing/selftests/net/mptcp/Makefile b/tools/testing/selftests/net/mptcp/Makefile
-index 4524085784df2..4d971caf734d0 100644
---- a/tools/testing/selftests/net/mptcp/Makefile
-+++ b/tools/testing/selftests/net/mptcp/Makefile
-@@ -12,7 +12,7 @@ TEST_GEN_FILES = mptcp_connect pm_nl_ctl mptcp_sockopt mptcp_inq
+-static void nft_set_commit_update(struct list_head *set_update_list)
++static void nft_set_commit_update(struct nftables_pernet *nft_net)
+ {
+ 	struct nft_set *set, *next;
  
- TEST_FILES := mptcp_lib.sh settings
+-	list_for_each_entry_safe(set, next, set_update_list, pending_update) {
++	list_for_each_entry_safe(set, next, &nft_net->set_update_list, pending_update) {
+ 		list_del_init(&set->pending_update);
  
--TEST_INCLUDES := ../lib.sh ../net_helper.sh
-+TEST_INCLUDES := ../lib.sh
- 
- EXTRA_CLEAN := *.pcap
- 
-diff --git a/tools/testing/selftests/net/mptcp/mptcp_lib.sh b/tools/testing/selftests/net/mptcp/mptcp_lib.sh
-index 1fa926036cee3..759170e26698f 100644
---- a/tools/testing/selftests/net/mptcp/mptcp_lib.sh
-+++ b/tools/testing/selftests/net/mptcp/mptcp_lib.sh
-@@ -2,7 +2,6 @@
- # SPDX-License-Identifier: GPL-2.0
- 
- . "$(dirname "${0}")/../lib.sh"
--. "$(dirname "${0}")/../net_helper.sh"
- 
- readonly KSFT_PASS=0
- readonly KSFT_FAIL=1
-diff --git a/tools/testing/selftests/net/net_helper.sh b/tools/testing/selftests/net/net_helper.sh
-deleted file mode 100644
-index 6596fe03c77f4..0000000000000
---- a/tools/testing/selftests/net/net_helper.sh
-+++ /dev/null
-@@ -1,25 +0,0 @@
--#!/bin/bash
--# SPDX-License-Identifier: GPL-2.0
--#
--# Helper functions
+ 		if (!set->ops->commit || set->dead)
+@@ -10868,7 +10873,6 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
+ 	struct nft_trans_binding *trans_binding;
+ 	struct nft_trans *trans, *next;
+ 	unsigned int base_seq, gc_seq;
+-	LIST_HEAD(set_update_list);
+ 	struct nft_trans_elem *te;
+ 	struct nft_chain *chain;
+ 	struct nft_table *table;
+@@ -11080,27 +11084,13 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
+ 			break;
+ 		case NFT_MSG_NEWSETELEM:
+ 			te = nft_trans_container_elem(trans);
 -
--wait_local_port_listen()
--{
--	local listener_ns="${1}"
--	local port="${2}"
--	local protocol="${3}"
--	local pattern
--	local i
+ 			nft_trans_elems_add(&ctx, te);
 -
--	pattern=":$(printf "%04X" "${port}") "
+-			if (te->set->ops->commit &&
+-			    list_empty(&te->set->pending_update)) {
+-				list_add_tail(&te->set->pending_update,
+-					      &set_update_list);
+-			}
+ 			nft_trans_destroy(trans);
+ 			break;
+ 		case NFT_MSG_DELSETELEM:
+ 		case NFT_MSG_DESTROYSETELEM:
+ 			te = nft_trans_container_elem(trans);
 -
--	# for tcp protocol additionally check the socket state
--	[ ${protocol} = "tcp" ] && pattern="${pattern}0A"
--	for i in $(seq 10); do
--		if ip netns exec "${listener_ns}" awk '{print $2" "$4}' \
--		   /proc/net/"${protocol}"* | grep -q "${pattern}"; then
--			break
--		fi
--		sleep 0.1
--	done
--}
-diff --git a/tools/testing/selftests/net/pmtu.sh b/tools/testing/selftests/net/pmtu.sh
-index 8fd5e46c63990..870386e8f59b6 100755
---- a/tools/testing/selftests/net/pmtu.sh
-+++ b/tools/testing/selftests/net/pmtu.sh
-@@ -205,7 +205,6 @@
- #	Check that PMTU exceptions are created for both paths.
+ 			nft_trans_elems_remove(&ctx, te);
+-
+-			if (te->set->ops->commit &&
+-			    list_empty(&te->set->pending_update)) {
+-				list_add_tail(&te->set->pending_update,
+-					      &set_update_list);
+-			}
+ 			break;
+ 		case NFT_MSG_NEWOBJ:
+ 			if (nft_trans_obj_update(trans)) {
+@@ -11169,7 +11159,7 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
+ 		}
+ 	}
  
- source lib.sh
--source net_helper.sh
+-	nft_set_commit_update(&set_update_list);
++	nft_set_commit_update(nft_net);
  
- PAUSE_ON_FAIL=no
- VERBOSE=0
-diff --git a/tools/testing/selftests/net/udpgro.sh b/tools/testing/selftests/net/udpgro.sh
-index 799dbc2b4b01c..b17e032a6d752 100755
---- a/tools/testing/selftests/net/udpgro.sh
-+++ b/tools/testing/selftests/net/udpgro.sh
-@@ -3,7 +3,7 @@
- #
- # Run a series of udpgro functional tests.
+ 	nft_commit_notify(net, NETLINK_CB(skb).portid);
+ 	nf_tables_gen_notify(net, skb, NFT_MSG_NEWGEN);
+@@ -11236,11 +11226,11 @@ static void nf_tables_abort_release(struct nft_trans *trans)
+ 	kfree(trans);
+ }
  
--source net_helper.sh
-+source lib.sh
+-static void nft_set_abort_update(struct list_head *set_update_list)
++static void nft_set_abort_update(struct nftables_pernet *nft_net)
+ {
+ 	struct nft_set *set, *next;
  
- readonly PEER_NS="ns-peer-$(mktemp -u XXXXXX)"
+-	list_for_each_entry_safe(set, next, set_update_list, pending_update) {
++	list_for_each_entry_safe(set, next, &nft_net->set_update_list, pending_update) {
+ 		list_del_init(&set->pending_update);
  
-diff --git a/tools/testing/selftests/net/udpgro_bench.sh b/tools/testing/selftests/net/udpgro_bench.sh
-index c51ea90a1395f..acea60b272c6c 100755
---- a/tools/testing/selftests/net/udpgro_bench.sh
-+++ b/tools/testing/selftests/net/udpgro_bench.sh
-@@ -3,7 +3,7 @@
- #
- # Run a series of udpgro benchmarks
+ 		if (!set->ops->abort)
+@@ -11375,33 +11365,22 @@ static int __nf_tables_abort(struct net *net, enum nfnl_abort_action action)
+ 			nft_trans_destroy(trans);
+ 			break;
+ 		case NFT_MSG_NEWSETELEM:
++			te = nft_trans_container_elem(trans);
+ 			if (nft_trans_elem_set_bound(trans)) {
++				list_del_init(&te->set->pending_update);
+ 				nft_trans_destroy(trans);
+ 				break;
+ 			}
+-			te = nft_trans_container_elem(trans);
+ 			if (!nft_trans_elems_new_abort(&ctx, te)) {
+ 				nft_trans_destroy(trans);
+ 				break;
+ 			}
+-
+-			if (te->set->ops->abort &&
+-			    list_empty(&te->set->pending_update)) {
+-				list_add_tail(&te->set->pending_update,
+-					      &set_update_list);
+-			}
+ 			break;
+ 		case NFT_MSG_DELSETELEM:
+ 		case NFT_MSG_DESTROYSETELEM:
+ 			te = nft_trans_container_elem(trans);
  
--source net_helper.sh
-+source lib.sh
+ 			nft_trans_elems_destroy_abort(&ctx, te);
+-
+-			if (te->set->ops->abort &&
+-			    list_empty(&te->set->pending_update)) {
+-				list_add_tail(&te->set->pending_update,
+-					      &set_update_list);
+-			}
+ 			nft_trans_destroy(trans);
+ 			break;
+ 		case NFT_MSG_NEWOBJ:
+@@ -11447,7 +11426,7 @@ static int __nf_tables_abort(struct net *net, enum nfnl_abort_action action)
  
- readonly PEER_NS="ns-peer-$(mktemp -u XXXXXX)"
+ 	WARN_ON_ONCE(!list_empty(&nft_net->commit_set_list));
  
-diff --git a/tools/testing/selftests/net/udpgro_frglist.sh b/tools/testing/selftests/net/udpgro_frglist.sh
-index 17404f49cdb68..e0f025521f4c6 100755
---- a/tools/testing/selftests/net/udpgro_frglist.sh
-+++ b/tools/testing/selftests/net/udpgro_frglist.sh
-@@ -3,7 +3,7 @@
- #
- # Run a series of udpgro benchmarks
+-	nft_set_abort_update(&set_update_list);
++	nft_set_abort_update(nft_net);
  
--source net_helper.sh
-+source lib.sh
+ 	synchronize_rcu();
  
- readonly PEER_NS="ns-peer-$(mktemp -u XXXXXX)"
+@@ -12129,6 +12108,7 @@ static int __net_init nf_tables_init_net(struct net *net)
+ 	INIT_LIST_HEAD(&nft_net->binding_list);
+ 	INIT_LIST_HEAD(&nft_net->module_list);
+ 	INIT_LIST_HEAD(&nft_net->notify_list);
++	INIT_LIST_HEAD(&nft_net->set_update_list);
+ 	mutex_init(&nft_net->commit_mutex);
+ 	net->nft.base_seq = 1;
+ 	nft_net->gc_seq = 0;
+@@ -12173,6 +12153,7 @@ static void __net_exit nf_tables_exit_net(struct net *net)
+ 	WARN_ON_ONCE(!list_empty(&nft_net->module_list));
+ 	WARN_ON_ONCE(!list_empty(&nft_net->notify_list));
+ 	WARN_ON_ONCE(!list_empty(&nft_net->destroy_list));
++	WARN_ON_ONCE(!list_empty(&nft_net->set_update_list));
+ }
  
-diff --git a/tools/testing/selftests/net/udpgro_fwd.sh b/tools/testing/selftests/net/udpgro_fwd.sh
-index 550d8eb3e224c..c4f16ab0d6b48 100755
---- a/tools/testing/selftests/net/udpgro_fwd.sh
-+++ b/tools/testing/selftests/net/udpgro_fwd.sh
-@@ -1,7 +1,7 @@
- #!/bin/bash
- # SPDX-License-Identifier: GPL-2.0
- 
--source net_helper.sh
-+source lib.sh
- 
- BPF_FILE="xdp_dummy.bpf.o"
- readonly BASE="ns-$(mktemp -u XXXXXX)"
-
----
-base-commit: 09a2004a91529cb0d1d87b7b0b10c9c344595113
-change-id: 20261230-b4-stable-6-12-selftests-netfilter-29342de7368e
-
-Best regards,
---  
-Mikhail Rudenko <xyzzy@yandex-team.ru>
+ static void nf_tables_exit_batch(struct list_head *net_exit_list)
+-- 
+2.53.0
 
