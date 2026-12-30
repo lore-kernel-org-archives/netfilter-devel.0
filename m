@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798637011;
-	b=P/a8akIe40HLXa3ht/C5v4qOKG/z1Am+COS+thWTbjEEhvxD9DY1aDV5MSXFe918jud4
-	 0IFqbRP9sqrxQHZ3aT1acVSQyECmE4TO1qSpjMWTUFWq4TkxDzabLF2xZ5CY0C0cjRuO9
-	 DQ1qtCzZKc02v+geMCTNA0Ae5Vpzrm7NIT3jfy5rlf6Od4iaz7sdyOZ1OdkdqN9PtoW0/
-	 GHE0yfggAOad0bXgCp6Gki1Bt6hMIVzNX7lEJYXqjI+S5xhBZrQlt7VdcGdmjRL9k0r/Q
-	 4e/BgKuoMU97TDhCZxTxhDTKXKfk9H4fdafzWHj3v+OD3Xfg3LCV2NzsGWT7L9R62+w==
+	t=1798637015;
+	b=1xY18PGZZr/ZennS6m9/oO+pn4YV4p5nDDg1gFZgA1bjwCzSMfsBPHMRapQHMXUPn3sQ
+	 12GgRVZ94NWZg0NSooIjdsol5t5ymnK2X8K8GNaFnqu0K9M6mqUmVoNPH7iGKC2xnIBjq
+	 64IOpi1tinStpzWH4EB/bssbtn4x/0JJBZfVLDjb+1cBRpUdKYa0TvTGgVZUr/OXnuRCi
+	 hrRZxJtL6qTLV9itK1qp8B1Ow5z1wjThwzbbDTvuDjpRfbbbgVlfA+UsxjKDWX1H5Kffz
+	 eZgwsxECYNZJ6rPoHebNjznmUYORLMIFLGRw1lXIixtXfaPrn0ldw3RPeoYTbW2c3vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798637011;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798637015;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=sVo5sZiRUi8uyJD87K75tIJMks/buwhgLOxVWzcDqtI=;
-	b=wtBMsDtQvkYy8oUQlkV7x+L8XAj4GyO6IWMWthPKKLEeGtILZOVuvmvpKgaOXOpQzVWh
-	 5Cw0e/Kgso1qpV2VY2SSbaYJ0zZ+Gc43NmM4RGyaU1xJRN12UpqFItwbbE+aHGagryZR6
-	 6kclAniNYvXVyk+/IBRR1uyjIZ+9xf7DFmj/VrbS/Hq7TS1HzrSa3LYdV4W1cvp/SG1ne
-	 rt+0WBO6SLIaEPDg4OdqLyeBGvChudVErauEQM7/lSVs1UHj8XBwpN9qhMdvRoUwMlsv2
-	 hSiLrfLXG2CQSSMa2VYxLpv9PbJBQAZ4VWZT6+WWaLThOawWWbiX+z2qy1+YWUjF/0w==
+	bh=lkqGpuqgyf9UYcpts8MRAybywfJ1RJum9zaHtuYVcVU=;
+	b=Y7xAjAyq/3UKXMVSz/y2v9sl81DG6H+SwG4TajOIUpjWtBR8BGMCDfszRRFu123bK9Gm
+	 sJSz7a1ukB6lLJc1X1qJqfruSMUKRxZ0ymRth0GddcIgz0I/u17JQnHmxmSVZfIFyx6I6
+	 3GW8X3UhsS81yPEQQUCxdbFZYkjEFQ+YUeB0o1kPfnYuQRGRURLb0qX6ubMNMcVdEVncS
+	 GDgUs+sX0tC2MRwVQl6l7UpZiUeLwnHtb3z97jCsDaPEEnW1634gj+noejejF01pCssfP
+	 HmmwzrwM2YB1nMs07AFVj1aSr+mZk5ea+QmCkXy9zriZIvvyyIUr4CX15WY9aIOpYWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86148606A31F
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 13:23:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86148606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E74F0606A31F
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 13:23:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E74F0606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id E74A2603D9; Wed, 30 Dec 2026 14:23:28 +0100 (CET)
+	id 368B4603C7; Wed, 30 Dec 2026 14:23:33 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH lnftnl 05/10] src: set: fix use-after-free in nftnl_set_list_lookup_byname()
-Date: Wed, 30 Dec 2026 14:22:52 +0100
-Message-ID: <20261230132257.26319-6-fw@strlen.de>
+Subject: [PATCH lnftnl 06/10] src: make nftnl_*_set_array() argument const-correct
+Date: Wed, 30 Dec 2026 14:22:53 +0100
+Message-ID: <20261230132257.26319-7-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230132257.26319-1-fw@strlen.de>
 References: <20261230132257.26319-1-fw@strlen.de>
@@ -51,136 +51,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-nftnl_set_unset(NFTNL_SET_NAME) releases the name string, but the set
-stays linked in the set list:  nothing removes it from the name hash
-and s->name isn't cleared either.
+nftnl_chain_set_array() and nftnl_flowtable_set_array() take a
+'const char **' argument although they only read from the array.
+Callers that pass the result of the matching getters, which return
+'const char * const *', need a cast that discards const.
 
-A later lookup of a set by name then reads the freed string:
+Change the parameter type to 'const char * const *' so the getter
+result can be passed back without a cast.
 
-    nftnl_set_set_str(s, NFTNL_SET_NAME, "foo")
-    nftnl_set_list_add(s, list)
-      key = djb_hash(s->name) % SET_NAME_HSIZE
-      hlist_add_head(&s->hnode, &list->name_hash[key])
-    nftnl_set_unset(s, NFTNL_SET_NAME)
-      xfree(s->name)                       // name released, not cleared
-      s->flags &= ~(1 << NFTNL_SET_NAME)   // set not unlinked from hash
-    nftnl_set_list_lookup_byname(list, "foo")
-      hlist_for_each_entry(...)            // s is still in the bucket
-        strcmp(set, s->name)               // reads freed memory
+This does not change the ABI: the symbol names in libnftnl.map are
+untouched and both types are passed as a single pointer argument
+with identical representation, so no library (soname) revision bump
+is needed.
 
-Remove the set from the name hash in nftnl_set_unset() instead: once the
-name is gone there is nothing left to index, and unlinking at unset time
-also keeps re-add/re-set sequences well defined.  hlist_del_init() is used
-so that a later second unlink (via nftnl_set_list_del() or
-nftnl_set_list_free()) is safe: plain hlist_del() poisons the node and
-crashes on the double unlink.
+The change is source-visible only: tests already passed
+'const char *' arrays.
 
-Also clear s->name and s->table in nftnl_set_unset():
-nftnl_set_snprintf() prints both without checking the attribute flags.
+Passing a non-const 'char **' array now need an explicit cast.
 
-Switch hlist_del() to hlist_del_init() in nftnl_set_list_del() and
-nftnl_set_list_free() for consistency, so any order of unset/del/free
-is safe.
+There are no such callers in netfilter at this time,
+neither nftables nor iptables call these functions.
 
-AddressSanitizer confirms the read:
-
-    ERROR: AddressSanitizer: heap-use-after-free ... READ of size 2
-    #1 nftnl_set_list_lookup_byname src/set.c:1012
-    freed by thread T0 here:
-    #1 nftnl_set_unset src/set.c:86
-
-There is no known user that unsets the name of a set that is still in
-a set list, so no behaviour change is expected for existing callers.
-
-Found by an LLM based memory-safety audit.
-
-Fixes: 38e70330ee6c ("set: Export nftnl_set_list_lookup_byname()")
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/set.c            | 11 +++++++++--
- tests/nft-set-test.c | 23 ++++++++++++++++++++++-
- 2 files changed, 31 insertions(+), 3 deletions(-)
+ include/libnftnl/chain.h     | 3 ++-
+ include/libnftnl/flowtable.h | 3 ++-
+ src/chain.c                  | 2 +-
+ src/flowtable.c              | 2 +-
+ tests/nft-chain-test.c       | 4 +---
+ 5 files changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/src/set.c b/src/set.c
-index e56133561ac6..749304770486 100644
---- a/src/set.c
-+++ b/src/set.c
-@@ -81,9 +81,16 @@ void nftnl_set_unset(struct nftnl_set *s, uint16_t attr)
- 	switch (attr) {
- 	case NFTNL_SET_TABLE:
- 		xfree(s->table);
-+		s->table = NULL;
- 		break;
- 	case NFTNL_SET_NAME:
-+		/* the set may still be linked into a list's name hash:
-+		 * unlink it so lookups don't touch the freed name string.
-+		 */
-+		hlist_del_init(&s->hnode);
-+
- 		xfree(s->name);
-+		s->name = NULL;
- 		break;
- 	case NFTNL_SET_HANDLE:
- 	case NFTNL_SET_FLAGS:
-@@ -889,7 +896,7 @@ void nftnl_set_list_free(struct nftnl_set_list *list)
+diff --git a/include/libnftnl/chain.h b/include/libnftnl/chain.h
+index bac1f5f8af77..51d35f2adac0 100644
+--- a/include/libnftnl/chain.h
++++ b/include/libnftnl/chain.h
+@@ -49,7 +49,8 @@ void nftnl_chain_set_u32(struct nftnl_chain *t, uint16_t attr, uint32_t data);
+ void nftnl_chain_set_s32(struct nftnl_chain *t, uint16_t attr, int32_t data);
+ void nftnl_chain_set_u64(struct nftnl_chain *t, uint16_t attr, uint64_t data);
+ int nftnl_chain_set_str(struct nftnl_chain *t, uint16_t attr, const char *str);
+-int nftnl_chain_set_array(struct nftnl_chain *t, uint16_t attr, const char **data);
++int nftnl_chain_set_array(struct nftnl_chain *t, uint16_t attr,
++			  const char * const *data);
  
- 	list_for_each_entry_safe(s, tmp, &list->list, head) {
- 		list_del(&s->head);
--		hlist_del(&s->hnode);
-+		hlist_del_init(&s->hnode);
- 		nftnl_set_free(s);
- 	}
- 	xfree(list);
-@@ -933,7 +940,7 @@ EXPORT_SYMBOL(nftnl_set_list_del);
- void nftnl_set_list_del(struct nftnl_set *s)
+ const void *nftnl_chain_get(const struct nftnl_chain *c, uint16_t attr);
+ const void *nftnl_chain_get_data(const struct nftnl_chain *c, uint16_t attr,
+diff --git a/include/libnftnl/flowtable.h b/include/libnftnl/flowtable.h
+index 168f8334cdb1..9da90c17a3bf 100644
+--- a/include/libnftnl/flowtable.h
++++ b/include/libnftnl/flowtable.h
+@@ -41,7 +41,8 @@ void nftnl_flowtable_set_u32(struct nftnl_flowtable *t, uint16_t attr, uint32_t
+ void nftnl_flowtable_set_s32(struct nftnl_flowtable *t, uint16_t attr, int32_t data);
+ void nftnl_flowtable_set_u64(struct nftnl_flowtable *t, uint16_t attr, uint64_t data);
+ int nftnl_flowtable_set_str(struct nftnl_flowtable *t, uint16_t attr, const char *str);
+-int nftnl_flowtable_set_array(struct nftnl_flowtable *t, uint16_t attr, const char **data);
++int nftnl_flowtable_set_array(struct nftnl_flowtable *t,
++			       uint16_t attr, const char * const *data);
+ 
+ const void *nftnl_flowtable_get(const struct nftnl_flowtable *c, uint16_t attr);
+ const void *nftnl_flowtable_get_data(const struct nftnl_flowtable *c, uint16_t attr,
+diff --git a/src/chain.c b/src/chain.c
+index 34fa295552a1..d50572a0001f 100644
+--- a/src/chain.c
++++ b/src/chain.c
+@@ -293,7 +293,7 @@ int nftnl_chain_set_str(struct nftnl_chain *c, uint16_t attr, const char *str)
+ 
+ EXPORT_SYMBOL(nftnl_chain_set_array);
+ int nftnl_chain_set_array(struct nftnl_chain *c, uint16_t attr,
+-			  const char **data)
++			  const char * const *data)
  {
- 	list_del(&s->head);
--	hlist_del(&s->hnode);
-+	hlist_del_init(&s->hnode);
+ 	return nftnl_chain_set_data(c, attr, data, 0);
  }
+diff --git a/src/flowtable.c b/src/flowtable.c
+index fa9cf5a4100b..14020f91b738 100644
+--- a/src/flowtable.c
++++ b/src/flowtable.c
+@@ -171,7 +171,7 @@ void nftnl_flowtable_set_u64(struct nftnl_flowtable *c, uint16_t attr, uint64_t
  
- EXPORT_SYMBOL(nftnl_set_list_foreach);
-diff --git a/tests/nft-set-test.c b/tests/nft-set-test.c
-index 1cb66e4a3ea6..68d9d913fc4c 100644
---- a/tests/nft-set-test.c
-+++ b/tests/nft-set-test.c
-@@ -58,7 +58,8 @@ static void cmp_nftnl_set(struct nftnl_set *a, struct nftnl_set *b)
- 
+ EXPORT_SYMBOL(nftnl_flowtable_set_array);
+ int nftnl_flowtable_set_array(struct nftnl_flowtable *c, uint16_t attr,
+-			      const char **data)
++			      const char * const *data)
+ {
+ 	return nftnl_flowtable_set_data(c, attr, data, 0);
+ }
+diff --git a/tests/nft-chain-test.c b/tests/nft-chain-test.c
+index 8ae94ffd005b..9aba8d17f8e9 100644
+--- a/tests/nft-chain-test.c
++++ b/tests/nft-chain-test.c
+@@ -81,7 +81,6 @@ static void cmp_nftnl_chain(struct nftnl_chain *a, struct nftnl_chain *b)
  int main(int argc, char *argv[])
  {
--	struct nftnl_set *a, *b = NULL;
-+	struct nftnl_set *a, *b = NULL, *s;
-+	struct nftnl_set_list *set_list;
- 	uint8_t field_lengths[16];
+ 	const char *devs[] = { "eth0", "eth1", "eth2", NULL };
+-	const char * const *cur_devs;
+ 	struct nftnl_chain *a, *b;
  	char buf[4096];
  	struct nlmsghdr *nlh;
-@@ -96,6 +97,26 @@ int main(int argc, char *argv[])
+@@ -131,9 +130,8 @@ int main(int argc, char *argv[])
  
- 	nftnl_set_free(a); nftnl_set_free(b);
+ 	/* re-set with the object's own getter result: this used to make
+ 	 * nftnl_str_array_set() read freed memory */
+-	cur_devs = nftnl_chain_get_array(a, NFTNL_CHAIN_DEVICES);
+ 	nftnl_chain_set_array(a, NFTNL_CHAIN_DEVICES,
+-			      (const char **)cur_devs);
++			      nftnl_chain_get_array(a, NFTNL_CHAIN_DEVICES));
  
-+	s = nftnl_set_alloc();
-+	set_list = nftnl_set_list_alloc();
-+	if (s == NULL || set_list == NULL)
-+		print_err("OOM");
-+
-+	nftnl_set_set_str(s, NFTNL_SET_NAME, "test-name");
-+	nftnl_set_list_add(s, set_list);
-+
-+	if (nftnl_set_list_lookup_byname(set_list, "test-name") != s)
-+		print_err("set lookup by name failed");
-+
-+	nftnl_set_unset(s, NFTNL_SET_NAME);
-+
-+	/* this used to read freed memory: the lookup called strcmp() on
-+	 * the name string released by nftnl_set_unset() above */
-+	if (nftnl_set_list_lookup_byname(set_list, "test-name") != NULL)
-+		print_err("set found by name after unset");
-+
-+	nftnl_set_list_free(set_list);
-+
- 	if (!test_ok)
- 		exit(EXIT_FAILURE);
- 
+ 	nlh = nftnl_nlmsg_build_hdr(buf, NFT_MSG_NEWCHAIN, AF_INET, 0, 1234);
+ 	nftnl_chain_nlmsg_build_payload(nlh, a);
 -- 
 2.56.1
 
