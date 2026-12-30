@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798633976;
-	b=nklIpP1AWMlE2ocm3Ik4gsN7YIp7CW1a2ueOFIi3r5SSioZVFSdzgJAbRnEbg6fbEmNd
-	 eo4Nn8s2IVxxsHRnE1/1yR6vYTTUDOKM/1QqF+6otZAZYLQv3+rZ6jrh+kZ4iZrP2aJns
-	 Dal2ZToEUWvNJJookYALiH3PpZsQWsCwQS5zk0eZ0DmovC/dtM9oXVqHwj1qewmrOs5Ys
-	 QB2D0z9WvpoBIVpT2K4QAfEAXQkiH63kNei0/ezgaDy+woLf/FY7tZjlGlbhq+feKadcy
-	 C4b54YJVcbL5EIjLzndXcN/OI2PGCUJxV2MXm4Vf/9zq7ioSPH4ikFbsN3DaAb3cRSA==
+	t=1798633981;
+	b=zoW2ITUqqIZfXtbvCHY0DvbLt78F8yM7sj/g8DJ4N+K1vk/nK9vIMiR08kWmcoHYQahe
+	 V1UlQKPolpTJRmFGgFzxETIuTqRV89C83GoiC+z0jKVOwOcWaC1a0/V+kn8S4vOFNQL/4
+	 uZ5N14Xc30IPmMg1ZTHtJGxUYAwMw9r3XOQ/9WUetcNVduIxIA/ScOVHij0PJGY2QLSKE
+	 KY8UvmtGfYqdJrEyQhM91orfZoejTQo9BPmK5OF4z8qz7uFmyx3in8U6NwBD/XW2Tw7kW
+	 er/rz8LVVnfcDNxnJX7r/3GW68fk0zepVWWIAstAj+gy+zOBydNDnqifYa1ou0/5RMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798633976;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798633981;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=nb3HhWa93yZO5iKlZhMh1kU2/tH7ovKV5tL7SUBjX4k=;
-	b=g+40X2Xe9o5CT1SrtUyFxaF/jEeXjlgP1ZAt2ZAlF+Q3WY5IlK07YTFEI3LnkuakdofH
-	 l9HWg8kHSa+km+jAqYxb0i45kaoYxWYTcRDklMUAV9cxMOrDJCWPfaeizv1gHal8JXEjJ
-	 chOM8MrolLXrU3U+nJd0edygDzc7wmnmvx/30C5+apNue3j9YJZ+OSvWdCTBkP4fVJ59Y
-	 +3ddMfwtXhZQGMaHxzwAWTnHeRJ+SOD8opHMWzupWTsw1pdrAC8r5zhdzLFCUkuv8JN5J
-	 JnxX2HFQ5Xa5GF1YgK7i2/rH+kWXzluf6jc9x2aDa+5NS7Nlhu1r8nsaESL7ggIBwew==
+	bh=+QLNFAXWNATuTMeNUYKQOEtk0uWfGHevM3jXgClJbPw=;
+	b=5MXcs7G6HiDh3u2NbzbOx1XEr/vmi5Q+2DJs4dn8xCmWFwOjVWRJzpbUkfEJtXVTiLfI
+	 5+MqVPLcxOJ78IAtcxIb/UN2JBIK0ki/9yosdk14j++pyTsNk5LrAOePywH2Bh0il7v1Z
+	 OSVt6gNYdh7bUo2bZBHZs25gtVSQE//wJn5Ta5ioI6BSmos/AYYw8wUvN25wjZKe38s+R
+	 nwhx0Osub3pHA/g5B9AM4JtL/ojM28ayjdgzNU6pjSnIQ5HUiUeQmcVtOgqvv7BSdu774
+	 iBtAuYz7Q7R/OrTcLlzlm0wdw6XBsT0tTXtDYs+Ay6kg7hdenh0bIsPuFL9G/epwiig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -24,19 +24,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64CEB606A31F
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 12:32:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64CEB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3544606A31F
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 12:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3544606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id CF1E8603D9; Wed, 30 Dec 2026 13:32:54 +0100 (CET)
+	id 396E3603D9; Wed, 30 Dec 2026 13:32:59 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nft 5/8] mnl: fix event listener to not process stale buffer on signal
-Date: Wed, 30 Dec 2026 13:32:20 +0100
-Message-ID: <20261230123223.19004-6-fw@strlen.de>
+Subject: [PATCH nft 6/8] mnl: fix netlink debug dump length in monitor
+Date: Wed, 30 Dec 2026 13:32:21 +0100
+Message-ID: <20261230123223.19004-7-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230123223.19004-1-fw@strlen.de>
 References: <20261230123223.19004-1-fw@strlen.de>
@@ -51,61 +51,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When poll() reports only the signalfd as readable, the old code still
-fell through to mnl_cb_run() with ret holding the poll() return value
-(1) and an unchanged buf from the previous iteration.  This could
-cause the previous netlink message to be processed twice or garbage to
-be parsed.
+mnl_nlmsg_fprintf() iterates with mnl_nlmsg_ok()/mnl_nlmsg_next() and
+uses the datalen argument to decide whether another message follows in
+a multipart dump.  Passing sizeof(buf) instead of the actual received
+length makes it inspect the uninitialized bytes after ret as a
+potential next netlink header.  In practice those bytes usually fail
+mnl_nlmsg_ok() after the 4-byte nlmsg_len check and no payload is
+dumped, but it still reads uninitialized stack memory and could dump
+garbage if they happen to form a plausible header.
 
-Check POLLIN on the netfilter socket first and continue to the next
-poll() iteration if it is not set.  The signalfd is still handled
-before the check.
+Use ret, the return value from recv(), as done in the non-monitor
+dump paths.
 
-Fixes: 8d97995b ("mnl: support RLIMIT_NOFILE soft limit > FD_SETSIZE")
+Fixes: 8069b60a ("monitor: add debug messages")
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/mnl.c | 27 ++++++++++++++-------------
- 1 file changed, 14 insertions(+), 13 deletions(-)
+ src/mnl.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/src/mnl.c b/src/mnl.c
-index 294e704bc87c..66644b0ad6bd 100644
+index 66644b0ad6bd..db89dd0b9320 100644
 --- a/src/mnl.c
 +++ b/src/mnl.c
-@@ -2559,20 +2559,21 @@ int mnl_nft_event_listener(struct mnl_socket *nf_sock, unsigned int debug_mask,
- 		if (sigfd >= 0 && (pfd[1].revents & POLLIN))
- 			check_signalfd(sigfd);
- 
--		if (pfd[0].revents & POLLIN) {
--			ret = mnl_nft_recvmsg_kernel(nf_sock, buf, sizeof(buf),
--						     debug_fp);
--			if (ret < 0) {
--				if (errno == EPROTO)	/* not from kernel */
--					continue;
--				if (errno == ENOBUFS) {
--					nft_print(octx, "# ERROR: We lost some netlink events!\n");
--					continue;
--				}
--				nft_print(octx, "# ERROR: %s\n",
--					  strerror(errno));
--				break;
-+		if (!(pfd[0].revents & POLLIN))
-+			continue;
-+
-+		ret = mnl_nft_recvmsg_kernel(nf_sock, buf, sizeof(buf),
-+					     debug_fp);
-+		if (ret < 0) {
-+			if (errno == EPROTO)	/* not from kernel */
-+				continue;
-+			if (errno == ENOBUFS) {
-+				nft_print(octx, "# ERROR: We lost some netlink events!\n");
-+				continue;
- 			}
-+			nft_print(octx, "# ERROR: %s\n",
-+				  strerror(errno));
-+			break;
+@@ -2577,7 +2577,7 @@ int mnl_nft_event_listener(struct mnl_socket *nf_sock, unsigned int debug_mask,
  		}
  
  		if (debug_mask & NFT_DEBUG_MNL) {
+-			mnl_nlmsg_fprintf(octx->output_fp, buf, sizeof(buf),
++			mnl_nlmsg_fprintf(octx->output_fp, buf, ret,
+ 					  sizeof(struct nfgenmsg));
+ 		}
+ 		ret = mnl_cb_run(buf, ret, 0, 0, cb, cb_data);
 -- 
 2.56.1
 
