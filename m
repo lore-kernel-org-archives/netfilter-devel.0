@@ -1,61 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798557818;
-	b=aQC0c7S2xARKZJMUBc34QQtksl0QpCEOIMgQ9C56ZCVnFDM3WhM7CcR2O0LXG4H5mbc8
-	 tQPDJw0Jb4DtniUW/gFFWJNBFBp6SCqmUTxKt61UR96D2rzX0uJreLlze0Hzr+haseB5H
-	 /p+I1csajlBd1hHaqkeLK41Yc1ZVlTofsiJq6mPLrHQPcsmmQVIWodprNlrveAK5whoLo
-	 Lllvg1UKxeuBoVZ9HJdwrDIKRsJpcATFbFM0SLv6yWpvbDpG5NmeivGfXhzEKSNMr1tDn
-	 MThoezwTTJCeg3+v2Wg9SGDox1CgRjTRk3s3phvpnJ9uNkuU5XywxA1f97X22wPJnqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798557818;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=+D5J5K2h04JxXmdX0bGKdY39P6PJKh4527rGDVYBQdc=;
-	b=bTWEpte8mtkSQpyyE3QY6blY0Prg7fw5SQI55Nji41HJkYJMC45pddFqLiCcMAqHrhXy
-	 /3prHAc/EycawIvLloQRCzjd1bzXYyVyvm78h+uLzxv0aZi5m84C83f+oZQ0XxUmRnAiY
-	 ZjAhvJs/JCx/ZHfnHctbd5xGCXfXK84/s/p7PjYrOBlZCr3qx4zIHSLBJ508t8PyRvSDZ
-	 q94Dm6m7bqjGLd6R2iEaL4PaURWPh23evYIVFCOEnedCWBI1Wy/zf4wKaVkN5+pcthTHH
-	 xBAEgYpJ3libJi7ZbVxJUzBdBAdtmGGAiNhkO0iL6oC9qWff9lDcwdlmGebhDXKCfkA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=laveeshbansal.com;
-	spf=pass smtp.mailfrom=laveeshbansal.com;
-	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=XQuU39vs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86FA6606A31F
-	for <netfilter-devel@vger.kernel.org>; Tue, 29 Dec 2026 15:23:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86FA6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798593376;
+	b=yyVzOHC87lIqNRpqh0NT1KPKTto3NWgodJSpMX0VMVc+Q1kxCkilO+5Z7eq/NwItNc1e
+	 5sBEmq9gU2dDkjQ33FHp/qtMB4Qo3/stMmc90Skld+5spdGgh3MkOdT5pjfYnGnWKUoTB
+	 Ys+Tn7iB+K9FGPkbWAGhs6EHz3CtSuDv7NsGhGMEhCe44t890D4NlBB/VdUc5F35nkztu
+	 uX/sdpmXX6nAcej8r6u9oyqLErFI0HrhppQRrocsIUHAwhP7xMkvvjJRuKdWIREKSqtwl
+	 P/zwkNUGrPbu/Cy9eq1JA4LsTu7pWAKD4pbWXPctUM9mFFGGTD9F7cRDaHvBt+aVHOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593376;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=v2Ighne8OpENWKb+mdO1XKuKVS4VLWGgXSZ2sCsGgyo=;
+	b=w5GlQ3a+kl8jt6c+C+9iotIq2oXWsqTlLS6eEKwXcc6ppK2U1AK7qNc5IFcZD6jHbzo7
+	 osz/u9ZV6jORLjDucr9XmN3kLSwZxTTRP5NrOIr3cDlqcL685gn8V19K9DZ7zuo4YcCOF
+	 11/baPiHsfoJljDPNRmDcT3I6anZp/3mi+B1FpaUqnN2PZhVlNS2nA8+v2vp05UrzBvcf
+	 UxrmpBUc2nhwaNHjMs/ctrT9WQP5K95zSiopCK/MWUHF3GeX82SIKQNb4bwi+iqYDPqhV
+	 aEbivq5pE43CJEXahQCkxyBwTXsPo1Bz0BwnTh8/0xtDncChkamjFkgoGmcpJMKJLhA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=v6Rywwdv;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 501CF606A31F;
+	Wed, 30 Dec 2026 01:16:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 501CF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=XQuU39vs
-ARC-Seal: i=1; a=rsa-sha256; t=1798557807; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=LzhtvdPrbC0ecANKR/RpljLl2EOVSNUPv0YAs9G0NHxeqee8fsH2mfzmxCJObCuTuXLPgGS5fLYKhggfRywkujXBCn4JZZX1mmezApAzxYeq9MmuD3gYr113je46WNh18JNydBO6R7dBQsCBPQlK/+URrv0nq55ibD577RUcx2s=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798557807; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=+D5J5K2h04JxXmdX0bGKdY39P6PJKh4527rGDVYBQdc=; 
-	b=lGSByfE8Qx1dHNl12zpsznIO93mZhGxUsneuMskWd2rRGZ3nKC6iA7N7+Z4Zd4jChWN53Ah4CmmRirUIHS28uf6DPgL+mi+ljD0z6EQFligBHZsVnw7S+mGkZuNKc3WF/66j7vUXX/H+1V3ppMUxzam4fJRrBTzCfPdfegqDPUw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=laveeshbansal.com;
-	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
-	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
-DKIM-Signature: a=rsa-sha256; b=XQuU39vseMPtd2/q6dSL8UE9cHqtMxyPOqMhHXMOTVZFamnBr1PuKRWzmMBoE/A3ddZqeaToQkkJ3JoM02OZgZ4uuAlLBl+D45XTivMWJtOAiuZ3TCv7rYAxYNFqAk/3rIsgCgNGXlUXbTUJvCtwmjAwYglbtyu3TMdhf4rvPN8=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=+D5J5K2h04JxXmdX0bGKdY39P6PJKh4527rGDVYBQdc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179855780588471.2610053802232;
-	Tue, 29 Dec 2026 07:23:25 -0800 (PST)
-From: Laveesh Bansal <laveeshb@laveeshbansal.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: netfilter-devel@vger.kernel.org
-Subject: Re: [PATCH nf,v2 2/2] netfilter: nft_exthdr: skip truncated IP headers
-Date: Tue, 29 Dec 2026 07:23:12 -0800
-Message-ID: <20261229152312.7907-2-laveeshb@laveeshbansal.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261208013130.2183800-2-pablo@netfilter.org>
-References: <20261208013130.2183800-1-pablo@netfilter.org> <20261208013130.2183800-2-pablo@netfilter.org>
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=v6Rywwdv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=v6RywwdvGs549TbQ0lLiZ7loQHM8hCaDwFCc/d0ZYS/OkP0J8pk6P/HST6stwuzu5k9BMb0hM1c9g
+	 NWO0eKZeluSBdpyjiV4OosCRwu2qAUxYjz6O2Rx9iOlixJwWZWLWiSnlmdUUUCeBrG3WBavuUD8Zvd
+	 5MytGjrHv8vd+YvU=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b345b5affe-26ebc;
+	Wed, 30 Dec 2026 09:16:11 +0800 (CST)
+X-RM-TRANSID:2ee86b345b5affe-26ebc
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b345b52314-3179b;
+	Wed, 30 Dec 2026 09:16:11 +0800 (CST)
+X-RM-TRANSID:2ee46b345b52314-3179b
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: pablo@netfilter.org,
+	fw@strlen.de,
+	phil@nwl.cc,
+	netfilter-devel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	lvjunyu <lvjunyu@cmss.chinamobile.com>
+Subject: Re: [PATCH v2] netfilter: nf_flow_table: fix hw stats timeout update on jiffies wrap
+Date: Wed, 30 Dec 2026 09:16:01 +0800
+Message-ID: <20261230011601.1614868-1-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179764440276.3147.15265745351576064161@kernel.org>
+References: <179764440276.3147.15265745351576064161@kernel.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -66,34 +74,57 @@ List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-ZohoMailClient: External
 
-On Tue, Dec 8, 2026 at 02:31:30AM +0100, Pablo Neira Ayuso wrote:
-> Update nft_exthdr to check if the packet has been fully validated.
-> Checking skb->protocol is not sufficient because the packet might
-> contain a truncated IP header.
-[...]
-> @@ -52,7 +52,8 @@ static void nft_exthdr_ipv6_eval(const struct nft_expr *expr,
->  	unsigned int offset = 0;
->  	int err;
->
-> -	if (pkt->skb->protocol != htons(ETH_P_IPV6))
-> +	if (pkt->skb->protocol != htons(ETH_P_IPV6) ||
-> +	    !(pkt->flags & NFT_PKTINFO_L4PROTO))
->  		goto err;
+Hi,
 
-One scenario broke for me. I sent a fragmented IPv6 UDP packet with a
-destination options header after the fragment header. On ip6, inet
-and netdev -- an "exthdr frag exists accept" rule under policy drop
-now drops the later fragment instead of accepting it.
+thanks for the review. All findings are legitimate; here is how
+they are addressed in v3.
 
-Flip it to a drop rule and the datagram is still blocked, only because
-the first fragment is dropped -- the later fragment now gets past that
-same rule.
+[Medium] 32-bit wrap handling incomplete while max_t() is still here:
 
-I also loaded a ct rule. IPv6 defrag runs first then -- so ip6/inet
-never see the fragment header and the break doesn't show up there.
-netdev still sees it.
+Confirmed.  On 32-bit a pre-wrap idle direction reports 0xffffxxxx
+and the post-wrap active direction a small value, max_t(u64, ...)
+picks the stale one, and the derived expiry lands in the past, so
+the active hardware statistics are never credited.
 
-Thanks
-Laveesh
+v3 derives a candidate expiry per direction and compares it through
+the signed nf_flow_timeout_delta() instead of the unsigned max.
+Same-pattern note: flow_stats_update() merges lastused across block
+callbacks with the same unsigned max; fixing that needs deciding
+how drivers report lastused across the different domains, so it is
+left for a separate follow-up.
+
+[Medium] stale lastused older than ~2^31 jiffies aliases through the
+u32 truncation:
+
+Confirmed with the mlx5 update_counter_cache() path (it returns early
+while the packet count does not move and keeps reporting the
+creation jiffies).  v3 only accepts a candidate whose signed delta
+lies in (0, timeout]; anything else cannot come from a real lastused
+and is discarded, so the stats queueing gate cannot be pinned into
+returning early and the idle flow is not kept alive for weeks.
+
+[Low] 32-bit wrap timing in the commit message:
+
+Correct, jiffies starts at INITIAL_JIFFIES (truncated to u32) on
+32-bit too, so the first wrap is about 300 seconds after boot there
+as well.  The commit message now says that.
+
+[Low] zero lastused does not only mean a failed query:
+
+Right, nfp_fl_ct_stats() returns success with used = 0 for a
+CT_TYPE_NFT entry with no merged hardware rules.  The comment now
+covers both cases (failed query, successful one with nothing
+recorded).
+
+[Pre-existing Low] flow->timeout plain access vs flow_offload_refresh():
+
+v3 uses READ_ONCE()/WRITE_ONCE() around flow->timeout, matching
+flow_offload_refresh().
+
+v3 incoming.
+
+pw-bot: cr
+
+
+
