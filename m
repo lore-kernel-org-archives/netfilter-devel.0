@@ -1,95 +1,163 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798649336;
-	b=zpPu44Ec75GTJ1UydgURD+xkgLFHG6pXYwJqr1nSQYs0gUjQZcI5kkfun68sRPXh/lwO
-	 uMJMWjYUnMliiWTBcXWxTt3eOrMmnrhnWmzV6dJWKwQdQV+0uE2WEmuqbgcQMmzmnuVdh
-	 pG7Dq41XIS2XyV4NH4DR8z9SLXIaUKRLywszwIO4gG2nyOrf6jlcXi3OcYHjX16XSLZff
-	 J2cHoTah1RJp6eGpqJ/R5SfOoGvXFRlaoll+PGcMwDtC8oruM9exrYLWQ7cmLRGDmqDZZ
-	 11FUWDJLmDTAM3RnWXtZlx7J0/zU9JICFtD9auvYk0lxT2OtPdDT8UF/rxQQJX0AwbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798649336;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UInVwIh6KzYf1guysdCgHwe0WjKYMXR0KpiqB8AbF8M=;
-	b=yNv2MRdDCnwHEt81bwUEGbJeadt1dQpt0/nlwP4QvZ21iRo2J4PCL+h7hdiOqGw/Fjse
-	 yo/Bmtkh4MxfFI4/4D1qCQEnpcndexrO03OuU+5/SaG9V/Au0ZROZDKj83SH1nm3o2jnL
-	 c1MtPzq1mJDHZpaXYMEuRtCa5LNKWEkwnwhamAsyUEi/6+jY+W8agBZOvJDweBTinVg8Y
-	 syLjt6fsEFwvmuieOf5cR/U3qmQTLa3j2bLWaJp32WKdoi5F4Wyl4nRlaYhRFfyPEnheF
-	 yQ6IuxYvnvhs/ixdLXVuQnrRpdCswaRG9LwqLHWysi+vz9H7jkTKDXUpf9PYvOjNWrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trYLVNdH;
-	arc=none smtp.remote-ip=209.85.208.49
-Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.94
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798652516;
+	b=4bzDI5ph//6w0VBJbwNpI8MHMS/L36YAEdp2WmkQlJ8XhGPrIhtdyQBMOgH2dT5aFr1H
+	 4etW5YRH6Dnm3X0k2Fy6y6cVt3Y5iQI/aIrSMXQ+FsFSRCJMXhDNoTn8uHh4MYEBR7/Ft
+	 snLJLbAixQKzaKg9vTg07WIYHo4BMK4BC1CzI3PShUQaa2MLD4Pc7LM/832JlDYJpwbYv
+	 Hj0Gyf6/3M0ZVwPKC5EOeJmh8WkJrZkYTv32MeZu5z0vipXULkK8dTrd4j6eFbtphQxy7
+	 5ziyE9FLpAB7gIsQmew7hJB9610wLAZVgSrx13WUFX66VF/MPORmkNBanZ/Ie7zRUNg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798652516;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
+	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
+	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=49tETpG3OqtuhnecG6R9btd08CaZDAIzsUwy2Wpqes4=;
+	b=g2wuTMbPDMZZ9B69W8KtVJu7321tvR++d8ThnizEvl0yALdAnQjt2u22mKwT20T5zPpW
+	 K1pL7oCllMAlR4hBVG8naDJtYmYb6gfdh5plbbKOQFvbmuqB1CkzdNRzABLXYuzyoxJsb
+	 5cW/ncl5Wq5Y+YpKz+VP4gn39EHmehsg9lxtwxhfjaywYWBk9QvxPfXdw1xGnpptTrWvq
+	 HQKAqC3GMJqCBi11II8EbksmbEXJBEk+L+fAlJyCR28nZM7KjHLrhGvFULUuyD6ANeZTH
+	 4zYQJG+GQzVIWWOrlf2SZ6gfhxGpb6jUU2M9VBKD/oPCVnYQw78wfNVilMhtP0tGHcQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=morkel.me;
+	spf=pass smtp.mailfrom=morkel.me;
+	dkim=pass header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=selector1 header.b=ujhbYOWr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.94
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11022094.outbound.protection.outlook.com [40.107.209.94])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CC4B606A31F
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 16:48:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CC4B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C999606A31F;
+	Wed, 30 Dec 2026 17:41:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C999606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=morkel.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morkel.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=trYLVNdH
-Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6d1cbe8fcb0so8421740a12.1
-        for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 08:48:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798649335; x=1799254135; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UInVwIh6KzYf1guysdCgHwe0WjKYMXR0KpiqB8AbF8M=;
-        b=trYLVNdHJT3LAKLRDzbUtAVpsMZPa9HpYKr0UFBV49tTVdH2kFl1hgtYdr7adqsrzx
-         6yhM7yDb5d4ctOQIB5iD10r/U2+ntNzyx2T3hPX1M/WMZOXMHHu2eqWxeRl0ErIBQ1VH
-         VCThNSfA26asEYjn6a0eyU3FUMWZ6MDfOE7/KN8qs3r5vngK/GGdQ9oQSGovwMkwh9wH
-         I6ZZMHBMsqhAyICGnLFafGW3R1BLiCYk7OGHkBcjHp/2lN0ihp27k5hnX2uWyzmsF4fJ
-         0bl/a3vfS5nz/B2GQeoxK6viGHuUcGWPkpnbxW51PpEgmsSjpFzUwUyqsZnnxTAnoo+n
-         o1bA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798649335; x=1799254135;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UInVwIh6KzYf1guysdCgHwe0WjKYMXR0KpiqB8AbF8M=;
-        b=JyJJHA9D4KibFpdqDcp4Rozto4ck3GPo8Uhz0GouqLlm0qTVBcRg5F7OH6aAvFziyy
-         FqwV+bEDajujAkTT2YQwbPiFFLUPiqmye/DwlDKeV2Z9J87Jsrmj24yFmg7Zp4pzdqBZ
-         tPixiyIbkwWdyYYACbTjzJ9aENaicSOeqL4dNGBGAW8JTB72DhJE8D/sBXQJf8qn5IEo
-         iimexIAdYA+ENSmW6ffnsFZtMYcFwzMSxf7+QGJT4GRAwod8Nk1/jcKlHzIzVqB5+2O8
-         8rLBo+5dPb9cAH7lA7AFr1m2Q2a/x1PXOVQH9NhhDwSozP8w6tVChs55WWhpnDR8TAr3
-         UyCw==
-X-Forwarded-Encrypted: i=1; AL+hErFWbt0XC7vfPHZes9/wM6DMxtI6oyTRFbGAC1zhg0on6DCsfte2SOYdttNNZqik7fhC/Fyk+2z7PV9VrmXkA6I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwaGKiKYxBtEIEYk+B88CMO15Htdf3ZcL2VMaHDTFyqxwU4zsC
-	xSfoU++Gc/olt96MvHj2gj/NDOqlpzUf84gzBM0ynzlWNHh5n+q4T1k9
-X-Gm-Gg: AZFdTZfVL4E2LaWMIeHKTGTG7rOAn1t+cNqufs3qTnWcHo7yS1nTkGScqUU6S+PwmC9
-	2CRPH7wK5hrjy5R9di/ada3liUxLqGHThf+e9fZifCwvfhQHsM0y52hYfGzba1ZOG9ywvC9FsLa
-	eKtWFqK94qpW/W64alBVsV2F+4ueVcVBisxoQ4Qt42enTyb9QZWvOiU2piCLtbL6k64Bu6zLwWF
-	Nlo0NUJh5xMePzJ3EX60j/kp2780aV4NJLEIbZXm4s0O1/3OHqWKQfj/BjkuOhdK6BH+yQ2umHF
-	v4ZvUOklzbx8fAz6MZ2p/w4CVpj+oDBtwOGn9qtjDzjhXlAK87KLRa5x80YIW72xBZveU+z3tua
-	v+18GY899Cn3+R1N+7oYhzpIGnZo9ZS9o1hrLDxMgMnm0u+StZ9mrsn5J2UFPNBKuQ34G2dwSPo
-	1FGEyRtf5wQOtdJV4V3L6b6CRge3uleZacFyiPyJC9f8jp6YLhcmqd/EsECvHFFOineC6zHVPjt
-	bDeCuEh1PDqlV8z0pKElnttiC1wSTEHMIcSRLXOX4h8ZSgfMbJFvuGFwU1w92RTTn7CVY26Q+ny
-	Mp9GRHYqFcy9+b48zJAJ+pjgIslxptS3DdWzhafbnfhs0hXSWixxvveJUY4LpyZrm8o=
-X-Received: by 2002:a05:6402:13d5:b0:6b3:c089:5806 with SMTP id 4fb4d7f45d1cf-6d2fce4b3d6mr13584373a12.4.1798649334738;
-        Wed, 30 Dec 2026 08:48:54 -0800 (PST)
-Received: from Csonic ([2a02:8108:8721:1300:46f7:9fff:fe45:1ba1])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6cef93c5de6sm9557570a12.29.2026.12.30.08.48.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 08:48:53 -0800 (PST)
-From: Manuel Garcia <1904cruz@gmail.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: Florian Westphal <fw@strlen.de>,
-	John Morkel <john@morkel.me>,
-	netfilter-devel@vger.kernel.org
-Subject: [RFC PATCH nf v2] netfilter: flowtable: offload flows only between bound devices
-Date: Wed, 30 Dec 2026 17:48:49 +0100
-Message-ID: <20261230164849.118304-2-1904cruz@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261230164849.118304-1-1904cruz@gmail.com>
-References: <20261228230337.983633-1-pablo@netfilter.org> <20261229105811.4420-1-1904cruz@gmail.com> <20261230132353.41091-1-john@morkel.me>
- <20261230164849.118304-1-1904cruz@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=selector1 header.b=ujhbYOWr
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Kam7drseJ9h/tBeMYj7b6i2DINQB1uPC0IJoOGyv3E4n/v0kYIncW3/ptw6k2aMDWqSh0Hdubq24CAeH+tXGAisGGowmlvTct1N9x8MwFRSb6T2/V3jgNv4tHq5oJYVPCWwdCQFsq61E/o/Hr+gRL7KGlVzxqGHODqlvFHp7AEyQBr4+mj119QtL8dPDzh/P5PTrBR3Q37rFpNOMiDoeQ/F2pwuDo+W/DVE8+xn/OQkxjjJ+U2XRZBBlQFJJcnYYICl8Q5QXmN5LoLuZ7slrwwnOVWcSX5skRFbMlZ8poGfPLPkTSDLqbfetAsyDxRBeCC6dtqeLrNm58ZpGyCDLsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=49tETpG3OqtuhnecG6R9btd08CaZDAIzsUwy2Wpqes4=;
+ b=EDjjRRmkoRYsragNggyDqXobD4M9l67dyurnLD4zQ/KUfWb6oveB0Bvya4NMhbAXt8wceGyumcXcOrPjd83Xyj6+G/A3AdQDsvzrpcb5BgG/GZEAdvBnfAqWeqs6Ygng/u/pIwxnaflCffBB0xoFHUipzMs188FiyVsVg37j2uYfyQ5Qwwvifpm79KIg4BXGffLYixxix9oe4TbppO5n4iXH0SnW/dzr9U9fwitXfYRoQW5QGmmWSdKcXbpC4OgVvbENDIGb1SGbShOncklm2fhv2OuTggAUsjtDNWrujpGyI8meO08j93ZNTLPki0W/tfCjfQz47VQY6wS4LXoCLg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=morkel.me; dmarc=pass action=none header.from=morkel.me;
+ dkim=pass header.d=morkel.me; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=morkel.me;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=49tETpG3OqtuhnecG6R9btd08CaZDAIzsUwy2Wpqes4=;
+ b=ujhbYOWrgQDBxzj+f05YU+6iAfhVKK6J8LrcqsHxqmjb9mlwQ8EDtMdkjDuUyv/aIwWY263ARGfNwsGQiS2Yye837kVAWvjFQs35Xc8VQRLgdVleb2DJTx3O9wmNDvbwnXTvHIbaxJOPWhGcCBK6t0jNNZy/JuwKFu5tCb3HEtMxB0xXlY2PUzSsRE0bghJRwjTOsRmYHXuPivKpOoFcu6/UuzHvZu5O569rgWb/gQ42BVOEebBLO/m+Xvqvyf6CPr34Muwrdi8pYOylTqDffH1Gb3Imdyx6ZxXiQFFC2z6CU5XetRfmrevuI3gi/OxlwoqkoBkLbNIWu96ldreyJQ==
+Received: from DM4PR12MB7696.namprd12.prod.outlook.com (2603:10b6:8:100::10)
+ by LV8PR12MB9181.namprd12.prod.outlook.com (2603:10b6:408:18d::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.8; Wed, 30 Dec
+ 2026 17:41:48 +0000
+Received: from DM4PR12MB7696.namprd12.prod.outlook.com
+ ([fe80::6e81:43ca:6de8:3389]) by DM4PR12MB7696.namprd12.prod.outlook.com
+ ([fe80::6e81:43ca:6de8:3389%6]) with mapi id 15.21.0779.008; Wed, 30 Dec 2026
+ 17:41:48 +0000
+From: John Morkel <john@morkel.me>
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+CC: Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>, JohnsonRan <johnsonrano@gmail.com>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>, David Ahern <dsahern@kernel.org>, Ido Schimmel
+	<idosch@nvidia.com>, Shuah Khan <shuah@kernel.org>,
+	"netfilter-devel@vger.kernel.org" <netfilter-devel@vger.kernel.org>,
+	"coreteam@netfilter.org" <coreteam@netfilter.org>, "netdev@vger.kernel.org"
+	<netdev@vger.kernel.org>, "linux-kselftest@vger.kernel.org"
+	<linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH nf-next v4 0/8] Add IPv4 over IPv6 and SIT flowtable SW
+ acceleration
+Thread-Topic: [PATCH nf-next v4 0/8] Add IPv4 over IPv6 and SIT flowtable SW
+ acceleration
+Thread-Index: AQHdk83kWob5XfETCU2ELipO8NQXdrdvDQkZgAMTgACAAym2AIAAmDcA
+Date: Wed, 30 Dec 2026 17:41:48 +0000
+Message-ID: <20261230174145.6078-1-john@morkel.me>
+References:
+ <20261207-flowtable-sw-accel-ip6ip-sit-v4-0-7c5cfc0eb94d@oss.qualcomm.com>
+ <010101a2a3a60889-c8f6fa1e-8d83-450a-a0f8-9b10a1de23c7-000000@us-west-2.amazonses.com>
+ <ay1ZGQI2_qd0BVi6@lore-qca>
+ <010101a2a9bcbd54-ff4dca94-5856-4122-beb1-3391e1ce4081-000000@us-west-2.amazonses.com>
+ <ay-GyG8uqw-aCaA0@lore-qca> <20261228081853.51591-1-john@morkel.me>
+ <azTCqNvWzBTTdESu@lore-qca>
+In-Reply-To: <azTCqNvWzBTTdESu@lore-qca>
+Accept-Language: en-GB, en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=morkel.me;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: DM4PR12MB7696:EE_|LV8PR12MB9181:EE_
+x-ms-office365-filtering-correlation-id: 6196ecc3-353d-489d-699e-08df669c2e1c
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|586017|376014|7416014|34096008|261223233116899003|39510400006|366016|1800799024|23010399003|5023799004|56012099006|4143699003|3023799007|38070700021|22082099003|18002099003|7055299009|261026121527099003|261021135927099003|261022105027099003|261026140227099003|261009223027099003|261102123227099003|261028144727099003|261021121427099003|10067099003;
+x-microsoft-antispam-message-info:
+ AplfeceYpKbJazGuB21uwZbSYwQRFFb+5naUJZznHSPgyB3D9b9yonDkeUAoumsANfNGtLq2J6P2Z3jDu32SqP9iHmEo02/5vSmtnWEhfcaKyW54NRsFciwxXgOSOGzUIH9LwPJFUUhkyg72qbBcsk9lEBlpOcEoJAacwh3XojMw6m4GN/XKJPOwMIBdgb6nNRnNcSxqr5goWk7s9UNA3Y/Rs6IWTeeOBTjzslB+2ScdGlCGYjEXgrhIAUImLtXuIAW0d9tRQ4pe9Y2Lcyk+uYT1NpTSiMjofoiJwGh9L2eKWWMD2Yw6JPJ67qoJUDGmqrETBy124ou7Nd5oli/s84k4CpAwuCZe7CoiDSDrWcfDfEzS9+ILWmA+dEPLy9fIYPzt4GBIelbXK9fNpc8rUBO/yMmdEVMtEXJTflKsJ4vScGEVAfXQzA0SA9ylRu4+GvjhFEfLXfgoTFXd3GUxUz5GWB354EdPgi2vxAKqB4htuamJOSR2qciN2JwiWl8wxIePaZ1s15i7XAFr4ka0vp6DShS2/mmNrMHJI8cX5xLxt8hbXdmEOHy99q3nmKav6e/LVJgZff6lcLoHZSYNrAT6qJT6GYUQgEPFLllSJP3H6oVmdYAbqLovxsBtyb3rwbMAq3+heiHi4ACdk9pPKmostVswCyI76zHY9jV7Qit38FDuIg80zd0YSS4aiDUlTKJ8XODbw7BYoCNXs0/BeVq3YKjIVIBNXsKGdXyXZtjdIsqpM6sUGBdX0dFMENox
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM4PR12MB7696.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(586017)(376014)(7416014)(34096008)(261223233116899003)(39510400006)(366016)(1800799024)(23010399003)(5023799004)(56012099006)(4143699003)(3023799007)(38070700021)(22082099003)(18002099003)(7055299009)(261026121527099003)(261021135927099003)(261022105027099003)(261026140227099003)(261009223027099003)(261102123227099003)(261028144727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?utf-8?B?UWlxYzVIUmxtNTdjMEt0dXJleDlXZ0RGeWtjM0tMY2trUG52NXNiTTYwbXhx?=
+ =?utf-8?B?SW9KMGh6TnBtSzhXcjM0L0lzNVVST2xFNHJPOUg2N3JMeGJVdjN0YmpObk1J?=
+ =?utf-8?B?aGV3RWtnZmZJMGFReHUycnpHRkUvbjFZcTROU3paT3Z5ZzlDVUh2MHlQUHk5?=
+ =?utf-8?B?SDhYcjJZVEdJYVZGaXYrdzVWS2JUbkp2RGtCNjhwcUxBUlkzQjdpa2UzM0xr?=
+ =?utf-8?B?dmxPenppdkxxOU5QTlV4dXo1RHZWdml6SUtGaS9YNDhOMHh6djVEMU5EZ0JB?=
+ =?utf-8?B?VXJUVFFHOC95UGtUR2gxRTVYKzFuTXBIK0NDLzN4cFJlTzR2cXBLdXpWaDkv?=
+ =?utf-8?B?OXRNS3dnRmdWTGZYdWg4VnNTRS9aU2lyOG94Q3EyaFRBVVhSa3c5NWphaTFi?=
+ =?utf-8?B?U1RxbldLVFhNMkM4WFU3TGxwT2dXUlUrc3BLSnNYbENLcE1iT2ZKZExWVFVB?=
+ =?utf-8?B?cEovTnhLTmZ1dGVjVWlnekZ2aDZybTNCYnRpbTgxRzNrSjJpdGpoOWFadXFE?=
+ =?utf-8?B?Vlh6RFNGV2R1NzhtbHZtYk1ickxXWi93TzRwSGlkVlp0aVYxT1JENEVqVGNl?=
+ =?utf-8?B?dnJMbE5hL0dJdW5MVjRndkY5Q0FQbGxQUG5FVzJ2Qk15ZU1JOWVmRkF1R01K?=
+ =?utf-8?B?UGtMYTlTa3djWVFaMU9lK3huZ0xHSXlVczVHZnRyYUxDNC9DR3hLU2Ntc0xJ?=
+ =?utf-8?B?WXVVbVpYZW84TThXTkFLN3hsdTZMYWpHY2YzL0tZUk8yN2dEbmxBaXBnVDZG?=
+ =?utf-8?B?QjdyM1hMU3FyeDEycG1uenhuV1Rib0FabUxPWUF0Y2habW1tT0Q1VTJKUzhU?=
+ =?utf-8?B?Ni9BbUpoMHhCTTVIbVozZzVsVVZkeGdZaUVGOTl2QnRKa0NqbXNGMnI1QStD?=
+ =?utf-8?B?MVZFTkg0UThIaCtrUXh0eDBnV1UwOGIwNnFDd1E4dWlSMiswTHc2ME5HY1BO?=
+ =?utf-8?B?K2UvUlk0L1habFhHczZhOEVBUmdMeUU1Z2VjSmMxWFMzQ3BlbW5PT2hrLzlE?=
+ =?utf-8?B?YmVCVkR1ZENoOSsxVllrWkpjTmJWUTlTWHk3NmdER2wzdzhOTnJDKzFaQWFI?=
+ =?utf-8?B?ZzRPSXkrY0dLR1pMYjJrSHFSWG9hcmtxTSt6OCtLUDd0eXpBS0d1ZzhDc2NJ?=
+ =?utf-8?B?RU5lQ1UwQjk4MWtSamJnR2d0Q25teFFuRHVpeUhGdWJNdk5sU3UzdDljb1pX?=
+ =?utf-8?B?UXhtbGdBNDhHOGhBL2hiK3Q1SXYzVldvZGxhRU50bkZvdXlUSFhyVDFBcjVx?=
+ =?utf-8?B?YjZ5K2RlM3RIdmdJU09SbHE1b0gwYkRnNENwZ3hsQzd4UE9KSytnNVVEd2xh?=
+ =?utf-8?B?Q2ppV0drQ3JYaFBmaDlpekpRWUVMWUVWTVlkaVBmU2FwdStuZCtDMXd4aWU2?=
+ =?utf-8?B?VG5tanpmd1YrZXpkbVRHUEN6MCszSVRKckgwd0FLdTZPeHRpVEJCRVNTWkNF?=
+ =?utf-8?B?aE4xandndXV6c1R4SWJJS1RUNXFLQUFQMjBjd0pHU1BpTHhxN1pTZTdkY3ln?=
+ =?utf-8?B?V3FiUjB0YmhDSUdJcDQvaEtmV0JUSWtyMmpZa01JUTFIMFY3endRRWlyU1Jm?=
+ =?utf-8?B?TEVJZnJPRWc3MVJEUnZSVmQvOGluZlV6TkhFVjNrOE9CVFJhdGxVakZEK1lk?=
+ =?utf-8?B?SitTVm1zU2FOdElBbGFYc1dyTjhMS3dSeFFTbEEwQVFpS2pKYndnVitqdkhL?=
+ =?utf-8?B?VnpnbHFyUmRrM0d0Z1VoOWNpUEx3Y1hFUWJleXpCVUROV1hQWWxnREZvUG5S?=
+ =?utf-8?B?cUxsL0JSeEFUTS90d0w4aUc2VGVHVk51eVZiakMxdThDeHUvcjdjUStFUElm?=
+ =?utf-8?B?bHNyWnFRNmsyMlU0Q3p6c0xPejFkN1VYQVRhdWNscGJYd2xMbVU4eitkVzZR?=
+ =?utf-8?B?OFJBSXhTZWFxTGRmM29ld2xLckRnNzNOQnorU3FSa2p1d0Vic2VxSnlQVjBw?=
+ =?utf-8?B?cVB0ZEQySlN5VG5aVmdaek5LTzJQZHFlRGVhTVR1RGhJYXQvTFIxSWwzL1V3?=
+ =?utf-8?B?OW93dzhKcHY4dktWUE9kRlVvQlJnUVBab21TV3ljcTZUNHNHS0dzbHFZYll6?=
+ =?utf-8?B?cnlaU3ppaDRWUTRHYXBmNEJ6MVZKb1p6YVU0QzIwRUpmM213bERaOVFKcUND?=
+ =?utf-8?B?N0FmYW1QaWVuS0pPRkFkZUNNd1B0emlpbWVFSjVQNlROV2JsK205MFQ5elZB?=
+ =?utf-8?B?am1FMTZ4RUNieUxreWl5SGJlZ3lBNi9sR05IL3pSd1Vxd2tLRmJtNkpYT0s5?=
+ =?utf-8?B?Q0d2OHM1WDB3N0hoRng5YTk0S21JblBBTEgwUUMxckozZ0VDeGhOQjFzcXRX?=
+ =?utf-8?Q?YwMnbjkDdFQ11Fgue4?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -99,238 +167,67 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-OriginatorOrg: morkel.me
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR12MB7696.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6196ecc3-353d-489d-699e-08df669c2e1c
+X-MS-Exchange-CrossTenant-originalarrivaltime: 30 Dec 2026 17:41:48.4022
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: fac9532f-2edd-4334-99ce-3670bc1ffa49
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: OeQjbFjTqC5nncwMUyUmb4tARJAcvjEZLprOX7l91HtKHIvMgSVQhaiQu5Eg51EQ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9181
 
-Unbinding a device flushes its flows from the hardware. Rules that still
-run can add them again right away: a device leaves the hook_list of the
-flowtable only after it was unbound, and when the whole flowtable is
-deleted, the old rules run on until the grace period ends. The callbacks
-of the other devices are still bound then. Where they share one table in
-the driver, as in mtk_eth_soc and airoha, they take the flow, and it is
-back in the hardware after the only flush that would have found it.
-
-If a device is taken out or renamed, its connections stay offloaded until
-they end or the other device they use is unbound. If the flowtable is
-deleted, nothing removes the entries from the driver anymore.
-
-Keep a list of the bound devices under flow_block_lock, and offload a flow
-only if both of its devices are on it. The flush and the removal from the
-list happen in one write section, so a flow that is offloaded before is
-flushed, and one that comes later stays in software. If the device comes
-back, a later refresh can offer the flow again.
-
-Set up the callbacks under the same lock. Otherwise a worker could find a
-device on the list that has no callback yet, and offload only the other
-direction.
-
-The list holds the devices of the flowtable, not those that own the
-callbacks. With DSA, the user port is bound and its callback belongs to the
-conduit. iifidx names the user port as well, so the two match.
-
-act_ct has callbacks but binds no devices. Its flowtable type has no
-->setup(), and its flows are not checked.
-
-If a driver goes away in flow_indr_dev_unregister(), the device stays on
-the list. It is still in the flowtable, the unbind to come flushes its
-flows, and when a driver registers again, the core may replay the callback
-without a new bind.
-
-Tested in a VM with lockdep, 12 UDP connections between two devices of a
-flowtable with four or five, 100 us to remove a rule, and a netdevsim that
-was given one flow table for all of them. Runs in which rules were in that
-table afterwards:
-
-                                                before      after
-  one of the two devices taken out              8 of 8     0 of 8
-  flowtable deleted                           12 of 20    0 of 20
-  DSA user port (dsa_loop) taken out            8 of 8     0 of 8
-  flowtable with a DSA user port deleted       5 of 16    0 of 16
-
-12 connections through act_ct are offloaded as before.
-
-On a BPI-R4 Pro (MT7988, mtk_eth_soc), 12 UDP connections from eth1 to a
-WLAN device, rules were left in 4 of 25 rounds after the flowtable was
-deleted, and in 0 of 25 with this patch.
-
-John Morkel ran the firewall restart of OpenWrt in QEMU with airoha_eth,
-two VLANs on one port and no added delays. Rules were left in 4 of 4 runs
-without this patch, and in 0 of 16 with his port of its first version [1].
-
-Found by reading the code with an AI assistant (Claude), which also wrote
-the patch and ran the tests.
-
-[1] https://lore.kernel.org/netfilter-devel/20261230132353.41091-1-john@morkel.me/
-
-Signed-off-by: Manuel Garcia <1904cruz@gmail.com>
----
-Applies to nf 4fce10a18a46 plus "[PATCH nf,v4] netfilter: flowtable: force a
-cleanup before unbinding flow_block", with or without the diff from my reply
-to it. If a device is taken out and added back while an add is waiting, the
-check of NF_FLOW_HW_DEAD under the lock from that diff is needed as well.
-
-Our numbers are with that diff, before and after this patch. On the BPI-R4
-Pro, the flowtable module was backported to a 7.3.10 kernel with other local
-patches, one of which makes removing a rule about 100 us slower.
-
-v2: rebased on v4 of the cleanup patch. The former 1/2 is dropped, the lock
-    is now held for the whole add.
-v1: https://lore.kernel.org/netfilter-devel/20261228123005.9087-3-1904cruz@gmail.com/
-
- include/net/netfilter/nf_flow_table.h |  3 +-
- net/netfilter/nf_flow_table_core.c    |  1 +
- net/netfilter/nf_flow_table_offload.c | 71 ++++++++++++++++++++++++---
- 3 files changed, 68 insertions(+), 7 deletions(-)
-
-diff --git a/include/net/netfilter/nf_flow_table.h b/include/net/netfilter/nf_flow_table.h
-index 5b0d608df2..d61cc423e7 100644
---- a/include/net/netfilter/nf_flow_table.h
-+++ b/include/net/netfilter/nf_flow_table.h
-@@ -82,7 +82,8 @@ struct nf_flowtable {
- 	const struct nf_flowtable_type	*type;
- 	struct delayed_work		gc_work;
- 	struct flow_block		flow_block;
--	struct rw_semaphore		flow_block_lock; /* Guards flow_block */
-+	struct list_head		offload_devs;	/* devices bound to flow_block */
-+	struct rw_semaphore		flow_block_lock; /* Guards flow_block, offload_devs */
- 	possible_net_t			net;
- };
- 
-diff --git a/net/netfilter/nf_flow_table_core.c b/net/netfilter/nf_flow_table_core.c
-index 619e9775d4..c6d3f7d3a9 100644
---- a/net/netfilter/nf_flow_table_core.c
-+++ b/net/netfilter/nf_flow_table_core.c
-@@ -723,6 +723,7 @@ int nf_flow_table_init(struct nf_flowtable *flowtable)
- 
- 	INIT_DELAYED_WORK(&flowtable->gc_work, nf_flow_offload_work_gc);
- 	flow_block_init(&flowtable->flow_block);
-+	INIT_LIST_HEAD(&flowtable->offload_devs);
- 	init_rwsem(&flowtable->flow_block_lock);
- 
- 	err = rhashtable_init(&flowtable->rhashtable,
-diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
-index ea1e2b7637..e2014d430b 100644
---- a/net/netfilter/nf_flow_table_offload.c
-+++ b/net/netfilter/nf_flow_table_offload.c
-@@ -974,11 +974,51 @@ static void flow_offload_tuple_del(struct flow_offload_work *offload,
- 			      &offload->flowtable->flow_block.cb_list);
- }
- 
-+struct nf_flow_offload_dev {
-+	struct list_head	list;
-+	int			ifindex;
-+};
-+
-+static struct nf_flow_offload_dev *
-+nf_flow_offload_dev_find(const struct nf_flowtable *flowtable, int ifindex)
-+{
-+	struct nf_flow_offload_dev *odev;
-+
-+	lockdep_assert_held(&flowtable->flow_block_lock);
-+
-+	list_for_each_entry(odev, &flowtable->offload_devs, list) {
-+		if (odev->ifindex == ifindex)
-+			return odev;
-+	}
-+
-+	return NULL;
-+}
-+
-+/* Unbinding a device flushes the flows that use it. One that is added later
-+ * must stay in software: the callbacks of the other devices may still take it,
-+ * and no flush would find it.
-+ */
-+static bool nf_flow_offload_devs_bound(const struct nf_flowtable *flowtable,
-+				       const struct flow_offload *flow)
-+{
-+	/* act_ct has callbacks, but no bound devices. */
-+	if (!flowtable->type->setup)
-+		return true;
-+
-+	return nf_flow_offload_dev_find(flowtable,
-+					flow->tuplehash[0].tuple.iifidx) &&
-+	       nf_flow_offload_dev_find(flowtable,
-+					flow->tuplehash[1].tuple.iifidx);
-+}
-+
- static int flow_offload_rule_add(struct flow_offload_work *offload,
- 				 struct nf_flow_rule *flow_rule[])
- {
- 	int ok_count = 0;
- 
-+	if (!nf_flow_offload_devs_bound(offload->flowtable, offload->flow))
-+		return -ENOENT;
-+
- 	ok_count += flow_offload_tuple_add(offload, flow_rule[0],
- 					   FLOW_OFFLOAD_DIR_ORIGINAL);
- 	if (test_bit(NF_FLOW_HW_BIDIRECTIONAL, &offload->flow->flags))
-@@ -1219,7 +1259,8 @@ static int nf_flow_table_block_setup(struct nf_flowtable *flowtable,
- 	struct flow_block_cb *block_cb, *next;
- 	int err = 0;
- 
--	down_write(&flowtable->flow_block_lock);
-+	lockdep_assert_held_write(&flowtable->flow_block_lock);
-+
- 	switch (cmd) {
- 	case FLOW_BLOCK_BIND:
- 		list_splice(&bo->cb_list, &flowtable->flow_block.cb_list);
-@@ -1234,7 +1275,6 @@ static int nf_flow_table_block_setup(struct nf_flowtable *flowtable,
- 		WARN_ON_ONCE(1);
- 		err = -EOPNOTSUPP;
- 	}
--	up_write(&flowtable->flow_block_lock);
- 
- 	return err;
- }
-@@ -1302,6 +1342,7 @@ int nf_flow_table_offload_setup(struct nf_flowtable *flowtable,
- 				struct net_device *dev,
- 				enum flow_block_command cmd)
- {
-+	struct nf_flow_offload_dev *odev = NULL;
- 	struct netlink_ext_ack extack = {};
- 	struct flow_block_offload bo;
- 	int err;
-@@ -1309,6 +1350,14 @@ int nf_flow_table_offload_setup(struct nf_flowtable *flowtable,
- 	if (!nf_flowtable_hw_offload(flowtable))
- 		return nf_flow_offload_xdp_setup(flowtable, dev, cmd);
- 
-+	if (cmd == FLOW_BLOCK_BIND) {
-+		odev = kmalloc_obj(*odev, GFP_KERNEL_ACCOUNT);
-+		if (!odev)
-+			return -ENOMEM;
-+
-+		odev->ifindex = dev->ifindex;
-+	}
-+
- 	down_write(&flowtable->flow_block_lock);
- 
- 	if (cmd == FLOW_BLOCK_UNBIND)
-@@ -1321,12 +1370,22 @@ int nf_flow_table_offload_setup(struct nf_flowtable *flowtable,
- 		err = nf_flow_table_indr_offload_cmd(&bo, flowtable, dev, cmd,
- 						     &extack);
- 
--	up_write(&flowtable->flow_block_lock);
-+	if (err >= 0)
-+		err = nf_flow_table_block_setup(flowtable, &bo, cmd);
- 
--	if (err < 0)
--		return err;
-+	if (cmd == FLOW_BLOCK_UNBIND) {
-+		odev = nf_flow_offload_dev_find(flowtable, dev->ifindex);
-+		if (odev)
-+			list_del(&odev->list);
-+	} else if (err >= 0) {
-+		list_add_tail(&odev->list, &flowtable->offload_devs);
-+		odev = NULL;
-+	}
- 
--	return nf_flow_table_block_setup(flowtable, &bo, cmd);
-+	up_write(&flowtable->flow_block_lock);
-+	kfree(odev);
-+
-+	return err;
- }
- EXPORT_SYMBOL_GPL(nf_flow_table_offload_setup);
- 
--- 
-2.43.0
-
+SGkgTG9yZW56bwoKPiBJIHdvdWxkIHByZWZlciB0byBrZWVwIGN1cnJlbnQgc2VyaWVzIGFzIGl0
+IGlzIGFuZCB0aGVuIGFsaWduIGFsbCB0aGUgdHVubmVsCj4gaW1wbGVtZW50YXRpb25zIChJUElQ
+LCBJUDZJUDYsIFNJVCwgZWNjKS4gaW4gYSBkZWRpY2F0ZWQgc2VyaWVzLgoKRmluZSB3aXRoIG1l
+LiBJIGhhdmUgcGF0Y2hlcyBmb3IgYWxsIHRocmVlIGFuZCBjYW4gc2VuZCB0aGVtIHRvIG5mLW5l
+eHQKb25jZSB5b3VyIHNlcmllcyBpcyBpbi4KCj4gTW9yZW92ZXIsIGFyZSB5b3UgbWVhc3VyaW5n
+IGFueSB0aHJvdWdocHV0IHBlbmFsdGllcyB3aXRoIHRoZSBjdXJyZW50Cj4gYXBwcm9hY2g/IEp1
+c3QgY3VyaW91cy4KCkkgaGFkbid0LCBidXQgaGVyZSBhcmUgc29tZSBudW1iZXJzIGZyb20geW91
+ciBicmFuY2ggYXQgZjAwOTBjYjhmOGU4ICh2NQpiZWxvdykuIFRoZXJlIGlzIGEgcGVuYWx0eSwg
+YW5kIGl0J3MgbGFyZ2VzdCB3aGVuIG5vdGhpbmcgbWVyZ2VzIHRoZQpwYWNrZXRzIGJlZm9yZSB0
+aGUgcm91dGVyIGZvcndhcmRzIHRoZW0uIFRoaXMgaXMgaXBlcmYzIHdpdGggZm91ciBUQ1AKZmxv
+d3MgdGhhdCB0aGUgcm91dGVyIGVuY2Fwc3VsYXRlcywgY29tcGFyZWQgd2l0aCBuZXQtbmV4dCAo
+NTJlYTc4OTVjNTM3LAp5b3VyIGJyYW5jaCdzIGJhc2UpLiBUU08gaXMgb2ZmIGV2ZXJ5d2hlcmUg
+YW5kIEdSTyBpcyBvZmYgb24gdGhlIHJvdXRlcidzCnBvcnRzLiBUaGUgY2xpZW50J3MgTVRVIGlz
+IDE0MDAsIGFuZCB0aGUgaW5ldCBmbG93dGFibGUgaGFzIGJvdGggcG9ydHMKYW5kIHRoZSB0dW5u
+ZWwgZGV2aWNlLiBUaGVzZSBhcmUgbWVkaWFucyBvZiBzaXggcnVucyBvdmVyIHR3byBib290cywg
+YW5kCiJ+MCUiIG1lYW5zIG5vIHNpZ25pZmljYW50IGRpZmZlcmVuY2U6CgogIFRDUCB0aHJvdWdo
+cHV0IHZzIG5ldC1uZXh0ICAgICAgICB2NSAgICAgdjUgKyBteSBwYXRjaGVzCiAgU0lULCB0b3Mg
+aW5oZXJpdCAgICAgICAgICAgICAgICAtNDElICAgICAgICAgICAgICAgICB+MCUKICBTSVQsIDZy
+ZCAgICAgICAgICAgICAgICAgICAgICAgIC00OSUgICAgICAgICAgICAgICAgIH4wJQogIFNJVCwg
+NnRvNCAgICAgICAgICAgICAgICAgICAgICAgLTQwJSAgICAgICAgICAgICAgICAgfjAlCiAgU0lU
+LCBJU0FUQVAgICAgICAgICAgICAgICAgICAgICAtNDQlICAgICAgICAgICAgICAgICB+MCUKICBJ
+UElQLCB0b3MgaW5oZXJpdCAgICAgICAgICAgICAgICB+MCUgICAgICAgICAgICAgICAgKzg4JQog
+IElQNklQNiwgZGVmYXVsdCBlbmNhcGxpbWl0ICAgICAgIH4wJSAgICAgICAgICAgICAgICArNzMl
+CiAgSVA2SVA2LCB0Y2xhc3MgaW5oZXJpdCAgICAgICAgICAgfjAlICAgICAgICAgICAgICAgICs4
+NSUKCk1haW5saW5lIGFscmVhZHkgbGVhdmVzIHRoZSBJUElQIGFuZCBJUDZJUDYgY2FzZXMgaW4g
+dGhlIHNsb3cgcGF0aCwgc28gdjUKZG9lc24ndCBjaGFuZ2UgdGhvc2Ugcm93cy4gVGhlIGdhaW4g
+aXMgd2hhdCBzb2Z0d2FyZSBvZmZsb2FkIHdvdWxkIGdpdmUKdGhlbS4KCldpdGggR1JPIG9uIHRo
+ZSByb3V0ZXIncyBwb3J0cywgdGhlIGRlZmF1bHQgZm9yIG1vc3QgTklDcywgdjUgaXMgYWJvdXQg
+NCUKc2xvd2VyIHRoYW4gbmV0LW5leHQgaW4gdGhlIGZvdXIgU0lUIGNhc2VzIGFuZCB1c2VzIGFi
+b3V0IDYlIG1vcmUgQ1BVIHBlcgpieXRlLiBXaXRoIEdSTyBvZmYgb24gdGhlIHBvcnRzLCBidWxr
+IFRDUCB0aGF0IHRoZSByb3V0ZXIgZGVjYXBzdWxhdGVzIGlzCjEyJSBzbG93ZXIgb24gdjUsIGFs
+dGhvdWdoIHRoZSB0dW5uZWwgZGV2aWNlIHN0aWxsIG1lcmdlcyBpdCBieSBkZWZhdWx0LgpNeSBw
+YXRjaGVzIGdhaW4gbGl0dGxlIGluIGVpdGhlciBjYXNlLiBTbyB0aGUgcGVuYWx0eSBtYXR0ZXJz
+IG1vc3RseSBmb3IKdHJhZmZpYyB0aGF0IEdSTyBjYW4ndCBtZXJnZTogZm9yIHRoZSBmb3VyIFNJ
+VCBjYXNlcywgdjUgZW5jYXBzdWxhdGVkIDM4JQpmZXdlciBzbWFsbCBVRFAgcGFja2V0cyB0aGFu
+IG5ldC1uZXh0LCBhbmQgdjUgd2l0aCBteSBwYXRjaGVzIDYlIGZld2VyLgoKVGhlc2UgYXJlIGFy
+bTY0IFFFTVUgZ3Vlc3RzLCBzb2Z0d2FyZSBmbG93dGFibGUgb25seSwgd2l0aCBhbGwgb2YgdGhl
+CnJvdXRlcidzIHdvcmsgb24gb25lIENQVS4gVGFrZSB0aGUgcGVyY2VudGFnZXMgYXMgYSByb3Vn
+aCBndWlkZSwgbm90CmFzIHJvdXRlciBzcGVlZHMuIEkgZGlkbid0IG1lYXN1cmUgNGluNi4KClBs
+YWluIFNJVCwgd2hpY2ggdjUgZG9lcyBvZmZsb2FkLCBmb3J3YXJkZWQgYWxtb3N0IDUwJSBtb3Jl
+IHNtYWxsIFVEUApwYWNrZXRzIHRoYW4gbmV0LW5leHQuCgpXaGVuIHRoZSByb3V0ZXIgZGVjYXBz
+dWxhdGVzLCB2NSBhbHNvIGFkZHMgYSBjb3N0IG15IHBhdGNoZXMgZG9uJ3QKcmVtb3ZlOiBuZl9m
+bG93X29mZmxvYWRfaXBfaG9vaygpIGxvb2tzIHVwIHRoZSBpbm5lciBoZWFkZXIgb2YgZWFjaCBT
+SVQKcGFja2V0LCB3aGljaCBuZXZlciBtYXRjaGVzIGZvciB0aGUgZm91ciBTSVQgY2FzZXMgaW4g
+dGhlIHRhYmxlLiBXaXRoIG15CnBhdGNoZXMgYXBwbGllZCwgdGFraW5nIElQUFJPVE9fSVBWNiBv
+dXQgb2YgbmZfZmxvd19pcDRfdHVubmVsX3Byb3RvKCkKbWFkZSBUQ1AgOSB0byAxMSUgZmFzdGVy
+IGZvciAidG9zIGluaGVyaXQiIGFuZCA2cmQsIHRoZSBvbmx5IHR3byB0ZXN0ZWQuClRoYXQgaXMg
+ZnJvbSBhIHNlY29uZCBydW4sIGFzIHRoZSBmaXJzdCB3YXMgdG9vIG5vaXN5IHRvIHVzZS4gUGxh
+aW4gU0lUCm5lZWRzIHRoYXQgbG9va3VwLCBzbyBJIGhhdmUgbm8gZml4IHRvIHN1Z2dlc3QuCgpD
+b3VsZCB0aGUgY29tbWl0IG1lc3NhZ2Ugb2YgdGhlIFNJVCBwYXRjaCBtZW50aW9uIHRoYXQgInRv
+cyBpbmhlcml0IiwKNnJkLCA2dG80LCBJU0FUQVAgYW5kIEZPVS9HVUUsIGFtb25nIG90aGVycywg
+bG9zZSBzb2Z0d2FyZSBvZmZsb2FkIHVudGlsCnRoZSBkZWRpY2F0ZWQgc2VyaWVzPwoKSm9obgo=
