@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.216.245.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798633964;
-	b=KH/7wwlaMx3r/W6xI0ttAoUyzBqty+zQqX5w/9vfe5OAvzuIO6adofXxGZiYB7BfeS0m
-	 Opl1exeEEEi3cbLC/ooz3YOPTK2Hv+hhzYCCOU9WclveaVG5x2H0vpVJDeMP7Y620odeq
-	 XfVW6D2ZWv0wpjx2Ax01zd3dRITG10yrThLL+pD1XcOnrRGorjyZaURnFyT+F3TTK38Zx
-	 AL0Gkh/wCTp1RpFwLy4MlVhOjW7m+nPp240GBuV1NZs4OTwjj9WrUeHrw6mNLb3KaQNYe
-	 tPoX+z+nJ8vCkTyMKphV9vkBVMQ3Z1DWrUhp2+xXshw/JGlSyQWFB39/Yc/MXFKsBNw==
+	t=1798633965;
+	b=M5qaEcXIwjdCjUXovNvr/qztEyVvAQ358k6pJlOTWvRTAyOPJ0Nb+O/8MVDTOhR4G0co
+	 MdJ+v3ToKzyotYF4nccy8jyygNm9xRKy7WjiP3j2AWYDyzl+i3UTcv57/amrJNbEsmF9/
+	 y0amuveJ3b0hBGrm9l/8ZubO0c6DwT3vKdUqyIMS3Rt2eGn3KUEIQaiIh1qrsXKuFD9ig
+	 IQMxFSF9jjo5RgO0QPPrILRSfnpXX2BizDiRzHhG/pI6ns+XhZpq6mgV7Bj5RdzOrfd+T
+	 kCe3x0ZNIchaEn5SXkRqZnhyrWs0+A0ltDtqGNR5IK6m5RAfhGRdpV+wFwhgqok0rMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798633964;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798633965;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=nacgZZWfOaSpo/nhvvyKA3A2gVq82YEQsTZO0R0VqSk=;
-	b=gA2WGLx9X/58BoEjGJ87u7fJr8WtcBc/cJ+lmTshKAuQhSw2qSQxzYgdZvNv7mhQFPy/
-	 /3QCkF0HtW2uvEtKR8lnhaUxP2b5cNg3DpnS4faap+Cs9olC6r1Jt/RJ/EqQ+btv5FNae
-	 +rfQkq2zjTC+qJrYBIZP8fn18CrLt1l6rGAtbRY7dqjutc9WmnqjMG63IYE8fDfwH1dn/
-	 gmwj9OOcwMrSzNzRUxEFoIntHZ2JeuNClNnBfVcxZCkLJjaNbzyi8NLTMwt4d48rlXaUD
-	 k8IDSTX2boWf7tvioCnEHW7lcK7ULDCnoMUWLIAJeSbktnXmn6BPsgCIrGu6u6xO68w==
+	bh=0LYDLZ3bHuNtsfRiCjZwjyIBHsP4EBkkxvZQnxTwjHo=;
+	b=fH3PjUMw64mF76/zEfPtX2ouYjbcHxUviRVtfS8ctzvqgBmP5oSxcBms8XRO5sTjUx40
+	 lqkQWfEPv3RrwNj/+15YwOwz8fRyiPtblkR5HTS1JFC4W2OpW6D9f1USD1g5bE5WOKfTK
+	 IegChIC8HbHfuWqfEIm9YN/XtWQ7mX1NQkvfH2LkNCupFQIy2/xMt4Cq2uN4K1X5L+olJ
+	 cxeaYk009161VLYsuyxHzy1ncAZlrIPJmWJQc1FCChAnPfqBLkhr1ChzPZ80UHXswrhem
+	 8HidOD4Tc+S5NVWCu/KD9t+yzjerdvibPcph5cclrrcUZCjLcHBKs+4vtmfC6PkCjtQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=strlen.de;
 	spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc;
@@ -25,19 +25,19 @@ Received: from Chamillionaire.breakpoint.cc (Chamillionaire.breakpoint.cc [91.21
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFAC606A335
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 12:32:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AFAC606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FFAB606A335
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 12:32:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FFAB606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=strlen.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=Chamillionaire.breakpoint.cc
 Received: by Chamillionaire.breakpoint.cc (Postfix, from userid 1003)
-	id D4F6B603E2; Wed, 30 Dec 2026 13:32:41 +0100 (CET)
+	id 8E5D1603D9; Wed, 30 Dec 2026 13:32:37 +0100 (CET)
 From: Florian Westphal <fw@strlen.de>
 To: <netfilter-devel@vger.kernel.org>
 Cc: Florian Westphal <fw@strlen.de>
-Subject: [PATCH nft 2/8] netlink_delinearize: don't return stack garbage when no expression parser matches
-Date: Wed, 30 Dec 2026 13:32:17 +0100
-Message-ID: <20261230123223.19004-3-fw@strlen.de>
+Subject: [PATCH nft 1/8] expr: tolerate non-byte divisible constant expressions
+Date: Wed, 30 Dec 2026 13:32:16 +0100
+Message-ID: <20261230123223.19004-2-fw@strlen.de>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261230123223.19004-1-fw@strlen.de>
 References: <20261230123223.19004-1-fw@strlen.de>
@@ -54,71 +54,49 @@ Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 LLM finding:
-  struct netlink_parse_ctx ctx, *pctx = &ctx;
-  // ctx is a local stack variable with NO
-  // initialiser — every field has an
-  // indeterminate (garbage) value.
+ `constant_expr_join` computes the stack-buffer size as
+ `(e1->len + e2->len) / BITS_PER_BYTE` but splits the export into
+ `e1->len / BITS_PER_BYTE` and `e2->len / BITS_PER_BYTE` bytes each; when
+ neither operand length is a multiple of 8, the two truncated quotients
+ sum to less than the total, leaving a trailing byte of `data[]`
+ uninitialised and driving a zero-length call into `mpz_export`
+ where `(…+size−1)/size` divides by zero.
 
-  pctx->rule = rule_alloc(&netlink_location, &h);
-  pctx->table = table_cache_find(...);
-
-  if (netlink_parse_expr(nle, pctx) < 0)
-    ── in netlink_parse_expr ──
-    for (i = 0; i < array_size(netlink_parsers); i++) { ... }
-        // loop completes: no parser matches
-        // (e.g. corrupted/unknown nle)
-        netlink_error(ctx, &loc,
-                   "unknown expression type '%s'", type);
-                   // logs error but does NOT set
-                   // ctx->stmt
-    // returns 0 (success) — the < 0 check
-    // in the caller is dead code
-    return 0;
-
-  ── back in netlink_parse_set_expr ──
-  // 0 < 0 is false
-  init_list_head(&pctx->rule->stmts);
-  rule_free(pctx->rule);
-  return pctx->stmt;
-  // READS ctx->stmt which was never
-  // assigned — indeterminate stack
-  // value returned to the caller
-
-Init the ctx to all-zeroes and return -1 in case no parser
-matches.
-
-Note that this would need a new expression in the kernel that
-isn't supported by the nftables binary, and an alternative
-nftables client that did install a rule with that expression,
-so this isn't a real-world-issue.
+I can't spot a constant_expr that would not end on a byte boundary,
+but then again lets just change this to accept such inputs.
 
 Signed-off-by: Florian Westphal <fw@strlen.de>
 ---
- src/netlink_delinearize.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ src/expression.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/src/netlink_delinearize.c b/src/netlink_delinearize.c
-index 81763206f136..804059bb2921 100644
---- a/src/netlink_delinearize.c
-+++ b/src/netlink_delinearize.c
-@@ -1991,7 +1991,7 @@ static int netlink_parse_expr(const struct nftnl_expr *nle,
- 	}
- 	netlink_error(ctx, &loc, "unknown expression type '%s'", type);
+diff --git a/src/expression.c b/src/expression.c
+index 870c7ee1db7d..ba3d7f0ff684 100644
+--- a/src/expression.c
++++ b/src/expression.c
+@@ -508,16 +508,17 @@ struct expr *constant_expr_alloc(const struct location *loc,
  
--	return 0;
-+	return -1;
- }
- 
- static int netlink_parse_rule_expr(struct nftnl_expr *nle, void *arg)
-@@ -2013,7 +2013,7 @@ struct stmt *netlink_parse_set_expr(const struct set *set,
- 				    const struct nft_cache *cache,
- 				    const struct nftnl_expr *nle)
+ struct expr *constant_expr_join(const struct expr *e1, const struct expr *e2)
  {
--	struct netlink_parse_ctx ctx, *pctx = &ctx;
-+	struct netlink_parse_ctx ctx = {}, *pctx = &ctx;
- 	struct handle h = {};
+-	unsigned int len = (e1->len + e2->len) / BITS_PER_BYTE, tmp;
++	unsigned int len1 = div_round_up(e1->len, BITS_PER_BYTE);
++	unsigned int len2 = div_round_up(e2->len, BITS_PER_BYTE);
++	unsigned int len = len1 + len2;
+ 	unsigned char data[len];
  
- 	handle_merge(&h, &set->handle);
+ 	assert(e1->etype == EXPR_VALUE);
+ 	assert(e2->etype == EXPR_VALUE);
+ 
+-	tmp = e1->len / BITS_PER_BYTE;
+-	mpz_export_data(data, e1->value, e1->byteorder, tmp);
+-	mpz_export_data(data + tmp, e2->value, e2->byteorder,
+-			e2->len / BITS_PER_BYTE);
++	mpz_export_data(data, e1->value, e1->byteorder, len1);
++	mpz_export_data(data + len1, e2->value, e2->byteorder,
++			len2);
+ 
+ 	return constant_expr_alloc(&e1->location, &invalid_type,
+ 				   BYTEORDER_INVALID, len * BITS_PER_BYTE,
 -- 
 2.56.1
 
