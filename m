@@ -1,71 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.222.60
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798613901;
-	b=p762EVEJfdAH6aEupMt/gJ4AAzAscIyO8+tvXSJTTRyYRizxJ28+mxYZB8l+yicmRhZ8
-	 uXj+Dez8HIDvnI2VPvOWMwBM8OX4iBarRYoEO6ddHk4+ZaKTC5q/vNdeu2eJ7JuBNpFiR
-	 p7sN7vXv5yITBchEVr3N22esMwOllLyOVt6NKjY7YADMNirOvB/wVTBej7P54wErTw1Ii
-	 F/FSfU+F5zUjN0iftv8X5j8DkOJGt8OQQj0QEgzCXKxzigJBRcdahZXIf16wXrG4fe2ok
-	 X7bRkSnqoCZU9kFJD5U75lYe33ybBVY7nUaD+bN2soYgRHee+e5rmMv3GYbdREAKi4w==
+	t=1798616683;
+	b=ApHXsju3YeXHlY2LV9wf+pSxSJHbHlGrOq+nEmNdoQVSGtXaWl3C4qlw4diLvQTxNil5
+	 ZMvynzIQoO6GDJDMJBZSXWt59cI2ETj0HY5uOUzSRJWN802ggirlplSe5QHq57MJ3wEJg
+	 JtlRRaJ6eRybknmUJclLT4vr8JQnRuKtN/T3eVfzjTbB0yBolFoffbnGMPeYvx/7X34fC
+	 JeGEpPrz40+BWcTmSCXjt1xTyT6KMnRl31BBS53fhBfFr6NXRaPM4ophDj21viL02NNN/
+	 GmnyFl00qfNfP7WUZr+TnawOuPOTkAwwrEoK/MLQt3miKjPd6W0dtHEXaux7zSnYOSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798613901;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ci09Y0ZCiUFyma6PLpwgw2QYDh6+mY1SGL2yqnoXslM=;
-	b=kbw/V8iLyUoFfs5bwOE5/X2Yd5niQ+czoqzgHToix88wv31VhXPfgxilVBwUqjOtNX8K
-	 cUvx49wGgi0K54EZfJW6emvGDqXOE2zy5HEFNIpO/7tQBuJ+7/tlesxNZlN3I44BmZQfW
-	 LBCVEchyotplA2aGHzXW7nMnvF3RGTmkZ/41uocs4ab0IKfS7dcwEMW5KsPYjcQzLBCF8
-	 P2bigDl2TNcP7q7fSNskSAiUcUl2U2oIbeHY3LneYaf0fxMxsJYXkEzH/Wzesj1iSCzJw
-	 gK2M0UJWO78PVEZTmOaTdNtC0sx5el6jhx34yFsVZIik/nNnszgSF/YVzxhzlRioM9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798616683;
+	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Vacuous-Left:
+	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:X-Hostinger-Mail-Ref:
+	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-AuthUser:X-CM-Envelope:
+	 X-CM-Analysis:Received:From:Content-Type:Content-Transfer-Encoding:
+	 Mime-Version:Subject:Message-Id:Date:Cc:To:X-Mailer;
+	bh=oFM/JctczCbPt9J1Cgh47ETTNF3AC3up6T2+blHoiss=;
+	b=ZV3R2bOizjewCGvyHsqXIMM9WVlEj9NAx1pGhgW8sKhDrwwr62eL2rLXcIer6rDjL3Gi
+	 I+Aa/8419zR84e7uxnHYcTaiA4jRuYeesBQV2alrPtZJPlbb9p2e+Y66W1RjOirxpxWmt
+	 olJRZieOAufLOXZdajJ0Hp+q7EmVNIE9hVNskSArV0YqDA1V5aUCxf47QQhGJOFcVf+5j
+	 CHlG4KW21TUQOU4x8ey1Afg6k27mqpgQRk3Mucx5SUXfhr2R3eGUYDAxoUo+Or9933AT9
+	 LLyMzXiExfI8YPyAbGDZayDyJN/3EsWZYRRHehQYf0bsH7f6MaqMQIxSRGgFprB50lA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MBfyXXms;
-	arc=none smtp.remote-ip=162.62.57.87
-Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=ioarx.com;
+	spf=pass smtp.mailfrom=ioarx.com;
+	dkim=pass header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=ESZe0h8z;
+	arc=none smtp.remote-ip=23.83.222.60
+Received: from flamingo.ash.relay.mailchannels.net (flamingo.ash.relay.mailchannels.net [23.83.222.60])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50989606A689;
-	Wed, 30 Dec 2026 06:58:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50989606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EB29606A31F
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 07:44:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EB29606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ioarx.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ioarx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=MBfyXXms
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1798613889; bh=ci09Y0ZCiUFyma6PLpwgw2QYDh6+mY1SGL2yqnoXslM=;
-	h=From:To:Cc:Subject:Date;
-	b=MBfyXXmsHv/yA/dShdQbIkEWB/nIHLjiF46x2VTUUYG0P8Jazog7N1O+AJ4iA0Xsi
-	 KH/ajfWjMwShycM0xrRSkUEL0R3lyH/AMXRIQvS7dgpNglrGCLF7uZm7wFze6kYf1a
-	 rmcAB5qbISxoPU7yDnAtAnpFSKRWyeUChp2Xea7w=
-Received: from martis.localdomain ([110.178.14.218])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id E8318872; Wed, 30 Dec 2026 14:58:03 +0800
-X-QQ-mid: xmsmtpt1798613883t3bzcojmi
-Message-ID: <tencent_493075FF4A6C334AAFE237931D16693DB009@qq.com>
-X-QQ-XMAILINFO: N8xf3Kn/xs1HgZ8jBx0OPrceX3GOGhV6lio/PXw5olDgy8WP4NO6dGBLfd1R/Z
-	 hYUlXX234Hx0aS/+ZIgdJy9MCIZ6tM31uei2SkyEv+q9wLdtBEJlkvhkr1xrED81noEFDLOPJiJQ
-	 uF0ls4SrGRmKHbv6ZtuzsulL9Nav42nM3N+lsHElNOOpIDeQcKagzyOexOliUHi9A0ZwEi7WzJJo
-	 qPW8ZOZ2/WUt013UaQmLINY99QxRZaAvSBxssqNvyFC1H0x9H9uU+NkxMEgfdFIlku6oXZdqXnRN
-	 EEEuvvNUEBfgPlggTzXd/TAVfBRNhV50zIqcqxYFPHVtHIPnOKd+xETGAvBomgKNfcTZaO5EyLAm
-	 jbBVNiZOq+33CgongxFq0wtuMQ1cawJE1XUF1k1jp4FHGyIPazo3LyD7nCSqsitpn1cHsh5fSWN7
-	 p0WXcIs1G8FUznoiYVy9tFoEf//i5/3t9UyB+IXb5Gh4kf8g1K3HzsuBVyQbbcrcTGxLVAO6F6/j
-	 84eByMG7+aNdduT02ZvAnKApPQR4gB9q2hXIRyM6/b5WaXrQctotuh4UTALhGQaC/qmqcjuxzaLQ
-	 B2osZc1EsEdaIcq9tiUJkn2RaMEXCLUosLTWq6VMhIkaYd0UgvgIywcgcznzyWmqjHZCGXn6rAgR
-	 sO7eebapKDGDzA/QCJd2O3h2Hy3umB2qxkreRzBlFJYS9WBpmAI9GxDA4hE3kO7akTJtBVrTeAM+
-	 tB9LVGno1Iba5yo+Y3EytlZgMV3dRs5jA8PFAHQre+JKtp6vkWNgUhitBQ5ibcuwmmuxWIfNsRJA
-	 Qg1WTJZcXwrbMPVZc3/NoLfQZJa+7q9fR2WWoXnUnOauZXZ3JdttQvFOMsTms4XG31z9gfd5XRl4
-	 fhOf1D2Tip+dFo0wZLWQmw8IB0F8PTDwjl6X27dfHcSSnSTLPYu4fA74SfFTbEPIN43LM6VW2YU+
-	 iVCtFsNHixRMuD6mpAw7wMZ8SiTjB5al37RaqTsLpNF8T2vvT4nujuQxP97085QEPHjWnBiMj28e
-	 02xcwYJQ8sUiYHoGOEphrToDJ40DXiOKbLBl+ASDdL5iXPocn51XTnTEezyIvIlATqeCjmSCTGCB
-	 Zv5TIyy/jTIE975ajGk9+xw+16j+BvZrZo8/NmnYVqRdO3rzwVCfoBG0pQd5jiq2Y04yw3
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-From: Haoxiang Lin <1328216639@qq.com>
-To: netfilter-devel@vger.kernel.org, Pablo Neira Ayuso <pablo@netfilter.org>, Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>, coreteam@netfilter.org
-Cc: Shirong Qu <qc_n3ep@outlook.com>, stable@vger.kernel.org
-Subject: [PATCH nf v2] netfilter: nf_tables: do not mark reg_inited during set bind validation
-Date: Wed, 30 Dec 2026 01:58:03 -0500
-X-OQ-MSGID: <179861388355.43783.1556411427288649546@qq.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=ESZe0h8z
+X-Sender-Id: hostingeremail|x-authuser|security@ioarx.com
+Received: from relay.mailchannels.net (localhost [127.0.0.1])
+	by relay.mailchannels.net (Postfix) with ESMTP id 41AE7622A5
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 07:44:35 +0000 (UTC)
+Received: from fir3.relay.mail.hostinger.com (trex-green-3.trex.outbound.svc.cluster.local [100.103.70.33])
+	(Authenticated sender: hostingeremail)
+	by relay.mailchannels.net (Postfix) with ESMTPA id C8B676169B
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 07:44:29 +0000 (UTC)
+X-Sender-Id: hostingeremail|x-authuser|security@ioarx.com
+X-MC-Relay: Neutral
+X-MailChannels-SenderId: hostingeremail|x-authuser|security@ioarx.com
+X-MailChannels-Auth-Id: hostingeremail
+X-Vacuous-Left: 6de8f1bc269817fe_1798616675183_1685475792
+X-MC-Loop-Signature: 1798616675183:4226740872
+X-MC-Ingress-Time: 1798616675183
+Received: from fir3.relay.mail.hostinger.com (fir3.relay.mail.hostinger.com
+ [148.222.54.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
+	by 100.103.70.33 (trex/8.0.2);
+	Wed, 30 Dec 2026 07:44:35 +0000
+X-Hostinger-Mail-Ref: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibmV0ZmlsdGVyLWRldmVsQHZnZXIua2VybmVsLm9
+	yZyIsInRlbmFudCI6InNlY3VyaXR5PWlvYXJ4LmNvbSIsInhfY3VzdG9tZXIiOiJzZWN1cml0eU
+	Bpb2FyeC5jb20ifQ==
+X-Hostinger-Mail-Id: d7dc4bb3042411f2b9a4bc24118fd0c1
+Received: from smtp.hostinger.com (199.7.159.10)
+  by smtp.hostinger.com (KumoMTA 172.65.255.143) 
+  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id d7dc4bb3042411f2b9a4bc24118fd0c1 for <netfilter-devel@vger.kernel.org>;
+  Wed, 30 Dec 2026 07:44:28 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ioarx.com; s=hostingermail-a;
+	t=1798616668;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=oFM/JctczCbPt9J1Cgh47ETTNF3AC3up6T2+blHoiss=;
+	b=ESZe0h8zNfc0fVkES4vRCLYkv+2Plawiosb6dd9SCOyIc0vRQlRlF6+9QcidDIxcMMvuMG
+	r+BwwbkSkMQZ2+Ntf8iQQS+sYokHF4BF+IndpmIOS7lc5XVNkX8aJjPslXvW0FqdCv7LfK
+	wWHts05jy4GWRqeX+XDJyhwzDFASNN/DXiz8Uk+OoMmA/ZxMjj/KZRfBvK9xJz4ZsSG9IZ
+	w+EDUVroSOf10u6UIim+44Tv+ynw50eU5TqaPYe2e8HOK3sX3iIa7pb7fLc/SCST3fp5+f
+	0ZuR+5EyqnCF1L6na0AMUfeYwcnDLXE97Z++odG5xf+OCX/hkIdvoKD8PIdESA==
+X-AuthUser: security@ioarx.com
+X-CM-Envelope: MS4xfFKsjnE45rr+4wdok4SBYAm4ei4om+L1bgeYCuYT7Twu68EQZ69MiLhId6oncmGQWT/jEgEJKmXAvgdulbzSxUWp27/mQ9nC0d7BAnHx5XyjbiLtVN+M kOtp9wRjT7oxT+dlsVXN4kUZLzbPJeED/KX0WGkNCwjJown0MrecJnEgTS6c4UmQZVj9ZSk60pQEeebb6Ro32ugsoO4pM7DCeqeizLWWXbCZeA3rW4rTFxEf OtBnd71Gab36SXH6nRMRlyzpIY9LtnAkTMn9wT+L+U29MxRVNLHjUdJINW/2Vxw2TSSCPj8wkM6a+omBYqhbPU+1mEnpTDWnN1lFEYDmPIlQePv1+PxaIFr6 vzVDZBqi2V7I+50DMFOt2iNOL8CXOcMRTMnNqLbROEKuAwmsiidKmKmBD0kmfn/28k9ltzj1
+X-CM-Analysis: v=2.4 cv=CoDtcW4D c=1 sm=1 tr=0 ts=6b34b65c a=phks/8s7zT2b4HuHhrqWZw==:117 a=phks/8s7zT2b4HuHhrqWZw==:17 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=YyWad-C4AAAA:8 a=ZLGELXoPAAAA:8 a=G8HsNcpH9wickQqY0Y0A:9 a=CjuIK1q_8ugA:10 a=zY0JdQc1-4EAyPf5TuXT:22 a=axF2gdSAH91XkHQ5xmYM:22 a=CFiPc5v16LZhaT-MVE1c:22
+Received: from smtpclient.apple ([199.7.159.10])
+	by smtp.hostinger.com with ESMTPSA
+	id hRIyElq2NGsPORsAuhox3Q
+	(envelope-from <security@ioarx.com>); Wed, 30 Dec 2026 07:44:26 +0000
+From: Ali Mohammadi Ruzbahani <security@ioarx.com>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -74,70 +94,73 @@ List-Subscribe: <mailto:netfilter-devel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: nf_tables: request to backport 1e3b9e1c77fe series to 6.18.y
+Message-Id: <712EFB88-68B5-4B4C-B026-3DCA84C4B9E8@ioarx.com>
+Date: Wed, 30 Dec 2026 01:44:12 -0600
+Cc: phil@nwl.cc,
+ netfilter-devel@vger.kernel.org,
+ coreteam@netfilter.org,
+ hadis.karimipour@ucalgary.ca,
+ ali@ruzbahani.com
+To: pablo@netfilter.org,
+ fw@strlen.de,
+ stable@vger.kernel.org
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-nft_validate_register_store() currently calls nft_saw_register_store()
-to mark bits in ctx->reg_inited. However, nft_validate_register_store()
-is also called from nft_setelem_data_validate() during
-nf_tables_bind_set() when binding a map set (NFT_SET_MAP) to a rule,
-passing the rule's live nft_ctx.
+Hi Pablo, Florian, and stable maintainers,
 
-When an nft_lookup expression references a non-anonymous map set without
-NFTA_LOOKUP_DREG (lookup-only), or with NFTA_LOOKUP_DREG targeting a
-register other than NFT_REG_1, nf_tables_bind_set() walks the set
-elements and calls nft_validate_register_store() with
-dreg = nft_type_to_reg(set->dtype), marking registers starting at
-NFT_REG_1 as initialized in ctx->reg_inited even though those registers
-are never written at runtime. Subsequent expressions in the same rule
-can then pass nft_parse_register_load() and read uninitialized
-struct nft_regs stack memory.
+Could you please consider backporting upstream commit 1e3b9e1c77fe =
+("netfilter: nf_tables: call set ops .commit when building new ruleset =
+blob") and its related commits to Linux 6.18.y?
 
-Move nft_saw_register_store() out of nft_validate_register_store() and
-into nft_parse_register_store(), so only expressions that actually
-parse and store to a destination register update ctx->reg_inited.
+While testing frequent nftables ruleset updates at IOArx Inc., we =
+independently reproduced the interval set regression previously reported =
+by Adam Tulinius on July 28, 2026 (Message-ID =
+<589d243b-3d88-4138-9786-1bbb4347e79d@app.fastmail.com>).
+On unmodified Linux 6.18.71, newly installed rules can briefly observe =
+an empty interval set during a ruleset update. In our tests, this =
+resulted in packet verdicts inconsistent with both the previous and the =
+updated rulesets.
 
-This issue was found via manual code inspection assisted by AI/LLM
-analysis and confirmed at runtime in an isolated x86-64 QEMU/KVM VM: a
-rule with immediate + lookup (non-empty map, no DREG) + dynset is
-accepted instead of returning -ENODATA, while identical control rules
-without the non-empty map lookup are rejected with -ENODATA.
+We tested the following five upstream commits together, in the order =
+listed below.
+- b343ededb3f9 ("netfilter: nf_tables: move set_update_list to nftables =
+per-netns")
+- 1e3b9e1c77fe ("netfilter: nf_tables: call set ops .commit when =
+building new ruleset blob")
+- 132a02beb46f ("netfilter: nf_tables: set on dead bit when performing =
+early element removal")
+- fc04229727d8 ("netfilter: nf_tables: remove leftover set_update_list")
+- 86b6471e690c ("netfilter: nft_set_rbtree: skip transaction elements =
+during GC")
 
-Fixes: 14fb07130c7d ("netfilter: nf_tables: allow loads only when register is initialized")
-Cc: stable@vger.kernel.org
-Co-developed-by: Shirong Qu <qc_n3ep@outlook.com>
-Signed-off-by: Shirong Qu <qc_n3ep@outlook.com>
-Signed-off-by: Haoxiang Lin <1328216639@qq.com>
----
-v2: add Cc: stable@vger.kernel.org tag; no code changes.
-v1: https://lore.kernel.org/netfilter-devel/tencent_6D6C0D4AFBE20992E717393CCC304FFF4609@qq.com/
+All five commits applied to 6.18.71 with line offsets only and compiled =
+without warnings on x86_64 using GCC 15.2.0. We tested the original and =
+patched kernels using the same kernel configuration in a QEMU/KVM guest =
+with four vCPUs.
+Across two runs of our address-only test on the original kernel, we =
+observed 127 unexpected drops out of 40,000 allowed datagrams and 127 =
+unexpected passes out of 40,000 datagrams that should have been dropped.
 
-Note: AI assistance was used during problem analysis and draft preparation;
-all code changes and commit text were reviewed by the authors.
+With the five commits applied, we observed no incorrect verdicts across =
+three comparable runs, covering 60,000 datagrams per case. The =
+additional test variants also showed no incorrect verdicts on the =
+patched kernel. We observed no incorrect verdicts in our tests on Linux =
+7.4 either.
 
- net/netfilter/nf_tables_api.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+We tested the commits as a series and did not evaluate them =
+individually. We have not run KASAN, lockdep, or the netfilter =
+selftests.
 
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -11815,7 +11815,6 @@ static int nft_validate_register_store(const struct nft_ctx *ctx,
- 		break;
- 	}
- 
--	nft_saw_register_store(ctx, reg, len);
- 	return 0;
- }
- 
-@@ -11835,6 +11834,7 @@ int nft_parse_register_store(const struct nft_ctx *ctx,
- 	if (err < 0)
- 		return err;
- 
-+	nft_saw_register_store(ctx, reg, len);
- 	*dreg = reg;
- 	return 0;
- }
--- 
-2.47.0
+A reproducer and detailed test results are available privately. We would =
+be happy to test a backport prepared by the maintainers and provide a =
+Tested-by tag following successful validation.
 
+Thank you for your time and consideration.
+
+Kind regards,
+Ali Mohammadi Ruzbahani
+Chief Technology Officer
+IOArx Inc. | Calgary, Canada
+https://ioarx.com=
