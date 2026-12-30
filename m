@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.220.35
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.216.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798668437;
-	b=ZZn8UVBpGusjxpCt9zO53AfLKkPuZKabZQbLp26McRiwWIEYHXA3sDu3UYaGPAA1OTkw
-	 turBp5e3j/4oCa7Nq3ft6XoWlYvkygqqpnggo4H0CG66rPxsJo849P52RjRRfmQ8GfLKB
-	 YFd+OyJkikSX7ifI9CsEI/69njPyqLdQhINTblNCjYFe/2IjBciB3M4zoX0Tws6ZHcCeA
-	 XnxiRAxfPHGf8448OG7DbicQYEDDOs8Pu1RkYt8q37o3MQahSwuR8WTTZ+Pmli/EWP0I6
-	 93Q6YM0z8/+qYe1YKB3On0BM7nrnLQ2ZNcjDS2wtKBqQSVnFPP4FM9Xnw6FdBG5YGtA==
+	t=1798668438;
+	b=zs+a4wQ7NA5jhIfbDt2g19zdz9C1ko/+MGGc8nmmuan01dyYd7+iJw/PxqCJ4yIR8fz4
+	 PQoXRH7VxdOpvwA6HDl+kUtv86Kv3TCAyJK1chi6+w07QzODguulzSYBcZOVa5WWSDe8G
+	 ddyzAaCxvslEhW+iGmZwhIEHzw5/gxiTpGNCYIs283uWZeC2zB7J7t7n2TIWxT5qa5m3n
+	 W+f41bavVI/A5pyyqenY41j7qLEVFIOeRaAWdb6QpC9N0H+ABWkfvRiQeEtik5LisOq2w
+	 zOPKhN2VtPbrbqmSoJlpkNau5rYdZmq6D1DQJqq5flMmAg4BrcKB0t7aNtE7+6q92sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798668437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798668438;
 	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Slimy-Lettuce:
+	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Cellar-Battle:
 	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:X-Hostinger-Mail-Ref:
 	 X-Hostinger-Mail-Id:Received:DKIM-Signature:X-CM-Analysis:
 	 X-CM-Envelope:X-AuthUser:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bkxIGYTOHldTIEttFJvu0pBFhhhUGmCJRISu49JafEY=;
-	b=jkRxdAhC5kYhoqKi+2kZgJI74RCh2kzsmuHUp/DjS0PCv3CHhDin5O1n70QBdUKD0KKe
-	 pW/xiVec7ZmHGewd977evbWHRuW5CcWJabrHfM0jnBXHNLOjlHgtVRiEO496xs0L+0P21
-	 +oZDfKQVlVdNgJ4pe6M7BLZgoPgtpGCa9cuIKxRQBKLIwklp/6EKYKy+bDoTPCQRmQ3DJ
-	 24FZgSKJn9tfXpREAN9wjNRViqjkNCVq+NiIWcoA43p9sJ7cKJlobtUFXge7Ow8bEHphr
-	 Rd30puvcGZ48tUW6DRxo0ECC5VapC4xxeRTqMY5NIgiHF1Gj9wqMSA3uAaEKZFsR0jQ==
+	bh=WeuDJv+GVymMgMxpMcTpJJesjK50jdT0myiZhZC+qrA=;
+	b=eFsIevBFv5HmYmIj8YtunYjvaKZmxsvvlXcVJ5KBsP2Slze+v1mF42MNNcxtety5k3L+
+	 yTtKUwD310sGDYlaZNZkiRgO/1oToBv/Rmjur1B+YmLdziPJ/mrvsfnLWUq/7msadsbwX
+	 /7TEpUrOHz3BAWq4t86UiPyZugoDgfI7nc6DbonoTrgoZTGzrQ5wdiLWNb4NOYYqC9jFL
+	 6JH3q8xv7eMfLahxFCxZvhpd21UgtANYFLnwegiVFtvX934ilnBBBg7VsDXjUM+4FYAIO
+	 9Hnr81MPU5IM1/5ClEIteS9zw9fpRgJFuAnuJogEQ1gLPtETKd6IzWFri2/K0QTovDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ioarx.com;
 	spf=pass smtp.mailfrom=ioarx.com;
-	dkim=pass header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=jIGTAUPy;
-	arc=none smtp.remote-ip=23.83.220.35
-Received: from chocolate.yew.relay.mailchannels.net (chocolate.yew.relay.mailchannels.net [23.83.220.35])
+	dkim=pass header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=g2zyDl0o;
+	arc=none smtp.remote-ip=23.83.216.16
+Received: from beige.pear.relay.mailchannels.net (beige.pear.relay.mailchannels.net [23.83.216.16])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C298606A31F
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 22:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C298606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0129C606A684
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 22:07:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0129C606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ioarx.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ioarx.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=jIGTAUPy
+	dkim=pass (2048-bit key, unprotected) header.d=ioarx.com header.i=@ioarx.com header.a=rsa-sha256 header.s=hostingermail-a header.b=g2zyDl0o
 X-Sender-Id: hostingeremail|x-authuser|security@ioarx.com
 Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id 1640E8C1A32
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 22:07:10 +0000 (UTC)
-Received: from fir7.relay.mail.hostinger.com (100-103-64-166.trex-nlb.outbound.svc.cluster.local [100.103.64.166])
+	by relay.mailchannels.net (Postfix) with ESMTP id 1FB81643335
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 22:07:11 +0000 (UTC)
+Received: from fir6.relay.mail.hostinger.com (trex-green-8.trex.outbound.svc.cluster.local [100.103.62.29])
 	(Authenticated sender: hostingeremail)
-	by relay.mailchannels.net (Postfix) with ESMTPA id E9BE58C0B27
-	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 22:07:08 +0000 (UTC)
+	by relay.mailchannels.net (Postfix) with ESMTPA id 44B76643325
+	for <netfilter-devel@vger.kernel.org>; Wed, 30 Dec 2026 22:07:06 +0000 (UTC)
 X-Sender-Id: hostingeremail|x-authuser|security@ioarx.com
 X-MC-Relay: Good
 X-MailChannels-SenderId: hostingeremail|x-authuser|security@ioarx.com
 X-MailChannels-Auth-Id: hostingeremail
-X-Slimy-Lettuce: 7c3cdb1e1236b595_1798668429382_2204662942
-X-MC-Loop-Signature: 1798668429382:17815098
-X-MC-Ingress-Time: 1798668429375
-Received: from fir7.relay.mail.hostinger.com (fir7.relay.mail.hostinger.com
- [148.222.54.71])
+X-Cellar-Battle: 14db816b65237373_1798668431032_2926898986
+X-MC-Loop-Signature: 1798668431032:843094816
+X-MC-Ingress-Time: 1798668431032
+Received: from fir6.relay.mail.hostinger.com (fir6.relay.mail.hostinger.com
+ [148.222.54.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.103.64.166 (trex/8.0.2);
-	Wed, 30 Dec 2026 22:07:09 +0000
+	by 100.103.62.29 (trex/8.0.2);
+	Wed, 30 Dec 2026 22:07:10 +0000
 X-Hostinger-Mail-Ref: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibmV0ZmlsdGVyLWRldmVsQHZnZXIua2VybmVsLm9
 	yZyIsInRlbmFudCI6InNlY3VyaXR5PWlvYXJ4LmNvbSIsInhfY3VzdG9tZXIiOiJzZWN1cml0eU
 	Bpb2FyeC5jb20ifQ==
-X-Hostinger-Mail-Id: 5a3d4476049d11f298aebc2411963110
+X-Hostinger-Mail-Id: 588dfad4049d11f2984abc2411963110
 Received: from smtp.hostinger.com (136.159.30.183)
   by smtp.hostinger.com (KumoMTA 172.65.255.143) 
-  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id 5a3d4476049d11f298aebc2411963110 for <netfilter-devel@vger.kernel.org>;
-  Wed, 30 Dec 2026 22:07:07 +0000
+  with ESMTPSA (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id 588dfad4049d11f2984abc2411963110 for <netfilter-devel@vger.kernel.org>;
+  Wed, 30 Dec 2026 22:07:03 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ioarx.com; s=hostingermail-a;
-	t=1798668427;
+	t=1798668423;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=bkxIGYTOHldTIEttFJvu0pBFhhhUGmCJRISu49JafEY=;
-	b=jIGTAUPy9bgPNZFfami4mJhSswTm+no3+nOj9jcKpxaf0EgBqJdU9iEHwwWRXCfKvw4SPk
-	NvF8oRqVZpZFSqsxYjF4f4bniChhf0T/Mqdxfz3rFmysHqjCpBQ2CswRqq1LnlOUxet6Ow
-	kapFFnVtr6S8Vzb1Nn4UgaEQEVU217rFs1BlNDCP9TaTppzRregl8PH4ESrsbV/GZq38rh
-	SJROklv01/yDQHoIJV1wy5+qejjrS65BrFEMnbkxDcAV6Rqyh0u9+lJEay8Vv6Es2LQph0
-	KIGTEM6H1jc9GgyjHNEbAoQ3fzH28/RJalwU679Segkj0Srjtvostz9u7Y1kEQ==
-X-CM-Analysis: v=2.4 cv=P6tohTAu c=1 sm=1 tr=0 ts=6b35808b a=E0bnLSsyYiZzMZiXWNkdgA==:117 a=E0bnLSsyYiZzMZiXWNkdgA==:17 a=pUM-KoujPXoA:10 a=3HDBlxybAAAA:8 a=YyWad-C4AAAA:8 a=pwRBzN59ljh1qJMtwMkA:9 a=laEoCiVfU_Unz3mSdgXN:22 a=axF2gdSAH91XkHQ5xmYM:22
-X-CM-Envelope: MS4xfL4aK16rHLBhXh/dizXrxgxG6b364jR9xHH2K4Gx/MjDQ8/RmFJiimsoP0DwwFMyd5I8lawyshjF6v71bzl58lHB3IHHs+7f189oPNvc1jPGEURSlNqm J1WA8t8I7YxYfxdPXhI0C3QWnIxqhXJ4fK4V4EkDEU4dWejNnhgNuAOub+EsDHVvb6b7Av3IN7z/NZd2Kx5g0g49Re344eNSVlBrCs9UtEZMJsZM8chhRlX1 RaXDKLcSMhP8jrU51PAdSHdpktv+L2dSlqBTtb+CZqS1dUqDGP22goSTBRLHD+WgDNpYRh5J9LXGGa1b5kc0u6V0LjZZV2hNN5nCDJTFOldn5QQUU5Lyri2z IUSjg2BhAFQh+92ifszd1CuOC6uKzMxGiU6237BaE2NW5VHMeHzdXM3mwJNsSKUfuf5ukRyW
+	bh=WeuDJv+GVymMgMxpMcTpJJesjK50jdT0myiZhZC+qrA=;
+	b=g2zyDl0okh2bJsFUBsiCQ5DuO3JT71wrILbzK+c/083VWaURwAXw/QwbNZpVTxo/EwLDF0
+	DBhFkOVLwJOBXAdPcFIhmMBH+U+i2uiUyqXBPHAIabovT5MPZ++0F7EvayySDu68TvMV1N
+	OJbjUtTRE4XWoYuwiIzzu8jlZViEOG7d9lcoPYrn/0cs8vymRwH78MJxKkQwn4U534aFV4
+	eh/bSeyay162gCTMMDRxPczSyfxZq6BrE9d38RdnUUWpTjqe2WHd1COlZD8/DAEY7zdovR
+	I5iEOCRvViduheYmU+0mXmzajpLeCfziyXxXQQAXsEja2BpTywy8sN6cKaaUHg==
+X-CM-Analysis: v=2.4 cv=CoDtcW4D c=1 sm=1 tr=0 ts=6b358087 a=E0bnLSsyYiZzMZiXWNkdgA==:117 a=E0bnLSsyYiZzMZiXWNkdgA==:17 a=pUM-KoujPXoA:10 a=VwQbUJbxAAAA:8 a=ZLGELXoPAAAA:8 a=YyWad-C4AAAA:8 a=izpzUSb8Rxtlb_d75voA:9 a=CFiPc5v16LZhaT-MVE1c:22 a=axF2gdSAH91XkHQ5xmYM:22
+X-CM-Envelope: MS4xfC6fSFqJRBkXl5oj2gpZ58FOGJsqx/ukqBqjiY8HKNv31PvFu7tyJNHGffGOeUSHps9MqZbfOUqMHbOtOM3+yAVOwrYFvgAQkQpPN77+YUSv21XFQXAV xe1VTBNxsKmVdVFqG19QsxxLbBaUzOmwy9EAtDB8eMOjnBuPxcBloNj9/bwHo8UqMZhTxv26LS5e8tb2se27j2fBMA3/J9Y/UXGKQ+eEvDJcuzZ+RyM8xF0X kwsSgn0FTAuJ6jWUCsZoqU2Me8Go3voabNxxf0B/+JY8lPLVc7/AHmZ4Uek7mt/xJ60dIPcsj+JxY7qvMwAqvIcNkPCh4LovYiKfiPeqgpKsUnW8uU3Ew7r2 63Tgm2/KmYlVLBNEskyBv1EvsCv4/JgOhl8hZTqIKFxqlQqoQvNvbaPZvKKjssw5yDf2eIRG
 X-AuthUser: security@ioarx.com
 Received: from Ruzbahani.ucalgary.ca ([136.159.30.183])
 	by smtp.hostinger.com with ESMTPSA
-	id kCChMIWANWugDToA1MgVLw:T2
-	(envelope-from <security@ioarx.com>); Wed, 30 Dec 2026 22:07:04 +0000
+	id kCChMIWANWugDToA1MgVLw
+	(envelope-from <security@ioarx.com>); Wed, 30 Dec 2026 22:07:01 +0000
 From: Ali Mohammadi Ruzbahani <security@ioarx.com>
 To: stable@vger.kernel.org
 Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -93,13 +93,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Weiming Shi <bestswngs@gmail.com>,
 	netfilter-devel@vger.kernel.org,
 	coreteam@netfilter.org
-Subject: [PATCH 6.18.y 1/5] netfilter: nf_tables: move set_update_list to nftables per-netns
-Date: Wed, 30 Dec 2026 17:06:03 -0500
-Message-ID: <20261230220608.3513-2-security@ioarx.com>
+Subject: [PATCH 6.18.y 0/5] netfilter: nf_tables: backport interval set regression fix
+Date: Wed, 30 Dec 2026 17:06:02 -0500
+Message-ID: <20261230220608.3513-1-security@ioarx.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261230220608.3513-1-security@ioarx.com>
+In-Reply-To: <2026123035-synopses-famine-8586@gregkh>
 References: <2026123035-synopses-famine-8586@gregkh>
- <20261230220608.3513-1-security@ioarx.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -111,196 +110,71 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Pablo Neira Ayuso <pablo@netfilter.org>
+Please consider these five upstream commits for 6.18.y. Greg requested a tested, signed-off backport for review [1].
 
-commit b343ededb3f961dd44b16d148b7ada697fe80c95 upstream.
+We reproduced the interval set regression on v6.18.71. When one transaction recreates an interval set and replaces the rules that use it, the new rules can briefly see an empty set. Some packets were dropped even though both rulesets allowed them. In separate tests, packets reached the receiver even though both rulesets would have dropped them.
 
-This list is used to invoke the set .commit and .abort ops for the
-rbtree and pipapo to run GC on expired elements and replace the current
-datastructure view by the clone. For the rbtree, this also rebuild the
-datapath b-search array.
+For rbtree sets, the regression appears to date to 36ed9b6e3961 ("netfilter: nft_set_rbtree: translate rbtree to array for binary search") in v6.18.14. The lookup started using an array built by the set's .commit callback, which runs after the generation switch. Adam Tulinius reported the issue in July [2].
 
-From abort path, remove the set from the update_list if it is already
-bound to rule, then the rule itself takes care of releasing the set and
-its elements, otherwise, memleak is possible because set ops .abort
-only deals with removing the set data structure, not the elements.
+We cherry-picked the five commits onto v6.18.71 in upstream order without conflicts or changes to the upstream code. Patch 1 prepares for patch 2, which publishes the set contents before the generation switch. Patch 3 handles deleted sets and patch 4 removes the unused list left by patch 1.
 
-This is a preparation patch to call set .commit before processing the
-transaction list for the rbtree, no functional changes are intended.
+Please apply all five together. Patch 5 fixes a use-after-free in rbtree garbage collection introduced by patch 2.
 
-Signed-off-by: Pablo Neira Ayuso <pablo@netfilter.org>
-Signed-off-by: Ali Mohammadi Ruzbahani <security@ioarx.com>
----
- include/net/netfilter/nf_tables.h |  1 +
- net/netfilter/nf_tables_api.c     | 49 ++++++++++---------------------
- 2 files changed, 16 insertions(+), 34 deletions(-)
+The first two diffs contain 147 and 100 lines of changes and context, respectively (166 and 110 including diff headers). Please consider an exception to the 100-line limit so we can keep the upstream commits intact.
 
-diff --git a/include/net/netfilter/nf_tables.h b/include/net/netfilter/nf_tables.h
-index ac04b4eb17d7..79bb21262f48 100644
---- a/include/net/netfilter/nf_tables.h
-+++ b/include/net/netfilter/nf_tables.h
-@@ -1948,6 +1948,7 @@ struct nftables_pernet {
- 	struct list_head	binding_list;
- 	struct list_head	module_list;
- 	struct list_head	notify_list;
-+	struct list_head	set_update_list;
- 	struct mutex		commit_mutex;
- 	u64			table_handle;
- 	u64			tstamp;
-diff --git a/net/netfilter/nf_tables_api.c b/net/netfilter/nf_tables_api.c
-index ae02d2591c5c..4f1bad311644 100644
---- a/net/netfilter/nf_tables_api.c
-+++ b/net/netfilter/nf_tables_api.c
-@@ -594,10 +594,15 @@ static void nft_trans_commit_list_add_tail(struct net *net, struct nft_trans *tr
- static void nft_trans_commit_list_add_elem(struct net *net, struct nft_trans *trans)
- {
- 	struct nftables_pernet *nft_net = nft_pernet(net);
-+	struct nft_trans_elem *te;
- 
- 	WARN_ON_ONCE(trans->msg_type != NFT_MSG_NEWSETELEM &&
- 		     trans->msg_type != NFT_MSG_DELSETELEM);
- 
-+	te = nft_trans_container_elem(trans);
-+	if (te->set->ops->commit && list_empty(&te->set->pending_update))
-+		list_add_tail(&te->set->pending_update, &nft_net->set_update_list);
-+
- 	if (nft_trans_try_collapse(nft_net, trans)) {
- 		kfree(trans);
- 		return;
-@@ -10831,11 +10836,11 @@ static void nf_tables_commit_audit_log(struct list_head *adl, u32 generation)
- 	}
- }
- 
--static void nft_set_commit_update(struct list_head *set_update_list)
-+static void nft_set_commit_update(struct nftables_pernet *nft_net)
- {
- 	struct nft_set *set, *next;
- 
--	list_for_each_entry_safe(set, next, set_update_list, pending_update) {
-+	list_for_each_entry_safe(set, next, &nft_net->set_update_list, pending_update) {
- 		list_del_init(&set->pending_update);
- 
- 		if (!set->ops->commit || set->dead)
-@@ -10868,7 +10873,6 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
- 	struct nft_trans_binding *trans_binding;
- 	struct nft_trans *trans, *next;
- 	unsigned int base_seq, gc_seq;
--	LIST_HEAD(set_update_list);
- 	struct nft_trans_elem *te;
- 	struct nft_chain *chain;
- 	struct nft_table *table;
-@@ -11080,27 +11084,13 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
- 			break;
- 		case NFT_MSG_NEWSETELEM:
- 			te = nft_trans_container_elem(trans);
--
- 			nft_trans_elems_add(&ctx, te);
--
--			if (te->set->ops->commit &&
--			    list_empty(&te->set->pending_update)) {
--				list_add_tail(&te->set->pending_update,
--					      &set_update_list);
--			}
- 			nft_trans_destroy(trans);
- 			break;
- 		case NFT_MSG_DELSETELEM:
- 		case NFT_MSG_DESTROYSETELEM:
- 			te = nft_trans_container_elem(trans);
--
- 			nft_trans_elems_remove(&ctx, te);
--
--			if (te->set->ops->commit &&
--			    list_empty(&te->set->pending_update)) {
--				list_add_tail(&te->set->pending_update,
--					      &set_update_list);
--			}
- 			break;
- 		case NFT_MSG_NEWOBJ:
- 			if (nft_trans_obj_update(trans)) {
-@@ -11169,7 +11159,7 @@ static int nf_tables_commit(struct net *net, struct sk_buff *skb)
- 		}
- 	}
- 
--	nft_set_commit_update(&set_update_list);
-+	nft_set_commit_update(nft_net);
- 
- 	nft_commit_notify(net, NETLINK_CB(skb).portid);
- 	nf_tables_gen_notify(net, skb, NFT_MSG_NEWGEN);
-@@ -11236,11 +11226,11 @@ static void nf_tables_abort_release(struct nft_trans *trans)
- 	kfree(trans);
- }
- 
--static void nft_set_abort_update(struct list_head *set_update_list)
-+static void nft_set_abort_update(struct nftables_pernet *nft_net)
- {
- 	struct nft_set *set, *next;
- 
--	list_for_each_entry_safe(set, next, set_update_list, pending_update) {
-+	list_for_each_entry_safe(set, next, &nft_net->set_update_list, pending_update) {
- 		list_del_init(&set->pending_update);
- 
- 		if (!set->ops->abort)
-@@ -11375,33 +11365,22 @@ static int __nf_tables_abort(struct net *net, enum nfnl_abort_action action)
- 			nft_trans_destroy(trans);
- 			break;
- 		case NFT_MSG_NEWSETELEM:
-+			te = nft_trans_container_elem(trans);
- 			if (nft_trans_elem_set_bound(trans)) {
-+				list_del_init(&te->set->pending_update);
- 				nft_trans_destroy(trans);
- 				break;
- 			}
--			te = nft_trans_container_elem(trans);
- 			if (!nft_trans_elems_new_abort(&ctx, te)) {
- 				nft_trans_destroy(trans);
- 				break;
- 			}
--
--			if (te->set->ops->abort &&
--			    list_empty(&te->set->pending_update)) {
--				list_add_tail(&te->set->pending_update,
--					      &set_update_list);
--			}
- 			break;
- 		case NFT_MSG_DELSETELEM:
- 		case NFT_MSG_DESTROYSETELEM:
- 			te = nft_trans_container_elem(trans);
- 
- 			nft_trans_elems_destroy_abort(&ctx, te);
--
--			if (te->set->ops->abort &&
--			    list_empty(&te->set->pending_update)) {
--				list_add_tail(&te->set->pending_update,
--					      &set_update_list);
--			}
- 			nft_trans_destroy(trans);
- 			break;
- 		case NFT_MSG_NEWOBJ:
-@@ -11447,7 +11426,7 @@ static int __nf_tables_abort(struct net *net, enum nfnl_abort_action action)
- 
- 	WARN_ON_ONCE(!list_empty(&nft_net->commit_set_list));
- 
--	nft_set_abort_update(&set_update_list);
-+	nft_set_abort_update(nft_net);
- 
- 	synchronize_rcu();
- 
-@@ -12129,6 +12108,7 @@ static int __net_init nf_tables_init_net(struct net *net)
- 	INIT_LIST_HEAD(&nft_net->binding_list);
- 	INIT_LIST_HEAD(&nft_net->module_list);
- 	INIT_LIST_HEAD(&nft_net->notify_list);
-+	INIT_LIST_HEAD(&nft_net->set_update_list);
- 	mutex_init(&nft_net->commit_mutex);
- 	net->nft.base_seq = 1;
- 	nft_net->gc_seq = 0;
-@@ -12173,6 +12153,7 @@ static void __net_exit nf_tables_exit_net(struct net *net)
- 	WARN_ON_ONCE(!list_empty(&nft_net->module_list));
- 	WARN_ON_ONCE(!list_empty(&nft_net->notify_list));
- 	WARN_ON_ONCE(!list_empty(&nft_net->destroy_list));
-+	WARN_ON_ONCE(!list_empty(&nft_net->set_update_list));
- }
- 
- static void nf_tables_exit_batch(struct list_head *net_exit_list)
+Testing
+-------
+
+We ran additional tests after the original request. The results below are from those new runs. We built the kernel after each patch on x86_64 with GCC 15.2.0 and saw no compiler warnings. We tested in a QEMU/KVM guest with four vCPUs.
+
+Each case sent 20,000 allowed and 20,000 blocked UDP datagrams over three seconds during repeated ruleset updates. The default case used IPv4 addresses and 1,500 unrelated rules. Each number represents one run. Patch numbers are cumulative.
+
+Kernel and test case                   Unexpected drops   Unexpected passes
+v6.18.71, default                          56, 60             85, 57
+v6.18.71, 6,000 rules                     183                139
+After patch 1, default                     52                 63
+After patch 2, default                      0                  0
+After patch 3, default                      0                  0
+After patch 4, default                      0                  0
+Full series, default                        0, 0, 0            0, 0, 0
+Full series, 6,000 rules                    0                  0
+Full series, IPv4 addresses and ports       0                  0
+
+With KASAN, PROVE_LOCKING, PROVE_RCU and kmemleak enabled, the default case showed 1,388 unexpected drops and 1,141 unexpected passes on v6.18.71. Both counts were zero with the full series. We saw no KASAN, lockdep or kmemleak reports.
+
+Each test had the same outcome on both debug kernels. We observed no new failures with the series.
+
+Test suite                              Passed    Failed    Skipped
+nftables 1.1.6 shell tests, quick          447        10         12
+Nine skipped tests run separately            8         1          0
+v6.18.71 netfilter selftests, 29 scripts    17         4          8
+
+We tested intermediate steps only on the normal build. We did not exercise the specific use-after-free fixed by patch 5.
+
+We did not run conntrack_dump_flush, nft_queue, br_netfilter_queue or nft_concat_range_perf. Our setup lacked iptables, ebtables and bridge netfilter. We did not test other architectures or physical network hardware.
+
+[1] https://lore.kernel.org/all/2026123035-synopses-famine-8586@gregkh/
+[2] https://lore.kernel.org/all/589d243b-3d88-4138-9786-1bbb4347e79d@app.fastmail.com/
+
+Regards,
+Ali Mohammadi Ruzbahani
+Chief Technology Officer
+IOArx Inc. | Calgary, Canada
+https://ioarx.com
+
+Pablo Neira Ayuso (4):
+  netfilter: nf_tables: move set_update_list to nftables per-netns
+  netfilter: nf_tables: call set ops .commit when building new ruleset blob
+  netfilter: nf_tables: set on dead bit when performing early element removal
+  netfilter: nf_tables: remove leftover set_update_list
+
+Weiming Shi (1):
+  netfilter: nft_set_rbtree: skip transaction elements during GC
+
+ include/net/netfilter/nf_tables.h |   1 +
+ net/netfilter/nf_tables_api.c     | 106 ++++++++++++++++++------------
+ net/netfilter/nft_set_rbtree.c    |   2 +
+ 3 files changed, 68 insertions(+), 41 deletions(-)
+
 -- 
 2.53.0
-
