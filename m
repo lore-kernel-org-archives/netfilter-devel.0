@@ -1,69 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593376;
-	b=yyVzOHC87lIqNRpqh0NT1KPKTto3NWgodJSpMX0VMVc+Q1kxCkilO+5Z7eq/NwItNc1e
-	 5sBEmq9gU2dDkjQ33FHp/qtMB4Qo3/stMmc90Skld+5spdGgh3MkOdT5pjfYnGnWKUoTB
-	 Ys+Tn7iB+K9FGPkbWAGhs6EHz3CtSuDv7NsGhGMEhCe44t890D4NlBB/VdUc5F35nkztu
-	 uX/sdpmXX6nAcej8r6u9oyqLErFI0HrhppQRrocsIUHAwhP7xMkvvjJRuKdWIREKSqtwl
-	 P/zwkNUGrPbu/Cy9eq1JA4LsTu7pWAKD4pbWXPctUM9mFFGGTD9F7cRDaHvBt+aVHOQ==
+	t=1798593390;
+	b=uwYkLepqmX9U6muZlOg8ZS/1rIWEY0t0/EkunDV3RFIY/BBjhRe06cy8sdjfqqKBYWTA
+	 3GepZdCk++0VpTZCjrRMbpGnbdHpZI7jP9uafYbiDmukMW0vGTyaFDA7lo3mTO0s3LdlS
+	 TwzcxLFRQ6ZEfIfvMA0PYJcUVxAgMme8Wg1Cf/KZOKSGlFOccYFTb9SqjCCHnffvIaK7k
+	 zEFXZFEsiV1KtRbN59M5tWp2p9mSGFGrYHdckM/OJxb2tWnR5eZresRI+njzYwkKB8UYt
+	 xT8+req7GzED2n22gkCxhg0FBe/nZd6q5t2tFzQkLARcoSyJG+kpZvlbbPt6LKVvFUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593376;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593390;
 	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
 	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=v2Ighne8OpENWKb+mdO1XKuKVS4VLWGgXSZ2sCsGgyo=;
-	b=w5GlQ3a+kl8jt6c+C+9iotIq2oXWsqTlLS6eEKwXcc6ppK2U1AK7qNc5IFcZD6jHbzo7
-	 osz/u9ZV6jORLjDucr9XmN3kLSwZxTTRP5NrOIr3cDlqcL685gn8V19K9DZ7zuo4YcCOF
-	 11/baPiHsfoJljDPNRmDcT3I6anZp/3mi+B1FpaUqnN2PZhVlNS2nA8+v2vp05UrzBvcf
-	 UxrmpBUc2nhwaNHjMs/ctrT9WQP5K95zSiopCK/MWUHF3GeX82SIKQNb4bwi+iqYDPqhV
-	 aEbivq5pE43CJEXahQCkxyBwTXsPo1Bz0BwnTh8/0xtDncChkamjFkgoGmcpJMKJLhA==
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=OMTh7lkNXFnL+Z/EzlZGWDlB/6DECKLl67/GCB0MGTU=;
+	b=hd1b/filFZxnCFu80AdaquNFLZgjiOPAwQIzFFEtoERcw9aa41Rd2UCQ1hB1I3sBOODx
+	 mnj4AcZawz7j2wSNqsECWmiiWbwL4fY7P1IVFSes5nR1/d6LuivW2tym3aZCUbK9HNnT4
+	 rYAmO5ayO7o+Ioa8AatLamKc2mMMwzrbOs2BeYz1JSy4tBNyVvkJjwZhthHU2yTpNKF6B
+	 V/1tfuyARmsDYtD6hjZqWMGdiTPWjylJXcdR843wTA3lNmlRPra+UnITaEOw+OG+KuL64
+	 FaE9DtNy+kZyPVt2k5clBjqNTgZ+ATqQwodOS+tL+VJ9E0y8axFIbYMwMHpIT17QT9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cmss.chinamobile.com;
 	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=v6Rywwdv;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 501CF606A31F;
-	Wed, 30 Dec 2026 01:16:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 501CF606A31F
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=KS8PO3DX;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2A46F606A31F;
+	Wed, 30 Dec 2026 01:16:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A46F606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=v6Rywwdv
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=KS8PO3DX
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=cmss.chinamobile.com; s=default; l=0;
 	h=from:subject:message-id:to:cc:mime-version;
 	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=v6RywwdvGs549TbQ0lLiZ7loQHM8hCaDwFCc/d0ZYS/OkP0J8pk6P/HST6stwuzu5k9BMb0hM1c9g
-	 NWO0eKZeluSBdpyjiV4OosCRwu2qAUxYjz6O2Rx9iOlixJwWZWLWiSnlmdUUUCeBrG3WBavuUD8Zvd
-	 5MytGjrHv8vd+YvU=
+	b=KS8PO3DXX/8IS8ed5v4PJwV6K24PkfIZc7aNEKc8e8jiBxo3FqB9d9iirEjBpndHGZ+zut+Iha6qB
+	 aMNXyAyCwCSTUjyg5e53fgW6pGXBcb/Atg4rrCddZv8r9LQJGtv6F8U6wD81wFRz1fiiCCx1P7/wIC
+	 jCrYOyloP/gnlUl0=
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b345b5affe-26ebc;
-	Wed, 30 Dec 2026 09:16:11 +0800 (CST)
-X-RM-TRANSID:2ee86b345b5affe-26ebc
+	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b345b6b29d-8c44b;
+	Wed, 30 Dec 2026 09:16:27 +0800 (CST)
+X-RM-TRANSID:2ee96b345b6b29d-8c44b
 X-RM-TagInfo: emlType=0                                       
 X-RM-SPAM-FLAG:00000000
 Received:from localhost.localdomain (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b345b52314-3179b;
-	Wed, 30 Dec 2026 09:16:11 +0800 (CST)
-X-RM-TRANSID:2ee46b345b52314-3179b
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b345b65959-7b53c;
+	Wed, 30 Dec 2026 09:16:27 +0800 (CST)
+X-RM-TRANSID:2eea6b345b65959-7b53c
 From: lvjunyu <lvjunyu@cmss.chinamobile.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: pablo@netfilter.org,
-	fw@strlen.de,
+To: pablo@netfilter.org
+Cc: fw@strlen.de,
 	phil@nwl.cc,
 	netfilter-devel@vger.kernel.org,
 	netdev@vger.kernel.org,
+	coreteam@netfilter.org,
 	lvjunyu <lvjunyu@cmss.chinamobile.com>
-Subject: Re: [PATCH v2] netfilter: nf_flow_table: fix hw stats timeout update on jiffies wrap
-Date: Wed, 30 Dec 2026 09:16:01 +0800
-Message-ID: <20261230011601.1614868-1-lvjunyu@cmss.chinamobile.com>
+Subject: [PATCH v3] netfilter: nf_flow_table: fix hw stats timeout update on jiffies wrap
+Date: Wed, 30 Dec 2026 09:16:19 +0800
+Message-ID: <20261230011619.1614921-1-lvjunyu@cmss.chinamobile.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179764440276.3147.15265745351576064161@kernel.org>
-References: <179764440276.3147.15265745351576064161@kernel.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -75,56 +73,138 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+flow_offload_work_stats() guards the flow timeout update with
 
-thanks for the review. All findings are legitimate; here is how
-they are addressed in v3.
+	offload->flow->timeout = max_t(u64, offload->flow->timeout,
+				       lastused + flow_offload_get_timeout(offload->flow));
 
-[Medium] 32-bit wrap handling incomplete while max_t() is still here:
+but flow->timeout is a u32 in the (u32)jiffies domain, while lastused
+is a u64 timestamp reported by the driver.
 
-Confirmed.  On 32-bit a pre-wrap idle direction reports 0xffffxxxx
-and the post-wrap active direction a small value, max_t(u64, ...)
-picks the stale one, and the derived expiry lands in the past, so
-the active hardware statistics are never credited.
+On 64-bit kernels jiffies_64 starts at INITIAL_JIFFIES (-300*HZ), so
+jiffies_64 crosses 2^32 about 300 seconds after boot.  From then on
+the zero-extended u32 timeout is always smaller than lastused +
+timeout, so max_t() unconditionally picks the hardware-derived
+expiry.  On 32-bit kernels jiffies also starts at INITIAL_JIFFIES
+(truncated to u32), so the first wrap happens about 300 seconds
+after boot there as well and the plain u32 arithmetic hits the same
+problem.
 
-v3 derives a candidate expiry per direction and compares it through
-the signed nf_flow_timeout_delta() instead of the unsigned max.
-Same-pattern note: flow_stats_update() merges lastused across block
-callbacks with the same unsigned max; fixing that needs deciding
-how drivers report lastused across the different domains, so it is
-left for a separate follow-up.
+A stale hardware lastused -- for example after the hardware rule
+has been evicted from the device table while the software fastpath
+keeps refreshing the flow -- then pulls the expiry backwards on
+every stats run, and nf_flow_has_expired() tears down a live flow.
+The flow is re-created and re-evicted in a loop instead of staying
+offloaded.
 
-[Medium] stale lastused older than ~2^31 jiffies aliases through the
-u32 truncation:
+Compare the expiry values through nf_flow_timeout_delta(), the
+signed (u32)jiffies-domain delta already used by nf_flow_has_expired()
+and nf_flow_offload_stats().  The unsigned max_t() across the two
+directions also picks the wrong side of a wrap on 32-bit (a pre-wrap
+lastused compares larger than a post-wrap one), so derive a
+candidate per direction and fold it in through the signed delta.
 
-Confirmed with the mlx5 update_counter_cache() path (it returns early
-while the packet count does not move and keeps reporting the
-creation jiffies).  v3 only accepts a candidate whose signed delta
-lies in (0, timeout]; anything else cannot come from a real lastused
-and is discarded, so the stats queueing gate cannot be pinned into
-returning early and the idle flow is not kept alive for weeks.
+A candidate delta outside (0, timeout] cannot come from a real
+lastused: the timestamp is stale by more than 2^31 jiffies and the
+u32 truncation aliases it into a large positive value that the
+delta comparison would take as an extension (for example mlx5 keeps
+reporting the creation jiffies while its counter does not move).
+Discard such candidates so the stats queueing gate in
+nf_flow_offload_stats() cannot be pinned into returning early and an
+idle flow with its conntrack entry stays around for weeks.
 
-[Low] 32-bit wrap timing in the commit message:
+Skip a direction whose lastused is 0: a failed query leaves the
+zero-initialized stats, and a successful query may also record no
+hardware use (nfp reports 0 for a CT_TYPE_NFT entry without merged
+rules), so zero keeps the software expiry.
 
-Correct, jiffies starts at INITIAL_JIFFIES (truncated to u32) on
-32-bit too, so the first wrap is about 300 seconds after boot there
-as well.  The commit message now says that.
+Use READ_ONCE()/WRITE_ONCE() around flow->timeout, matching
+flow_offload_refresh(), which updates the same field from the
+softirq fastpath.
 
-[Low] zero lastused does not only mean a failed query:
+Found by code inspection during review of the flowtable timeout
+handling; no runtime trigger has been observed yet.
 
-Right, nfp_fl_ct_stats() returns success with used = 0 for a
-CT_TYPE_NFT entry with no merged hardware rules.  The comment now
-covers both cases (failed query, successful one with nothing
-recorded).
+Fixes: c29f74e0df7a ("netfilter: nf_flow_table: hardware offload support")
+Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
 
-[Pre-existing Low] flow->timeout plain access vs flow_offload_refresh():
+---
 
-v3 uses READ_ONCE()/WRITE_ONCE() around flow->timeout, matching
-flow_offload_refresh().
+Changes in v3:
+- Derive a candidate expiry per direction and compare it through the
+  signed nf_flow_timeout_delta() instead of an unsigned max across
+  the directions, which picks the wrong side of a wrap on 32-bit
+- Discard candidate deltas outside (0, timeout] so a lastused stale
+  by more than 2^31 jiffies cannot alias into an extension
+- Skip a zero lastused per direction; the comment now also covers a
+  successful query with no recorded hardware use (nfp)
+- READ_ONCE()/WRITE_ONCE() around flow->timeout, matching
+  flow_offload_refresh()
+- Correct the 32-bit wrap timing: jiffies starts at INITIAL_JIFFIES
+  there too, first wrap about 300 seconds after boot
+---
+ net/netfilter/nf_flow_table_offload.c | 40 ++++++++++++++++++++++++---
+ 1 file changed, 36 insertions(+), 4 deletions(-)
 
-v3 incoming.
-
-pw-bot: cr
+diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
+index 4365859220e6..78c91823c6c9 100644
+--- a/net/netfilter/nf_flow_table_offload.c
++++ b/net/netfilter/nf_flow_table_offload.c
+@@ -1011,16 +1011,48 @@ static void flow_offload_tuple_stats(struct flow_offload_work *offload,
+ static void flow_offload_work_stats(struct flow_offload_work *offload)
+ {
+ 	struct flow_stats stats[FLOW_OFFLOAD_DIR_MAX] = {};
+-	u64 lastused;
++	unsigned long timeout_val = flow_offload_get_timeout(offload->flow);
++	u32 timeout;
++	s32 best;
++	int i;
+ 
+ 	flow_offload_tuple_stats(offload, FLOW_OFFLOAD_DIR_ORIGINAL, &stats[0]);
+ 	if (test_bit(NF_FLOW_HW_BIDIRECTIONAL, &offload->flow->flags))
+ 		flow_offload_tuple_stats(offload, FLOW_OFFLOAD_DIR_REPLY,
+ 					 &stats[1]);
+ 
+-	lastused = max_t(u64, stats[0].lastused, stats[1].lastused);
+-	offload->flow->timeout = max_t(u64, offload->flow->timeout,
+-				       lastused + flow_offload_get_timeout(offload->flow));
++	timeout = READ_ONCE(offload->flow->timeout);
++	best = nf_flow_timeout_delta(timeout);
++	for (i = 0; i < FLOW_OFFLOAD_DIR_MAX; i++) {
++		u32 expiry;
++		s32 delta;
++
++		/* A zero lastused means no hardware use was reported:
++		 * either the query failed (mtk, mlx5 tc_ct return an
++		 * error without touching the stats) or it succeeded
++		 * with nothing recorded (nfp without merged rules).
++		 */
++		if (!stats[i].lastused)
++			continue;
++
++		expiry = (u32)(stats[i].lastused + timeout_val);
++		delta = nf_flow_timeout_delta(expiry);
++		/* An unsigned max across the directions picks the wrong
++		 * side of a wrap; compare each expiry through the signed
++		 * delta.  A delta outside (0, timeout] cannot come from
++		 * a real lastused: the timestamp is stale by more than
++		 * 2^31 jiffies and aliased by the u32 truncation.
++		 */
++		if (delta <= 0 || (unsigned long)delta > timeout_val ||
++		    delta <= best)
++			continue;
++
++		best = delta;
++		timeout = expiry;
++	}
++
++	if (best > nf_flow_timeout_delta(READ_ONCE(offload->flow->timeout)))
++		WRITE_ONCE(offload->flow->timeout, timeout);
+ 
+ 	if (offload->flowtable->flags & NF_FLOWTABLE_COUNTER) {
+ 		if (stats[0].pkts)
+-- 
+2.43.0
 
 
 
