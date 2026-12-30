@@ -1,58 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798620077;
-	b=UvzyGBNvv2FU3zf/RXIR15agtlhAcM3vHl2bv95BfokOC5gO+DVqRphjg9SRBw4vIlp1
-	 DwSnceBxI65zs8sOwtLBaglZQ9exnePthkbqGy5xTmBBN4JFkAGHhNhICcA+f5k66zul0
-	 NkS6SJ05qwOQ3kX/hAfzRQCQasz5JccV1yIVnFQrxsrcmj4fWwKPEoh+xzMex9pcjzfrI
-	 ub61sP4E0aPrH5RYZYlPfip00RbrI0c6JwjWXZpBpK626cHtYiwuSNo5UhHPFCk6/UMTd
-	 moyAaQQ/k9nd4gOqV/L6ktYFXIKx4d04gbVeIcvu8bcjo8xmBTQIE0x9v47KzsjsY/g==
+	t=1798621456;
+	b=05074NkK/zQ4nG4p7HCXlTa7KqHTLeLSYpmtMQ9YRnU77z0GEDhyN5AEtE0y6SJKxSSh
+	 kAU5WlGcQQIDXJfSaDKLR4KyHN5eU7tXWskC0SWvai/vcxGF0vd7Pbac5f7ihEti2dMGe
+	 oEOAI5adfH9wqyrVxSpOGy9dBx777LM72uXkrSloDQuuMtihOAyX3mf17TIXUQUeXD5gn
+	 rhbO7jJTT6Cy0+osmqFvGe4lIzpSLQEBcExS0GTBk8GupBn3MqjjXD2C9772B+zmghFpa
+	 M6G2oTaI7l2dR0jq8k3CCnS9ymaLneV0LCpLaaC4B2xiy1s09mqXR4ZfcB72c/c9y6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798620077;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=WRQQspANOUS2PgxtQqD9uu8XCsbHi4tih0zng61GvSM=;
-	b=L1JPkwLUTY2kLhvjX5Tt07RcLovfirKLTo3yPxTSBeUHqu2r9c9RE+ju03kN75BZtygu
-	 KU5bIQL/WHTet2B669jwvauGHK8owrxx27iTL9XF1OkhXPCyHbWXFzobsKnQ/QZ67NuvN
-	 W77/PRxPuAOUlJMkwVJ5nxO2l1dFOaNO/uSWpEFxNhHKJb1FLK+0fPD+fB+ezNDR1bP/+
-	 BhZRFfS8F9eABJiUkJyfIhYpZiz16YubIT2xBddciPzFIF6nw5AfEf6g+wxPbiqHlc/uW
-	 PS/Ufs7Mqrq6Dpl5teeMJsZB1M6YzT345PuyCgJ1QepbUfVnN6u+ZTR6D1f6FhCh39g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798621456;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ImuEa602UvOXLcqqK6UqdAxbKHgMPHIqRXF1IaZJzC4=;
+	b=WfX9LEvovh1+lHhWufSjHVkMbI4196ezLCJ4iGXB9xKHhMoLA9oxHZvb/OykEO0dq/Xd
+	 hR8W5I2PsAl3JU9N+XNFfcHLvj7THA8SoffZ06YuW00eaXCee6QI0M/n+qeLnsUCspUAZ
+	 SBYCWghlwp6gi6j5HnhQ6UjWIUzr0IfhEOqHrsdIz2vLAXhPyFeJb9PmaIRhos/ro0Eav
+	 aaJuZejyj3ojDwPadEO+hsMXOXVrUksidb6/nk//zaizu0dRfUcU3GVdz8oVO0bw14aL0
+	 S/UeWqOqeYlLHEy3ruBjTtgyOdg+Ks2tE8WYKW/mqh3qTC6lUCILcQcLilxhnVPapyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=rNOT+kpl;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 3CFE260A2615;
-	Wed, 30 Dec 2026 08:41:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CFE260A2615
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ak4cxQUz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46D3E606A685;
+	Wed, 30 Dec 2026 09:04:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=rNOT+kpl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-Id:MIME-Version:Content-Transfer-Encoding; bh=WRQQs
-	pANOUS2PgxtQqD9uu8XCsbHi4tih0zng61GvSM=; b=rNOT+kplFZ8W6f150YpDr
-	A5RckbdGwufHUnPUzfuzeCzt1WwHkIKkV2iA0iiY7I+wIMp4OyACzz/TxkVa7d/k
-	s93MQ5p35nN40rAMf4tQaasFULV9yCYmuRzWw0mWLO2jdXFThh4ESFWPN/LDky1G
-	UPeiLqT5KiPk3bMbMgIcUI=
-Received: from localhost.localdomain (unknown [101.52.241.91])
-	by web1 (Coremail) with UTF8SMTPA id yAQGZQDXXrqcwzRrM0FaAA--.48101S2;
-	Wed, 30 Dec 2026 16:41:01 +0800 (CST)
-From: Yuxiang Yang <yangyx22@mails.tsinghua.edu.cn>
-To: netfilter-devel@vger.kernel.org
-Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Shuah Khan <shuah@kernel.org>,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH nf-next v2 0/2] netfilter: conntrack: tcp: do not enter FIN_WAIT on already-ACKed FIN
-Date: Wed, 30 Dec 2026 16:40:58 +0800
-Message-Id: <20261230084100.816037-1-yangyx22@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ak4cxQUz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935871F000DC;
+	Wed, 30 Dec 2026 09:04:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1798621456;
+	bh=ImuEa602UvOXLcqqK6UqdAxbKHgMPHIqRXF1IaZJzC4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ak4cxQUzFRdwNBSfLOSVpv+d51gfbp5dW98A6Ki233EE8AHOskFQiXpMlISISFzaG
+	 2yjQrmKgdREMr6Nxp1uZ6FU9AmX7rHVNKnOQeHcmXy2QldYIaTMKJMQywqP2ACDhz+
+	 Q8U0RkiUN9TK/ZYJADigDJj48MtmtcoPxQKInEUg=
+Date: Wed, 30 Dec 2026 10:04:01 +0100
+From: Greg KH <gregkh@linuxfoundation.org>
+To: Ali Mohammadi Ruzbahani <security@ioarx.com>
+Cc: pablo@netfilter.org, fw@strlen.de, stable@vger.kernel.org, phil@nwl.cc,
+	netfilter-devel@vger.kernel.org, coreteam@netfilter.org,
+	hadis.karimipour@ucalgary.ca, ali@ruzbahani.com
+Subject: Re: nf_tables: request to backport 1e3b9e1c77fe series to 6.18.y
+Message-ID: <2026123031-spill-baggage-950a@gregkh>
+References: <712EFB88-68B5-4B4C-B026-3DCA84C4B9E8@ioarx.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -62,68 +54,39 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yAQGZQDXXrqcwzRrM0FaAA--.48101S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7Cw43Xw1DJF4fJr48XFy7Jrb_yoW8uF1kp3
-	9Yv343XryUJF1Ika1Sk34xAFy5Jws5Cw13ur9xAFyrAwsIqF1fK3yfKw47ZF98CrnrJw42
-	kFyjgF1UCa1kJw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Sb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x0
-	82IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXw
-	Av7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48J
-	MxkF7I0En4kS14v26r126r1DMxkIecxEwVAFwVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxV
-	CFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r10
-	6r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxV
-	WUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG
-	6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr
-	1UYxBIdaVFxhVjvjDU0xZFpf9x07jrJ5OUUUUU=
-X-CM-SenderInfo: 51dqw5r0ssqzpdlo2hxwvl0wxkxdhvlgxou0/
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <712EFB88-68B5-4B4C-B026-3DCA84C4B9E8@ioarx.com>
 
-Retargeted from nf to nf-next per Pablo's feedback on the companion TCP
-conntrack series, with the Fixes tag dropped and a packetdrill
-regression test added.
+On Wed, Dec 30, 2026 at 01:44:12AM -0600, Ali Mohammadi Ruzbahani wrote:
+> Hi Pablo, Florian, and stable maintainers,
+> 
+> Could you please consider backporting upstream commit 1e3b9e1c77fe ("netfilter: nf_tables: call set ops .commit when building new ruleset blob") and its related commits to Linux 6.18.y?
+> 
+> While testing frequent nftables ruleset updates at IOArx Inc., we independently reproduced the interval set regression previously reported by Adam Tulinius on July 28, 2026 (Message-ID <589d243b-3d88-4138-9786-1bbb4347e79d@app.fastmail.com>).
+> On unmodified Linux 6.18.71, newly installed rules can briefly observe an empty interval set during a ruleset update. In our tests, this resulted in packet verdicts inconsistent with both the previous and the updated rulesets.
+> 
+> We tested the following five upstream commits together, in the order listed below.
+> - b343ededb3f9 ("netfilter: nf_tables: move set_update_list to nftables per-netns")
+> - 1e3b9e1c77fe ("netfilter: nf_tables: call set ops .commit when building new ruleset blob")
+> - 132a02beb46f ("netfilter: nf_tables: set on dead bit when performing early element removal")
+> - fc04229727d8 ("netfilter: nf_tables: remove leftover set_update_list")
+> - 86b6471e690c ("netfilter: nft_set_rbtree: skip transaction elements during GC")
+> 
+> All five commits applied to 6.18.71 with line offsets only and compiled without warnings on x86_64 using GCC 15.2.0. We tested the original and patched kernels using the same kernel configuration in a QEMU/KVM guest with four vCPUs.
+> Across two runs of our address-only test on the original kernel, we observed 127 unexpected drops out of 40,000 allowed datagrams and 127 unexpected passes out of 40,000 datagrams that should have been dropped.
+> 
+> With the five commits applied, we observed no incorrect verdicts across three comparable runs, covering 60,000 datagrams per case. The additional test variants also showed no incorrect verdicts on the patched kernel. We observed no incorrect verdicts in our tests on Linux 7.4 either.
+> 
+> We tested the commits as a series and did not evaluate them individually. We have not run KASAN, lockdep, or the netfilter selftests.
+> 
+> A reproducer and detailed test results are available privately. We would be happy to test a backport prepared by the maintainers and provide a Tested-by tag following successful validation.
+> 
+> Thank you for your time and consideration.
 
-Patch 1/2 prevents a FIN whose ending sequence has already been
-cumulatively acknowledged by the peer from moving an assured
-ESTABLISHED entry into FIN_WAIT / CLOSE_WAIT, while keeping closing
-states and fresh FINs (including payload-carrying FINs) unaffected.
-Patch 2/2 adds an IPv4/IPv6 packetdrill regression test verifying both
-the stale-FIN case and a subsequent fresh FIN transition to CLOSE_WAIT.
+Why not just use the 7.3.y kernel tree instead?  What is forcing you to
+stick with 6.18.y if you wish to handle this issue?
 
-Discovery and testing:
-Found via manual code inspection of
-net/netfilter/nf_conntrack_proto_tcp.c and local packetdrill/netns
-testing on nf-next/main (Linux 7.4.0, base 52ea7895c537).  Verified in a
-KVM guest with strict conntrack settings (nf_conntrack_tcp_loose=0,
-nf_conntrack_tcp_be_liberal=0, "ct state invalid drop"): all 6
-pre-existing plus conntrack_stale_fin.pkt (14/14 IPv4/IPv6 runs) pass on
-the patched kernel, conntrack_stale_fin.pkt reproduces the bug on
-unpatched nf-next/main, and standalone 3-netns forwarding tests confirm
-both pre-fix failure and post-fix behavior.
+thanks,
 
-Changes since v1:
-- Retargeted from nf to nf-next and dropped the Fixes tag.
-- Wrapped commit message lines to 80 columns and included discovery,
-  pre-fix symptoms, and post-fix verification details.
-- Added Patch 2/2 with conntrack_stale_fin.pkt verified over IPv4 and
-  IPv6.
-
-v1: https://lore.kernel.org/netfilter-devel/20261225105310.1995168-1-yangyx22@mails.tsinghua.edu.cn/
-
-Yuxiang Yang (2):
-  netfilter: conntrack: tcp: do not enter FIN_WAIT on already-ACKed FIN
-  selftests: netfilter: add packetdrill test for stale FIN in
-    ESTABLISHED
-
- net/netfilter/nf_conntrack_proto_tcp.c        | 16 ++++++++
- .../net/netfilter/nf_conntrack_packetdrill.sh |  1 +
- .../packetdrill/conntrack_stale_fin.pkt       | 37 +++++++++++++++++++
- 3 files changed, 54 insertions(+)
- create mode 100644 tools/testing/selftests/net/netfilter/packetdrill/conntrack_stale_fin.pkt
-
--- 
-2.25.1
-
+greg k-h
