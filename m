@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798729727;
-	b=hjKJ1Yvcv5omrqlr+B4dzWDnfpIjeCaJ9VvlOXps0SZUYvTX7ko79iM+SusDedlenVZ9
-	 zsDk+6Q0aDLLOBdsC4TgsFRKrK4kLkbHWxB4E748ygbI2hHr3dzoqFrgUTNHOhirdCFzg
-	 viHejcVg6RjNssAZDJn+h+FVJscaJgsb+sXw2jvoOWmBVKz2EhQyDNq/2WejkbChDTfgO
-	 sqU+eQ4eymWRzFp4tCvaCU0VEtcsNyVRFyTF8saYGwg/vP8Zs7U67qj81bFuynIbfbXOg
-	 3ETFqrDs0TFe3yzUXb8KXL+IU7ApT11OPUUdhZxb/vnea3zwp6RQFXWwVpcWcY4FwEQ==
+	t=1798729839;
+	b=Pk8u+M2X/0S81Z0moluu9YdgdY8UelL4q46JM7lXi9Nz9ZF28ujVGxHy/g4Q74MudNJz
+	 9VwGhnU+b4ZT4leXCJ8AASGFHlLOenFgKiNQ6yaH0y3OD1oLjOoK9ReabZCiwezkNqRs/
+	 NGEtk+LMasUa6LqoBLPGaog0r5+ABX9DL2eypc4WX9Rr9QbK8InYSsecqk/+KU3HswbGH
+	 apedNcb9NPaN5/na0tOP57ImLxq39xF3uCmepsUlaiTwNrYZ7nk1Ef89Z5ml0hBPoQHE7
+	 fRJxwNgdq8CUujgYR4EYH6IljSm1CE6CBf9ipfrSonlbnfrhi5+hq87yATlO7b+fwsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798729727;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798729839;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=M5a6kjv/ESg9A0uopHYkP0dtUli87pwjILt0i/Omjyw=;
-	b=GgK5O1NW5c/Orv4L5FxK4C0mkPjwQQzLKG6L+woQZkJoAmjh7+ekp/gLAN5gMRHrl+Zd
-	 hX0AitxN3aXjLTslJMb7VA0S4XoUKanZ0KT8K6JPjizgjURYw2WZsccIOQKrNKTugv8Hz
-	 8PFBeJx9I5K+NmiRBdex3noNAhMItfOM/J3TfU9ueCswS8MWu+RpEfgdA+Fgx+7BmEeyS
-	 fwQBChsUtoN0reeMd9fp1kvVuYGC3NXrloiuj9gGNh/znSs5lRgYORiSQkT+ODhaRhTvh
-	 /r6kqqFAyJjjNgZpUDJYSIzGS0Tfg89OlZucHqN5WO29nYW4iHJcxLwtHLtfObbA8AA==
+	bh=kWRuh3Wsz9Ik6kUUyEZfb2DVbu4emuDmY26mVozw00Y=;
+	b=tdA9b8+rE6W5vk/wZjjoa6evSGtxx8uoHD5mKfZsu+Esdk/6ZhmDuABHj8pESbUtFSBB
+	 sPfDRTPvW+WD/XQbDP8G+VnXxAAjeZUWhfaNtVo+7tWVhe9UsL1f49M9Ank+MG0ztrY29
+	 Yqka1P6LaalQPwoFgsuRN0gr1qh6oyMyDZWWPSwl+4j6WQC83CAla8pFoLtJlRwHah1Et
+	 aOlWsd4jbaX66pgZwCirZa1HW2sB9ZqqfI3N7idK5HhWcWbhla4AmKxxgdEsXw5bitm/q
+	 Wyn7G+cYgqwRIN8cynqsWKUAEqIAuVco14U0zMwb1WEqK/N4iY0EtPYxdVr4slKcpTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQTKaIKO;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vXlZTqzR;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E3BC606A683
-	for <netfilter-devel@vger.kernel.org>; Thu, 31 Dec 2026 15:08:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E3BC606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A95606A31F
+	for <netfilter-devel@vger.kernel.org>; Thu, 31 Dec 2026 15:10:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A95606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jQTKaIKO
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so6471223f8f.3
-        for <netfilter-devel@vger.kernel.org>; Thu, 31 Dec 2026 07:08:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vXlZTqzR
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bf4883872eso4082735e9.1
+        for <netfilter-devel@vger.kernel.org>; Thu, 31 Dec 2026 07:10:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798729725; x=1799334525; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798729837; x=1799334637; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=M5a6kjv/ESg9A0uopHYkP0dtUli87pwjILt0i/Omjyw=;
-        b=jQTKaIKO1Cm9Iv/6fxQh9PbigcngK0C6kkTCPD3mhl0by5wWQ/pn2egG6et91S/mnm
-         V9AFZGZaKiVJjUMHzq/rdaDE9UFeXCsQbyhPgnbfbA1e/SP/lodtb8nVGByWHkIolSPR
-         12ZjQ7KuIHMhlaytjc2cJDjKGvoWJFj+BqgdWTTIO7lpqrdnnDRiXEdCTXIs9A+iQMVH
-         T/noy2rW3w72z3EY5eUY3lDZ2vWwHYWRtzuqZBJ4HRGFFly8aCEmuseDAs/5KKDsPzej
-         RJ8CKMFwdYnZD3IT4PidHfb9CLtjX4fDGcq2ej7X0ovqBFftWotFBnOTU3LSSNlbIHGh
-         XOFA==
+        bh=kWRuh3Wsz9Ik6kUUyEZfb2DVbu4emuDmY26mVozw00Y=;
+        b=vXlZTqzRoP3mhFx5vxqeGwZZj6n8pc+TW1N38+LHZXPsVRVx/7eLef+FwxqBaG1kQw
+         nu+DQgyA0ireBhqVkHyK4ZAGVTQK7MiY645Mp3GmZM9yv1N8BV7trqumEuMXmiXVdOaA
+         ay5Lk490GWHZsgnkIR95PGTDP2/Ua9BIm/GqatMd7yHFrSFRVT8b6an4msXacuKIPx7G
+         4J/IVjR7NxEzIF4BzxN/N4CdK5eoRQA3JF8hj4Le1XP+zR0iiPu8ASFLONuPiisxh8Y7
+         xxkuu/mPjx4VnpKCgZt83fZhbVh9OwX41Od5Y2umfA1zYePwnCkJImQMqC1qC4MZscP5
+         03jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798729725; x=1799334525;
+        d=1e100.net; s=20260707; t=1798729837; x=1799334637;
         h=content-transfer-encoding:content-type:mime-version:message-id:date
          :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=M5a6kjv/ESg9A0uopHYkP0dtUli87pwjILt0i/Omjyw=;
-        b=BO35zUontDE5bmpr8dgEKx19czAPYoAiCjzd6jPf6vMbA+hpM45fIHvqJfj2J8MGuN
-         NcuMSuECTjqPssbZ/5fl9So/88U4YFtROzHYQPSU6IEhzktUbXptDhxFuDIy8whdH4dQ
-         MYV+wGGDtbKZi2yX1ChMU5Fad89VDmY8c639cZhJ/7mJcsmfZI/EgESyBoreIpjb8O/O
-         ZScXLdplKRk9lvRFUPCeYNS8IhRtjswGAmPUq2ipSlG/yIDQjxA3aC8bmAj5+pElKnnO
-         e9cZX47OrmFdQbqpcMCLtNRN+84VrODP0ix2PAmFOPQ+drwY+LWmkGbuAarCygL4a9eH
-         S/4Q==
-X-Forwarded-Encrypted: i=1; AL+hErGdrIlRDEr1c7dU3MCsIQNNizHbW87XUlSKIBayMXbZsglf64WzJLz+dwb5hMyKvNak5mKqruX30wktKiI0u0E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGEwIl62P2rubLVWQZbPWdXhO7G7Rc2K977QOLJn+KHmqeZ72nd
-	Bi7eh9AQpSHgul6gvJdDJMP4nvKWCxbDACE1nLOMToyrHdpNwG1amEcA35icy8//b+7UzNwx
-X-Gm-Gg: AZFdTZdcOZ+3Cq4dpMM4Ta5ry4GaN/Hp9SDVwb6TMcXKxpCz/zF59DP5xuzYAGRMV6w
-	LDpQubi/e+0mGpo+G9gIYNnWQNFMSsr0eXnZPK+JssUO4r1egAY5oNfnRdHMz3WsRxTIzRijhPS
-	xmKTcl/d6I2GrPDlUfiE+aqeCGN8W8XFM9YE22Y6+i9SdGTiJ0JL6uga6rTj70C9sKY2SWwbmT5
-	A7Vyc7UBAo3n726ZWl9t6cC4I4S9K9VXbmoNhLrtxtTqoNYpggx7yKO2rIX2EuLBGN0YxeZwpLh
-	IYb7PfR5bCoKD/kOeo/8ajoSilQhMlOdLSNpS3O5IiITPtm4NTcfDDJuGhidFidGYdoE/MOeSyR
-	u41goU2D+vWi6U6gib1rdGjrDsl7LVdk0ZDohk/rmBaSmCkUyCeL2Y8etpCJpHQ0Cy9//ReCarv
-	RXZQCsmXp3i5BsnxhXTRaPpRZ5MZ2cwA4SFgYA+du9vS4hEsgjpzwdbxiemfJllg7flmz3DHAxg
-	cmX7k3JQcWGqfsQOe8EwlHuVU+k4rk3gfTq+QPdL2AKLrmABDD6jk8XrzB6P5/uYC4NMAyp9Bn1
-	yBZyv6lafwekqKaflAz+2kQdSsxYxXgc9WemRQVXOiuQURTBDqUFisKzyuFmuXqPitRSZA==
-X-Received: by 2002:a05:6000:40dc:b0:4f1:5e3c:7eea with SMTP id ffacd0b85a97d-4f15e3c8767mr31619417f8f.51.1798729724883;
-        Thu, 31 Dec 2026 07:08:44 -0800 (PST)
+        bh=kWRuh3Wsz9Ik6kUUyEZfb2DVbu4emuDmY26mVozw00Y=;
+        b=Xkdk9qalG0xmKRB1zvp5YXz1PSObODeKOM8kMzxnDjSDQ6AudOhwtVepziUupC3Gj0
+         b8vbqriUjRA7hWirVHq+gtqM8ZdVKv/N+U54epGnRe9ZJnkwtBOMR4x7Ak1BLAAp8NE9
+         xsz0KdZXqi5xUiHdoI6tw3M2I8eviENtPxelLHvlnrBAcSpdbuJykDwgOWT8FipLbYrq
+         njGmrWReAahETjPSIkaJrcMxzyikI9pi5UH9PppmefqLK8+qXOSLAm/y6DtULgjLBpbg
+         WejQrAIdk5SvBMN0Ohcghrv7ybVM+uuaciPBEXY7EkGBAMf5nlhOJX6Nu/Ihvj3DJwtk
+         Gtng==
+X-Forwarded-Encrypted: i=1; AL+hErG+UxqU1FvJTDiFoX+toluVFFGcLlUeHsqbGb1ycRSdFFexmQfWRaoU1jQr2h+vr9oOKsNTePo7JbmZQ9Rzlx4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFr/yfTj9ILQZqzKVi9ppwtICAin5rTPc2chQeUkXZ4AUhGEnod
+	rSjQ4hhRF8BLNIt++T0XAJN7z5SuImv4JlplH9vvK1UPHbCx2NwAy+f7JIV5moqL8o3peQhl
+X-Gm-Gg: AZFdTZe3tJeY2A7GpjgQjtFZ80BK3jvpVfN/J9T5QFiBSLg5+Vv02wpLY0hA4lL6N4M
+	qyzdjf/DNAQXQys1p2Ke5rqaPLw1Uc303qxxVX8vNC8fXqO0F4FQG4rG+A+UnhOtFn0tlERoc2m
+	kHyOIzQLqpwyiZXm5E54n+lrPTOzgkFNGYUAZb6H63Fx6pss+51f0vEYFE4d+Pvf5aaFF7GV6m+
+	q1ML1HC9QfuYG47YVi5lUB5xDyMoHrxIDOVCy2MSL04Ahv5b6bJdCvmDCEkLNVk0xWiZ1GplyL2
+	ovWXnPinfWEWyoWWcg4KFinYPTTQbwcig0EOyCLLaNChII7g0YO408jSUSSpFkq7cEmuqCVHL84
+	IFOW9rbou6/EI1sTijpQjlzidt25MKi03uDRxpIgiRsNqyEMfamhhMOpBm1HOYGH3FZfHt1BF2o
+	5zVsswQ23p8PFjgbwvC+BCH08il5iHgOxRyB4iBncjpnVu+iMFoqonE5LzyACUNf9NEKtHbdwle
+	tuBaA7Qt5E1JJLoxbUWayUqhg3KvE68hfGo2K+EmQd05rl1KXmdUNLg9BqLlkXUfqYuTuDpUjCe
+	BUib22IC/k0ofwQchpi1GS5lcNe02AL91WFV6DWcfLHFX7L/
+X-Received: by 2002:a05:600c:3b8c:b0:4bd:90cb:d5b6 with SMTP id 5b1f17b1804b1-4bdcf8dd21dmr456981365e9.26.1798729837234;
+        Thu, 31 Dec 2026 07:10:37 -0800 (PST)
 Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d53sm82982642f8f.56.2026.12.31.07.08.43
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm931675765e9.14.2026.12.31.07.10.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 07:08:44 -0800 (PST)
+        Thu, 31 Dec 2026 07:10:36 -0800 (PST)
 From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
 To: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Florian Westphal <fw@strlen.de>
 Cc: stable@vger.kernel.org,
 	Phil Sutter <phil@nwl.cc>,
+	"David S. Miller" <davem@davemloft.net>,
+	=?UTF-8?q?YOSHIFUJI=20Hideaki=20/=20=E5=90=89=E8=97=A4=E8=8B=B1=E6=98=8E?= <yoshfuji@linux-ipv6.org>,
 	netfilter-devel@vger.kernel.org,
 	coreteam@netfilter.org
-Subject: [PATCH nf] netfilter: ipset: restore lookup key before cidr walk retry
-Date: Thu, 31 Dec 2026 18:07:09 +0300
-Message-ID: <20261231150825.382864-1-omermetekaya0@gmail.com>
+Subject: [PATCH nf] netfilter: nfnetlink: fix stack overflow with long link-layer addresses
+Date: Thu, 31 Dec 2026 18:09:04 +0300
+Message-ID: <20261231151023.383639-1-omermetekaya0@gmail.com>
 X-Mailer: git-send-email 2.98.0
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
@@ -101,63 +103,75 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mtype_test_cidrs() masks the lookup key in place while it walks the
-prefix lists.  When the seqcount check fails, the walk is restarted with
-the already masked key, so longer prefixes are missed and entries for
-the network address can match by mistake.
+hw_addr in struct nfqnl_msg_packet_hw and struct nfulnl_msg_packet_hw is
+8 bytes long, but dev_parse_header() has no notion of the buffer size.
+fwnet_header_parse() copies FWNET_ALEN (16) bytes, so queueing or logging
+a packet received on a firewire interface writes 8 bytes past the
+on-stack structure.
 
-mtype_data_reset_elem() does not help: it is only used by types with two
-networks and restores the second address only.
+Parse into a MAX_ADDR_LEN buffer and only report addresses that fit into
+the uapi structure.
 
-Save the key for all types and restore it before restarting the walk.
+Found with Sashiko. I have no firewire hardware, so
+this was tested in QEMU with a veth changed to return a 16 byte address
+from its header parser: KASAN reports stack-out-of-bounds writes for the
+nftables log statement before, and nothing with this patch. The change in
+nfnetlink_queue is the same, but only compile tested.
 
-Found by Sashiko. Tested in QEMU with 2 CPUs and
-a hash:net set that holds 11.0.0.0/8 and 10.0.0.0/32. While one CPU added
-and deleted a /16, 38 of 42900 packets to 10.1.2.3 matched the set,
-although no entry covers that address. With this patch, none of 30100 did.
-
-Fixes: e80456d79ec8 ("netfilter: ipset: remove need to allocate memory on delete operations")
+Fixes: 6752c8db8e0c ("firewire net, ipv4 arp: Extend hardware address and remove driver-level packet inspection.")
 Cc: stable@vger.kernel.org
 Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
 ---
-How to test: loop add/del of a /16 in a hash:net set with 11.0.0.0/8 and 10.0.0.0/32 while sending to 10.1.2.3; no packet may match.
+How to test: KASAN, log a packet to nfnetlink_log from a device whose header parser returns 16 bytes.
 
- net/netfilter/ipset/ip_set_hash_gen.h | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ net/netfilter/nfnetlink_log.c   | 8 +++++---
+ net/netfilter/nfnetlink_queue.c | 8 +++++---
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/net/netfilter/ipset/ip_set_hash_gen.h b/net/netfilter/ipset/ip_set_hash_gen.h
-index 9fd689085ad5..a849040625a1 100644
---- a/net/netfilter/ipset/ip_set_hash_gen.h
-+++ b/net/netfilter/ipset/ip_set_hash_gen.h
-@@ -1501,9 +1501,9 @@ mtype_test_cidrs(struct ip_set *set, struct mtype_elem *d,
- #ifndef IP_SET_HASH_WITH_MULTI
- 	struct mtype_rht_elem *e;
- #endif
-+	struct mtype_elem orig = *d;
- #if IPSET_NET_COUNT == 2
- 	struct net_prefixes *nets1;
--	struct mtype_elem orig = *d;
- 	unsigned int seq1;
- 	int ret, j, k;
- #else
-@@ -1558,12 +1558,15 @@ mtype_test_cidrs(struct ip_set *set, struct mtype_elem *d,
- 	ret = 0;
- check_retry:
- 	if (read_seqcount_retry(&nets0->seq, seq0))
--		goto retry;
-+		goto restore;
- #if IPSET_NET_COUNT == 2
- 	if (read_seqcount_retry(&nets1->seq, seq1))
--		goto retry;
-+		goto restore;
- #endif
- 	return ret;
-+restore:
-+	*d = orig;
-+	goto retry;
- }
- #endif
+diff --git a/net/netfilter/nfnetlink_log.c b/net/netfilter/nfnetlink_log.c
+index d923f2cb1398..d38a55746ab4 100644
+--- a/net/netfilter/nfnetlink_log.c
++++ b/net/netfilter/nfnetlink_log.c
+@@ -590,12 +590,14 @@ __build_packet_message(struct nfnl_log_net *log,
+ 	if (indev && skb->dev &&
+ 	    skb_mac_header_was_set(skb) &&
+ 	    skb_mac_header_len(skb) != 0) {
++		unsigned char haddr[MAX_ADDR_LEN];
+ 		struct nfulnl_msg_packet_hw phw;
+ 		int len;
  
+-		memset(&phw, 0, sizeof(phw));
+-		len = dev_parse_header(skb, phw.hw_addr);
+-		if (len > 0) {
++		len = dev_parse_header(skb, haddr);
++		if (len > 0 && len <= sizeof(phw.hw_addr)) {
++			memset(&phw, 0, sizeof(phw));
++			memcpy(phw.hw_addr, haddr, len);
+ 			phw.hw_addrlen = htons(len);
+ 			if (nla_put(inst->skb, NFULA_HWADDR, sizeof(phw), &phw))
+ 				goto nla_put_failure;
+diff --git a/net/netfilter/nfnetlink_queue.c b/net/netfilter/nfnetlink_queue.c
+index 331c36cb2dbc..2f6610ec1a49 100644
+--- a/net/netfilter/nfnetlink_queue.c
++++ b/net/netfilter/nfnetlink_queue.c
+@@ -920,12 +920,14 @@ nfqnl_build_packet_message(struct net *net, struct nfqnl_instance *queue,
+ 	if (indev && entskb->dev &&
+ 	    skb_mac_header_was_set(entskb) &&
+ 	    skb_mac_header_len(entskb) != 0) {
++		unsigned char haddr[MAX_ADDR_LEN];
+ 		struct nfqnl_msg_packet_hw phw;
+ 		int len;
+ 
+-		memset(&phw, 0, sizeof(phw));
+-		len = dev_parse_header(entskb, phw.hw_addr);
+-		if (len) {
++		len = dev_parse_header(entskb, haddr);
++		if (len > 0 && len <= sizeof(phw.hw_addr)) {
++			memset(&phw, 0, sizeof(phw));
++			memcpy(phw.hw_addr, haddr, len);
+ 			phw.hw_addrlen = htons(len);
+ 			if (nla_put(skb, NFQA_HWADDR, sizeof(phw), &phw))
+ 				goto nla_put_failure;
 -- 
 2.43.0
 
