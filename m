@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798729839;
-	b=Pk8u+M2X/0S81Z0moluu9YdgdY8UelL4q46JM7lXi9Nz9ZF28ujVGxHy/g4Q74MudNJz
-	 9VwGhnU+b4ZT4leXCJ8AASGFHlLOenFgKiNQ6yaH0y3OD1oLjOoK9ReabZCiwezkNqRs/
-	 NGEtk+LMasUa6LqoBLPGaog0r5+ABX9DL2eypc4WX9Rr9QbK8InYSsecqk/+KU3HswbGH
-	 apedNcb9NPaN5/na0tOP57ImLxq39xF3uCmepsUlaiTwNrYZ7nk1Ef89Z5ml0hBPoQHE7
-	 fRJxwNgdq8CUujgYR4EYH6IljSm1CE6CBf9ipfrSonlbnfrhi5+hq87yATlO7b+fwsg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798729839;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=kWRuh3Wsz9Ik6kUUyEZfb2DVbu4emuDmY26mVozw00Y=;
-	b=tdA9b8+rE6W5vk/wZjjoa6evSGtxx8uoHD5mKfZsu+Esdk/6ZhmDuABHj8pESbUtFSBB
-	 sPfDRTPvW+WD/XQbDP8G+VnXxAAjeZUWhfaNtVo+7tWVhe9UsL1f49M9Ank+MG0ztrY29
-	 Yqka1P6LaalQPwoFgsuRN0gr1qh6oyMyDZWWPSwl+4j6WQC83CAla8pFoLtJlRwHah1Et
-	 aOlWsd4jbaX66pgZwCirZa1HW2sB9ZqqfI3N7idK5HhWcWbhla4AmKxxgdEsXw5bitm/q
-	 Wyn7G+cYgqwRIN8cynqsWKUAEqIAuVco14U0zMwb1WEqK/N4iY0EtPYxdVr4slKcpTg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vXlZTqzR;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798743858;
+	b=Hj/g50nGzR/8xcQVJcM4GYqw9840Rt1Q4YO5LBsKFoCbJthcYGIloHCRSbJ2uyr03t4E
+	 E+t3BjRDUHKcRtc2hO4yndB8RWMJh/4CcfNxWjuiWSolBC9siZrONnI/71/XgsfLhU4QD
+	 WU6QUOquGAAJSXAPcNCAAu0bhPsBdS95/Xnk0Cql0KGgzUozYPc0bApwn/4mh7l0z9GV2
+	 3Ik4Qa2wxyF6uOfFOkCXGJb/jtJiQWcT3HY1Lqbx5ZoQQONkhAAiiqUrTCsk0KDYrRGIY
+	 3wtt10VFnMES0lrrIy73TxS0NdFprlP8SCBcGXCQgFdkvnbQldpFkkuWfB2rOMtXeMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798743858;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vt9R5d30iKZnMSIqdG2/xBOAQ6ObiogCEqzf6stC310=;
+	b=nqIn4GujRbF78gQxdtQnvPEwZXt1fw9glqUUf22TD13XaS5S+skmeetj0jLknrGciexP
+	 HlxgX6/YFeCJDroiFH28CmJHRoPsFd7O6CPnRhZEvi4UdXhfeDsCvoUpuqwfgawzXHNjJ
+	 J5P33oDrpS7YuIkpANTCfL6+UcgNup/UqcLwK+Mtp0uKU8raELo60AWFTMSILUm93+cQq
+	 RlsYvpyasGq+kkMwthy5O9joXJXBj3E08E6Bbg9BXRTtqtWsZ5kqBIx64LFqP1AkCt7uc
+	 GLj6Ethn+QFMS5P5u87o14OT2CeDHaVMx1+qr/H3zl48RzONOnWe4c9gripLNzAKVnw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0HclLBY;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC43B606A695;
+	Thu, 31 Dec 2026 19:04:18 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N0HclLBY
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798743858;
+	b=KLv0+26uPnqMzvAX6IUFNrY2n47zCYQCK8HHsfe/GVfpz9puwtLsp3adABeHXNi8i45T
+	 Bu2ChW6gA9ZrHzACt0mM8afbK4dlqB1bFm/3mwkQ9eRuR1W3rEXql2AVZaabRbDyP9b3h
+	 ffZU+qz1Kerd32vmyWETsHVBUfIKBi3F/taHaNeFTQV8YEhq4AeYQ5CB6C4WpvmvKOvJv
+	 zCyrjzowewFWSkEPFMFzKQhfRJlAk4oqVbQ7FRSmDuTZF/7waL/e/wOESZs7NiNj8hnAs
+	 hZ3Maf1KDxxxt69DVeC6R+ljvUGeCJ/frt2ud6HgzTsZeGQOQKvtdBDpQ9z6zoBOyYQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798743858;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vt9R5d30iKZnMSIqdG2/xBOAQ6ObiogCEqzf6stC310=;
+	b=Tl2OyVapF24y03Gjx3FXlDh0+9FknWu6Px7gZEMPWuPE8B9g5i5FTb8qJBkc82lvsvZP
+	 yRwvWKxGqOByMJNAV2C1RKmXfk09aIqeUxww72UKftNtob13nc/+u2lcoZvASEnaRlNge
+	 /wM8z5GX9WDntyzyXHHQntbCOgkXzIL2SR1y1rgEbQN5zvkMFqz0OO3xEgM8W1lztQiz2
+	 JCoIzVt3xHvBAiiXhAHwHNfpUhw85WC8sG8vXxURbswwqZeDjoGWDD2/9ul2FI5F4DwIg
+	 a1fE5WAqMTU7sXygYAO8XSKbcMRkVaVbsziecr8/w1O9PMkWQ2XbcUATIBS08m9u04w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7A95606A31F
-	for <netfilter-devel@vger.kernel.org>; Thu, 31 Dec 2026 15:10:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7A95606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vXlZTqzR
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bf4883872eso4082735e9.1
-        for <netfilter-devel@vger.kernel.org>; Thu, 31 Dec 2026 07:10:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798729837; x=1799334637; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kWRuh3Wsz9Ik6kUUyEZfb2DVbu4emuDmY26mVozw00Y=;
-        b=vXlZTqzRoP3mhFx5vxqeGwZZj6n8pc+TW1N38+LHZXPsVRVx/7eLef+FwxqBaG1kQw
-         nu+DQgyA0ireBhqVkHyK4ZAGVTQK7MiY645Mp3GmZM9yv1N8BV7trqumEuMXmiXVdOaA
-         ay5Lk490GWHZsgnkIR95PGTDP2/Ua9BIm/GqatMd7yHFrSFRVT8b6an4msXacuKIPx7G
-         4J/IVjR7NxEzIF4BzxN/N4CdK5eoRQA3JF8hj4Le1XP+zR0iiPu8ASFLONuPiisxh8Y7
-         xxkuu/mPjx4VnpKCgZt83fZhbVh9OwX41Od5Y2umfA1zYePwnCkJImQMqC1qC4MZscP5
-         03jg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798729837; x=1799334637;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=kWRuh3Wsz9Ik6kUUyEZfb2DVbu4emuDmY26mVozw00Y=;
-        b=Xkdk9qalG0xmKRB1zvp5YXz1PSObODeKOM8kMzxnDjSDQ6AudOhwtVepziUupC3Gj0
-         b8vbqriUjRA7hWirVHq+gtqM8ZdVKv/N+U54epGnRe9ZJnkwtBOMR4x7Ak1BLAAp8NE9
-         xsz0KdZXqi5xUiHdoI6tw3M2I8eviENtPxelLHvlnrBAcSpdbuJykDwgOWT8FipLbYrq
-         njGmrWReAahETjPSIkaJrcMxzyikI9pi5UH9PppmefqLK8+qXOSLAm/y6DtULgjLBpbg
-         WejQrAIdk5SvBMN0Ohcghrv7ybVM+uuaciPBEXY7EkGBAMf5nlhOJX6Nu/Ihvj3DJwtk
-         Gtng==
-X-Forwarded-Encrypted: i=1; AL+hErG+UxqU1FvJTDiFoX+toluVFFGcLlUeHsqbGb1ycRSdFFexmQfWRaoU1jQr2h+vr9oOKsNTePo7JbmZQ9Rzlx4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFr/yfTj9ILQZqzKVi9ppwtICAin5rTPc2chQeUkXZ4AUhGEnod
-	rSjQ4hhRF8BLNIt++T0XAJN7z5SuImv4JlplH9vvK1UPHbCx2NwAy+f7JIV5moqL8o3peQhl
-X-Gm-Gg: AZFdTZe3tJeY2A7GpjgQjtFZ80BK3jvpVfN/J9T5QFiBSLg5+Vv02wpLY0hA4lL6N4M
-	qyzdjf/DNAQXQys1p2Ke5rqaPLw1Uc303qxxVX8vNC8fXqO0F4FQG4rG+A+UnhOtFn0tlERoc2m
-	kHyOIzQLqpwyiZXm5E54n+lrPTOzgkFNGYUAZb6H63Fx6pss+51f0vEYFE4d+Pvf5aaFF7GV6m+
-	q1ML1HC9QfuYG47YVi5lUB5xDyMoHrxIDOVCy2MSL04Ahv5b6bJdCvmDCEkLNVk0xWiZ1GplyL2
-	ovWXnPinfWEWyoWWcg4KFinYPTTQbwcig0EOyCLLaNChII7g0YO408jSUSSpFkq7cEmuqCVHL84
-	IFOW9rbou6/EI1sTijpQjlzidt25MKi03uDRxpIgiRsNqyEMfamhhMOpBm1HOYGH3FZfHt1BF2o
-	5zVsswQ23p8PFjgbwvC+BCH08il5iHgOxRyB4iBncjpnVu+iMFoqonE5LzyACUNf9NEKtHbdwle
-	tuBaA7Qt5E1JJLoxbUWayUqhg3KvE68hfGo2K+EmQd05rl1KXmdUNLg9BqLlkXUfqYuTuDpUjCe
-	BUib22IC/k0ofwQchpi1GS5lcNe02AL91WFV6DWcfLHFX7L/
-X-Received: by 2002:a05:600c:3b8c:b0:4bd:90cb:d5b6 with SMTP id 5b1f17b1804b1-4bdcf8dd21dmr456981365e9.26.1798729837234;
-        Thu, 31 Dec 2026 07:10:37 -0800 (PST)
-Received: from metepc ([46.197.184.18])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f74adsm931675765e9.14.2026.12.31.07.10.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 07:10:36 -0800 (PST)
-From: =?UTF-8?q?=C3=96mer=20Mete=20Kaya?= <omermetekaya0@gmail.com>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>
-Cc: stable@vger.kernel.org,
-	Phil Sutter <phil@nwl.cc>,
-	"David S. Miller" <davem@davemloft.net>,
-	=?UTF-8?q?YOSHIFUJI=20Hideaki=20/=20=E5=90=89=E8=97=A4=E8=8B=B1=E6=98=8E?= <yoshfuji@linux-ipv6.org>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org
-Subject: [PATCH nf] netfilter: nfnetlink: fix stack overflow with long link-layer addresses
-Date: Thu, 31 Dec 2026 18:09:04 +0300
-Message-ID: <20261231151023.383639-1-omermetekaya0@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	by smtp.kernel.org (Postfix) with ESMTPS id 0E6061F000D3;
+	Thu, 31 Dec 2026 19:04:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798743858;
+	bh=vt9R5d30iKZnMSIqdG2/xBOAQ6ObiogCEqzf6stC310=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=N0HclLBYxdIiaSSJwx7Bix0nGSqA8dWXvgv9fKQwmxSJhgmE7jL6p6B5/PBYEgJSW
+	 IyvtD5qk0IrWDGxdLvnMDLAuhyN2eO7a+GYu95VW/F1s0cHhQRbTKHOZ+bnj1sOZhV
+	 f/bBDZ/v553gGHGpCnf76ilinE0YaG3jNpbG9VDRZex++ST+4d//G6oEUxg0DxfCWn
+	 lryeGE+YyPYZDwDyrcqr0uJ9FXX7jUpVjFxQ3ASzPc3MqtN9Y7CcgzMCpfeqQrmwv/
+	 60Ra9Ov9IlTBS0UXPbAW+1e8QT/wUVbtsIMkcfSs+pGLGEJTBLNLb5ucsRHg00BJpV
+	 l3RNKUt2bwkAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8D74D54E5B;
+	Thu, 31 Dec 2026 19:04:17 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Thu, 31 Dec 2026 19:04:16 +0000
+Subject: [PATCH net 3/3] net: ethernet: mtk_eth_soc: do not copy ib1 from
+ an unbound FOE entry
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -100,78 +83,92 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261231-mtk-ppe-flow-fixes-v1-3-4db1d50e6e8e@gmail.com>
+References: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
+In-Reply-To: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798743855; l=2568;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=cl28LIWMEXRwkdiXu5Sego/2/j1Rv4AWqqavTM3rNEc=;
+ b=+1nv1eF3ffWl6i4m8kDVdO0sYrFUskuOPM7ZGmhzsYANDZPlCoYX3N7fPdpe3XK1/wKCSlpvO
+ glP2pp//lmWBQQODwqj/LG4jBph3mxqR8hcjpzJxkgCTrtJ0SqT+ZeH
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Reply-To: dormancygrace@gmail.com
+Content-Transfer-Encoding: 7bit
 
-hw_addr in struct nfqnl_msg_packet_hw and struct nfulnl_msg_packet_hw is
-8 bytes long, but dev_parse_header() has no notion of the buffer size.
-fwnet_header_parse() copies FWNET_ALEN (16) bytes, so queueing or logging
-a packet received on a firewire interface writes 8 bytes past the
-on-stack structure.
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-Parse into a MAX_ADDR_LEN buffer and only report addresses that fit into
-the uapi structure.
+mtk_flow_entry_update() refreshes the driver's copy of ib1 from the
+hardware entry whenever the tuple still matches. When the PPE ages a
+flow out it clears the bind state but leaves the tuple in place, so the
+driver's copy gets a state other than BIND while entry->hash still
+points at the slot.
 
-Found with Sashiko. I have no firewire hardware, so
-this was tested in QEMU with a veth changed to return a 16 byte address
-from its header parser: KASAN reports stack-out-of-bounds writes for the
-nftables log statement before, and nothing with this patch. The change in
-nfnetlink_queue is the same, but only compile tested.
+If the same flow shows up again while netfilter still has it,
+__mtk_ppe_check_skb() finds the entry and commits that copy, writing an
+unbound entry to the hardware. This repeats for every packet the PPE
+reports, and the flow stays on the software path until netfilter drops
+it.
 
-Fixes: 6752c8db8e0c ("firewire net, ipv4 arp: Extend hardware address and remove driver-level packet inspection.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ömer Mete Kaya <omermetekaya0@gmail.com>
+Treat an entry that is no longer bound like one whose tuple changed:
+forget the slot and keep the driver's ib1, so that the next commit
+binds the flow again.
+
+On a Zbtlink Z8102AX (MT7981), a 300 Mbit/s UDP stream that is stopped
+for longer than the PPE UDP age and started again with the same ports
+ran at 225 and 261 Mbit/s in two runs and lost 24% and 12% of the
+datagrams; a trace of the first run shows a commit with state 0 every
+100 ms. With the change the second stream is bound by a single commit
+and ran at 299 and 300 Mbit/s with 0.26% and 0.11% loss.
+
+The same is seen on a WE826-T2 (MT7620A) with an out-of-tree port of the
+PPE code to that SoC: four of four restarted 90 Mbit/s streams were not
+bound and lost 20 to 21% of the datagrams, and with the change four of
+four were bound and lost none.
+
+This change was written with Claude (claude-fable-5-2).
+
+Fixes: c4f033d9e03e ("net: ethernet: mtk_eth_soc: rework hardware flow table management")
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-How to test: KASAN, log a packet to nfnetlink_log from a device whose header parser returns 16 bytes.
+ drivers/net/ethernet/mediatek/mtk_ppe.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
- net/netfilter/nfnetlink_log.c   | 8 +++++---
- net/netfilter/nfnetlink_queue.c | 8 +++++---
- 2 files changed, 10 insertions(+), 6 deletions(-)
+diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
+index 1519ab498052..2c4600106940 100644
+--- a/drivers/net/ethernet/mediatek/mtk_ppe.c
++++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
+@@ -602,7 +602,12 @@ mtk_flow_entry_update(struct mtk_ppe *ppe, struct mtk_flow_entry *entry)
+ 
+ 	hwe = mtk_foe_get_entry(ppe, entry->hash);
+ 	memcpy(&foe, hwe, ppe->eth->soc->foe_entry_size);
+-	if (!mtk_flow_entry_match(ppe->eth, entry, &foe)) {
++	/* The hardware unbinds an entry that aged out but keeps its tuple.
++	 * Taking ib1 from such an entry would make the next commit write an
++	 * unbound entry.
++	 */
++	if (!mtk_flow_entry_match(ppe->eth, entry, &foe) ||
++	    FIELD_GET(MTK_FOE_IB1_STATE, foe.ib1) != MTK_FOE_STATE_BIND) {
+ 		entry->hash = 0xffff;
+ 		goto out;
+ 	}
 
-diff --git a/net/netfilter/nfnetlink_log.c b/net/netfilter/nfnetlink_log.c
-index d923f2cb1398..d38a55746ab4 100644
---- a/net/netfilter/nfnetlink_log.c
-+++ b/net/netfilter/nfnetlink_log.c
-@@ -590,12 +590,14 @@ __build_packet_message(struct nfnl_log_net *log,
- 	if (indev && skb->dev &&
- 	    skb_mac_header_was_set(skb) &&
- 	    skb_mac_header_len(skb) != 0) {
-+		unsigned char haddr[MAX_ADDR_LEN];
- 		struct nfulnl_msg_packet_hw phw;
- 		int len;
- 
--		memset(&phw, 0, sizeof(phw));
--		len = dev_parse_header(skb, phw.hw_addr);
--		if (len > 0) {
-+		len = dev_parse_header(skb, haddr);
-+		if (len > 0 && len <= sizeof(phw.hw_addr)) {
-+			memset(&phw, 0, sizeof(phw));
-+			memcpy(phw.hw_addr, haddr, len);
- 			phw.hw_addrlen = htons(len);
- 			if (nla_put(inst->skb, NFULA_HWADDR, sizeof(phw), &phw))
- 				goto nla_put_failure;
-diff --git a/net/netfilter/nfnetlink_queue.c b/net/netfilter/nfnetlink_queue.c
-index 331c36cb2dbc..2f6610ec1a49 100644
---- a/net/netfilter/nfnetlink_queue.c
-+++ b/net/netfilter/nfnetlink_queue.c
-@@ -920,12 +920,14 @@ nfqnl_build_packet_message(struct net *net, struct nfqnl_instance *queue,
- 	if (indev && entskb->dev &&
- 	    skb_mac_header_was_set(entskb) &&
- 	    skb_mac_header_len(entskb) != 0) {
-+		unsigned char haddr[MAX_ADDR_LEN];
- 		struct nfqnl_msg_packet_hw phw;
- 		int len;
- 
--		memset(&phw, 0, sizeof(phw));
--		len = dev_parse_header(entskb, phw.hw_addr);
--		if (len) {
-+		len = dev_parse_header(entskb, haddr);
-+		if (len > 0 && len <= sizeof(phw.hw_addr)) {
-+			memset(&phw, 0, sizeof(phw));
-+			memcpy(phw.hw_addr, haddr, len);
- 			phw.hw_addrlen = htons(len);
- 			if (nla_put(skb, NFQA_HWADDR, sizeof(phw), &phw))
- 				goto nla_put_failure;
 -- 
-2.43.0
+2.53.0
+
 
