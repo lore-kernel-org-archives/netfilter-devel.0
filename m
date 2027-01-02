@@ -1,83 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798850984;
-	b=R34uFSC3X8gN0yRhFPwMLj4FWuvYi30jcm3jYpZPAWH4B8Jvp/QM6Qr7Wb/nTyw7e8Ny
-	 URPzRtrdKAJBPjWFAOR9YV4E9w7N8TrI360gVtv5Jel6RPB59pFLSuEW+SM0Op1fGevEc
-	 Tq4BFBQF2OThoITAQcTJVm2LejHHTRe7c9Eq5izhyZ/Z8azHy0myWpXRIWfpbz5Txc9/O
-	 b8Qfc9L+ezFZRSOABopM0SzneMOxSwRtnRA28DGq1pAw+YuwifGyzL990pTPJd4rv/jUi
-	 U86XQo19mZ40Zf/gb0tdn5ssay3Q3B6B/ZwIPA/C2S2WaE9Mo6RriBlbA6/+RpWiQMQ==
+	t=1798851436;
+	b=YqIt75LxITpddVaFZC9xRsXl0MrOFLjQrnPfVxV8DvHHxvCNYfstz5nsOg7fHy2OMyCf
+	 5eHp+ygLaZhGQW/wQRm3FbFDzKch4tbf9ZsSyU3jHJcJKODit6awAuRrPRZzkg6mGEKtq
+	 g8RpZT7HiQZ1QIGBzCTcsXHVA97fr/tvJBTtgz5SuWGHmSed5mbl3hMcaIWiN81ifK0lE
+	 TxrC2fMkMuxVlUoiTJ70adXkcDYKdgglQq182tDbTE57Z5SmpvFVJGW+wJy8zccdbVMdy
+	 aIxMH/dF45HdVKd8H3K24BYePhDc8ZEN31MlaBzLc4GWVEvy+nx3YPc2Ew15WXfkQSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798850984;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MWS/vx1xjKvbsf5HsQAJPK090hCxP2uAyrQ+PK0+Fio=;
-	b=5r6l417UaXKsNQ4t3SBTwU7wW+1QvA+0cP+q4C+BzfKlmQE3YjVhIm81PYj54KOB+Pri
-	 RonrkBwp+wnfho0ZKn0XA0eA6QdiK82ANucVynFefjWbu+fnSE4z8opkBiFEb+5XK1j6c
-	 MnD2685MR1XBs/rNJNwyyDmK4024YEILSzPrRkrinJwI7l35OHpEhfUkpiA23ZMFOov8L
-	 qxRjAiJjL03zdBugUAHLXyuCnlubanqCgGYGOmkXiRo77yK8FbqCZNNh5r9sSHRYHtz7E
-	 31yTw1NbTc+Ob2s/RI5HxOvbEto8UcMSLlGLZqbQ62WP+7TCS+W3hRAfPvAANZ5/JTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798851436;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Date:Message-ID;
+	bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
+	b=LiuUwEMgtCcmP4CEGRTQXujhgGfdQBtdBcQEcZNLz9pRBX8tXs0O3exwQ0n2WFKmqhnl
+	 g8dJ4BpLeOpSfZEcrocag0CONdFRH4r5gBuazxqezndSGJFwHJA7Hmll7TWBfwv57/WGe
+	 20dDiM0XF7ERdEeukVsj3noW3PD8fgZeBew3FIyumd235BmS9J3uxAtMiGnGCtLTPmn/z
+	 Ra88nOuwYWm2J5CGOf2ej3EBTf3gkZnuUlE8xCFmyXIv8h66A5vQDSXKGwUKK/uZzTqqE
+	 MSX2lSY/IpTbJ9XEodn21J6F8pU2bjAqy9xOj80LR0Sig9TI1gFwTtu/XkM/MT/U8oQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=r1ch.net;
-	spf=pass smtp.mailfrom=r1ch.net;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qipyj7HH;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7ED0606A683
-	for <netfilter-devel@vger.kernel.org>; Sat,  2 Jan 2027 00:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7ED0606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=r1ch.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=r1ch.net
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c56bf0629c1so1469073966b.1
-        for <netfilter-devel@vger.kernel.org>; Fri, 01 Jan 2027 16:49:43 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635FB606A683
+	for <netfilter-devel@vger.kernel.org>; Sat,  2 Jan 2027 00:57:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 635FB606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qipyj7HH
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso3917432f8f.3
+        for <netfilter-devel@vger.kernel.org>; Fri, 01 Jan 2027 16:57:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798851435; x=1799456235; darn=vger.kernel.org;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
+        b=Qipyj7HHBUBOzhuKzpxptpGRl3SGiRRgM9pRA3tbGhEcXP5mY9ruMns/qyAS0efUqB
+         gT85VmbxiU7dr4FGGLv97Y80zYONgQirAS4ypXIKNvBPjZbisHC/gHDi1ZPb9mnd5/8K
+         NUVSPuVieZwHNLJVnFZhYhpA7yaQrT7vdZ1No6Cp4eOv/sEALhZ6BgKdX9I/pztOYhWT
+         hBnvKenhzGVijTvf6JXMG3zz3kVKAIYYHSNAEZHfuIEtJO05IIctGpTGdsgC3W1lE7yl
+         iUEjJJi2nSvKb/K7AwyRkDvDOL6OuwxRbysmmWgP8rduixqjF1444eBwNc/g/paAInuY
+         ykOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798850982; x=1799455782;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MWS/vx1xjKvbsf5HsQAJPK090hCxP2uAyrQ+PK0+Fio=;
-        b=qY6kWojqbYWFnENBnGcTbW7XJqODPyGAC7KHH3weP0S9djlow7QN3KMzwM0E+2rxZU
-         G4wJzRLyZRI4rc1uDPLzWFu/e8WG1LrZomKNRM42LatPj2+efYfkUcmsNNALivh9UQDu
-         6vbji9WPL0K3Ga7rSV0h79aNGpiKnmO4yImruDHhCOx1vJj1RR0hnC7+nZbHbteTciT7
-         SXez7VT+SJXLk7k1IMH6936nQk1f0gKHKCMfxPOL/e9q3QxtgYpPmn5Ak4nNqAwhGO2O
-         aQPEWbKLlqFh2ETA+EcduhEQqn1Znfk815weLfgu2ns/ZjpWJK23z800v3hHgwdj4lRJ
-         +fIA==
-X-Gm-Message-State: AB4q+uFPPtyz4NbA193rj4DXOg3hYHYrF0RX9iYuAvp/hACBjL01N0lx
-	Ftbd41I9PIyx111I4a530DL0JvZ4PMa9aKX9kensJmmvaudwnh3g9xpi4gCqhkj/kI+2Js4edo2
-	4QsmCoqc=
-X-Gm-Gg: AZFdTZcwfg9emUQcO8b9W+1p8wI9t2OZCtFinVQcBfrbbRBcGhD64HzxzggxbKQCnPg
-	nowRkV5g3xM+fwxOia07vnlP/3JyJ93FZhGw7oNzayT5SB40MoeIIRGahvmrgZoBw3i0s7TtKx3
-	Q1NGz5GLaiwEKKdZXywyDb4pVuMHH20Fu0vV6HdKBukEFFaZIVY1HS0tx3urrxat5l99hvzb5bW
-	Xo/sFhj6NO0U7tIeueKrGlGtzkbVMLgYViCwGzo7F1RZVIIf2DBGUQ+G3XkEqtv44L4GGbh4Ctx
-	jOkA8pHNGdX2B8ZKpWaO8yNfYK0Z9GIKquRfDsQnkkLnyfEE4PSfzjnh8Cs5R6qor3GkfHGUMvB
-	A7b1SvURB5exLGCibVGj4mMzPtK/IhxEPGQaGEdKfts1g/s+DEaaKiT2s7vn++yqyzWUlrTgr8v
-	7NYZEQb9SxnzVOM/ktMG+ZM8frLBu65tFkPI8TKUNnUrJHU5BlwGg6pg/z1YkPbzklhd8oAz/N4
-	/EIwPbQdjpmEf8/up6gf48SyV/JFvPylzZhpD6GS0TBXklR1w6NWl3RgNcAbIYHRAuwC76hl+JG
-	NrRrLc8Rs1/o1b8nZA4c8b9uZOsMlTuP8l34stFYa8d1ydp/UYMFy7OJzlrzuRDIYljBEXj5AUe
-	qf7C7k18frSzrZg8=
-X-Received: by 2002:a17:906:c142:b0:c52:6c3a:58f2 with SMTP id a640c23a62f3a-c59ea7be753mr2266194266b.7.1798850982360;
-        Fri, 01 Jan 2027 16:49:42 -0800 (PST)
-Received: from DESKTOP-0G40N41.localdomain (81-204-149-92.fixed.kpn.net. [81.204.149.92])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5cb191sm1235493766b.30.2027.01.01.16.49.40
+        d=1e100.net; s=20260707; t=1798851435; x=1799456235;
+        h=message-id:date:content-transfer-encoding:content-type:mime-version
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
+        b=jfsOEiaCDUlVAjZ2rhf8jCxPAKDz6vpgb6ivF1jobnv8e0gZeBJRQv7f9ER7Y7xACO
+         DkWTsGUX+xJnYxoomRzJZ0hmLR7Y10j5YQw1C6TvpyyUyNbsyix++z5I9m5bwlgr7NpP
+         BNiANcAktW61IbI0kG7oauJfMyz1Zfa6nJEXyL5RLmlUFCdQbiLLEszVWjA1C7OCzUsS
+         jeo+hb3eMQWRok/wUEdjmq/mExp4ldGNaLGvljk5kAkB1mym2bQT2U4vJ8Xt8hrdyfQb
+         fBdpmmc2LOqOU5xOH1PJhcaffUJ+qlBAG/vqa8r+o1Vbw2jHc+ER6tGkMb/d21ZsiTbh
+         rI3A==
+X-Forwarded-Encrypted: i=1; AL+hErGsGBqV674JeJtB8upyNoMuXbDX2MDM9p7QcZzpPwdsePhQrFJX1CDbfcrJLQ3KyG+UYWfE62zNxrTky6akwoI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpdJ8PEMPTKysCuWllTNg/rxNMI/YUF9LUMbKJDs2fsclPA+ji
+	2pIHOQwsymiqqZfv17d4SP7FeJY8OGaRoRU7DbOp3uGNtZ1k2NdEb60r
+X-Gm-Gg: AZFdTZc3yFPGhxAu0u49m3KdHr8I7egB4/4YDfdC05yFcF6eYvdr20OmzlAR20XzpDv
+	0KkNH8SgeyLE9PnulO9uxWlp4xfQJ1tR5Z/+Hgzs7qt/DeywakN1pCgmL35VcPKBWtbmvNvvYXV
+	SsA0hV+ofqYf1vqApxWe5+kls1dyJAhS1e4TQ59IBLqY/yxPQOsMLDwXgeBXCNcdXXhMWAxSBbk
+	dlH7JJyZpavltm0GNKu9VOuK4pucPSkpsCNZNFriLF1BLMBOClA+oOCrbctKrbQVk814uoLFeWc
+	lLTmD4Le3Q1ILYWXqx/s6R1YiA8hjDa3mSLdvRQbrEY7QHU4cLkkrBK+nNxI2G7fhnsL3iAX8A2
+	lZYii6HZeseGVM38DIBRRk3hblcXBzcK0H/VqFx0BDXv5GdVmbeBFx5chUwsfjDJnjcC6MoMNcl
+	1AvVWvf7ogbA15kjq2XTjTjkQjyzZB4aNskx47f1CxI5LJn0/Kzb5Y77+LEOMZsHcUSaQlSZhPu
+	eQbqLEEoPcN7A21Wc1BSPiUge5I/spm/3mFSIotN0eYdnq71kznjI5ia7NQZcn++IBiyHUsXFk6
+	mYQBJ4HJ2fr2qkS0Xf+rtP5vvQqxb481C0lJadINQs7CUW/iAmN2U1E1ImEflhHChVNZxjxZ3IS
+	loyBA5gbsopTHRktORlyc6qXe7KptOQlaT/zOgk/+XSF9EClWSuemRcOhdkKYzgGuaw4uVt0mbk
+	4Y2VlM+H3yoG15zezLDAzJVZFkHZ3FYIWcra7R+gZEQ0+hVUZCPu6orTsDdnhNBUaUU6tBGXD7j
+	Bx4/DALYO0=
+X-Received: by 2002:a05:6000:4402:b0:493:d5f0:4e68 with SMTP id ffacd0b85a97d-4f00deef6b2mr41771671f8f.36.1798851434617;
+        Fri, 01 Jan 2027 16:57:14 -0800 (PST)
+Received: from localhost (static.85-10-207-145.clients.your-server.de. [85.10.207.145])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm85226326f8f.19.2027.01.01.16.57.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 16:49:41 -0800 (PST)
-From: Richard Stanway <linux@r1ch.net>
-To: netfilter-devel@vger.kernel.org
-Cc: pablo@netfilter.org,
-	fw@strlen.de,
-	phil@nwl.cc,
-	coreteam@netfilter.org,
-	linus.luessing@c0d3.blue,
-	Richard Stanway <linux@r1ch.net>
-Subject: [PATCH nf 3/3] selftests: netfilter: add test for ICMPv6 MRD conntrack state
-Date: Sat,  2 Jan 2027 01:49:20 +0100
-Message-ID: <20270102004920.441300-4-linux@r1ch.net>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20270102004920.441300-1-linux@r1ch.net>
-References: <20270102004920.441300-1-linux@r1ch.net>
+        Fri, 01 Jan 2027 16:57:13 -0800 (PST)
+From: Gleb Pesin <dormancygrace@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net 0/3] net: ethernet: mtk_eth_soc: fix stale and unbound offloaded flows
+In-Reply-To: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
+References: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -87,174 +105,13 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Date: Sat, 02 Jan 2027 00:57:11 -0000
+Message-ID: <179885143186.1368188.13283738655713485273@gmail.com>
 
-Multicast Router Solicitations and Terminations (RFC 4286) are only
-4 bytes long, which conntrack used to treat as truncated packets.
+Please do not apply this version. Patch 1 removes the flows too early
+for blocks bound by tc: destroying the filters then fails and their
+offload counters stay raised. I will send a v2 after testing it.
 
-Send 4 byte ICMPv6 messages through a veth pair and check that
-Solicitations and Terminations are UNTRACKED, that they are INVALID if
-the checksum is wrong, and that other message types of this length are
-still INVALID.
-
-On a kernel without the fixes for these messages, two checks fail:
-
-  FAIL: Multicast Router Solicitation is not untracked
-  FAIL: Multicast Router Termination is not untracked
-
-Written with the help of an AI assistant (Claude).
-
-Signed-off-by: Richard Stanway <linux@r1ch.net>
----
- .../testing/selftests/net/netfilter/Makefile  |   1 +
- .../net/netfilter/conntrack_icmpv6_mrd.sh     | 126 ++++++++++++++++++
- 2 files changed, 127 insertions(+)
- create mode 100755 tools/testing/selftests/net/netfilter/conntrack_icmpv6_mrd.sh
-
-diff --git a/tools/testing/selftests/net/netfilter/Makefile b/tools/testing/selftests/net/netfilter/Makefile
-index 1bc7f7a75..7aa692daa 100644
---- a/tools/testing/selftests/net/netfilter/Makefile
-+++ b/tools/testing/selftests/net/netfilter/Makefile
-@@ -15,6 +15,7 @@ TEST_PROGS := \
- 	conntrack_clash.sh \
- 	conntrack_dump_flush.sh \
- 	conntrack_icmp_related.sh \
-+	conntrack_icmpv6_mrd.sh \
- 	conntrack_ipip_mtu.sh \
- 	conntrack_resize.sh \
- 	conntrack_reverse_clash.sh \
-diff --git a/tools/testing/selftests/net/netfilter/conntrack_icmpv6_mrd.sh b/tools/testing/selftests/net/netfilter/conntrack_icmpv6_mrd.sh
-new file mode 100755
-index 000000000..afee52751
---- /dev/null
-+++ b/tools/testing/selftests/net/netfilter/conntrack_icmpv6_mrd.sh
-@@ -0,0 +1,126 @@
-+#!/bin/bash
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Check conntrack state of ICMPv6 Multicast Router Discovery messages.
-+#
-+# Multicast Router Solicitations and Terminations (RFC 4286) are only
-+# 4 bytes long: type, reserved and checksum.  They must be UNTRACKED,
-+# unless the checksum is wrong.  Other ICMPv6 messages that are cut off
-+# after the checksum must be INVALID.
-+
-+source lib.sh
-+
-+checktool "nft --version" "run test without nft tool"
-+checktool "socat -h" "run test without socat"
-+
-+ret=0
-+
-+cleanup()
-+{
-+	cleanup_all_ns
-+}
-+
-+trap cleanup EXIT
-+
-+setup_ns ns1 ns2
-+
-+if ! ip link add veth0 netns "$ns1" type veth peer name veth0 netns "$ns2"; then
-+	echo "SKIP: Can't create veth device"
-+	exit $ksft_skip
-+fi
-+
-+ip -net "$ns1" link set veth0 up
-+ip -net "$ns2" link set veth0 up
-+ip -net "$ns1" addr add dead:1::1/64 dev veth0 nodad
-+ip -net "$ns2" addr add dead:1::2/64 dev veth0 nodad
-+# packets sent to this address get a bad checksum
-+ip -net "$ns2" addr add dead:1::bad/64 dev veth0 nodad
-+
-+if ! ip netns exec "$ns1" nft -f - <<EOF
-+table ip6 t {
-+	chain output {
-+		type filter hook output priority 0; policy accept;
-+		ip6 daddr dead:1::bad icmpv6 type { 152, 153 } icmpv6 checksum set 0x1
-+	}
-+}
-+EOF
-+then
-+	echo "SKIP: Could not load nft ruleset"
-+	exit $ksft_skip
-+fi
-+
-+if ! ip netns exec "$ns2" nft -f - <<EOF
-+table ip6 t {
-+	counter untracked { }
-+	counter invalid { }
-+	counter other { }
-+
-+	chain prerouting {
-+		type filter hook prerouting priority 0; policy accept;
-+		ip6 saddr != dead:1::1 accept
-+		icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } accept
-+		meta l4proto != icmpv6 accept
-+		ct state untracked counter name "untracked" accept
-+		ct state invalid counter name "invalid" accept
-+		counter name "other"
-+	}
-+}
-+EOF
-+then
-+	echo "SKIP: Could not load nft ruleset"
-+	exit $ksft_skip
-+fi
-+
-+get_counters()
-+{
-+	local name
-+
-+	for name in untracked invalid other; do
-+		echo -n "$name "
-+		ip netns exec "$ns2" nft list counter ip6 t "$name" |
-+			sed -n 's/.*packets \([0-9]*\) .*/\1/p'
-+	done | xargs
-+}
-+
-+packet_seen()
-+{
-+	[ "$(get_counters)" != "untracked 0 invalid 0 other 0" ]
-+}
-+
-+# send a 4 byte ICMPv6 message, the kernel fills in the checksum.
-+test_msg()
-+{
-+	local type="$1"
-+	local daddr="$2"
-+	local state="$3"
-+	local msg="$4"
-+	local expect="untracked 0 invalid 1 other 0"
-+
-+	[ "$state" = "untracked" ] && expect="untracked 1 invalid 0 other 0"
-+
-+	ip netns exec "$ns2" nft reset counters table ip6 t > /dev/null
-+
-+	# shellcheck disable=SC2059
-+	printf "\\x$(printf %x "$type")\0\0\0" |
-+		ip netns exec "$ns1" socat -u STDIN "IP6-SENDTO:[$daddr]:58"
-+
-+	busywait "$BUSYWAIT_TIMEOUT" packet_seen
-+
-+	if [ "$(get_counters)" = "$expect" ]; then
-+		echo "PASS: $msg is $state"
-+	else
-+		echo "FAIL: $msg is not $state: $(get_counters)"
-+		ret=1
-+	fi
-+}
-+
-+test_msg 152 dead:1::2 untracked "Multicast Router Solicitation"
-+test_msg 153 dead:1::2 untracked "Multicast Router Termination"
-+test_msg 152 dead:1::bad invalid "Multicast Router Solicitation with bad checksum"
-+test_msg 153 dead:1::bad invalid "Multicast Router Termination with bad checksum"
-+test_msg 151 dead:1::2 invalid "truncated Multicast Router Advertisement"
-+test_msg 128 dead:1::2 invalid "truncated echo request"
-+test_msg 131 dead:1::2 invalid "truncated MLD report"
-+test_msg 133 dead:1::2 invalid "truncated router solicitation"
-+
-+exit $ret
--- 
-2.47.3
-
+pw-bot: changes-requested
