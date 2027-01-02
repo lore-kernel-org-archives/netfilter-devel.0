@@ -1,101 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.160.174
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798895460;
-	b=KNnrXXJUHqBDAZ02KMkgAh9fASfKGTM5xge5AtyI9fdpgsmcGlS0JNDr5qLWnwHWOm6b
-	 Ia6jQtqK1SFSGfJQtBi7346ryEOm1OH3uieY0bBwh3ZUF+pOcJqm8nE6zzLYAwT580p2+
-	 kTOSe38pwCYAm6fbV7/++dnvLb+UaGAvJ2B954tb91MSdhcwvhx7DZXg8YiOhcynfIdhp
-	 zyU3bkGpGe45ElIvw057A1KeZjYWzBmKvOZ802WHkSY/BkdxplwBsN8utMpy9dazGk1Z4
-	 JxJw/voNSrwqB10IdBLJQNcE1tKUoD2sTrM96ROINWb9dzNLP23+nftOCmlbHYCtACg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798895460;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.177
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798900628;
+	b=Htrukxcrp/DGO9p+hYD3fRf+49u8Lg7JgAlhBwtq2uiCF8pNW4NfxvRPIz0DLIR9QXLN
+	 JbwHlkm0bdfLWcMrDBQpeBro5IE6qEALIWPP0d6v7MvLTMm6njbVINOSP8Ol7Rg1xc8dw
+	 Kzt1HqapSSnRYDn53ot+SDuNEaghE40MhypzlKS6LCmf+wEETD5QD1U32QPj50KB9FKFm
+	 oIe4e232ei0RcUE4viVuWWU5BNUIqPjdUj5FdwjhdqQFt5/QWqrjBVin7pUnbJ49yhoju
+	 YCZnD4wryVSNrPlzinevJ8mMJyEcj+EYplKGYy4MFrepG+O3sB8JnoeAm4/r1uiO/vw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798900628;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=atrcS5jXJ+ZiSsL9hRQvhE5iGS21Bymh73seoznXSwc=;
-	b=WolggKk2Ci1GR1LjiR4KNMNbtYyaM3NzidkWmdxAi9HWgMKuCSs2Y03IvRxbDbaBhSqC
-	 XDIX9KY8JgQPC12E7pBiyBkBDXpvk3rp+zccMlp+nqh5nVM4j83xDMqEbUB/yRrTrALCI
-	 /sVDsX4cKD23dA6OfmLUeWNwSZsYD6uMGIt4e4vim+T8pqWPkF0HwBj46WXytbF6x0Rfs
-	 D391p7xIghm6sfAyyMAeC3tdzj1braaNxJ3uWbZ+bQf0By5QzB1Z/GA7pflfd7fjpL7dM
-	 8VaD05PaWKI3FBMiaJ8+/W598mdO0EBUkpJLQaO/o8nKKa9PNAVFV/QXxIozChqz46w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="cypIY/DQ";
-	arc=fail smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=F9EuCxuPTXyg7nep/loGO1USbklA9yaM9T3aZz3hMP4=;
+	b=T4DoPK1IlJvxJRhGjnz9wPSTbz2288ebPgpznCBK2IOWYpWbUqQgr5/mWorjcrMKLcb3
+	 LntiRCwSk7zjxH0hKrDuvJxTEDhzy77EHvnYQ13vxBDHbzbgN+MRWEwwz4YhxIDgWD5dw
+	 on10/EJsp7omNDzsGU0DzuPtGNd3Ssy9Ih697TA2Brbwt0VTGoZnVPRxPJXv6thaun53K
+	 6CotxCr7LJmuX+0gLRvM3KEqUWR9YnR56oUy2xpn20ADVnxI1yOPYNI/SyqBde2N+stn3
+	 YkpY9C0LWbUnrOGwKCmEMkZRdN8HXW2letOt/s0vo/XHYDhm1crB1e0x/0PJJTDQAcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Gvwjwy1/";
+	arc=none smtp.remote-ip=209.85.215.177
+Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 114AD606A31F
-	for <netfilter-devel@vger.kernel.org>; Sat,  2 Jan 2027 13:10:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 114AD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB2F606A683
+	for <netfilter-devel@vger.kernel.org>; Sat,  2 Jan 2027 14:37:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEB2F606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cypIY/DQ
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-560713a86a8so2238981cf.1
-        for <netfilter-devel@vger.kernel.org>; Sat, 02 Jan 2027 05:10:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798895459; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RISM42d0hWdFV+9LbuPBfOO5f2fGTA7BmFb2LwW8Ze2aON4x5DaMANmkYXVrx2zoBm
-         Zk2L+ALWKVthIhFkCCb3dsoOQ9MTFkHJFl1ghpd20vTpFE3+3r4OFyoWs7zmTCcKro6Y
-         8HNlzSvkmtQl9hvmR7+1vNMuelH/Tf7bGXoVYjN7NgBq5jRxJeCOuQIAIp0N9tvvOCQW
-         l1VvjYL7DRFxju5CSYEzythuGF4qNMbUDLuzAf4/V5uPKFFnZoNiz2m45PtGtAPXhBQh
-         thLZg33yJgwRDZ8d9SevIZT1D3vF0a3hbpSOcO5Ir0B04Wy/UwdjL4JWWkKyS0XYEvi7
-         PF7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=atrcS5jXJ+ZiSsL9hRQvhE5iGS21Bymh73seoznXSwc=;
-        fh=Uab5YMNNISwKSRqUFxzexgqYBV3ezE71Pia+nwQ4wNY=;
-        b=cw6QiFMsj/n8TZ6TxWfuUPsijH/Mk2ty83QNjNpbRX3I1YD1oJFqwjZUSGW5Icded0
-         AMlxNyNEJHh7ll+Jgz+I1nqtKB+TemD9xCB8uK4hwxLshQymlkjLBuJ7bywh18bESvTc
-         wKuzRDDB2evaErPTMc+WBScbSfelFpylUGwpvRZvwIA6KfSV4L2HhZc87gTJY17x/wCb
-         vgRXVLINlm6wpNzoWzCQfluaj9SYQbFSg9xwv513V2IvgKEEK2M+hBdT8BqcPHPCt10c
-         K6yGJligICSbj+TZrBXiDKrJeW33h485WuiYUSK9vuspdicLlOhOHohzOB1pv4uyA5hy
-         oRoA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gvwjwy1/
+Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso4786618a12.0
+        for <netfilter-devel@vger.kernel.org>; Sat, 02 Jan 2027 06:37:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798895459; x=1799500259; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=atrcS5jXJ+ZiSsL9hRQvhE5iGS21Bymh73seoznXSwc=;
-        b=cypIY/DQWToQ9s3LBA+dJ8dclVAAXYCaGnfVVYunQtzZh8OqS3IN6XC9ef71l29zP2
-         TAvfaxGpvVOec7E7pJaBOxP8eZQB+TsR87/UNJcFlS96NbfpN32Uy8GSktl/cjouBoKO
-         DAB1+jTl19Pc9ZMsmsCcGtjS8EhhSVMwmvevsrHtFVc5GqZfGQbVKFr3kmT3Ilv9aAI+
-         mXlOkiqehlmlfgMKpMT6KGX0YeTxZWDrr3EcW5fCA1wowrV3kug/3y79MGenNp2tzM2e
-         Wcd4P5NZyu/p++zqhJFRp/4ezLmjWLEmOICgBLh0zn9ZoO0OlyE8xEV8ik3AJOd/g9pZ
-         vWlQ==
+        d=gmail.com; s=20260707; t=1798900627; x=1799505427; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=F9EuCxuPTXyg7nep/loGO1USbklA9yaM9T3aZz3hMP4=;
+        b=Gvwjwy1/AVuKc9pZgmoqIcNvOw7HW8hj7rqJ8GjF/B83otydl559KoJjROcA9Vmo/h
+         wlXC/Da0asEuWOeeDEcTcpDk3Pu7C+souUW060kDGdBGXZ/2KQGVw6caSmC0rLMLSe5W
+         +RIzlXGt15RIJ9J/bFuS0pONg4zxpb3TpMcf/7t6htZM6buYONS3OhIhhauZYn62HaUA
+         5EkcWaps94but2M7/7cmtrsVh2s+kImirzsrDrMRxf1LQlSfxQpp0mBunZhB3FkRwXW6
+         puqjTX05kGFMvm88KGqi0qWgx4dF15aVrrZj6Bj1vftLvVY3E95hOXpGv4YKylL+Z8jh
+         6BlA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798895459; x=1799500259;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=atrcS5jXJ+ZiSsL9hRQvhE5iGS21Bymh73seoznXSwc=;
-        b=dJZckim5rGHTsux1pD+Rt5PyKNFMliHTvm4mgTsd5i3E934jqoyYyu+kljLTz5ogq+
-         Jth4iahtmMTrHt756zC3t8KkUj80H83gLuyiQ7X5poJOr7JWFzj5sdiwUwrEKkEKe68P
-         ei58ltBi9AaIt1HlwMfZ0afdjYwocx2KPdmu3xwcEB/n/K6Jvy1LJ/ziFcKcxzKc2/Or
-         +el5qEPnmLnKMIsqIPvaS+ed3zjsnPxti5n2YEIdSUGCsm/IW52EAW1yUFOWeO3jb3wl
-         ZH+0KmqWJpF/+BglxaaIlBX4eTydc/1BZb3XHSAPzWzIlnmUVLu12ivaypRVrHi99Oha
-         u6Nw==
-X-Forwarded-Encrypted: i=1; AL+hErGpzlCNji7UmuUGSkP0PrVvD6vrV8HZg+Nu6R6K6r9FjOj2h/GGSqVy0djh3mPbNpepB5nyIdYzh/WBwLLDoR4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEnR7zuU11L4ciHu6EANCsyEDSrbSR88uKW6wx7FkIEO9cd5g4Q
-	dvHU6Jk+n8lILKLWExWw6PC/M+1lDCv51T7INlPsFQ2MB4lPqs7PhJC0rd8zinW5ZinHOsApQEk
-	YPtbFt48yo1/myCGe0LJbiUW04A0O4SSnDj5A0Ayq
-X-Gm-Gg: AZFdTZeuPEa4fUHHzBMtP9IA1dogjxhbQo+p74lwd+F/jvCKFpjAPNX1UfmSQ0IiWKa
-	o4+TTMflhJS3qBTekloS6R5BC5XF74tWvfheqXFdsgfzVQ/YmblXfpTH9VluL0GakfroKrb5Ww5
-	jZR2aGYsSCjzNaCCepCzM0KN4xLF4Ca3zZnbvNXyJGZNckA1cn3HVGVDDg6dbT4Fsi7pqiQeJuM
-	Wb+Oayj7ha3b5iNMpfZmQYIntzTm4/j82+uAHpyYmAxnvBoOfWD5EKG4ZTDsE9sbsP7kp3BcViP
-	Sd5iErKaFkJh4xilosR88FSbJc7iIUSLGOv6ornIBymAWuHxJW2AwAN9RWeSWTYYYfbU0v5kFlA
-	OUvvIMT8gzAm8rkt9sOaETY9baEouFM2gGbEmXL6SKJjvwplhfwLJx2+I+2NpmpT3eTKfEUO9pC
-	iJey57/RoHr/GWCKeoe7n65+UmluHNbdiKP2rSB2LawzUM6FDY/30E3D8679gQhAZkvMdvVX+Pg
-	E2cqg==
-X-Received: by 2002:a05:622a:5a12:b0:52f:9ed4:8d76 with SMTP id
- d75a77b69052e-5608e4e55c2mr139621211cf.14.1798895458483; Sat, 02 Jan 2027
- 05:10:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798900627; x=1799505427;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=F9EuCxuPTXyg7nep/loGO1USbklA9yaM9T3aZz3hMP4=;
+        b=M1X/8ELlRMu5BN+l27RYP+YR2SricgFsCRYoC9kaDnEhzNSs6qIECA1T0uWbf8aAyZ
+         amcNrOxYzxRaCZiAn+b0Neflk7uxyYe4NWt/l9f12P1lCljy8H24rD/Nb7vdy6Sg4NTi
+         Kj5wu/bmFnyKSjhTFijcTEQfeWUZ8QPEIcmbq8VPqw3XtMHc9acn4wR+WqDgq+3G9p2L
+         Tjo6mJzJzYSmORibb++gG9EoUnWZfQUGegJq9yrc8LfGI8bVXY5rDprO098s4VTgETPZ
+         v8eq9m2NqdlUjBdIW92lNq+dpUoAQcOHTE+KGk0eTACmkdx7efSeDjXN9Ee7gVHL+Rtu
+         Rxrw==
+X-Forwarded-Encrypted: i=1; AL+hErFHrU+tFbDzIrh0wcRuVriSjFtvN8iVdU620E7fig34dVxfG4sItgTm7hP8zxsHTibXaGyYk+zQMr0R3CpELlc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGadVpomqDpFhNXsBjgsCvqP4Hk0avGKEn5+mhXln9WWghBLhjZ
+	yLugZQ1V7D87Mys33kTvvWQXJWIIKssguxZsLqF3qAfjX8foVa5+ZVVQ0ZaAuT1m
+X-Gm-Gg: AZFdTZdWgSrPI/04P3lbUWDAiruBIQlLSSsMSZi8e5GpguYajI6OtxTSyLRgDVJW9VV
+	8SdtepncXpUd7uACPS4kyayiDf2E60rhB4ZRbH51hNiaysRTbKLdB7l9SIItWw3AmADb+siujTM
+	6eb67fbbkaK69bAlLKiHgamGvgKdW6m0V8fH8tzv8igqYAnbQ/qJ9DazSTqYI9lPWK/mb5l4sUL
+	48IKWGQBKQdPythU8+g6OvbnYqhXc6xHt5qCbeNtr6MB9IwNykb6OiVf/5RoaVtEVs14olkktQC
+	7ezkcWfYwQZhkYqPzEk5qMn2tGV5sMHoHh0vMe7BiLFN7LMiBh/G69UBLigff2MDS6srblAAJ3z
+	mUlYlhouVJ2+FwKKveg9q0nLVPXjY4BfrE3m7ZzkXjnHk9/1ye8zsB+DLfCxkJFaH1yt2RUTSxe
+	Mj/vIcH7IwXioF1iPhI46HakeRYzJ+89Naac8wGeaWG9YLzDCCsJfC/pzamhB6RPmW8Chwul/OS
+	HMawRnpeYYfOendgrftgIdox1n0gqMp5D676VTn7Bk0wer1LOEWd88SZU6TqtrJrVS7rsOL6bcv
+	+gSBhls9G3WfUqtdBLCv3k5NxroZj+h+hffSCobs+eE1xLKCw0xhmWqRCdMT
+X-Received: by 2002:a17:90a:51e5:b0:3be:dbbc:a45b with SMTP id 98e67ed59e1d1-3bedbbca6admr1561109a91.53.1798900627118;
+        Sat, 02 Jan 2027 06:37:07 -0800 (PST)
+Received: from vineet-kernel.. ([27.7.107.200])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6df083f4sm38222781a91.0.2027.01.02.06.37.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 06:37:06 -0800 (PST)
+From: Vineet Thakran <vineet789thakran@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>
+Cc: Phil Sutter <phil@nwl.cc>,
+	Stefano Brivio <sbrivio@redhat.com>,
+	Shuah Khan <shuah@kernel.org>,
+	netfilter-devel@vger.kernel.org,
+	coreteam@netfilter.org,
+	linux-kselftest@vger.kernel.org,
+	Vineet Thakran <vineet789thakran@gmail.com>
+Subject: [PATCH nf] netfilter: nft_set_pipapo_avx2: return the first matching element
+Date: Sat,  2 Jan 2027 14:36:50 +0000
+Message-ID: <20270102143650.1889864-1-vineet789thakran@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -105,33 +100,241 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796635693.git.ralf@mandelbit.com> <1005DBBD-F3BE-4025-8700-3C3D367A627B@cooperlees.com>
- <20270102090313.90460-1-ralf@mandelbit.com>
-In-Reply-To: <20270102090313.90460-1-ralf@mandelbit.com>
-From: =?UTF-8?Q?Maciej_=C5=BBenczykowski?= <maze@google.com>
-Date: Sat, 2 Jan 2027 14:10:45 +0100
-X-Gm-Features: Aa3M54p8PRtId7MZFwiGnVnM7HALH0IuCqCH9uAp9Gq5hYh6r4ICxpKbf0x1XhY
-Message-ID: <CANP3RGcPf-aUK178MZfbJSZdL-znO8Qqz160jkmUTLKDz=hVdA@mail.gmail.com>
-Subject: Re: [RFC net-next v3 00/15] net: introduce ipxlat stateless IPv4/IPv6 translation
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: Cooper Lees <me@cooperlees.com>, XavierHsinyuan@outlook.com, antonio@mandelbit.com, 
-	bgalvani@redhat.com, coreteam@netfilter.org, davem@davemloft.net, 
-	david@hardeman.nu, dsahern@kernel.org, dxld@darkboxed.org, 
-	edumazet@kernel.org, fw@strlen.de, horms@kernel.org, idosch@nvidia.com, 
-	ipv6@lists.monostack.org, jool-list@nic.mx, kuba@kernel.org, 
-	linux-kernel@vger.kernel.org, lorenzo@google.com, netdev@vger.kernel.org, 
-	netfilter-devel@vger.kernel.org, pabeni@redhat.com, pablo@netfilter.org, 
-	phil@nwl.cc, toke@kernel.org, willemb@google.com, ydahhrk@gmail.com, 
-	Goetz Goerisch <goetz@goerisch.eu>
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-I keep on meaning to look at this, but it doesn't look like I'll ever
-actually have the time.
+When the last field is processed, every 256-bit chunk of the map has to
+be consumed, but the index to return must be the one from the first
+chunk that matches. Since the commit below, each later matching chunk
+overwrites it.
 
-In the meantime I'll ask an important question: what is the plan to
-enable this automatically on kernel processing of a received RA with
-the appropriate PREF64 option?
+With two overlapping elements in different chunks, the AVX2 lookup then
+returns the one added later, while the C implementation returns the one
+added first. A verdict map applies the wrong verdict, and deleting the
+first element removes the other one.
 
-I was really hoping we'd have a solution for 464xlat somewhere in the
-routing stack so RAs could just correctly configure routing for
-ipv4...
+Add a selftest for this.
+
+Found by reading the code.
+
+Fixes: d3c0037ffe12 ("netfilter: nft_set_pipapo_avx2: don't return non-matching entry on expiry")
+Signed-off-by: Vineet Thakran <vineet789thakran@gmail.com>
+---
+
+Notes:
+    Tested on x86 under QEMU TCG with 300 elements between the two
+    overlapping ones: get, packet verdict and delete are wrong without the
+    fix, and correct with it or with AVX2 disabled. match_order fails
+    without the fix and passes with it.
+
+ net/netfilter/nft_set_pipapo_avx2.c           | 60 +++++++------------
+ .../net/netfilter/nft_concat_range.sh         | 46 +++++++++++++-
+ 2 files changed, 65 insertions(+), 41 deletions(-)
+
+diff --git a/net/netfilter/nft_set_pipapo_avx2.c b/net/netfilter/nft_set_pipapo_avx2.c
+index 21f5be68c703..bc7e3145a600 100644
+--- a/net/netfilter/nft_set_pipapo_avx2.c
++++ b/net/netfilter/nft_set_pipapo_avx2.c
+@@ -243,10 +243,8 @@ static int nft_pipapo_avx2_lookup_4b_2(unsigned long *map, unsigned long *fill,
+ 		NFT_PIPAPO_AVX2_STORE(map[i_ul], 4);
+ 
+ 		b = nft_pipapo_avx2_refill(i_ul, &map[i_ul], fill, f->mt, last);
+-		if (last)
+-			ret = b;
+-		else if (unlikely(ret == -1))
+-			ret = b / XSAVE_YMM_SIZE;
++		if (unlikely(ret == -1))
++			ret = last ? b : b / XSAVE_YMM_SIZE;
+ 
+ 		continue;
+ nomatch:
+@@ -319,10 +317,8 @@ static int nft_pipapo_avx2_lookup_4b_4(unsigned long *map, unsigned long *fill,
+ 		NFT_PIPAPO_AVX2_STORE(map[i_ul], 7);
+ 
+ 		b = nft_pipapo_avx2_refill(i_ul, &map[i_ul], fill, f->mt, last);
+-		if (last)
+-			ret = b;
+-		else if (unlikely(ret == -1))
+-			ret = b / XSAVE_YMM_SIZE;
++		if (unlikely(ret == -1))
++			ret = last ? b : b / XSAVE_YMM_SIZE;
+ 
+ 		continue;
+ nomatch:
+@@ -413,10 +409,8 @@ static int nft_pipapo_avx2_lookup_4b_8(unsigned long *map, unsigned long *fill,
+ 		NFT_PIPAPO_AVX2_STORE(map[i_ul], 1);
+ 
+ 		b = nft_pipapo_avx2_refill(i_ul, &map[i_ul], fill, f->mt, last);
+-		if (last)
+-			ret = b;
+-		else if (unlikely(ret == -1))
+-			ret = b / XSAVE_YMM_SIZE;
++		if (unlikely(ret == -1))
++			ret = last ? b : b / XSAVE_YMM_SIZE;
+ 
+ 		continue;
+ 
+@@ -503,10 +497,8 @@ static int nft_pipapo_avx2_lookup_4b_12(unsigned long *map, unsigned long *fill,
+ 		NFT_PIPAPO_AVX2_STORE(map[i_ul], 8);
+ 
+ 		b = nft_pipapo_avx2_refill(i_ul, &map[i_ul], fill, f->mt, last);
+-		if (last)
+-			ret = b;
+-		else if (unlikely(ret == -1))
+-			ret = b / XSAVE_YMM_SIZE;
++		if (unlikely(ret == -1))
++			ret = last ? b : b / XSAVE_YMM_SIZE;
+ 
+ 		continue;
+ nomatch:
+@@ -638,10 +630,8 @@ static int nft_pipapo_avx2_lookup_4b_32(unsigned long *map, unsigned long *fill,
+ 		NFT_PIPAPO_AVX2_STORE(map[i_ul], 5);
+ 
+ 		b = nft_pipapo_avx2_refill(i_ul, &map[i_ul], fill, f->mt, last);
+-		if (last)
+-			ret = b;
+-		else if (unlikely(ret == -1))
+-			ret = b / XSAVE_YMM_SIZE;
++		if (unlikely(ret == -1))
++			ret = last ? b : b / XSAVE_YMM_SIZE;
+ 
+ 		continue;
+ nomatch:
+@@ -695,10 +685,8 @@ static int nft_pipapo_avx2_lookup_8b_1(unsigned long *map, unsigned long *fill,
+ 		NFT_PIPAPO_AVX2_STORE(map[i_ul], 2);
+ 
+ 		b = nft_pipapo_avx2_refill(i_ul, &map[i_ul], fill, f->mt, last);
+-		if (last)
+-			ret = b;
+-		else if (unlikely(ret == -1))
+-			ret = b / XSAVE_YMM_SIZE;
++		if (unlikely(ret == -1))
++			ret = last ? b : b / XSAVE_YMM_SIZE;
+ 
+ 		continue;
+ nomatch:
+@@ -759,10 +747,8 @@ static int nft_pipapo_avx2_lookup_8b_2(unsigned long *map, unsigned long *fill,
+ 		NFT_PIPAPO_AVX2_STORE(map[i_ul], 4);
+ 
+ 		b = nft_pipapo_avx2_refill(i_ul, &map[i_ul], fill, f->mt, last);
+-		if (last)
+-			ret = b;
+-		else if (unlikely(ret == -1))
+-			ret = b / XSAVE_YMM_SIZE;
++		if (unlikely(ret == -1))
++			ret = last ? b : b / XSAVE_YMM_SIZE;
+ 
+ 		continue;
+ nomatch:
+@@ -833,10 +819,8 @@ static int nft_pipapo_avx2_lookup_8b_4(unsigned long *map, unsigned long *fill,
+ 		NFT_PIPAPO_AVX2_STORE(map[i_ul], 0);
+ 
+ 		b = nft_pipapo_avx2_refill(i_ul, &map[i_ul], fill, f->mt, last);
+-		if (last)
+-			ret = b;
+-		else if (unlikely(ret == -1))
+-			ret = b / XSAVE_YMM_SIZE;
++		if (unlikely(ret == -1))
++			ret = last ? b : b / XSAVE_YMM_SIZE;
+ 
+ 		continue;
+ 
+@@ -918,10 +902,8 @@ static int nft_pipapo_avx2_lookup_8b_6(unsigned long *map, unsigned long *fill,
+ 		NFT_PIPAPO_AVX2_STORE(map[i_ul], 4);
+ 
+ 		b = nft_pipapo_avx2_refill(i_ul, &map[i_ul], fill, f->mt, last);
+-		if (last)
+-			ret = b;
+-		else if (unlikely(ret == -1))
+-			ret = b / XSAVE_YMM_SIZE;
++		if (unlikely(ret == -1))
++			ret = last ? b : b / XSAVE_YMM_SIZE;
+ 
+ 		continue;
+ 
+@@ -1011,10 +993,8 @@ static int nft_pipapo_avx2_lookup_8b_16(unsigned long *map, unsigned long *fill,
+ 		NFT_PIPAPO_AVX2_STORE(map[i_ul], 6);
+ 
+ 		b = nft_pipapo_avx2_refill(i_ul, &map[i_ul], fill, f->mt, last);
+-		if (last)
+-			ret = b;
+-		else if (unlikely(ret == -1))
+-			ret = b / XSAVE_YMM_SIZE;
++		if (unlikely(ret == -1))
++			ret = last ? b : b / XSAVE_YMM_SIZE;
+ 
+ 		continue;
+ 
+diff --git a/tools/testing/selftests/net/netfilter/nft_concat_range.sh b/tools/testing/selftests/net/netfilter/nft_concat_range.sh
+index ffdc6ccc6511..67c1215f4d27 100755
+--- a/tools/testing/selftests/net/netfilter/nft_concat_range.sh
++++ b/tools/testing/selftests/net/netfilter/nft_concat_range.sh
+@@ -30,7 +30,7 @@ TYPES="net_port port_net net6_port port_proto net6_port_mac net6_port_mac_proto
+ 
+ # Reported bugs, also described by TYPE_ variables below
+ BUGS="flush_remove_add reload net_port_proto_match avx2_mismatch doublecreate
+-      insert_overlap load_flush_load4 load_flush_load8"
++      insert_overlap load_flush_load4 load_flush_load8 match_order"
+ 
+ # List of possible paths to pktgen script from kernel tree for performance tests
+ PKTGEN_SCRIPT_PATHS="
+@@ -433,6 +433,18 @@ race_repeat	0
+ perf_duration	0
+ "
+ 
++TYPE_match_order="
++display		first matching element wins
++type_spec	ipv4_addr . ipv4_addr
++chain_spec	ip saddr . ip daddr
++dst		addr4
++proto		icmp
++
++race_repeat	0
++
++perf_duration	0
++"
++
+ TYPE_load_flush_load4="
+ display		reload with flush, 4bit groups
+ type_spec	ipv4_addr . ipv4_addr
+@@ -2065,6 +2077,38 @@ test_bug_load_flush_load8()
+ 	return 0
+ }
+ 
++test_bug_match_order()
++{
++	local narrow="10.0.0.5 . 10.0.1.1"
++	local broad="10.0.0.0/24 . 10.0.1.1"
++	local i
++
++	setup veth send_"${proto}" set || return ${ksft_skip}
++
++	add "{ $narrow }" || return 1
++
++	# more than 256 elements, so that $broad lands in another bucket chunk
++	for i in $(seq 0 299); do
++		echo "add element inet filter test { 11.0.$((i / 256)).$((i % 256)) . 10.0.1.1 }"
++	done > "$tmp"
++	nft -f "$tmp" || return 1
++
++	add "{ $broad }" || return 1
++
++	if ! nft get element inet filter test "{ $narrow }" | grep -q "$narrow"; then
++		err "Lookup of $narrow did not return the element added first"
++		return 1
++	fi
++
++	nft "delete element inet filter test { $narrow }" || return 1
++	if ! nft list set inet filter test | grep -q "$broad"; then
++		err "Deleting $narrow removed $broad instead"
++		return 1
++	fi
++
++	return 0
++}
++
+ test_reported_issues() {
+ 	eval test_bug_"${subtest}"
+ }
+-- 
+2.43.0
+
