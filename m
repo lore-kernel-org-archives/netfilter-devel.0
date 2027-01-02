@@ -1,101 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798851436;
-	b=YqIt75LxITpddVaFZC9xRsXl0MrOFLjQrnPfVxV8DvHHxvCNYfstz5nsOg7fHy2OMyCf
-	 5eHp+ygLaZhGQW/wQRm3FbFDzKch4tbf9ZsSyU3jHJcJKODit6awAuRrPRZzkg6mGEKtq
-	 g8RpZT7HiQZ1QIGBzCTcsXHVA97fr/tvJBTtgz5SuWGHmSed5mbl3hMcaIWiN81ifK0lE
-	 TxrC2fMkMuxVlUoiTJ70adXkcDYKdgglQq182tDbTE57Z5SmpvFVJGW+wJy8zccdbVMdy
-	 aIxMH/dF45HdVKd8H3K24BYePhDc8ZEN31MlaBzLc4GWVEvy+nx3YPc2Ew15WXfkQSA==
+	t=1798855046;
+	b=ZbuBQxeYTU/0cHn6yCcGiEioll+w8+/vBKT8OaBjOpUGM6y2spY4S7aRv/T1nlV2sYbk
+	 9dnwm+5cY9T8ggf97KJTfOAmUJjpHpch5LP/wawK9f8vnruS8cnhPoE6YLiMcO5+yaNBr
+	 B+iK26RLdvDic2hrQFB25sQpp+5cCjwOR5808BVYUxojpPDY17Vs2GnB83LfnsQ/44lj3
+	 cdrDB2seb4kH6EfZCjmkDMVIChuPCxV5f6RBqyyns3e9WdiMahijgOxB88Lx15ROIO/id
+	 6I8oo7SXn0PB9QqGn+DttLDJ04BipLpEkvtlG8poRqBP1D/zpJZjRvZ+ekWquBLfhag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798851436;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Date:Message-ID;
-	bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
-	b=LiuUwEMgtCcmP4CEGRTQXujhgGfdQBtdBcQEcZNLz9pRBX8tXs0O3exwQ0n2WFKmqhnl
-	 g8dJ4BpLeOpSfZEcrocag0CONdFRH4r5gBuazxqezndSGJFwHJA7Hmll7TWBfwv57/WGe
-	 20dDiM0XF7ERdEeukVsj3noW3PD8fgZeBew3FIyumd235BmS9J3uxAtMiGnGCtLTPmn/z
-	 Ra88nOuwYWm2J5CGOf2ej3EBTf3gkZnuUlE8xCFmyXIv8h66A5vQDSXKGwUKK/uZzTqqE
-	 MSX2lSY/IpTbJ9XEodn21J6F8pU2bjAqy9xOj80LR0Sig9TI1gFwTtu/XkM/MT/U8oQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798855046;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=GhIRgjicMiWnvhwXPtOOXZ5DCmlwgj4f+9xdNFW2lsQ=;
+	b=EGppSMo2CFOWya8+LCqLcC8poXeykQATw8NLF5AvxwS93NjDZQDdLYIjoW1gIC3/mUU5
+	 6n/cw/iEuqfyN36qFCuoXRfzICfbEc0M6s9o1MDI2T8l7tqI6BMDulryfahtJcHhUJQz2
+	 0IAYXX36DWsqjk1VK80cZKKRCKfMvISD8epLcrLieV8ufYROHk/57OjpGp0QBPFKMtcqh
+	 GrmCHboOsLzpOoVoUlcUhrIGoD0Hf2A6bDg2ZTCyj281m/fjZ7/iD1YfyVCZ8aeq9f4DD
+	 dWuBG90Le4hE/0zjyNEH7iRGwF0kWxTYoOWZiKyiaL5noDpbu5KEJjJNl7iuRMCTm5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qipyj7HH;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QJi14Xhy;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635FB606A683
-	for <netfilter-devel@vger.kernel.org>; Sat,  2 Jan 2027 00:57:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 635FB606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED746606A31F;
+	Sat,  2 Jan 2027 01:57:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED746606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qipyj7HH
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4f156d4b91cso3917432f8f.3
-        for <netfilter-devel@vger.kernel.org>; Fri, 01 Jan 2027 16:57:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798851435; x=1799456235; darn=vger.kernel.org;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
-        b=Qipyj7HHBUBOzhuKzpxptpGRl3SGiRRgM9pRA3tbGhEcXP5mY9ruMns/qyAS0efUqB
-         gT85VmbxiU7dr4FGGLv97Y80zYONgQirAS4ypXIKNvBPjZbisHC/gHDi1ZPb9mnd5/8K
-         NUVSPuVieZwHNLJVnFZhYhpA7yaQrT7vdZ1No6Cp4eOv/sEALhZ6BgKdX9I/pztOYhWT
-         hBnvKenhzGVijTvf6JXMG3zz3kVKAIYYHSNAEZHfuIEtJO05IIctGpTGdsgC3W1lE7yl
-         iUEjJJi2nSvKb/K7AwyRkDvDOL6OuwxRbysmmWgP8rduixqjF1444eBwNc/g/paAInuY
-         ykOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798851435; x=1799456235;
-        h=message-id:date:content-transfer-encoding:content-type:mime-version
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tttmDUv8MC3qC5sMCCwDeDngsCMXHV05+OS54elRaR4=;
-        b=jfsOEiaCDUlVAjZ2rhf8jCxPAKDz6vpgb6ivF1jobnv8e0gZeBJRQv7f9ER7Y7xACO
-         DkWTsGUX+xJnYxoomRzJZ0hmLR7Y10j5YQw1C6TvpyyUyNbsyix++z5I9m5bwlgr7NpP
-         BNiANcAktW61IbI0kG7oauJfMyz1Zfa6nJEXyL5RLmlUFCdQbiLLEszVWjA1C7OCzUsS
-         jeo+hb3eMQWRok/wUEdjmq/mExp4ldGNaLGvljk5kAkB1mym2bQT2U4vJ8Xt8hrdyfQb
-         fBdpmmc2LOqOU5xOH1PJhcaffUJ+qlBAG/vqa8r+o1Vbw2jHc+ER6tGkMb/d21ZsiTbh
-         rI3A==
-X-Forwarded-Encrypted: i=1; AL+hErGsGBqV674JeJtB8upyNoMuXbDX2MDM9p7QcZzpPwdsePhQrFJX1CDbfcrJLQ3KyG+UYWfE62zNxrTky6akwoI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpdJ8PEMPTKysCuWllTNg/rxNMI/YUF9LUMbKJDs2fsclPA+ji
-	2pIHOQwsymiqqZfv17d4SP7FeJY8OGaRoRU7DbOp3uGNtZ1k2NdEb60r
-X-Gm-Gg: AZFdTZc3yFPGhxAu0u49m3KdHr8I7egB4/4YDfdC05yFcF6eYvdr20OmzlAR20XzpDv
-	0KkNH8SgeyLE9PnulO9uxWlp4xfQJ1tR5Z/+Hgzs7qt/DeywakN1pCgmL35VcPKBWtbmvNvvYXV
-	SsA0hV+ofqYf1vqApxWe5+kls1dyJAhS1e4TQ59IBLqY/yxPQOsMLDwXgeBXCNcdXXhMWAxSBbk
-	dlH7JJyZpavltm0GNKu9VOuK4pucPSkpsCNZNFriLF1BLMBOClA+oOCrbctKrbQVk814uoLFeWc
-	lLTmD4Le3Q1ILYWXqx/s6R1YiA8hjDa3mSLdvRQbrEY7QHU4cLkkrBK+nNxI2G7fhnsL3iAX8A2
-	lZYii6HZeseGVM38DIBRRk3hblcXBzcK0H/VqFx0BDXv5GdVmbeBFx5chUwsfjDJnjcC6MoMNcl
-	1AvVWvf7ogbA15kjq2XTjTjkQjyzZB4aNskx47f1CxI5LJn0/Kzb5Y77+LEOMZsHcUSaQlSZhPu
-	eQbqLEEoPcN7A21Wc1BSPiUge5I/spm/3mFSIotN0eYdnq71kznjI5ia7NQZcn++IBiyHUsXFk6
-	mYQBJ4HJ2fr2qkS0Xf+rtP5vvQqxb481C0lJadINQs7CUW/iAmN2U1E1ImEflhHChVNZxjxZ3IS
-	loyBA5gbsopTHRktORlyc6qXe7KptOQlaT/zOgk/+XSF9EClWSuemRcOhdkKYzgGuaw4uVt0mbk
-	4Y2VlM+H3yoG15zezLDAzJVZFkHZ3FYIWcra7R+gZEQ0+hVUZCPu6orTsDdnhNBUaUU6tBGXD7j
-	Bx4/DALYO0=
-X-Received: by 2002:a05:6000:4402:b0:493:d5f0:4e68 with SMTP id ffacd0b85a97d-4f00deef6b2mr41771671f8f.36.1798851434617;
-        Fri, 01 Jan 2027 16:57:14 -0800 (PST)
-Received: from localhost (static.85-10-207-145.clients.your-server.de. [85.10.207.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm85226326f8f.19.2027.01.01.16.57.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 16:57:13 -0800 (PST)
-From: Gleb Pesin <dormancygrace@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- netfilter-devel@vger.kernel.org, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net 0/3] net: ethernet: mtk_eth_soc: fix stale and unbound offloaded flows
-In-Reply-To: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
-References: <20261231-mtk-ppe-flow-fixes-v1-0-4db1d50e6e8e@gmail.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QJi14Xhy
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=Gh
+	IRgjicMiWnvhwXPtOOXZ5DCmlwgj4f+9xdNFW2lsQ=; b=QJi14Xhy2/dz39alTZ
+	/WLZJ+atTMUMYDIW1YCfzUObkyGX935M8HgA072Ftc1AHMc/8sag5Hn9Su0Me2IR
+	yn7I2Vy0tKmKbmZH2eOPd6Y/F2KJeTA3c1/LXY8sz8yAGrXCNoLrRTJajXT/LWyS
+	MW8sQZW0V1+ojW0TOFJewLAj0=
+Received: from kylin-pc.tail4fe88c.ts.net (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgBXcJ9SWThru_AEPQ--.36819S2;
+	Sat, 02 Jan 2027 09:56:35 +0800 (CST)
+From: luoqing <l1138897701@163.com>
+To: netfilter-devel@vger.kernel.org
+Cc: Pablo Neira Ayuso <pablo@netfilter.org>,
+	Florian Westphal <fw@strlen.de>,
+	Phil Sutter <phil@nwl.cc>,
+	netdev@vger.kernel.org,
+	Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH nf-next 1/5] netfilter: nf_socket: use RCU-safe socket lookups
+Date: Sat,  2 Jan 2027 09:56:30 +0800
+Message-Id: <20270102015634.119841-1-l1138897701@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -105,13 +64,274 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Date: Sat, 02 Jan 2027 00:57:11 -0000
-Message-ID: <179885143186.1368188.13283738655713485273@gmail.com>
+X-CM-TRANSID:QCgvCgBXcJ9SWThru_AEPQ--.36819S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW3WryrXF4fWF48GrWxKw17ZFb_yoWfGr47pF
+	yqy3WfJrWFvr4S9w4rAFWDAr1Sgw10k3y3C3s8A3sakwnxKr1rXa10kFW7A3WYvrWrJrW7
+	XFn09w4UAwn8JrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UlNt3UUUUU=
+X-CM-SenderInfo: jorrjmiyzxliqr6rljoofrz/xtbC3RRUmGs4WVRiHAAA3l
 
-Please do not apply this version. Patch 1 removes the flows too early
-for blocks bound by tc: destroying the filters then fails and their
-offload counters stay raised. I will send a v2 after testing it.
+From: Qing Luo <luoqing@kylinos.cn>
 
-pw-bot: changes-requested
+nft_socket and xt_socket run under rcu_read_lock(), but
+nf_sk_lookup_slow_v4()/nf_sk_lookup_slow_v6() use refcounted lookup
+helpers and callers immediately drop the reference with sock_gen_put().
+
+Use __inet_lookup()/__inet6_lookup() for TCP and __udp*_lib_lookup() for
+UDP, propagating whether the result is refcounted so callers only put
+when a reference was taken. TCP established sockets remain refcounted;
+listener and UDP sockets are RCU protected.
+---
+ include/net/netfilter/nf_socket.h   | 10 ++++++++--
+ net/ipv4/netfilter/nf_socket_ipv4.c | 19 ++++++++++++-------
+ net/ipv6/netfilter/nf_socket_ipv6.c | 19 ++++++++++++-------
+ net/netfilter/nft_socket.c          | 14 +++++++++-----
+ net/netfilter/xt_socket.c           | 12 ++++++++----
+ 5 files changed, 49 insertions(+), 25 deletions(-)
+
+diff --git a/include/net/netfilter/nf_socket.h b/include/net/netfilter/nf_socket.h
+index f9d7bee9bd4e..759c628107b8 100644
+--- a/include/net/netfilter/nf_socket.h
++++ b/include/net/netfilter/nf_socket.h
+@@ -4,10 +4,16 @@
+ 
+ #include <net/sock.h>
+ 
++/*
++ * Callers must hold rcu_read_lock(). If *refcounted is true, the returned
++ * socket holds a reference and must be released with sock_gen_put().
++ */
+ struct sock *nf_sk_lookup_slow_v4(struct net *net, const struct sk_buff *skb,
+-				  const struct net_device *indev);
++				  const struct net_device *indev,
++				  bool *refcounted);
+ 
+ struct sock *nf_sk_lookup_slow_v6(struct net *net, const struct sk_buff *skb,
+-				  const struct net_device *indev);
++				  const struct net_device *indev,
++				  bool *refcounted);
+ 
+ #endif
+diff --git a/net/ipv4/netfilter/nf_socket_ipv4.c b/net/ipv4/netfilter/nf_socket_ipv4.c
+index f9c6755f5ec5..42d156c80b5f 100644
+--- a/net/ipv4/netfilter/nf_socket_ipv4.c
++++ b/net/ipv4/netfilter/nf_socket_ipv4.c
+@@ -67,21 +67,24 @@ nf_socket_get_sock_v4(struct net *net, struct sk_buff *skb, const int doff,
+ 		      const u8 protocol,
+ 		      const __be32 saddr, const __be32 daddr,
+ 		      const __be16 sport, const __be16 dport,
+-		      const struct net_device *in)
++		      const struct net_device *in, bool *refcounted)
+ {
++	*refcounted = false;
++
+ 	switch (protocol) {
+ 	case IPPROTO_TCP:
+-		return inet_lookup(net, skb, doff, saddr, sport, daddr, dport,
+-				   in->ifindex);
++		return __inet_lookup(net, skb, doff, saddr, sport, daddr, dport,
++				     in->ifindex, 0, refcounted);
+ 	case IPPROTO_UDP:
+-		return udp4_lib_lookup(net, saddr, sport, daddr, dport,
+-				       in->ifindex);
++		return __udp4_lib_lookup(net, saddr, sport, daddr, dport,
++					 in->ifindex, 0, NULL);
+ 	}
+ 	return NULL;
+ }
+ 
+ struct sock *nf_sk_lookup_slow_v4(struct net *net, const struct sk_buff *skb,
+-				  const struct net_device *indev)
++				  const struct net_device *indev,
++				  bool *refcounted)
+ {
+ 	__be32 daddr, saddr;
+ 	__be16 dport, sport;
+@@ -94,6 +97,8 @@ struct sock *nf_sk_lookup_slow_v4(struct net *net, const struct sk_buff *skb,
+ #endif
+ 	int doff = 0;
+ 
++	*refcounted = false;
++
+ 	if (ntohs(iph->frag_off) & IP_OFFSET)
+ 		return NULL;
+ 
+@@ -146,7 +151,7 @@ struct sock *nf_sk_lookup_slow_v4(struct net *net, const struct sk_buff *skb,
+ #endif
+ 
+ 	return nf_socket_get_sock_v4(net, data_skb, doff, protocol, saddr,
+-				     daddr, sport, dport, indev);
++				     daddr, sport, dport, indev, refcounted);
+ }
+ EXPORT_SYMBOL_GPL(nf_sk_lookup_slow_v4);
+ 
+diff --git a/net/ipv6/netfilter/nf_socket_ipv6.c b/net/ipv6/netfilter/nf_socket_ipv6.c
+index 893f2aeb4711..f35719963639 100644
+--- a/net/ipv6/netfilter/nf_socket_ipv6.c
++++ b/net/ipv6/netfilter/nf_socket_ipv6.c
+@@ -79,22 +79,25 @@ nf_socket_get_sock_v6(struct net *net, struct sk_buff *skb, int doff,
+ 		      const u8 protocol,
+ 		      const struct in6_addr *saddr, const struct in6_addr *daddr,
+ 		      const __be16 sport, const __be16 dport,
+-		      const struct net_device *in)
++		      const struct net_device *in, bool *refcounted)
+ {
++	*refcounted = false;
++
+ 	switch (protocol) {
+ 	case IPPROTO_TCP:
+-		return inet6_lookup(net, skb, doff, saddr, sport, daddr, dport,
+-				    in->ifindex);
++		return __inet6_lookup(net, skb, doff, saddr, sport, daddr,
++				      ntohs(dport), in->ifindex, 0, refcounted);
+ 	case IPPROTO_UDP:
+-		return udp6_lib_lookup(net, saddr, sport, daddr, dport,
+-				       in->ifindex);
++		return __udp6_lib_lookup(net, saddr, sport, daddr, dport,
++					 in->ifindex, 0, NULL);
+ 	}
+ 
+ 	return NULL;
+ }
+ 
+ struct sock *nf_sk_lookup_slow_v6(struct net *net, const struct sk_buff *skb,
+-				  const struct net_device *indev)
++				  const struct net_device *indev,
++				  bool *refcounted)
+ {
+ 	__be16 dport, sport;
+ 	const struct in6_addr *daddr = NULL, *saddr = NULL;
+@@ -108,6 +111,8 @@ struct sock *nf_sk_lookup_slow_v6(struct net *net, const struct sk_buff *skb,
+ 	struct nf_conn const *ct;
+ #endif
+ 
++	*refcounted = false;
++
+ 	tproto = ipv6_find_hdr(skb, &thoff, -1, &fragoff, NULL);
+ 	if (tproto < 0 || fragoff) {
+ 		pr_debug("unable to find transport header in IPv6 packet, dropping\n");
+@@ -160,7 +165,7 @@ struct sock *nf_sk_lookup_slow_v6(struct net *net, const struct sk_buff *skb,
+ #endif
+ 
+ 	return nf_socket_get_sock_v6(net, data_skb, doff, tproto, saddr, daddr,
+-				     sport, dport, indev);
++				     sport, dport, indev, refcounted);
+ }
+ EXPORT_SYMBOL_GPL(nf_sk_lookup_slow_v6);
+ 
+diff --git a/net/netfilter/nft_socket.c b/net/netfilter/nft_socket.c
+index 52d892e04261..6435f64e8948 100644
+--- a/net/netfilter/nft_socket.c
++++ b/net/netfilter/nft_socket.c
+@@ -80,22 +80,25 @@ static noinline int nft_socket_cgroup_subtree_level(void)
+ }
+ #endif
+ 
+-static struct sock *nft_socket_do_lookup(const struct nft_pktinfo *pkt)
++static struct sock *nft_socket_do_lookup(const struct nft_pktinfo *pkt,
++					 bool *refcounted)
+ {
+ 	const struct net_device *indev = nft_in(pkt);
+ 	const struct sk_buff *skb = pkt->skb;
+ 	struct sock *sk = NULL;
+ 
++	*refcounted = false;
++
+ 	if (!indev)
+ 		return NULL;
+ 
+ 	switch (nft_pf(pkt)) {
+ 	case NFPROTO_IPV4:
+-		sk = nf_sk_lookup_slow_v4(nft_net(pkt), skb, indev);
++		sk = nf_sk_lookup_slow_v4(nft_net(pkt), skb, indev, refcounted);
+ 		break;
+ #if IS_ENABLED(CONFIG_NF_TABLES_IPV6)
+ 	case NFPROTO_IPV6:
+-		sk = nf_sk_lookup_slow_v6(nft_net(pkt), skb, indev);
++		sk = nf_sk_lookup_slow_v6(nft_net(pkt), skb, indev, refcounted);
+ 		break;
+ #endif
+ 	default:
+@@ -113,13 +116,14 @@ static void nft_socket_eval(const struct nft_expr *expr,
+ 	const struct nft_socket *priv = nft_expr_priv(expr);
+ 	struct sk_buff *skb = pkt->skb;
+ 	struct sock *sk = skb->sk;
++	bool refcounted = false;
+ 	u32 *dest = &regs->data[priv->dreg];
+ 
+ 	if (sk && !net_eq(nft_net(pkt), sock_net(sk)))
+ 		sk = NULL;
+ 
+ 	if (!sk)
+-		sk = nft_socket_do_lookup(pkt);
++		sk = nft_socket_do_lookup(pkt, &refcounted);
+ 
+ 	if (!sk) {
+ 		regs->verdict.code = NFT_BREAK;
+@@ -159,7 +163,7 @@ static void nft_socket_eval(const struct nft_expr *expr,
+ 	}
+ 
+ out_put_sk:
+-	if (sk != skb->sk)
++	if (refcounted)
+ 		sock_gen_put(sk);
+ }
+ 
+diff --git a/net/netfilter/xt_socket.c b/net/netfilter/xt_socket.c
+index 811e53bee408..a4232744c13e 100644
+--- a/net/netfilter/xt_socket.c
++++ b/net/netfilter/xt_socket.c
+@@ -51,12 +51,14 @@ socket_match(const struct sk_buff *skb, struct xt_action_param *par,
+ {
+ 	struct sk_buff *pskb = (struct sk_buff *)skb;
+ 	struct sock *sk = skb->sk;
++	bool refcounted = false;
+ 
+ 	if (sk && !net_eq(xt_net(par), sock_net(sk)))
+ 		sk = NULL;
+ 
+ 	if (!sk)
+-		sk = nf_sk_lookup_slow_v4(xt_net(par), skb, xt_in(par));
++		sk = nf_sk_lookup_slow_v4(xt_net(par), skb, xt_in(par),
++					  &refcounted);
+ 
+ 	if (sk) {
+ 		bool wildcard;
+@@ -79,7 +81,7 @@ socket_match(const struct sk_buff *skb, struct xt_action_param *par,
+ 		    transparent && sk_fullsock(sk))
+ 			pskb->mark = READ_ONCE(sk->sk_mark);
+ 
+-		if (sk != skb->sk)
++		if (refcounted)
+ 			sock_gen_put(sk);
+ 
+ 		if (wildcard || !transparent)
+@@ -112,12 +114,14 @@ socket_mt6_v1_v2_v3(const struct sk_buff *skb, struct xt_action_param *par)
+ 	const struct xt_socket_mtinfo1 *info = (struct xt_socket_mtinfo1 *) par->matchinfo;
+ 	struct sk_buff *pskb = (struct sk_buff *)skb;
+ 	struct sock *sk = skb->sk;
++	bool refcounted = false;
+ 
+ 	if (sk && !net_eq(xt_net(par), sock_net(sk)))
+ 		sk = NULL;
+ 
+ 	if (!sk)
+-		sk = nf_sk_lookup_slow_v6(xt_net(par), skb, xt_in(par));
++		sk = nf_sk_lookup_slow_v6(xt_net(par), skb, xt_in(par),
++					  &refcounted);
+ 
+ 	if (sk) {
+ 		bool wildcard;
+@@ -140,7 +144,7 @@ socket_mt6_v1_v2_v3(const struct sk_buff *skb, struct xt_action_param *par)
+ 		    transparent && sk_fullsock(sk))
+ 			pskb->mark = READ_ONCE(sk->sk_mark);
+ 
+-		if (sk != skb->sk)
++		if (refcounted)
+ 			sock_gen_put(sk);
+ 
+ 		if (wildcard || !transparent)
+-- 
+2.25.1
+
