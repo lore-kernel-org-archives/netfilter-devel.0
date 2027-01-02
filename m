@@ -1,91 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.124.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798836662;
-	b=lYvosBMn932U2J49zy+Y+ls5wE5IXzP3S/KfH324xKUfqok9pOldzdw99gDzFp1KXBm8
-	 M4m0mLFyk8VB78pr/hICDa0IITkLcddS6sohNGSmM7lXY3B8+kqucyxushhjaHFw7XdX0
-	 O8Yqww3JUr/bHXGuh4RiP7epi2wDewc0KPHZkdMYHJtu4UW4bOUZLzJe7B6DPcPtQ5Nmp
-	 eNRpU/389lzlYWMzH8zA33n9HXRbmGro76FS4/cMuYTwP92caippQpvD9CU2z7JpZtbQT
-	 MrRy4yLtiwxk+xYGfxb1IX1o8XXISUV/1fQuj3xgb+lUKNnSmM/ArsaOQXaVgh9E1qw==
+	t=1798849991;
+	b=FHOIN24IE2lnAbcNY5Pp4UOxgaiJE7cRMGxxeWP1c54CiC0YUkV7M5GvTbUkNgyrSnOf
+	 /zdw3WKpdod6NdQItPGp0/iEz/Xt53Cgyjfo4feqQQecmIutqMdA3lEQBSzyWOwP5rVaq
+	 9cegS3RwopBoUZ0dycaBKn8NuLn2Df4Hi6zgYpx0C/BdE3jlzdFm82b7ROkGWfytVbmdE
+	 GqT6btVrnHhEyxkA3GAnaGdlQ/yuXVmXnZpxWgF6af74k5DOqboXLk2dz+8wMvdLH1gV4
+	 nEgW8qg8jn5sX/omMbEsx67WXF2acJKpcstjX48rSDaS84ykN2HapLpUPtzZg5E8a/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798836662;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798849991;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iUX6eyNIntv2aK+VMRP1BZpar2Y6uabw/5iem1hm0Js=;
-	b=BAqhCagNL8UiUJm97otAyIJcONjkywCtexdRT9pZ13rvtiaD8bp5xS5wVxrEbR+GzBzf
-	 owCMOJ5WPA45SEgAnEWdW/Rgmq05GloFe/QuX88oQCe3P7AGeNdWrwLI08aKo9JJXZYFJ
-	 YO3Wf4nggHLcPIeDd3hcgk3VaZVKN8Ha7Snq12OuoyYAUgc1/dH3akeB7ArijOf53PJkP
-	 qqVgSxq1vj7z6cRnG3eUTe0Pa9VxO7hl23EbMMQ6mgmYdxBFZjk/mLgx0SQQ9bmJ+YxIl
-	 Xr7kKS2UbdS7vCWvPxIJ9ZtBu9RvQRgB3mNtE6a7RFIEKYFN3+J08jYa4ONbaTI94Ug==
+	bh=1gau6ZoXOLNDoNLMFLo8l5rIobyiQU67Bh9zTt3rNyM=;
+	b=E5MArXErzWdkVqbnbXWhRIcclOOizQ5tWingkAA7G4JWy4qWOiHRoKChqnNCN1UktJQj
+	 12Eu8gNcmpVPmmH9cVT2TsfNAEjGvYkC5MuBBi/Jrw7InEg1E7e2MDIkrjV52DxMNK37r
+	 t/hf+peBS7+v3V4EU48XjejMkwN91+nUvX4s+UuBOjnIkZ3z8mgnS+wRiUMGcv/UVISeZ
+	 TCtXGA/fAUnUsTso0NnRxe/ZVtUF3ykkAGSZHQtiMW0KmFPQDa1a1aRdFAYyb3K/ikmFp
+	 rSUK5EH/1pafnXxWZRmpE41yHk5XaS+KZ325bxqbXvDYdeessjPXzK3jzlU7iw2ZgOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qvnSJgOM;
-	arc=none smtp.remote-ip=74.125.82.53
-Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=okhsunrog.dev;
+	spf=pass smtp.mailfrom=okhsunrog.dev;
+	dkim=pass header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=JYOmb+CQ;
+	arc=none smtp.remote-ip=51.250.124.101
+Received: from forward105a.mail.yandex.net (forward105a.mail.yandex.net [51.250.124.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7100D606A31F
-	for <netfilter-devel@vger.kernel.org>; Fri,  1 Jan 2027 20:51:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7100D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7B6C606A31F;
+	Sat,  2 Jan 2027 00:33:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E7B6C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=okhsunrog.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=okhsunrog.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qvnSJgOM
-Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b5ffcf1681so11973775c88.1
-        for <netfilter-devel@vger.kernel.org>; Fri, 01 Jan 2027 12:51:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798836661; x=1799441461; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iUX6eyNIntv2aK+VMRP1BZpar2Y6uabw/5iem1hm0Js=;
-        b=qvnSJgOMKveAXWQ/ZarIdD51rujnlO312cI0ZFysfIuUT+Hz+PzR8yNBVszgEeOET7
-         sLUga9QuT74uz4SWpfhOOl34wOVTdCsgfFjW18HElyVgMPYrdeDdZ+f4cKL9XOAQlvJM
-         188b+OJZ6NP7227yq3dk2kChoOhfzOqz2fZzCKeF5avZRVIdu1DVQA7/vuTPWuBu0gns
-         T4uAdElfXAAwCIaQCAqiTBRa+jOUrETb3BONmI6qRFRDQg1xLA98MWSNTdtr5mmRvFKH
-         lXkVwCW56loP+hGi4ajxwyBOmoeOqf9v7DSt45OYiktz+khr9C5n7WBPDQLoi3atBsOD
-         wpIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798836661; x=1799441461;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iUX6eyNIntv2aK+VMRP1BZpar2Y6uabw/5iem1hm0Js=;
-        b=b+FoK8mtpqn1w5i3L0dUcIsgb9iUDRYd/dTyEvvR3qQ9a6Dhe5SelkRod56vxAkquc
-         yk2EFO+cUos0vDiiQXLYKLwj6apWqSXM9HmD8nj7yGKxZiPSxW4wslmmyfyoiWkyYxZi
-         i8XxPUsR9rKW+GwnsaDTa2XywXnMsr064gv3Et2zQDgBzhm1MALvwLP7dT5vew92g8lp
-         scutnaxs8JHSKcGvBDicTsEgny3tNnBCWxySqswN5aHD4I8rdIeFImuKK/aX1eVV3szz
-         8Bs+vvgKF4foa+dLMd/TWW9svHWQHypHcJhtk0ecfp64mjT6VBgkhpNAruX8MuFuoKER
-         a90g==
-X-Forwarded-Encrypted: i=1; AL+hErFnKZ3ZaSgDbmrwxWID7oZ1Mp4pQeZN7FpnGppj/KNOiasmOtPsDrmWKcSn+uQnSJh5u1wHn71mfN80qViFYu0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEO4l4BEaSb5MZD/goLYyNFE7fKPQNoILBhTQF/5ZfPRc80JSrI
-	pPkZ6zwOQ11RkTflmZ1jiusj7ykTEcDHuqJKHNyMEPfQ9aVSaVfj3g6R7kQRuQ==
-X-Gm-Gg: AZFdTZdf1yfge+qGqGWACBOpDsqxjUohwK0bAhbptez6RV0ZU/i1fliTMdDbwpe/Uoj
-	l8xt6cP1EDEAWAxzYJ0RsC5ekqE0QkbIJoAiPhvaAyfZW/IJzOsNX1AQEwyqcAQb+H2hq+tqIU8
-	Ck6nNAlvH5pFFmytWpq22Oxpev7XVaIiVKgznRpJxA4OemEJz665I786uYwRLya4EqTOXRgK+Jc
-	UPHLi4zoSBriPubjhYIu1iogI5qb6IAKkPm25NO5Qp5VHTHsC7rmogE1QbAzw35fBuGgAkpgTlS
-	wCmMx4KDL6U/hEZOnq8rntwUG229/Ata/DcFuZQyAWM55aj2S3msJPT859ADJrMz4IGn60/FFaE
-	oCCLR49HaLT+t9s3JH1xeRK5u0Vg375jfhFmeWRJPasBiq/x5YYnYZxYVh89OfpqSSMbHi3tufb
-	tAHPcJawSxL2U8L3JnmbDxlz12JxL9rM6YvdNMy/TriLFQMjsIC66U8xHmPsO//DaUtfGLUgU6C
-	zvzes6TOU0R/wCOdRehSv4I0gtKkAhXbP2tNbSF9jKmffpIF/6X7OpHuOT/ouDAihnMb9d4c+sq
-	hHxXo5lgY7+1/j8d30/wJRz1qmgw85dVd+HU3QkJK1Z0uA==
-X-Received: by 2002:a05:701a:6999:10b0:1c3:2894:df36 with SMTP id a92af1059eb24-1c9b98bcde5mr30057774c88.21.1798836661272;
-        Fri, 01 Jan 2027 12:51:01 -0800 (PST)
-Received: from nix-loq ([2403:d4c0:a:536:42dc:6503:de87:4c29])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c49572fea9sm108366522c88.4.2027.01.01.12.50.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 12:51:00 -0800 (PST)
-From: Alwin Pramod <alwinpramodw@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=okhsunrog.dev header.i=@okhsunrog.dev header.a=rsa-sha256 header.s=mail header.b=JYOmb+CQ
+Received: from mail-nwsmtp-smtp-production-main-68 (mail-nwsmtp-smtp-production-main-68.yp-c.yandex.net)
+	by forward105a.mail.yandex.net (postfix) with ESMTPS id 7E7FC147E57;
+	Sat, 02 Jan 2027 03:33:00 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-68 with ESMTPSA id wWAhU5TR8W20-aEu3mbSB;
+	Sat, 02 Jan 2027 03:32:59 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=okhsunrog.dev;
+	s=mail; t=1798849979;
+	bh=1gau6ZoXOLNDoNLMFLo8l5rIobyiQU67Bh9zTt3rNyM=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=JYOmb+CQoYDVGefCUyKBCeP/tTMhO6VY2A/kjH2w0p17o+PfkC+LdLTggSe24HaRf
+	 ptce1FYaa4vEXj4+jCrBbZIbzJNfuGFJW28NZfwCIbdfP5CgUvuKX1B70tIJT8l+Yc
+	 6BClX0XVC1yUdJ6RjME3v+a+VtdTJeTzQ9ecdKns=
+Authentication-Results: mail-nwsmtp-smtp-production-main-68; dkim=pass header.i=@okhsunrog.dev
+From: Danila Gornushko <me@okhsunrog.dev>
 To: Pablo Neira Ayuso <pablo@netfilter.org>,
 	Florian Westphal <fw@strlen.de>
 Cc: Phil Sutter <phil@nwl.cc>,
 	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org
-Subject: [RFC PATCH nf] netfilter: flowtable: fix ethernet header mangle actions on big-endian.
-Date: Fri,  1 Jan 2027 20:50:13 +0000
-Message-ID: <20270101205013.373388-1-alwinpramodw@gmail.com>
+	coreteam@netfilter.org,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Danila Gornushko <me@okhsunrog.dev>
+Subject: [PATCH nf-next v2 0/2] netfilter: ipv4: preserve the socket UID on reroute
+Date: Sat,  2 Jan 2027 03:32:55 +0300
+Message-ID: <20270102003257.1267715-1-me@okhsunrog.dev>
 X-Mailer: git-send-email 2.56.1
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
@@ -98,53 +72,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-FLOW_ACTION_MANGLE entries generated to mangle the source/destination
-MAC addresses in flow_offload_eth_src(), flow_offload_eth_dst() use
-endian-dependent operations to build their mask/val, which makes them
-incorrect on big-endian. This effectively swaps the first/last 2 bytes
-of src/dst MAC in the mangled header on big-endian.
+Hi,
 
-Update mask/val generation in flow_offload_eth_{src,dst}() to be
-endian-independent.
+I noticed that an Android app excluded from a VPN could still send
+IPv4 packets into the tunnel after an OUTPUT rule changed the packet
+mark. Tracing showed that ip_route_me_harder() received a socket with
+the app's UID, but the subsequent route lookup used UID 0.
 
-Fixes: c29f74e0df7a ("netfilter: nf_flow_table: hardware offload support")
-Signed-off-by: Alwin Pramod <alwinpramodw@gmail.com>
----
-Found while developing a flowtable offload driver on big-endian. From
-some rudimentary source analysis, most drivers seem to be affected by
-this issue on big-endian. Only sfc appears to mitigate for this.
+This also reproduces without Android or a VPN. With a separate route
+for UID 0, changing the mark alone moves a non-root socket's packets
+onto that route even though no routing rule matches the mark.
 
- net/netfilter/nf_flow_table_offload.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Patch 1 initializes flowi4_uid with sock_net_uid(net, sk), as IPv6
+already does. Patch 2 adds an nftables regression test that also checks
+that a root socket still takes the UID 0 route.
 
-diff --git a/net/netfilter/nf_flow_table_offload.c b/net/netfilter/nf_flow_table_offload.c
-index 4279511c897b..a5f317c6820f 100644
---- a/net/netfilter/nf_flow_table_offload.c
-+++ b/net/netfilter/nf_flow_table_offload.c
-@@ -263,9 +263,9 @@ static int flow_offload_eth_src(struct net *net,
- 		return -EOPNOTSUPP;
- 	}
- 
--	mask = ~0xffff0000;
-+	mask = ~htonl(0x0000ffff);
- 	memcpy(&val16, addr, 2);
--	val = val16 << 16;
-+	val = htonl(ntohs(val16));
- 	flow_offload_mangle(entry0, FLOW_ACT_MANGLE_HDR_TYPE_ETH, 4,
- 			    &val, &mask);
- 
-@@ -330,9 +330,9 @@ static int flow_offload_eth_dst(struct net *net,
- 	flow_offload_mangle(entry0, FLOW_ACT_MANGLE_HDR_TYPE_ETH, 0,
- 			    &val, &mask);
- 
--	mask = ~0x0000ffff;
-+	mask = ~htonl(0xffff0000);
- 	memcpy(&val16, ha + 4, 2);
--	val = val16;
-+	val = htonl((u32)ntohs(val16) << 16);
- 	flow_offload_mangle(entry1, FLOW_ACT_MANGLE_HDR_TYPE_ETH, 4,
- 			    &val, &mask);
- 
+I tested x86_64 kernels in QEMU with an Alpine 3.22 initramfs: the
+reproducer and selftest fail before patch 1 and pass after it.
+
+I used OpenAI Codex to help trace the failure, develop the reproducer,
+fix and selftest, and draft the submission.
+
+Changes in v2:
+- rebase onto nf-next
+- selftest: skip when required tools or kernel features are unavailable
+- selftest: enable CONFIG_IP_ADVANCED_ROUTER and CONFIG_IP_MULTIPLE_TABLES
+  in the selftest config fragment
+- selftest: verify setpriv can switch to UID 1000 and pass --no-new-privs
+- selftest: drop ping -4 for GNU inetutils compatibility
+
+Thanks,
+Danila
+
+Danila Gornushko (2):
+  netfilter: ipv4: preserve socket UID in ip_route_me_harder()
+  selftests: netfilter: add IPv4 route UID selftest
+
+ net/ipv4/netfilter.c                          |   1 +
+ .../testing/selftests/net/netfilter/Makefile  |   1 +
+ tools/testing/selftests/net/netfilter/config  |   2 +
+ .../selftests/net/netfilter/nft_route_uid.sh  | 126 ++++++++++++++++++
+ 4 files changed, 130 insertions(+)
+ create mode 100755 tools/testing/selftests/net/netfilter/nft_route_uid.sh
+
 -- 
 2.56.1
-
