@@ -1,94 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798909044;
-	b=oPG2IWD9k8CGAPsGhG4b34YGBXfoXJ/5Bz2TemkzFo/7IjSV+QUBnHH8g89BXa6+lkJM
-	 BEBvBx0OzLT+gGMZJEVrI1h+SB+7eS3mUxAm79sheXdlHNWoDydcx4Grpqom7b5Y87Yuj
-	 wL3pweiGe87ZugBuQcgkIVmoPOOa1TghZrb2mzanSc8dXQZQYYEKYHzc6Qwna7sEGCrip
-	 CjwZ8m2O/AjjxxNqwRsAhGMH0LKIzaVAtNpRFJmAYvl0EmY3nKIOmq/IBx+p7j8miKHyx
-	 FrPyQww4lhpPb84vJR2kK1EZzqh0emEyh1U45i4qtM0G9bPStNSEJqfyBBcbIycWoMQ==
+	t=1798909061;
+	b=rxkpqgMzuvUJ17FR4yIWCar60TC3WQS0Mzr+TGrSkPnrPJc/VW86gNm4Qu76ACZUweoP
+	 G/KL+G6WnS3hPElzqbh8tCrMtc59CnRN0kng1/HpYEtvwM/v/suNWeeyEBjvhPlsfxOXv
+	 BG9TElsKYr6F4bdf0moUQ4C2MVqPtR14sGt7q2Ub4i1Mg4K2/HXbH7IUAfdDE1gOtoIcE
+	 vs1zC82NBeEgTeKXWBAlt2e91+C5SkcWRHYsunI4WpQpOJXIo4bm+KkroSyuHh/iNEual
+	 DH40WbzrS9PCOAIGn+CEdoy5bsfsEOUbKz37wGlgUX7DC1MxsYe3rQCVvTaV48ovZmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798909044;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=Wa5vCJ2v69WrrdAGxAC6nlx3fiYZMDVv4rtYSZJa9Q8=;
-	b=VcQ30fbXrPVuELPMkm0g08epec4FxEr0soFcepK4C31Us/N9xU41g/gvRhx+ug56nJgt
-	 D0A1AL735YTbdsf7eaqbw9hPXAhd3qC5/k5U5CK+RlU9WkHC0QUhMF/RApWUa1yfIbcLP
-	 1Y6pCpQ+4NQlMd9G1cTFJoMbgEgUbXTnON7jCSMs49dXEqHLBVpweWigU7rZWuT3pnhhx
-	 eDiWkxtDyknpFOFuSurcN8Jj6kidMoy5JzE02NggnSGMKsjQJPILobwuxcG+W9zwTXKu9
-	 SMvTANO6+V563OmbC65y69efDRt5xm1/pu/vmNmoJkcyxvUdDH4JfmOMHITHx6Cy4Jg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798909061;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=qn/nrouKnt0gBNbSZYyqlkXRPQvxg+9mzafu1ATXkzY=;
+	b=EOfxs11DNgIY8LdKDp4ixZx5ULSNzffG6XmM0A3e24S0/2+zcFpCWO+SbDjy8nQIwOYA
+	 8kL/2Wy0avwb5FkAGKHGc3AmhxavEeVAzP0Z7wPMlGHsXzU2507HYw+W8Nd7wtpGSAsNV
+	 clqHANzJKt/bcTs1tMTDdA0mY+nQa6lePAt69V3VBniYSb9+Ixu8HHAagi3Cky6GJAwfc
+	 wd3ZKvXHNKj+Qyk3lGuPDzWJjCQXJV6UDxBV2HhHgUZrxm+bI6BidEjfLXy0URPbbkLmi
+	 TTkzkJmX0cMptKTiX6SosQdnSCkDoiTHTf5eg0cV9Qg53G1DF8ab4gbhR21kDX0tLdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=spkE3l6r;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QLg+d63D;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5927A606A31F;
-	Sat,  2 Jan 2027 16:57:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5927A606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39189606A685
+	for <netfilter-devel@vger.kernel.org>; Sat,  2 Jan 2027 16:57:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39189606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=spkE3l6r
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4k1n0T1Q5qzKnQk;
-	Sat, 02 Jan 2027 17:57:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1798909033;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Wa5vCJ2v69WrrdAGxAC6nlx3fiYZMDVv4rtYSZJa9Q8=;
-	b=spkE3l6rGierrXpqyAc5ePLZ5KbWM9EqBRqI5+3rAYiqolom6lyiUIUg4y4Ez+9sRl0eVT
-	j8TGEKjB572/0o0kvhVjsHqrpSDUo114uqMry+UcYmnl9cSJ6V0iHD3JFLCemI+Zq+JCh6
-	MVuR5t5CBKoeEmNJdRQVcaJa1KJLSeuRtpWGuo5Mn4KgWPrRTWYpwQUhJ5KGQXRNIpum5E
-	7LWvivjFr9f4sQtgsUOzF+mYzAYkUD9kFFw72RgnIWXgaaws/KyiH4ejKuzb/ZHDt80q/Y
-	Rfebab0AXuUhuG4rvmTQPOqDMMUVYtbvK2ZTmbqfelXtaoJmqic77RBf/laUgw==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: =?UTF-8?q?Maciej=20=C5=BBenczykowski?= <maze@google.com>
-Cc: Cooper Lees <me@cooperlees.com>,
-	XavierHsinyuan@outlook.com,
-	antonio@mandelbit.com,
-	bgalvani@redhat.com,
-	coreteam@netfilter.org,
-	davem@davemloft.net,
-	david@hardeman.nu,
-	dsahern@kernel.org,
-	dxld@darkboxed.org,
-	edumazet@kernel.org,
-	fw@strlen.de,
-	horms@kernel.org,
-	idosch@nvidia.com,
-	ipv6@lists.monostack.org,
-	jool-list@nic.mx,
-	kuba@kernel.org,
-	linux-kernel@vger.kernel.org,
-	lorenzo@google.com,
-	netdev@vger.kernel.org,
-	netfilter-devel@vger.kernel.org,
-	pabeni@redhat.com,
-	pablo@netfilter.org,
-	phil@nwl.cc,
-	toke@kernel.org,
-	willemb@google.com,
-	ydahhrk@gmail.com,
-	Goetz Goerisch <goetz@goerisch.eu>
-Subject: Re: [RFC net-next v3 00/15] net: introduce ipxlat stateless IPv4/IPv6 translation
-Date: Sat,  2 Jan 2027 17:57:00 +0100
-Message-ID: <20270102165701.725936-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <CANP3RGcPf-aUK178MZfbJSZdL-znO8Qqz160jkmUTLKDz=hVdA@mail.gmail.com>
-References: <cover.1796635693.git.ralf@mandelbit.com> <1005DBBD-F3BE-4025-8700-3C3D367A627B@cooperlees.com> <20270102090313.90460-1-ralf@mandelbit.com> <CANP3RGcPf-aUK178MZfbJSZdL-znO8Qqz160jkmUTLKDz=hVdA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QLg+d63D
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bf4602d727so20799895e9.0
+        for <netfilter-devel@vger.kernel.org>; Sat, 02 Jan 2027 08:57:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798909059; x=1799513859; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qn/nrouKnt0gBNbSZYyqlkXRPQvxg+9mzafu1ATXkzY=;
+        b=QLg+d63DRGykbn807IHIOZD3iZvLVDVdciw4hbfo9Rtd+zyIjknw/9GxTSyKXl5gSe
+         7zpAg/95CeyBYadTCge3aSf8+iwR6hm0PPOBoqYHZZjynuJPBqrBzJ21feX6MYO60BfW
+         iXGFUoa1OCbGzYVQmyTUX+A9Mm23cweozohxsS8L8SHVAYNFfjt150UdmlqFTPDLhU9c
+         0rgs1w/+oyI7mSg7/SMqi+kda3tbp85iur9kIsgR4ZdLUqgPLdxYpiCM74aY6cxhYp8v
+         uj3mIN26GfCzihTDIkaMgS+bblp6D9eJeOzRBErkovyPto9n4i8o0aPVNz6fJfEgMOcg
+         hrZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798909059; x=1799513859;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qn/nrouKnt0gBNbSZYyqlkXRPQvxg+9mzafu1ATXkzY=;
+        b=GjoKEVBONLMH2O1DY3HX3DTnqypC7RAYzebCjUvpwyzHOsE4DbSm9YkmHv9qw/MEQy
+         kY97r+VkuSiwGwfU5nYm/7mwbi5MlMHy9VRQ4LsD0giNA8jo8V7LxV5uV0A196lNHuLZ
+         O7mhZ3f4nmtESOkjolA9Re3+rOHiMYbMdbq5652imL0MxZyaHGiJKTFRKKRMBJGYIlJZ
+         yGSWv67X+1wKa6LZDxevctVQrA+uZNjR+uqmOFhLejCPxvGXYMG0iTdtL7O7izyQ+RyP
+         cUUgNJCuVKQVNGotCA+QwzEzUUjAM5tNt0EcS1+3pyLjV02n6odZc3yrAh1cKR1UyDoz
+         GcnA==
+X-Forwarded-Encrypted: i=1; AL+hErEeyLrek2ekzMNEflwQR5Md01Ln0nmh77/7J6Otf9XJQnQ36zdWjK8W6oigMp73WFy78PizUtz35Mde4DQ2qL0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHifX7mPaQc7WObf7NH3uyfyoaF2JgU6f9F6UHlMs212FoS1/yW
+	iYph12wtqb3NhkTRZz883YyHdH8S57Y1czmFF4WodQj16bOOJnBgE0GS
+X-Gm-Gg: AZFdTZdZbyDKiXNoA8ncdSiAFyUx4gNzdSiBNvCa5IfKcbmtEZ4uxgVZ3CUnGYZFv9Y
+	1efPUdUTQFuVjYE56pcyOAzC/Qcor/6+A4Zad7MJ6kdgXYCeDoHkw08fgHuVG3ySG0uk7XcrLDo
+	mYCaPILLeIxT/jHfRJvtqj27BVLLFqKOXFWpCqhnyk0mIjWt6UY+/pgREWCqrfeU/W+JXbrGYX2
+	SKXCLeP42NBkXo7wczqW7Ho/IZy+qGo64IMKXO4gyEKxHl2/HcsUcgxw6TxZZkpasWSpg6QM2QA
+	W1DphRMj3pSYbln516Yv9bIdLVwfZb6R+45EvJLW6V8xu7bRypoRTULBpy86gourP06ZIolmuw4
+	TiYYruP/3cxbolORY7MNN2eyghtpeomRMQDygZvLy7SHY32owD12aspTd2oZU6pLvP4F4t7CJ9E
+	rejf87kgZLjRwb4LUDbSxoOzth+FvNd4pksn04PE+DXp6kSl0qlK8ATHZr+eIQARtxjYsgJCL1n
+	kY1vkBA+GNzCNMssy8YxLc0bUVSr6ehmdw9OmTs4Bk3uyfNFYr47nIJFUdysw9hEcax63+MdjU/
+	3RBq+v2zsFpJL+odilb+Bp6W/KVrw+hBUH+3bXLuWo7DZBEqmU5Xb1OgnaavRfqln9VhO+akLYO
+	2f58L7Sma6LS6IP2a7oiuQqfz/3lX8+xAhiuPbh5Busn6Q6F5EDhUVCHg1OyrNiX4nzpoeNCPj4
+	Tar9Tgvccx6/4BXn7cTeIst79aT+OIntMmieb1TfQDmX/2JUKiO+BSUZrtEFzySjoiumuOknjbS
+	/He27UejN8=
+X-Received: by 2002:a05:600d:82f1:b0:4bf:3937:a9e with SMTP id 5b1f17b1804b1-4bf39370c50mr259564355e9.3.1798909059379;
+        Sat, 02 Jan 2027 08:57:39 -0800 (PST)
+Received: from localhost (static.85-10-207-145.clients.your-server.de. [85.10.207.145])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe6eb15bbsm81670296f8f.42.2027.01.02.08.57.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 02 Jan 2027 08:57:38 -0800 (PST)
+From: Gleb Pesin <dormancygrace@gmail.com>
+To: Pablo Neira Ayuso <pablo@netfilter.org>
+Cc: Florian Westphal <fw@strlen.de>,
+	Manuel Garcia <1904cruz@gmail.com>,
+	John Morkel <john@morkel.me>,
+	netfilter-devel@vger.kernel.org
+Subject: Re: [PATCH nf,v4] netfilter: flowtable: force a cleanup before unbinding flow_block
+Date: Sat,  2 Jan 2027 16:57:38 +0000
+Message-ID: <20270102165738.1919679-1-dormancygrace@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261228230337.983633-1-pablo@netfilter.org>
+References: <20261228230337.983633-1-pablo@netfilter.org>
 X-Mailing-List: netfilter-devel@vger.kernel.org
 List-Id: <netfilter-devel.vger.kernel.org>
 List-Post: <mailto:netfilter-devel@vger.kernel.org>
@@ -98,50 +103,39 @@ List-Unsubscribe: <mailto:netfilter-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:netfilter-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4k1n0T1Q5qzKnQk
 
-Hi Maciej,
+Hi Pablo,
 
-On Sat, 02 Jan 2027 14:10:45 +0100, Maciej Żenczykowski <maze@google.com> wrote:
-> I keep on meaning to look at this, but it doesn't look like I'll ever
-> actually have the time.
+I tested v4 on a Zbtlink Z8102AX (MT7981, mtk_eth_soc) with net
+a3aa9c4fb370. v4 and some debug counters in the driver were the only
+changes, with no added delays. PROVE_LOCKING was on, which may make the
+race easier to hit.
 
-Thanks for chiming in anyway, and if you find the time to take a deeper
-look, your review would be much appreciated.
+The flowtable had three devices. 12 UDP connections (24 flows, 24000
+packets/s in total) ran between two of them. I deleted the flowtable
+under this load, with the idle third device unbound last. With new
+connections in every round, the driver was left with more entries than
+before in at least 10 of 25 rounds. 72 entries remained at the end.
 
-> In the meantime I'll ask an important question: what is the plan to
-> enable this automatically on kernel processing of a received RA with
-> the appropriate PREF64 option?
->
-> I was really hoping we'd have a solution for 464xlat somewhere in the
-> routing stack so RAs could just correctly configure routing for
-> ipv4...
+This matches what Manuel and John reported. Lockdep had no complaints
+about netfilter or the flow offload code.
 
-There's no plan for it in this series, but the engine is independent of
-the nf_tables object, and the continuations it provides should also work
-behind a route. In fact, v2 attached ipxlat as an LWT route, but we
-moved away from it mainly because of problems related to forwarding
-(conntrack confirmation, NAT ordering).
+I posted a driver fix for the same bug to net before I had seen your
+patch [1]. It removes what is left when the block callback is released.
+With v4 and that series, and with that series alone, no entries were
+left in the same test.
 
-Since a host CLAT doesn't forward, though, a route harness translating
-locally generated IPv4 at xmit could be clean there. That'd be
-complementary to the nft object for routers.
+The driver fix does not help when one device is taken out and the
+flowtable stays. With v4 and the series, flows that use the removed
+device were bound in hardware again in 7 of 12 cases. I have not traced
+this, but it looks like the case that Manuel's "offload flows only
+between bound devices" is about.
 
-The harder part is that it would bring quite a lot of new policy and
-state into the kernel (what the claton draft spends most of its text on):
-the CLAT IPv6 address, when to enable or tear down CLAT (coordinating
-with DHCPv4?), PREF64 lifetime, renumbering, picking a non-conflicting
-192.0.0.0/29 address across interfaces.
+The tests and this mail were done with the help of Claude.
 
-So I understand the appeal of a zero-config host CLAT (the IPv4
-equivalent of kernel SLAAC basically), but I guess we'd need to map out
-how much policy can realistically be moved into the kernel.
+Thanks,
+Gleb
 
-I'd be curious to hear what Android would need from the kernel here, and
-what it would rather keep in userspace.
-
--- 
-Ralf Lici
-Mandelbit Srl
+[1] https://lore.kernel.org/netdev/20270102-mtk-ppe-flow-fixes-v2-1-f1dba0cd65bf@gmail.com/
